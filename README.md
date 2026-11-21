@@ -50,3 +50,5 @@ QuestForgeAI/
 ## Situação atual
 
 O projeto está em fase inicial de desenvolvimento. Nesta etapa foram organizadas as pastas e preparados documentos-base para planejamento e acompanhamento. A IA, o dataset, o backend e o frontend ainda não foram implementados. Não há resultados de treinamento ou testes registrados.
+=======
+# QuestForgeAI
