@@ -28,18 +28,45 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Resultados obtidos:**
 - **Capturas de tela relacionadas:**
 
-## Etapa 3 — Estudo da fundamentação teórica
+## Etapa 3 — Tokenização e preparação dos dados
 
-- **Data:**
-- **Objetivo:**
-- **O que foi realizado:**
-- **Comandos utilizados:**
+- **Data:** 20/11/2026.
+- **Objetivo:** Implementar e validar a tokenização em nível de caracteres para o dataset `dataset/quests.txt`, estabelecendo o vocabulário, os dicionários de mapeamento bidirecional (`stoi` e `itos`) e as funções de codificação (`encode`) e decodificação (`decode`) necessárias para o modelo MiniGPT, sem recorrer a bibliotecas externas.
+- **Conceito de tokenização por caracteres:** A tokenização por caracteres fragmenta o fluxo textual em seus elementos atômicos mínimos (caracteres individuais), em oposição a métodos de subpalavras (BPE, SentencePiece, WordPiece) ou palavras completas. Cada caractere distinto do corpus torna-se um token único no vocabulário discreto. Essa abordagem é ideal para o aprendizado didático da arquitetura MiniGPT porque elimina o problema de tokens fora do vocabulário (Out-Of-Vocabulary / OOV) no domínio coberto, reduz o tamanho do vocabulário a poucas dezenas de classes, simplifica a camada de embedding e o cálculo de probabilidades na saída (softmax), além de permitir a implementação em Python puro sem dependências externas.
+- **Construção do vocabulário:**
+  - O arquivo `dataset/quests.txt` é lido com codificação UTF-8.
+  - O conjunto de caracteres únicos é extraído via `sorted(list(set(raw_text)))`.
+  - A ordenação lexicográfica garante determinismo reprodutível nos índices de cada caractere.
+  - O tamanho do vocabulário resultante é `vocab_size = 64`.
+  - O vocabulário cobre caracteres de formatação (`\n`, espaço), pontuação (`'`, `-`, `.`), marcadores de controle (`[`, `]`), letras maiúsculas e minúsculas (`A-Z`, `a-z`) e caracteres com acentuação gráfica da língua portuguesa (`à`, `á`, `â`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`).
+- **Funcionamento de stoi e itos:**
+  - `stoi` (*string to integer*): Dicionário de mapeamento direto que associa cada caractere a um número inteiro no intervalo $[0, 63]$. Exemplo: `stoi['\n'] = 0`, `stoi[' '] = 1`, `stoi['A'] = 5`, `stoi['['] = 26`, `stoi['ã'] = 55`.
+  - `itos` (*integer to string*): Dicionário inverso que associa o índice numérico ao respectivo caractere. Exemplo: `itos[0] = '\n'`, `itos[1] = ' '`, `itos[5] = 'A'`, `itos[26] = '['`.
+  - Os dicionários formam uma bijeção estrita: para qualquer caractere $c$ do vocabulário, $itos[stoi[c]] = c$ e para qualquer índice $i$, $stoi[itos[i]] = i$.
+- **Funcionamento de encode e decode:**
+  - `encode(text)`: Recebe uma string e aplica uma list comprehension consultando `stoi`, retornando uma lista de inteiros (`List[int]`). Caso encontre algum caractere não mapeado, lança um erro explicativo `KeyError`.
+  - `decode(ids)`: Recebe uma lista de inteiros (`List[int]`) e utiliza `itos` para recuperar cada caractere, unindo-os em uma string via `''.join(...)`.
+  - Propriedade fundamental de reversibilidade perfeita satisfeita: `decode(encode(text)) == text`.
 - **Arquivos criados ou modificados:**
-- **Explicação técnica:**
-- **Problemas encontrados:**
-- **Soluções aplicadas:**
+  - `backend/__init__.py`: Inicializador do pacote backend.
+  - `backend/training/__init__.py`: Inicializador do pacote de treinamento.
+  - `backend/training/tokenizer.py`: Módulo contendo a classe `CharacterTokenizer`, funções `load_dataset`, `encode`, `decode`, variáveis `chars`, `vocab_size`, `stoi`, `itos`.
+  - `backend/training/test_tokenizer.py`: Bateria de testes unitários com 9 verificações e exibição das estatísticas e amostras.
+  - `docs/03 - diario_de_desenvolvimento.md` e `docs/diario_de_desenvolvimento.md`: Registro da etapa.
+  - `docs/04 - arquitetura_do_sistema.md` e `docs/arquitetura_do_sistema.md`: Atualização da arquitetura com o papel do tokenizador no fluxo do MiniGPT.
+- **Comandos utilizados:**
+  - `.venv\Scripts\python.exe backend/training/test_tokenizer.py`
+  - `.venv\Scripts\python.exe backend/training/tokenizer.py`
+- **Explicação técnica:** A tokenização atua como a interface de tradução bidirecional entre o texto legível por humanos e o espaço numérico discreto do MiniGPT. Os índices inteiros gerados por `encode()` alimentam as camadas de Embedding (Embedding de Tokens e Embedding Posicional) do Transformer. No processo de inferência ou geração, a rede produz previsões na forma de distribuição de probabilidades (logits) sobre as 64 classes de tokens do vocabulário; a amostragem ou seleção gulosa (argmax) escolhe o próximo índice inteiro, que é decodificado por `decode()` para reconstituir o texto gerado da missão.
+- **Problemas encontrados:** Nenhum erro de execução. O vocabulário cobriu 100% dos 47.311 caracteres do dataset sem necessidade de substituição ou fallback.
+- **Soluções aplicadas:** Validação exaustiva no teste unitário garantindo a codificação e decodificação do dataset inteiro com correspondência exata.
 - **Resultados obtidos:**
-- **Capturas de tela relacionadas:**
+  - Total de caracteres do dataset: 47.311.
+  - Total de caracteres únicos: 64.
+  - Tamanho do vocabulário (`vocab_size`): 64.
+  - Reconstrução exata `decode(encode(text)) == text`: 100% verificada em amostras unitárias e no corpus completo.
+  - Todos os 9 testes em `test_tokenizer.py` foram executados e aprovados com sucesso.
+- **Capturas de tela relacionadas:** Nenhuma captura foi anexada nesta etapa.
 
 ## Etapa 4 — Planejamento do dataset
 

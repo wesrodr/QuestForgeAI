@@ -1,0 +1,3 @@
+"""
+Módulo backend do QuestForge.
+"""
