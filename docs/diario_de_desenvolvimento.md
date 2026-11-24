@@ -284,3 +284,29 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Testes executados:** Ambiente isolado Python 3.14.4, PyTorch 2.14.1+cu130, CUDA 13.0, NVIDIA GTX 1650. `backend/tests/test_training.py`: 3/3 testes, código nativo 0; validou CPU/CUDA, métrica de memória, checkpoints em intervalo e no final, nomes exclusivos e não sobrescrita. `backend/tests/test_checkpoint.py`: 6/6 testes, código 0; validou restauração de RNG CPU/CUDA e gerador de batch, compatibilidade antiga, pesos/AdamW/histórico e retomada. A retomada em CPU produziu histórico e pesos idênticos aos de uma execução ininterrupta curta.
 - **Integridade:** Todos os checkpoints de teste foram gravados em diretórios temporários. Nenhum arquivo definitivo em `checkpoints/` foi sobrescrito ou removido. A execução completa de 500 iterações não foi iniciada.
 - **Observação:** PyTorch ainda emite aviso por NumPy ausente; não impediu os testes e nenhuma dependência foi instalada.
+## Primeiro treinamento definitivo do MiniGPT
+
+- **Data:** 24/11/2026.
+- **Resultado:** Treinamento definitivo concluído em exatamente 500 iterações. O processo terminou com código de saída 0.
+- **Ambiente e dispositivo:** Python 3.14.4, PyTorch 2.14.1+cu130, CUDA 13.0, NVIDIA GeForce GTX 1650 (`cuda:0`). Foi utilizada a configuração `DEFAULT_CONFIG` e o dataset atual `dataset/quests.txt` (135 missões de treino e 15 de validação).
+- **Duração:** 21,342 segundos.
+- **Loss inicial/final:** treino 4,2999 → 1,5481; validação 4,3017 → 1,5701.
+- **Histórico de avaliações:**
+
+| Iteração | Train loss | Val loss |
+|---:|---:|---:|
+| 0 | 4,2999 | 4,3017 |
+| 50 | 2,6118 | 2,5877 |
+| 100 | 2,2348 | 2,2255 |
+| 150 | 2,0835 | 2,0805 |
+| 200 | 1,9632 | 1,9851 |
+| 250 | 1,8697 | 1,8690 |
+| 300 | 1,7716 | 1,7707 |
+| 350 | 1,7127 | 1,7221 |
+| 400 | 1,6493 | 1,6509 |
+| 450 | 1,6035 | 1,6160 |
+| 500 | 1,5481 | 1,5701 |
+
+- **Memória CUDA:** Pico de memória alocada registrado: 75.815.424 bytes.
+- **Checkpoints:** Dez checkpoints automáticos foram gravados e carregados/validados: `questforge_iter_0050.pt`, `questforge_iter_0100.pt`, `questforge_iter_0150.pt`, `questforge_iter_0200.pt`, `questforge_iter_0250.pt`, `questforge_iter_0300.pt`, `questforge_iter_0350.pt`, `questforge_iter_0400.pt`, `questforge_iter_0450.pt` e `questforge_iter_0500.pt`. O checkpoint final foi carregado em CUDA com sucesso, incluindo os pesos do MiniGPT e o estado do AdamW.
+- **Aviso observado:** NumPy não está instalado no ambiente isolado e PyTorch emitiu o aviso correspondente; não houve impacto observado no treinamento. Nenhuma dependência foi instalada durante a execução.

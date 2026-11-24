@@ -17,15 +17,15 @@ Etapa 3 concluída com sucesso: o módulo de tokenização por caracteres (`back
 
 ## Resultados do treinamento
 
-O treinamento completo ainda não foi realizado. A execução integrada de 2 iterações, feita exclusivamente para a auditoria pré-treinamento, está registrada na seção abaixo.
+O primeiro treinamento completo foi concluído: 500 iterações em CUDA. Os resultados detalhados e o histórico de avaliações estão na seção “Primeiro treinamento definitivo — 500 iterações”. A execução integrada anterior de 2 iterações permanece documentada como auditoria pré-treinamento.
 
 ## Evolução da função de perda
 
-Adicionar valores e gráficos somente após medições reais, identificando as condições de cada execução.
+O histórico real das 11 avaliações do primeiro treinamento definitivo está registrado na seção “Primeiro treinamento definitivo — 500 iterações”.
 
 ## Desempenho da GPU
 
-Registrar medições observadas de uso, memória e duração, junto ao procedimento e às condições da execução. Ainda não há medições registradas.
+No primeiro treinamento definitivo em `cuda:0`, a duração observada foi 21,342 segundos e o pico de memória CUDA alocada foi 75.815.424 bytes.
 
 ## Testes de geração
 
@@ -108,4 +108,28 @@ A retomada curta em CPU foi comparada com treinamento ininterrupto de duas itera
 
 O salvamento automático está habilitado por padrão a cada 50 iterações e no final, com `checkpoint_dir` configurável e sufixos de nome quando já existe um checkpoint para aquela iteração. Pode ser desligado por `auto_checkpoint=False`. Os estados RNG são incluídos nos novos checkpoints e opcionais ao restaurar checkpoints antigos; o carregamento continua com `weights_only=True`. O monitoramento de memória ocorre nos pontos de avaliação, sem consulta a cada batch.
 
-O aviso de NumPy ausente apareceu no stderr, mas não causou falhas. Nenhuma dependência foi instalada. **As 500 iterações definitivas ainda não foram iniciadas.**
+O aviso de NumPy ausente apareceu no stderr, mas não causou falhas. Nenhuma dependência foi instalada. **Registro histórico:** naquele momento, as 500 iterações definitivas ainda não haviam sido iniciadas; o treinamento concluído posteriormente está documentado na seção seguinte.
+## Primeiro treinamento definitivo — 500 iterações
+
+- **Modelo/dispositivo:** MiniGPT em NVIDIA GeForce GTX 1650 (`cuda:0`), usando `DEFAULT_CONFIG` e `dataset/quests.txt`.
+- **Conclusão:** 500/500 iterações; duração 21,342 segundos; código nativo de saída 0.
+- **Loss:** treino 4,2999 inicial e 1,5481 final; validação 4,3017 inicial e 1,5701 final.
+- **Pico de memória CUDA alocada:** 75.815.424 bytes.
+
+| Iteração | Train loss | Val loss |
+|---:|---:|---:|
+| 0 | 4,2999 | 4,3017 |
+| 50 | 2,6118 | 2,5877 |
+| 100 | 2,2348 | 2,2255 |
+| 150 | 2,0835 | 2,0805 |
+| 200 | 1,9632 | 1,9851 |
+| 250 | 1,8697 | 1,8690 |
+| 300 | 1,7716 | 1,7707 |
+| 350 | 1,7127 | 1,7221 |
+| 400 | 1,6493 | 1,6509 |
+| 450 | 1,6035 | 1,6160 |
+| 500 | 1,5481 | 1,5701 |
+
+Foram gerados e validados dez checkpoints: `questforge_iter_0050.pt`, `questforge_iter_0100.pt`, `questforge_iter_0150.pt`, `questforge_iter_0200.pt`, `questforge_iter_0250.pt`, `questforge_iter_0300.pt`, `questforge_iter_0350.pt`, `questforge_iter_0400.pt`, `questforge_iter_0450.pt` e `questforge_iter_0500.pt`. O checkpoint da iteração 500 foi carregado em `cuda:0` com pesos e estado do AdamW restaurados.
+
+O ambiente emitiu o aviso de NumPy ausente, sem impacto observado. Nenhuma dependência foi instalada. As notas anteriores que diziam que o treinamento completo ainda não havia ocorrido refletem o estado registrado na auditoria pré-treinamento.
