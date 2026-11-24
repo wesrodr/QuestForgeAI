@@ -3,6 +3,7 @@
 from dataclasses import asdict, dataclass
 import os
 from pathlib import Path
+import random
 import tempfile
 from typing import Any, Dict, List, Optional, Union
 
@@ -31,6 +32,62 @@ class CheckpointState:
     train_losses: List[float]
     val_losses: List[float]
     tokenizer: Dict[str, Any]
+    rng_state: Optional[Dict[str, Any]] = None
+
+
+def _lists_to_tuples(value):
+    if isinstance(value, list):
+        return tuple(_lists_to_tuples(item) for item in value)
+    return value
+
+
+def capture_rng_state(
+    generators: Optional[Dict[str, torch.Generator]] = None,
+) -> Dict[str, Any]:
+    """Captura os RNGs em estruturas simples compatíveis com weights_only."""
+    python_state = random.getstate()
+
+    def tuples_to_lists(value):
+        if isinstance(value, tuple):
+            return [tuples_to_lists(item) for item in value]
+        return value
+
+    return {
+        "python_random_state": tuples_to_lists(python_state),
+        "torch_cpu_state": torch.get_rng_state().cpu(),
+        "torch_cuda_states": [state.cpu() for state in torch.cuda.get_rng_state_all()]
+        if torch.cuda.is_available() else [],
+        "generators": {
+            name: generator.get_state().cpu()
+            for name, generator in (generators or {}).items()
+        },
+    }
+
+
+def restore_rng_state(
+    rng_state: Optional[Dict[str, Any]],
+    generators: Optional[Dict[str, torch.Generator]] = None,
+) -> bool:
+    """Restaura RNGs presentes; retorna False para checkpoints antigos."""
+    if not isinstance(rng_state, dict):
+        return False
+    python_state = rng_state.get("python_random_state")
+    if python_state is not None:
+        random.setstate(_lists_to_tuples(python_state))
+    cpu_state = rng_state.get("torch_cpu_state")
+    if isinstance(cpu_state, torch.Tensor):
+        torch.set_rng_state(cpu_state.detach().cpu())
+    cuda_states = rng_state.get("torch_cuda_states", [])
+    if torch.cuda.is_available() and isinstance(cuda_states, list):
+        for index, state in enumerate(cuda_states[:torch.cuda.device_count()]):
+            if isinstance(state, torch.Tensor):
+                torch.cuda.set_rng_state(state.detach().cpu(), device=index)
+    saved_generators = rng_state.get("generators", {})
+    for name, generator in (generators or {}).items():
+        state = saved_generators.get(name) if isinstance(saved_generators, dict) else None
+        if isinstance(state, torch.Tensor):
+            generator.set_state(state.detach().cpu())
+    return True
 
 
 def _config_to_dict(config: TrainingConfig) -> Dict[str, Any]:
@@ -68,6 +125,7 @@ def save_checkpoint(
     config: TrainingConfig = DEFAULT_CONFIG,
     history: Optional[List[Dict[str, Any]]] = None,
     tokenizer_state: Optional[Dict[str, Any]] = None,
+    rng_state: Optional[Dict[str, Any]] = None,
     overwrite: bool = False,
 ) -> Path:
     """Salva checkpoint usando arquivo temporário e publicação atômica.
@@ -98,6 +156,7 @@ def save_checkpoint(
         "train_losses": [float(item["train_loss"]) for item in records if "train_loss" in item],
         "val_losses": [float(item["val_loss"]) for item in records if "val_loss" in item],
         "tokenizer": tokenizer_state if tokenizer_state is not None else _tokenizer_snapshot(),
+        "rng_state": rng_state if rng_state is not None else capture_rng_state(),
     }
 
     temporary_path = None
@@ -209,5 +268,6 @@ def load_checkpoint(
         train_losses=list(payload.get("train_losses", [])),
         val_losses=list(payload.get("val_losses", [])),
         tokenizer=payload["tokenizer"],
+        rng_state=payload.get("rng_state"),
     )
 

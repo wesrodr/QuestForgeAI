@@ -1,6 +1,8 @@
 """Testes curtos do ciclo de treinamento MiniGPT."""
 
 import sys
+import hashlib
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -48,13 +50,57 @@ class TestTraining(unittest.TestCase):
                 config = self._short_config(device)
                 model = build_model(config)
                 before = [p.detach().clone() for p in model.parameters()]
-                result = train_model(config=config, datasets=self.datasets, model=model, log_interval=1)
+                result = train_model(
+                    config=config, datasets=self.datasets, model=model,
+                    log_interval=1, auto_checkpoint=False,
+                )
                 self.assertIs(result.model, model)
                 self.assertEqual([item["step"] for item in result.history], [0, 1, 2])
                 self.assertTrue(all(torch.isfinite(torch.tensor(item["train_loss"])).item() for item in result.history))
                 self.assertTrue(all(torch.isfinite(torch.tensor(item["val_loss"])).item() for item in result.history))
                 self.assertTrue(any(not torch.equal(old, new) for old, new in zip(before, model.parameters())))
                 self.assertEqual(next(model.parameters()).device.type, device.type)
+                self.assertTrue(result.memory_history)
+                for sample in result.memory_history:
+                    if device.type == "cuda":
+                        self.assertIsInstance(sample["allocated_bytes"], int)
+                        self.assertIsInstance(sample["peak_allocated_bytes"], int)
+                        self.assertIsInstance(sample["reserved_bytes"], int)
+                    else:
+                        self.assertIsNone(sample["allocated_bytes"])
+                        self.assertIsNone(sample["peak_allocated_bytes"])
+                        self.assertIsNone(sample["reserved_bytes"])
+
+    def test_automatic_checkpoints_are_periodic_final_and_never_overwritten(self):
+        config = TrainingConfig(
+            batch_size=2, block_size=16, learning_rate=0.001,
+            max_iters=3, eval_interval=2, eval_iters=1, grad_clip=1.0,
+            seed=123, dropout=0.0, n_embd=32, n_head=4, n_layer=1,
+            vocab_size=64, device=torch.device("cpu"),
+        )
+        with tempfile.TemporaryDirectory(prefix="questforge_auto_ckpt_") as temp_dir:
+            result = train_model(
+                config=config, datasets=self.datasets, log_interval=10,
+                auto_checkpoint=True, checkpoint_dir=temp_dir, checkpoint_interval=2,
+            )
+            checkpoint_dir = Path(temp_dir)
+            expected_names = {"questforge_iter_0002.pt", "questforge_iter_0003.pt"}
+            self.assertTrue(expected_names.issubset({p.name for p in checkpoint_dir.glob("*.pt")}))
+            periodic = checkpoint_dir / "questforge_iter_0002.pt"
+            before_hash = hashlib.sha256(periodic.read_bytes()).hexdigest()
+            periodic_state = torch.load(periodic, map_location="cpu", weights_only=True)
+            self.assertEqual(periodic_state["iteration"], 2)
+            self.assertEqual(periodic_state["history"][-1]["step"], 2)
+
+            # Another run at the same iteration receives a unique suffixed name.
+            train_model(
+                config=config, datasets=self.datasets, log_interval=10,
+                auto_checkpoint=True, checkpoint_dir=temp_dir, checkpoint_interval=2,
+            )
+            self.assertTrue((checkpoint_dir / "questforge_iter_0002_001.pt").is_file())
+            self.assertTrue((checkpoint_dir / "questforge_iter_0003_001.pt").is_file())
+            self.assertEqual(hashlib.sha256(periodic.read_bytes()).hexdigest(), before_hash)
+            self.assertEqual(result.iteration, 3)
 
 
 if __name__ == "__main__":

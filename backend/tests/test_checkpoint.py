@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 from pathlib import Path
+import random
 import sys
 import tempfile
 import unittest
@@ -13,7 +14,12 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.model import MiniGPT
-from backend.training.checkpoint import load_checkpoint, save_checkpoint
+from backend.training.checkpoint import (
+    capture_rng_state,
+    load_checkpoint,
+    restore_rng_state,
+    save_checkpoint,
+)
 from backend.training.config import TrainingConfig
 from backend.training.prepare_data import prepare_data
 from backend.training.train import train_model
@@ -88,6 +94,7 @@ class TestCheckpoint(unittest.TestCase):
                 self.assertEqual(restored.tokenizer["vocab_size"], config.vocab_size)
                 self.assertEqual(restored.tokenizer["stoi"], {ch: i for i, ch in enumerate(restored.tokenizer["chars"])})
                 self.assertEqual(restored.tokenizer["itos"], {i: ch for i, ch in enumerate(restored.tokenizer["chars"])})
+                self.assertIsInstance(restored.rng_state, dict)
                 self.assertEqual(restored.model.lm_head.out_features, config.vocab_size)
                 for name, value in restored.model.state_dict().items():
                     self.assertTrue(torch.equal(value.cpu(), model_before[name].cpu()), name)
@@ -132,14 +139,23 @@ class TestCheckpoint(unittest.TestCase):
 
     def test_training_can_resume_from_checkpoint_state(self):
         datasets = prepare_data()
-        short_config = replace(self._config(torch.device("cpu")), max_iters=1, eval_interval=1)
-        first_run = train_model(config=short_config, datasets=datasets, log_interval=10)
+        full_config = replace(self._config(torch.device("cpu")), max_iters=2, eval_interval=1)
+        uninterrupted = train_model(
+            config=full_config, datasets=datasets, log_interval=10,
+            auto_checkpoint=False,
+        )
+        short_config = replace(full_config, max_iters=1)
+        first_run = train_model(
+            config=short_config, datasets=datasets, log_interval=10,
+            auto_checkpoint=False,
+        )
         with tempfile.TemporaryDirectory(prefix="questforge_ckpt_resume_") as temp_dir:
             path = Path(temp_dir) / "resume.pt"
             save_checkpoint(
                 path, first_run.model, optimizer=first_run.optimizer,
                 iteration=first_run.iteration, config=first_run.config,
                 history=first_run.history,
+                rng_state=first_run.rng_state,
             )
             state = load_checkpoint(path, map_location="cpu", restore_optimizer=True)
             resumed_config = replace(state.config, max_iters=2)
@@ -150,11 +166,57 @@ class TestCheckpoint(unittest.TestCase):
                 optimizer_state_dict=state.optimizer.state_dict(),
                 start_iteration=state.iteration,
                 history=state.history,
+                rng_state=state.rng_state,
                 log_interval=10,
+                auto_checkpoint=False,
             )
             self.assertEqual(resumed.iteration, 2)
             self.assertEqual([row["step"] for row in resumed.history], [0, 1, 2])
             self.assertEqual(resumed.config.max_iters, 2)
+            self.assertEqual(resumed.history, uninterrupted.history)
+            for resumed_parameter, uninterrupted_parameter in zip(
+                resumed.model.parameters(), uninterrupted.model.parameters()
+            ):
+                self.assertTrue(torch.equal(resumed_parameter, uninterrupted_parameter))
+
+    def test_random_generator_states_are_restored(self):
+        for device in DEVICES:
+            with self.subTest(device=device.type):
+                random.seed(135)
+                torch.manual_seed(246)
+                generators = {"batch": torch.Generator(device="cpu").manual_seed(357)}
+                if device.type == "cuda":
+                    torch.cuda.manual_seed_all(468)
+                saved = capture_rng_state(generators)
+                expected_python = random.random()
+                expected_cpu = torch.rand(5)
+                expected_batch = torch.rand(5, generator=generators["batch"])
+                expected_cuda = torch.rand(5, device=device) if device.type == "cuda" else None
+
+                random.seed(1)
+                torch.manual_seed(2)
+                generators["batch"].manual_seed(3)
+                if device.type == "cuda":
+                    torch.cuda.manual_seed_all(4)
+                self.assertTrue(restore_rng_state(saved, generators))
+
+                self.assertEqual(random.random(), expected_python)
+                self.assertTrue(torch.equal(torch.rand(5), expected_cpu))
+                self.assertTrue(torch.equal(torch.rand(5, generator=generators["batch"]), expected_batch))
+                if device.type == "cuda":
+                    self.assertTrue(torch.equal(torch.rand(5, device="cuda"), expected_cuda))
+
+    def test_legacy_checkpoint_without_rng_state_remains_loadable(self):
+        with tempfile.TemporaryDirectory(prefix="questforge_ckpt_legacy_") as temp_dir:
+            config, model, _ = self._model_and_optimizer_with_state(torch.device("cpu"))
+            path = Path(temp_dir) / "legacy.pt"
+            save_checkpoint(path, model, iteration=1, config=config)
+            payload = torch.load(path, map_location="cpu", weights_only=True)
+            payload.pop("rng_state", None)
+            torch.save(payload, path)
+            restored = load_checkpoint(path, map_location="cpu")
+            self.assertEqual(restored.iteration, 1)
+            self.assertIsNone(restored.rng_state)
 
 
 if __name__ == "__main__":

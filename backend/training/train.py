@@ -1,10 +1,10 @@
-"""Ciclo de treinamento FP32 do MiniGPT, sem checkpoint ou geração."""
+"""Ciclo FP32 de treinamento do MiniGPT com checkpoints opcionais/automáticos."""
 
 from dataclasses import dataclass
 import random
 import sys
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
 import torch
 from torch import nn
@@ -14,6 +14,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from backend.model import MiniGPT
+from backend.training.checkpoint import capture_rng_state, restore_rng_state, save_checkpoint
 from backend.training.config import DEFAULT_CONFIG, TrainingConfig
 from backend.training.evaluate import evaluate_model
 from backend.training.prepare_data import get_batch, prepare_data
@@ -32,6 +33,8 @@ class TrainingResult:
     optimizer: torch.optim.Optimizer
     iteration: int
     config: TrainingConfig
+    rng_state: Dict[str, Any]
+    memory_history: List[Dict[str, Any]]
 
 
 def set_seed(seed: int) -> None:
@@ -65,6 +68,10 @@ def train_model(
     start_iteration: int = 0,
     optimizer_state_dict: Optional[dict] = None,
     history: Optional[List[Dict[str, float]]] = None,
+    auto_checkpoint: bool = True,
+    checkpoint_dir: Union[str, Path] = "checkpoints",
+    checkpoint_interval: int = 50,
+    rng_state: Optional[Dict[str, Any]] = None,
 ) -> TrainingResult:
     """Treina e avalia o MiniGPT por ``config.max_iters`` atualizações.
 
@@ -76,7 +83,10 @@ def train_model(
         raise ValueError("log_interval deve ser um inteiro maior que zero.")
     if isinstance(start_iteration, bool) or not isinstance(start_iteration, int) or not 0 <= start_iteration <= config.max_iters:
         raise ValueError("start_iteration deve estar entre zero e max_iters.")
-    set_seed(config.seed)
+    if isinstance(checkpoint_interval, bool) or not isinstance(checkpoint_interval, int) or checkpoint_interval <= 0:
+        raise ValueError("checkpoint_interval deve ser um inteiro maior que zero.")
+    if rng_state is None:
+        set_seed(config.seed)
     if datasets is None:
         datasets = prepare_data(seed=config.seed)
     if not isinstance(datasets, dict) or not all(k in datasets for k in ("train", "val")):
@@ -96,7 +106,57 @@ def train_model(
         optimizer.load_state_dict(optimizer_state_dict)
     batch_generator = torch.Generator(device="cpu").manual_seed(config.seed)
     evaluation_generator = torch.Generator(device="cpu").manual_seed(config.seed + 1)
+    generators = {"batch": batch_generator, "evaluation": evaluation_generator}
+    restore_rng_state(rng_state, generators)
     history = list(history) if history is not None else []
+    memory_history: List[Dict[str, Any]] = []
+    last_checkpoint_iteration: Optional[int] = None
+
+    if config.device.type == "cuda":
+        torch.cuda.reset_peak_memory_stats(config.device)
+
+    def record_memory(step: int) -> None:
+        if config.device.type == "cuda" and torch.cuda.is_available():
+            memory_history.append({
+                "step": step,
+                "device": str(config.device),
+                "allocated_bytes": int(torch.cuda.memory_allocated(config.device)),
+                "peak_allocated_bytes": int(torch.cuda.max_memory_allocated(config.device)),
+                "reserved_bytes": int(torch.cuda.memory_reserved(config.device)),
+            })
+        else:
+            memory_history.append({
+                "step": step,
+                "device": str(config.device),
+                "allocated_bytes": None,
+                "peak_allocated_bytes": None,
+                "reserved_bytes": None,
+            })
+
+    def save_auto_checkpoint(step: int) -> None:
+        nonlocal last_checkpoint_iteration
+        directory = Path(checkpoint_dir)
+        directory.mkdir(parents=True, exist_ok=True)
+        base_name = f"questforge_iter_{step:04d}"
+        suffix = 0
+        while True:
+            name = f"{base_name}.pt" if suffix == 0 else f"{base_name}_{suffix:03d}.pt"
+            target = directory / name
+            try:
+                save_checkpoint(
+                    target,
+                    model,
+                    optimizer=optimizer,
+                    iteration=step,
+                    config=config,
+                    history=history,
+                    rng_state=capture_rng_state(generators=generators),
+                )
+                last_checkpoint_iteration = step
+                print(f"checkpoint salvo: {target}", flush=True)
+                return
+            except FileExistsError:
+                suffix += 1
 
     def record_evaluation(step: int) -> None:
         metrics = evaluation_fn(
@@ -119,6 +179,7 @@ def train_model(
             f"train loss {entry['train_loss']:.4f} | val loss {entry['val_loss']:.4f}",
             flush=True,
         )
+        record_memory(step)
 
     model.train()
     if not history or history[-1].get("step") != start_iteration:
@@ -145,14 +206,21 @@ def train_model(
         elif step % log_interval == 0:
             print(f"step {step:>4}/{config.max_iters} | train loss {loss.item():.4f}", flush=True)
 
+        if auto_checkpoint and step < config.max_iters and step % checkpoint_interval == 0:
+            save_auto_checkpoint(step)
+
     if not history or history[-1]["step"] != config.max_iters:
         record_evaluation(config.max_iters)
+    if auto_checkpoint and last_checkpoint_iteration != config.max_iters:
+        save_auto_checkpoint(config.max_iters)
     return TrainingResult(
         model=model,
         history=history,
         optimizer=optimizer,
         iteration=config.max_iters,
         config=config,
+        rng_state=capture_rng_state(generators=generators),
+        memory_history=memory_history,
     )
 
 

@@ -17,7 +17,7 @@ Etapa 3 concluída com sucesso: o módulo de tokenização por caracteres (`back
 
 ## Resultados do treinamento
 
-Registrar configuração efetivamente usada, duração, checkpoints produzidos e observações. Ainda não há treinamento registrado.
+O treinamento completo ainda não foi realizado. A execução integrada de 2 iterações, feita exclusivamente para a auditoria pré-treinamento, está registrada na seção abaixo.
 
 ## Evolução da função de perda
 
@@ -80,3 +80,32 @@ Registrar problemas observados, evidências, soluções tentadas e melhorias pro
 - **Problema encontrado e solução:** A primeira execução do teste encontrou que `torch.__version__` é `TorchVersion`, tipo não permitido pelo carregador seguro `weights_only=True`. O campo passou a ser salvo como string primitiva; os testes então passaram sem enfraquecer a proteção de carregamento.
 - **Ambiente:** Python 3.14.4, PyTorch 2.14.1+cu130, CUDA 13.0, NVIDIA GTX 1650. PyTorch exibiu aviso de NumPy ausente; não houve impacto observado e nenhuma dependência foi instalada nesta etapa.
 - **Integridade e limites:** Testes salvaram somente em diretórios temporários; a pasta permanente `checkpoints/` permaneceu vazia. Nenhum treinamento completo de 500 iterações foi iniciado. Não foram implementadas geração ou estratégias de sampling.
+## Auditoria técnica pré-treinamento
+
+A auditoria manual anterior ao primeiro treinamento completo confirmou os itens abaixo. A execução integrada de duas iterações foi um teste curto do ciclo, não o treinamento completo de 500 iterações.
+
+| Área | Resultado observado |
+|---|---|
+| Ambiente | Python 3.14.4; PyTorch 2.14.1+cu130; CUDA 13.0; NVIDIA GeForce GTX 1650; aproximadamente 4 GB VRAM; ambiente isolado utilizado com sucesso. |
+| Dataset | 150 missões: 135 treino e 15 validação; nenhuma vazia ou duplicada; mínimo 283 e máximo 356 caracteres. |
+| Tokenizador | Tokenizador por caracteres, 64 caracteres, IDs contíguos e sem caracteres ausentes; reconstrução testada nas 150 missões, zero falhas encode/decode. |
+| Configuração | batch 16; contexto 64; learning rate 0.0003; 500 iterações; avaliação a cada 50, por 20 batches; weight decay 0.01; grad clip 1.0; seed 42; dropout 0.1; dimensão 128; 4 cabeças; 4 camadas; vocabulário 64; AdamW; FP32; CUDA. |
+| MiniGPT | Construção aprovada; 817.984 parâmetros, todos treináveis; forward na GPU com logits `(2, 32, 64)` finitos. |
+| Treinamento integrado | 2 iterações em CUDA; perda de treino 4.2980 → 4.0904; perda de validação 4.2911 → 4.0937; histórico registrado e iteração final esperada. |
+| Checkpoint | Salvamento e recuperação aprovados em diretório temporário; modelo, otimizador, iteração 2, histórico e dispositivo CUDA recuperados; checkpoints definitivos não foram alterados. |
+
+**Pendência de ambiente:** NumPy não está instalado no ambiente isolado. A ausência pode gerar o aviso do PyTorch, mas não impediu a auditoria; nenhum pacote foi instalado para esta verificação.
+
+A auditoria não equivale ao treinamento completo. As 500 iterações ainda não foram executadas.
+## Preparação do treinamento completo — validação das proteções de execução
+
+| Processo | Resultado | Código nativo | Cobertura principal |
+|---|---:|---:|---|
+| `backend/tests/test_training.py` | 3/3 aprovados | 0 | Treinamento curto em CPU/CUDA, memória atual/pico/reservada, checkpoint no intervalo 2 e no final 3, nomes exclusivos e preservação de arquivo anterior. |
+| `backend/tests/test_checkpoint.py` | 6/6 aprovados | 0 | RNG Python/PyTorch CPU/CUDA e gerador dedicado, formato legado sem RNG, pesos/AdamW/histórico e retomada determinística. |
+
+A retomada curta em CPU foi comparada com treinamento ininterrupto de duas iterações: histórico e parâmetros finais coincidiram. Os testes CUDA foram executados no ambiente isolado Python 3.14.4 + PyTorch 2.14.1+cu130, na NVIDIA GeForce GTX 1650. Todos os artefatos de checkpoint dos testes ficaram em diretórios temporários; `checkpoints/` do projeto não foi alterada.
+
+O salvamento automático está habilitado por padrão a cada 50 iterações e no final, com `checkpoint_dir` configurável e sufixos de nome quando já existe um checkpoint para aquela iteração. Pode ser desligado por `auto_checkpoint=False`. Os estados RNG são incluídos nos novos checkpoints e opcionais ao restaurar checkpoints antigos; o carregamento continua com `weights_only=True`. O monitoramento de memória ocorre nos pontos de avaliação, sem consulta a cada batch.
+
+O aviso de NumPy ausente apareceu no stderr, mas não causou falhas. Nenhuma dependência foi instalada. **As 500 iterações definitivas ainda não foram iniciadas.**
