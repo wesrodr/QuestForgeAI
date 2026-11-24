@@ -130,6 +130,28 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
   - O ambiente `.venv` não possui `numpy` instalado (exibe `UserWarning` inofensivo ao importar `torch`), sem impacto no funcionamento dos tensores nativos do PyTorch.
 - **Capturas de tela relacionadas:** Nenhuma captura foi registrada.
 
+## Etapa 5.3 — Implementação dos componentes fundamentais do Transformer
+
+- **Data:** 24/11/2026.
+- **Objetivo:** Implementar e validar isoladamente os quatro blocos fundamentais da arquitetura Transformer Decoder-only em PyTorch (`TokenEmbedding`, `PositionalEmbedding`, `MultiHeadAttention` causal e `FeedForward`), mantendo intactos os módulos de tokenização e preparação de dados.
+- **O que foi realizado:**
+  - Criado `backend/model/__init__.py` exportando os componentes fundamentais.
+  - Criado `backend/model/embeddings.py` com `TokenEmbedding(vocab_size=64, n_embd=128)` e `PositionalEmbedding(block_size=64, n_embd=128)`.
+  - Criado `backend/model/attention.py` com `MultiHeadAttention(n_embd=128, n_head=4, block_size=64, dropout=0.1)`.
+  - Criado `backend/model/feedforward.py` com `FeedForward(n_embd=128, dropout=0.1)`.
+  - Criado `backend/tests/test_components.py` com testes unitários em CPU e CUDA.
+- **Explicação técnica e funcionamento da atenção causal:**
+  - `TokenEmbedding` e `PositionalEmbedding` convertem índices `(B, T)` em vetores `(B, T, 128)` somáveis por broadcast, validando índices do vocabulário e limite `block_size`.
+  - `MultiHeadAttention` projeta a entrada em Query ($Q$), Key ($K$) e Value ($V$), divide em 4 cabeças (`head_size=32`), calcula $QK^T / \sqrt{32}$ e aplica a máscara causal triangular inferior (`register_buffer("tril", ...)`), preenchendo posições futuras ($j > i$) com $-\infty$ antes do `softmax` para impedir vazamento de tokens futuros.
+  - `FeedForward` aplica expansão linear $128 \to 512$, ativação `GELU`, projeção $512 \to 128$ e `Dropout(0.1)`.
+- **Comandos utilizados:** `.venv\Scripts\python.exe backend/tests/test_components.py`
+- **Arquivos criados ou modificados:** `backend/model/__init__.py`, `backend/model/embeddings.py`, `backend/model/attention.py`, `backend/model/feedforward.py`, `backend/tests/test_components.py`, `docs/diario_de_desenvolvimento.md`, `docs/03 - diario_de_desenvolvimento.md`, `docs/05 - testes_e_resultados.md`.
+- **Problemas encontrados e soluções aplicadas:**
+  - Na primeira execução em CUDA, a asserção `t_out.device == device` falhou porque `torch.device("cuda")` (sem índice) difere de `torch.device("cuda:0")`. A comparação foi corrigida para `t_out.device.type == device.type`.
+  - Após todas as asserções passarem em CPU e CUDA, observou-se que o processo Python encerra com código `-1073741819` (`0xC0000005`) durante o descarregamento do contexto CUDA ao finalizar o script no ambiente Python 3.15.2 + PyTorch 2.14.1+cu130.
+- **Resultados reais obtidos:** Todos os 8 blocos de testes (4 em CPU e 4 em CUDA na `NVIDIA GeForce GTX 1650`) executaram todas as asserções com sucesso até a mensagem final de aprovação, confirmando shapes `(B, T, 128)`, rejeição de entradas inválidas, causalidade estrita (`torch.allclose` em posições anteriores após perturbar tokens futuros) e gradientes finitos sem `NaN`/`Inf` no `backward()` (com a ressalva do código de saída `-1073741819` no encerramento pós-CUDA).
+- **Capturas de tela relacionadas:** Nenhuma captura foi registrada.
+
 ## Etapa 5 — Projeto e implementação do modelo
 
 - **Data:**
