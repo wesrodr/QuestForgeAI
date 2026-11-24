@@ -216,3 +216,16 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Soluções aplicadas:**
 - **Resultados obtidos:**
 - **Capturas de tela relacionadas:**
+
+## Etapa 5.4 — TransformerBlock e arquitetura MiniGPT
+
+- **Data:** 24/11/2026.
+- **Objetivo:** Completar a primeira arquitetura MiniGPT para prever o próximo token, sem implementar treinamento nem geração.
+- **Implementação:** Criados `backend/model/transformer_block.py`, `backend/model/minigpt.py` e `backend/tests/test_minigpt.py`; `backend/model/__init__.py` agora exporta `TransformerBlock` e `MiniGPT` junto dos componentes existentes.
+- **TransformerBlock:** Usa Pre-LN: normaliza a entrada antes da atenção causal, soma a saída à entrada por conexão residual e repete o padrão com LayerNorm e FeedForward. As residuais mantêm o fluxo da representação e fornecem caminhos diretos para gradientes; LayerNorm estabiliza a escala das ativações. Atenção e FeedForward foram reutilizados sem duplicação. A expansão existente é 4x (128 → 512 → 128).
+- **MiniGPT e forward:** Embeddings de token `(B,T)` e posição `(T,C)` são somados e passam por dropout; quatro blocos Transformer processam a sequência, seguidos por LayerNorm final e LM Head linear `n_embd → vocab_size`. O resultado é `logits` `(B,T,64)`. Com `targets` `(B,T)`, CrossEntropy usa logits achatados em `(B*T, vocab_size)` e alvos em `(B*T)`; o deslocamento já feito pelo `prepare_data.py` não é repetido. O método sempre retorna `(logits, loss)`, com `loss=None` sem alvos.
+- **Configuração padrão:** `vocab_size=64`, `block_size=64`, `n_embd=128`, `n_head=4`, `n_layer=4`, `dropout=0.1`; FeedForward interno = 512. Os parâmetros do modelo são configuráveis e configurações inválidas, índices fora do vocabulário e contexto excessivo são rejeitados.
+- **Testes observados:** `test_minigpt.py`: 7/7 testes aprovados, 0 reprovados, código de saída 0. Cobriu dimensões e gradientes do bloco; forward com/sem alvos, perda e backward; validações; causalidade do modelo completo; integração com lote real do `prepare_data.py`. CPU e CUDA foram exercitadas nas verificações com dispositivo; CUDA disponível: NVIDIA GeForce GTX 1650. A integração com lote real foi executada em CPU.
+- **Validação legada:** `test_components.py` imprimiu 8/8 blocos aprovados (4 CPU e 4 CUDA), mas o processo encerrou com `-1073741819` (`0xC0000005`) após a mensagem final; o código do processo foi anormal. `test_prepare_data.py`: 10/10 testes, código 0; `test_tokenizer.py`: 9/9 testes, código 0. Os testes de preparação também validaram CUDA.
+- **Problemas e observações:** O launcher da `.venv` não executou no sandbox inicial porque o Python base em `AppData\Local\Programs\Python\Python315` retornou “Acesso negado”; com execução autorizada do interpretador, os testes rodaram. PyTorch emitiu aviso de NumPy ausente, sem falhas nos testes. O encerramento anormal pós-CUDA em `test_components.py` persiste.
+- **Escopo:** Não foram implementados loop de treinamento, otimizador, scheduler, checkpoints ou geração de texto.

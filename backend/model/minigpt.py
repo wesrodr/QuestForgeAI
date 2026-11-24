@@ -1,0 +1,77 @@
+"""Arquitetura de linguagem MiniGPT, sem treinamento ou geração."""
+
+import torch
+import torch.nn as nn
+
+from backend.model.embeddings import PositionalEmbedding, TokenEmbedding
+from backend.model.transformer_block import TransformerBlock
+
+
+_INTEGER_DTYPES = (torch.int8, torch.int16, torch.int32, torch.int64, torch.uint8)
+
+
+class MiniGPT(nn.Module):
+    """Prediz logits do próximo token em cada posição da entrada."""
+
+    def __init__(
+        self,
+        vocab_size: int = 64,
+        block_size: int = 64,
+        n_embd: int = 128,
+        n_head: int = 4,
+        n_layer: int = 4,
+        dropout: float = 0.1,
+    ):
+        super().__init__()
+        if vocab_size <= 0 or block_size <= 0 or n_embd <= 0 or n_head <= 0 or n_layer <= 0:
+            raise ValueError("vocab_size, block_size, n_embd, n_head e n_layer devem ser positivos.")
+        if n_embd % n_head != 0:
+            raise ValueError(f"n_embd ({n_embd}) deve ser divisível por n_head ({n_head}).")
+        if not 0.0 <= dropout < 1.0:
+            raise ValueError("dropout deve estar em [0, 1).")
+        self.vocab_size = vocab_size
+        self.block_size = block_size
+        self.n_embd = n_embd
+        self.token_embedding = TokenEmbedding(vocab_size, n_embd)
+        self.position_embedding = PositionalEmbedding(block_size, n_embd)
+        self.dropout = nn.Dropout(dropout)
+        self.blocks = nn.ModuleList(
+            [TransformerBlock(n_embd, n_head, block_size, dropout) for _ in range(n_layer)]
+        )
+        self.ln_f = nn.LayerNorm(n_embd)
+        self.lm_head = nn.Linear(n_embd, vocab_size)
+
+    def forward(self, idx: torch.Tensor, targets: torch.Tensor = None):
+        if not isinstance(idx, torch.Tensor) or idx.dim() != 2:
+            raise ValueError("idx deve ser um tensor de tokens com formato (B, T).")
+        if idx.dtype not in _INTEGER_DTYPES:
+            raise TypeError(f"idx deve ter tipo inteiro, recebido {idx.dtype}.")
+        batch, seq_len = idx.shape
+        if batch == 0 or seq_len == 0:
+            raise ValueError("idx não pode ter batch ou sequência vazios.")
+        if seq_len > self.block_size:
+            raise ValueError(f"Sequência ({seq_len}) excede block_size ({self.block_size}).")
+        # Reutiliza a validação de faixa já implementada pelo TokenEmbedding.
+        x = self.token_embedding(idx)
+        if targets is not None:
+            if not isinstance(targets, torch.Tensor) or targets.dim() != 2:
+                raise ValueError("targets deve ser um tensor com formato (B, T).")
+            if targets.shape != idx.shape:
+                raise ValueError(f"targets deve ter shape {tuple(idx.shape)}, recebido {tuple(targets.shape)}.")
+            if targets.dtype not in _INTEGER_DTYPES:
+                raise TypeError(f"targets deve ter tipo inteiro, recebido {targets.dtype}.")
+            if targets.device != idx.device:
+                raise ValueError("idx e targets devem estar no mesmo dispositivo.")
+            if targets.numel() and (int(targets.min().item()) < 0 or int(targets.max().item()) >= self.vocab_size):
+                raise ValueError(f"targets deve estar no intervalo [0, {self.vocab_size - 1}].")
+
+        x = self.dropout(x + self.position_embedding(seq_len, device=idx.device))
+        for block in self.blocks:
+            x = block(x)
+        logits = self.lm_head(self.ln_f(x))
+        loss = None
+        if targets is not None:
+            loss = nn.functional.cross_entropy(
+                logits.reshape(batch * seq_len, self.vocab_size), targets.reshape(batch * seq_len).long()
+            )
+        return logits, loss
