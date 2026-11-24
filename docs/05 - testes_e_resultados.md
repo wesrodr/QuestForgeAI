@@ -12,6 +12,7 @@ Etapa 3 concluída com sucesso: o módulo de tokenização por caracteres (`back
 |---|---|---|---|---|
 | 20/11/2026 | Validação do Dataset | Inspeção estrutural e contagem dos caracteres de `dataset/quests.txt`. | 150 missões validadas; 47.311 caracteres totais. | Aprovado |
 | 20/11/2026 | Bateria do Tokenizador (9 Testes) | Execução de `backend/training/test_tokenizer.py` cobrindo carregamento, contagem, vocabulário, stoi/itos, encode, decode, reversibilidade exata e cobertura total do corpus. | 64 caracteres únicos (`vocab_size = 64`); bijeção 1:1 verificada; `decode(encode(text)) == text` confirmado para 100% dos 47.311 caracteres. | Aprovado |
+| 24/11/2026 | Preparação dos Dados (10 Testes) | Execução de `backend/tests/test_prepare_data.py` cobrindo carregamento, divisão 90/10, reprodutibilidade, dtype `torch.long`, shapes `(32, 64)` e `(16, 128)`, deslocamento `x/y`, fronteiras entre missões, ausência de `NaN`/`Inf`, CPU e CUDA. | 135 missões em treino e 15 em validação sem vazamento; todos os 10 testes aprovados em CPU e CUDA (`NVIDIA GeForce GTX 1650`). | Aprovado |
 
 ## Resultados do treinamento
 

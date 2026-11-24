@@ -49,6 +49,8 @@ QuestForgeAI/
 
 ## Situação atual
 
-O projeto está em fase inicial de desenvolvimento. Nesta etapa foram organizadas as pastas e preparados documentos-base para planejamento e acompanhamento. A IA, o dataset, o backend e o frontend ainda não foram implementados. Não há resultados de treinamento ou testes registrados.
-=======
-# QuestForgeAI
+- **Dataset:** Concluído em `dataset/quests.txt` com 150 missões originais em português (47.311 caracteres), estruturadas em 9 tags canônicas.
+- **Tokenizador:** Implementado e validado em `backend/training/tokenizer.py` (tokenização por caracteres do zero, `vocab_size = 64`, 9 testes unitários aprovados em `backend/training/test_tokenizer.py`).
+- **Auditoria de Dados:** Concluída para fontes externas (LIGHT-Quests, Värtinen et al., Torchlight II e WoW).
+- **Guia de Continuidade (Handoff):** Documentado em detalhe em [`docs/HANDOFF_PROJETO_QUESTFORGE.md`](docs/HANDOFF_PROJETO_QUESTFORGE.md).
+- **Próximas etapas:** Implementação da arquitetura Transformer / MiniGPT (`backend/model/`), treinamento e geração.

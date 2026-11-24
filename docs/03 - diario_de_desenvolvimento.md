@@ -81,6 +81,55 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Resultados obtidos:** 150 registros; 40 de Fantasia, 40 de Ficção Científica, 35 Medievais e 35 Futuristas. Foram usados os tipos Exploração, Combate, Investigação e Sobrevivência, e as dificuldades Fácil, Média e Difícil. O arquivo contém 47.311 caracteres. A validação final não encontrou registros incompletos ou inconsistentes; os títulos são únicos.
 - **Capturas de tela relacionadas:** Nenhuma captura foi registrada.
 
+## Etapa 4.1 — Preparação e validação da coleta LIGHT (Planejamento)
+
+- **Data:** 24/11/2026.
+- **Objetivo:** Elaborar o plano técnico de coleta, amostragem e tradução para eventual integração de dados do LIGHT-Quests (Meta AI / ParlAI), sem modificar o dataset original, o tokenizador ou o ambiente virtual.
+- **O que foi realizado:**
+  - Inspeção das dependências atuais no ambiente `.venv` (`pip list`: apenas PyTorch 2.14.1+cu130 e dependências básicas estão instalados; `parlai` não está instalado).
+  - Levantamento oficial do mecanismo de obtenção via ParlAI (`parlai/tasks/light_dialog` para `-t light_dialog` e `-t light_dialog_wild`, além do repositório `facebookresearch/LIGHT` e página `parl.ai/projects/light/`).
+  - Definição dos critérios de amostragem controlada para até 150 quests (priorizando motivações completas, contextos detalhados, objetivos identificáveis, diversidade de personagens/cenários e vínculo comprovado com demonstrações bem-sucedidas no conjunto WILD).
+  - Avaliação de alternativas locais e gratuitas de tradução inglês-português (`Argos Translate` offline via CTranslate2 e `Helsinki-NLP/opus-mt-tc-big-en-pt` via Transformers).
+- **Comandos utilizados:** `.venv\Scripts\python.exe -m pip list` (somente leitura do ambiente).
+- **Arquivos criados ou modificados:** Atualizado `docs/diario_de_desenvolvimento.md` e `docs/03 - diario_de_desenvolvimento.md` com o registro de planejamento da Etapa 4.1.
+- **Questões técnicas e jurídicas pendentes:**
+  - **Autorização para coleta e dependências:** A instalação do `parlai` (ou download direto dos arquivos) e a extração de amostra local aguardam autorização explícita do usuário.
+  - **Licenciamento específico dos arquivos de dados:** O código do LIGHT está sob licença MIT, mas os arquivos de dados (quests e WILD) permanecem com status **pendente** quanto a uma licença aberta explícita para redistribuição externa.
+  - **Compatibilidade com o vocabulário atual:** O texto traduzido para português tende a introduzir caracteres ausentes no vocabulário atual de 64 caracteres (como vírgula, dois-pontos, exclamação, interrogação e dígitos), exigindo decisão futura entre higienização estrita ou ampliação controlada do tokenizador.
+- **Resultados obtidos:** Planejamento técnico concluído; nenhuma coleta, tradução ou alteração no dataset/tokenizador foi executada nesta etapa.
+- **Capturas de tela relacionadas:** Nenhuma captura foi registrada.
+
+## Etapa 5.2 — Preparação dos dados para o MiniGPT
+
+- **Data:** 24/11/2026.
+- **Objetivo:** Implementar o módulo `backend/training/prepare_data.py` e sua bateria de testes (`backend/tests/test_prepare_data.py`) para preparar as 150 missões próprias para o treinamento do MiniGPT em PyTorch, reutilizando o tokenizador existente e preservando as fronteiras entre missões.
+- **O que foi realizado:**
+  - Implementado `backend/training/prepare_data.py` com parâmetros configuráveis (`BLOCK_SIZE = 64`, `BATCH_SIZE = 32`, `TRAIN_SPLIT = 0.9`, `SEED = 42`, `DEFAULT_DEVICE = "cuda"` quando disponível).
+  - Implementada a bateria de 10 testes unitários em `backend/tests/test_prepare_data.py` (mais `backend/tests/__init__.py`).
+- **Explicação de cada função implementada (`prepare_data.py`):**
+  - `load_quests(file_path)`: Reutiliza `load_dataset()` de `tokenizer.py` e separa os blocos por linha em branco (`\n\n`), retornando as 150 missões completas.
+  - `split_quests(quests, train_split, seed)`: Embaralha os índices das missões com `random.Random(seed)` e separa 90% (`135`) para treino e 10% (`15`) para validação por missão completa, evitando vazamento entre divisões.
+  - `encode_quests(quests)`: Codifica cada missão individualmente via `encode()` do tokenizador e converte para um tensor 1D `torch.long`, preservando os limites de cada registro em uma lista de tensores.
+  - `prepare_data(file_path, train_split, seed)`: Orquestra carregamento, divisão e codificação, retornando `{"train": ..., "val": ...}`.
+  - `get_batch(split, datasets, batch_size, block_size, device, generator)`: Sorteia `batch_size` missões válidas do split escolhido e, dentro de cada missão individual, seleciona uma janela contígua de `block_size` caracteres (`x`) e seu alvo deslocado em 1 caractere (`y`), empilhando em tensores `(batch_size, block_size)` no dispositivo de destino.
+- **Funcionamento da divisão treino/validação:** A divisão ocorre no nível de missão inteira (135 missões no conjunto `train` e 15 no conjunto `val`), garantindo que nenhuma frase ou trecho de uma mesma missão apareça simultaneamente no treino e na validação.
+- **Funcionamento do deslocamento x/y:** Para uma posição inicial `start` dentro de uma missão, `x = q[start : start + block_size]` e `y = q[start + 1 : start + block_size + 1]`. Assim, para cada posição $t$, `y[:, t]` representa o caractere imediatamente seguinte a `x[:, t]`, satisfazendo `y[:, :-1] == x[:, 1:]`.
+- **Comandos utilizados:**
+  - `.venv\Scripts\python.exe backend/training/prepare_data.py`
+  - `.venv\Scripts\python.exe backend/tests/test_prepare_data.py`
+- **Arquivos criados ou modificados:**
+  - Criado `backend/training/prepare_data.py`
+  - Criado `backend/tests/__init__.py`
+  - Criado `backend/tests/test_prepare_data.py`
+  - Atualizados `docs/diario_de_desenvolvimento.md`, `docs/03 - diario_de_desenvolvimento.md` e `docs/05 - testes_e_resultados.md`.
+- **Resultados reais obtidos:**
+  - Carregadas 150 missões completas; divisão reprodutível em 135 treino / 15 validação sem sobreposição.
+  - Todos os 10 testes em `test_prepare_data.py` passaram com sucesso: tipos `torch.int64`, shapes `(32, 64)` e `(16, 128)`, deslocamento `x/y` exato, respeito integral às fronteiras entre missões, ausência de `NaN`/`Inf`, índices válidos em `[0, 63]` e execução validada tanto em CPU quanto em CUDA (`NVIDIA GeForce GTX 1650`).
+- **Limitações encontradas:**
+  - O conjunto de validação possui apenas 15 missões (por representar 10% das 150 missões originais), o que exige cuidado com sobreajuste durante o treinamento futuro.
+  - O ambiente `.venv` não possui `numpy` instalado (exibe `UserWarning` inofensivo ao importar `torch`), sem impacto no funcionamento dos tensores nativos do PyTorch.
+- **Capturas de tela relacionadas:** Nenhuma captura foi registrada.
+
 ## Etapa 5 — Projeto e implementação do modelo
 
 - **Data:**

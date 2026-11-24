@@ -1,0 +1,200 @@
+"""
+prepare_data.py - Preparação dos Dados para o MiniGPT (QuestForge)
+
+Este módulo é responsável por carregar as 150 missões do dataset próprio,
+dividi-las de forma reprodutível entre treino e validação por missão completa
+(evitando vazamento de dados), codificá-las usando o tokenizador por caracteres
+existente e gerar lotes (batches) de entrada (x) e alvo (y) para o MiniGPT.
+"""
+
+import random
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple, Union
+
+import torch
+
+# Garante importação absoluta caso o script seja executado diretamente
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from backend.training.tokenizer import DATASET_PATH, encode, load_dataset
+
+# ==============================================================================
+# Configurações iniciais padrão (ajustáveis para experimentos futuros, ex: 128)
+# ==============================================================================
+BLOCK_SIZE: int = 64
+BATCH_SIZE: int = 32
+TRAIN_SPLIT: float = 0.9
+SEED: int = 42
+DEFAULT_DEVICE: str = "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def load_quests(file_path: Union[str, Path] = DATASET_PATH) -> List[str]:
+    """
+    Carrega o arquivo do dataset utilizando a função oficial do tokenizador
+    e separa os registros em missões individuais completas.
+
+    Args:
+        file_path: Caminho para o arquivo de missões.
+
+    Returns:
+        List[str]: Lista com o texto integral de cada missão.
+    """
+    raw_text = load_dataset(file_path)
+    # As missões são separadas por uma linha em branco (\n\n)
+    quests = [block.strip() for block in raw_text.split("\n\n") if block.strip()]
+    if not quests:
+        raise ValueError(f"Nenhuma missão encontrada em: {file_path}")
+    return quests
+
+
+def split_quests(
+    quests: List[str],
+    train_split: float = TRAIN_SPLIT,
+    seed: int = SEED,
+) -> Tuple[List[str], List[str]]:
+    """
+    Divide a lista de missões em conjuntos de treino e validação por missão completa,
+    garantindo reprodutibilidade via semente fixa e evitando vazamento entre divisões.
+
+    Args:
+        quests: Lista de missões completas em texto.
+        train_split: Proporção destinada ao treinamento (padrão: 0.9).
+        seed: Semente fixa para embaralhamento determinístico.
+
+    Returns:
+        Tuple[List[str], List[str]]: Listas (train_quests, val_quests).
+    """
+    if not 0.0 < train_split < 1.0:
+        raise ValueError(f"train_split deve estar entre 0 e 1, recebido: {train_split}")
+
+    indices = list(range(len(quests)))
+    rng = random.Random(seed)
+    rng.shuffle(indices)
+
+    split_idx = int(len(quests) * train_split)
+    if split_idx == 0 or split_idx == len(quests):
+        raise ValueError("A divisão resultou em conjunto de treino ou validação vazio.")
+
+    train_quests = [quests[i] for i in indices[:split_idx]]
+    val_quests = [quests[i] for i in indices[split_idx:]]
+    return train_quests, val_quests
+
+
+def encode_quests(quests: List[str]) -> List[torch.Tensor]:
+    """
+    Codifica cada missão individualmente usando o tokenizador existente (encode)
+    e converte os índices para tensores 1D do tipo torch.long, preservando
+    os limites individuais de cada registro.
+
+    Args:
+        quests: Lista de missões em texto.
+
+    Returns:
+        List[torch.Tensor]: Lista de tensores 1D (dtype=torch.long), um por missão.
+    """
+    encoded_tensors: List[torch.Tensor] = []
+    for quest in quests:
+        token_ids = encode(quest)
+        tensor = torch.tensor(token_ids, dtype=torch.long)
+        encoded_tensors.append(tensor)
+    return encoded_tensors
+
+
+def prepare_data(
+    file_path: Union[str, Path] = DATASET_PATH,
+    train_split: float = TRAIN_SPLIT,
+    seed: int = SEED,
+) -> Dict[str, List[torch.Tensor]]:
+    """
+    Executa o pipeline completo de preparação: carregamento, divisão por missão
+    e codificação em tensores torch.long.
+
+    Args:
+        file_path: Caminho do dataset.
+        train_split: Proporção de treino.
+        seed: Semente para reprodutibilidade.
+
+    Returns:
+        Dict[str, List[torch.Tensor]]: Dicionário com chaves 'train' e 'val'.
+    """
+    quests = load_quests(file_path)
+    train_quests, val_quests = split_quests(quests, train_split=train_split, seed=seed)
+    return {
+        "train": encode_quests(train_quests),
+        "val": encode_quests(val_quests),
+    }
+
+
+def get_batch(
+    split: str,
+    datasets: Optional[Dict[str, List[torch.Tensor]]] = None,
+    batch_size: int = BATCH_SIZE,
+    block_size: int = BLOCK_SIZE,
+    device: Union[str, torch.device] = DEFAULT_DEVICE,
+    generator: Optional[torch.Generator] = None,
+) -> Tuple[torch.Tensor, torch.Tensor]:
+    """
+    Gera um lote aleatório de sequências (x, y) para treino ou validação.
+    Cada janela é amostrada integralmente dentro de uma única missão,
+    impedindo que sequências ultrapassem a fronteira entre duas missões.
+
+    Args:
+        split: 'train' ou 'val'.
+        datasets: Dicionário retornado por prepare_data(). Se None, carrega o padrão.
+        batch_size: Quantidade de sequências no lote.
+        block_size: Tamanho da janela de contexto (quantidade de caracteres).
+        device: Dispositivo de destino ('cpu' ou 'cuda').
+        generator: Gerador opcional de números aleatórios do PyTorch.
+
+    Returns:
+        Tuple[torch.Tensor, torch.Tensor]: Tensores (x, y) com shape (batch_size, block_size).
+    """
+    if split not in ("train", "val"):
+        raise ValueError(f"split deve ser 'train' ou 'val', recebido: {split!r}")
+
+    if datasets is None:
+        datasets = prepare_data()
+
+    quest_tensors = datasets[split]
+    # Filtra missões com comprimento suficiente para fornecer block_size + 1 tokens
+    valid_quests = [q for q in quest_tensors if len(q) >= block_size + 1]
+    if not valid_quests:
+        raise ValueError(
+            f"Nenhuma missão no split '{split}' possui tamanho >= {block_size + 1} tokens."
+        )
+
+    x_list: List[torch.Tensor] = []
+    y_list: List[torch.Tensor] = []
+
+    num_quests = len(valid_quests)
+    quest_indices = torch.randint(
+        0, num_quests, (batch_size,), generator=generator
+    ).tolist()
+
+    for q_idx in quest_indices:
+        q_tensor = valid_quests[q_idx]
+        max_start = len(q_tensor) - block_size - 1
+        start = int(torch.randint(0, max_start + 1, (1,), generator=generator).item())
+        x_list.append(q_tensor[start : start + block_size])
+        y_list.append(q_tensor[start + 1 : start + block_size + 1])
+
+    x = torch.stack(x_list).to(device)
+    y = torch.stack(y_list).to(device)
+    return x, y
+
+
+if __name__ == "__main__":
+    data = prepare_data()
+    print("=" * 60)
+    print("QuestForge — Preparação de Dados (Etapa 5.2)")
+    print("=" * 60)
+    print(f"Dispositivo padrão: {DEFAULT_DEVICE}")
+    print(f"Missões em treino:  {len(data['train'])}")
+    print(f"Missões em val:     {len(data['val'])}")
+    x_sample, y_sample = get_batch("train", datasets=data)
+    print(f"Shape x: {tuple(x_sample.shape)} | dtype: {x_sample.dtype} | device: {x_sample.device}")
+    print(f"Shape y: {tuple(y_sample.shape)} | dtype: {y_sample.dtype} | device: {y_sample.device}")
+    print("=" * 60)
