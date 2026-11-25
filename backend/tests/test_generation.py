@@ -7,6 +7,7 @@ import torch
 from torch import nn
 
 from backend.generation.generator import generate_text, load_generator
+from backend.training.checkpoint import load_checkpoint
 from backend.training.tokenizer import CharacterTokenizer, LEGACY_TOKENIZER_VERSION
 
 
@@ -73,6 +74,9 @@ class GenerationTests(unittest.TestCase):
         self.assertFalse(model.training)
         self.assertEqual(model.vocab_size, len(tokenizer.stoi))
         self.assertEqual(tokenizer.version, LEGACY_TOKENIZER_VERSION)
+        checkpoint = load_checkpoint(path, map_location="cpu")
+        self.assertEqual(tokenizer.stoi, checkpoint.tokenizer["stoi"])
+        self.assertEqual(tokenizer.itos, checkpoint.tokenizer["itos"])
         prompt = "A"
         generated = generate_text(model, tokenizer, prompt, max_new_tokens=4, temperature=0.8)
         self.assertTrue(generated.startswith(prompt))

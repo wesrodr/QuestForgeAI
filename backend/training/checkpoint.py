@@ -12,6 +12,7 @@ import torch
 from backend.model import MiniGPT
 from backend.training.config import DEFAULT_CONFIG, TrainingConfig
 from backend.training.tokenizer import (
+    FIXED_CHARACTERS,
     LEGACY_TOKENIZER_VERSION,
     TOKENIZER_VERSION,
     UNICODE_NORMALIZATION,
@@ -127,10 +128,30 @@ def _validate_tokenizer_snapshot(state: Dict[str, Any], expected_size: int) -> D
         itos = state["itos"]
         if not isinstance(chars, list) or any(not isinstance(char, str) or len(char) != 1 for char in chars):
             raise ValueError("chars deve ser uma lista de caracteres individuais.")
+        version = state.get("version")
+        if version is None:
+            # Checkpoints anteriores guardavam os mapas, mas não a versão.
+            version = LEGACY_TOKENIZER_VERSION
+        elif not isinstance(version, str) or not version:
+            raise ValueError("Versão do tokenizador inválida.")
         expected_stoi = {char: index for index, char in enumerate(chars)}
         expected_itos = {index: char for index, char in enumerate(chars)}
         actual_stoi = {str(char): int(index) for char, index in stoi.items()}
         actual_itos = {int(index): str(char) for index, char in itos.items()}
+        if version == TOKENIZER_VERSION:
+            official_chars = list(FIXED_CHARACTERS)
+            official_stoi = {char: index for index, char in enumerate(official_chars)}
+            official_itos = {index: char for index, char in enumerate(official_chars)}
+            if (
+                chars != official_chars
+                or size != len(official_chars)
+                or actual_stoi != official_stoi
+                or actual_itos != official_itos
+            ):
+                raise ValueError(
+                    f"A versão declarada {TOKENIZER_VERSION} é incompatível com "
+                    "o inventário oficial FIXED_CHARACTERS (caracteres, ordem ou IDs)."
+                )
         if len(chars) != len(set(chars)) or size != len(chars):
             raise ValueError("Tamanho ou unicidade de chars inválidos.")
         if actual_stoi != expected_stoi or actual_itos != expected_itos:
@@ -140,12 +161,6 @@ def _validate_tokenizer_snapshot(state: Dict[str, Any], expected_size: int) -> D
                 f"tokenizer.vocab_size ({size}) não corresponde à configuração "
                 f"({expected_size})."
             )
-        version = state.get("version")
-        if version is None:
-            # Checkpoints anteriores guardavam os mapas, mas não a versão.
-            version = LEGACY_TOKENIZER_VERSION
-        elif not isinstance(version, str) or not version:
-            raise ValueError("Versão do tokenizador inválida.")
         normalized = dict(state)
         normalized["version"] = version
         normalized.setdefault("normalization", UNICODE_NORMALIZATION if version == TOKENIZER_VERSION else "legacy-unspecified")

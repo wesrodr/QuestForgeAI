@@ -221,6 +221,45 @@ class TestCheckpoint(unittest.TestCase):
             self.assertEqual(restored.iteration, 1)
             self.assertIsNone(restored.rng_state)
 
+    def test_current_tokenizer_version_requires_exact_official_inventory(self):
+        with tempfile.TemporaryDirectory(prefix="questforge_ckpt_current_inventory_") as temp_dir:
+            config, model, _ = self._model_and_optimizer_with_state(torch.device("cpu"))
+            path = Path(temp_dir) / "current_inventory.pt"
+            save_checkpoint(path, model, iteration=0, config=config)
+            payload = torch.load(path, map_location="cpu", weights_only=True)
+
+            valid = load_checkpoint(path, map_location="cpu")
+            self.assertEqual(valid.tokenizer["version"], TOKENIZER_VERSION)
+            self.assertEqual(valid.tokenizer["chars"], list(FIXED_CHARACTERS))
+
+            mutations = {
+                "altered_character": lambda state: state["chars"].__setitem__(0, "Ω"),
+                "reordered_ids": lambda state: (
+                    state["stoi"].__setitem__("A", 1),
+                    state["stoi"].__setitem__("B", 0),
+                    state["itos"].__setitem__(0, "B"),
+                    state["itos"].__setitem__(1, "A"),
+                ),
+                "wrong_size": lambda state: (
+                    state["chars"].pop(),
+                    state["stoi"].pop(FIXED_CHARACTERS[-1]),
+                    state["itos"].pop(len(FIXED_CHARACTERS) - 1),
+                    state.__setitem__("vocab_size", len(FIXED_CHARACTERS) - 1),
+                ),
+            }
+            for name, mutate in mutations.items():
+                with self.subTest(snapshot=name):
+                    broken_payload = dict(payload)
+                    broken_payload["tokenizer"] = dict(payload["tokenizer"])
+                    broken_payload["tokenizer"]["chars"] = list(payload["tokenizer"]["chars"])
+                    broken_payload["tokenizer"]["stoi"] = dict(payload["tokenizer"]["stoi"])
+                    broken_payload["tokenizer"]["itos"] = dict(payload["tokenizer"]["itos"])
+                    mutate(broken_payload["tokenizer"])
+                    torch.save(broken_payload, path)
+                    with self.assertRaisesRegex(ValueError, "incompatível com o inventário oficial"):
+                        load_checkpoint(path, map_location="cpu")
+                    torch.save(payload, path)
+
     def test_legacy_vocabulary_is_identified_and_rejected_by_new_model(self):
         with tempfile.TemporaryDirectory(prefix="questforge_ckpt_legacy_vocab_") as temp_dir:
             legacy_chars = list(FIXED_CHARACTERS[:64])
