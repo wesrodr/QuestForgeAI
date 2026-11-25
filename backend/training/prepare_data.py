@@ -19,7 +19,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from backend.training.tokenizer import DATASET_PATH, encode, load_dataset
+from backend.training.tokenizer import (
+    DATASET_PATH,
+    CharacterTokenizer,
+    _default_tokenizer,
+    load_dataset,
+)
+
+DEFAULT_TOKENIZER = _default_tokenizer
 
 # ==============================================================================
 # Configurações iniciais padrão (ajustáveis para experimentos futuros, ex: 128)
@@ -83,7 +90,9 @@ def split_quests(
     return train_quests, val_quests
 
 
-def encode_quests(quests: List[str]) -> List[torch.Tensor]:
+def encode_quests(
+    quests: List[str], tokenizer: CharacterTokenizer = DEFAULT_TOKENIZER
+) -> List[torch.Tensor]:
     """
     Codifica cada missão individualmente usando o tokenizador existente (encode)
     e converte os índices para tensores 1D do tipo torch.long, preservando
@@ -97,7 +106,7 @@ def encode_quests(quests: List[str]) -> List[torch.Tensor]:
     """
     encoded_tensors: List[torch.Tensor] = []
     for quest in quests:
-        token_ids = encode(quest)
+        token_ids = tokenizer.encode(quest)
         tensor = torch.tensor(token_ids, dtype=torch.long)
         encoded_tensors.append(tensor)
     return encoded_tensors
@@ -107,6 +116,7 @@ def prepare_data(
     file_path: Union[str, Path] = DATASET_PATH,
     train_split: float = TRAIN_SPLIT,
     seed: int = SEED,
+    tokenizer: CharacterTokenizer = DEFAULT_TOKENIZER,
 ) -> Dict[str, List[torch.Tensor]]:
     """
     Executa o pipeline completo de preparação: carregamento, divisão por missão
@@ -123,8 +133,8 @@ def prepare_data(
     quests = load_quests(file_path)
     train_quests, val_quests = split_quests(quests, train_split=train_split, seed=seed)
     return {
-        "train": encode_quests(train_quests),
-        "val": encode_quests(val_quests),
+        "train": encode_quests(train_quests, tokenizer=tokenizer),
+        "val": encode_quests(val_quests, tokenizer=tokenizer),
     }
 
 

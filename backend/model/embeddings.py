@@ -11,6 +11,8 @@ from typing import Optional, Union
 import torch
 import torch.nn as nn
 
+from backend.training.tokenizer import vocab_size as TOKENIZER_VOCAB_SIZE
+
 
 class TokenEmbedding(nn.Module):
     """
@@ -18,7 +20,7 @@ class TokenEmbedding(nn.Module):
     onde C = n_embd.
     """
 
-    def __init__(self, vocab_size: int = 64, n_embd: int = 128):
+    def __init__(self, vocab_size: int = TOKENIZER_VOCAB_SIZE, n_embd: int = 128):
         super().__init__()
         if vocab_size <= 0 or n_embd <= 0:
             raise ValueError("vocab_size e n_embd devem ser maiores que zero.")

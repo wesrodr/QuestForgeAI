@@ -15,6 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from backend.training.config import TrainingConfig
 from backend.training.train import build_model, train_model
 from backend.training.prepare_data import prepare_data
+from backend.training.tokenizer import vocab_size
 
 
 DEVICES = [torch.device("cpu")]
@@ -32,7 +33,7 @@ class TestTraining(unittest.TestCase):
             batch_size=2, block_size=16, learning_rate=0.001,
             max_iters=2, eval_interval=1, eval_iters=1, grad_clip=1.0,
             seed=123, dropout=0.0, n_embd=32, n_head=4, n_layer=1,
-            vocab_size=64, device=device,
+            vocab_size=vocab_size, device=device,
         )
 
     def test_model_initialization_uses_configuration(self):
@@ -43,6 +44,20 @@ class TestTraining(unittest.TestCase):
         self.assertEqual(model.n_embd, config.n_embd)
         self.assertEqual(len(model.blocks), config.n_layer)
         self.assertTrue(all(p.dtype is torch.float32 for p in model.parameters()))
+
+    def test_training_rejects_configuration_out_of_sync_with_tokenizer(self):
+        config = self._short_config(torch.device("cpu"))
+        config = TrainingConfig(
+            batch_size=config.batch_size, block_size=config.block_size,
+            learning_rate=config.learning_rate, max_iters=config.max_iters,
+            eval_interval=config.eval_interval, eval_iters=config.eval_iters,
+            weight_decay=config.weight_decay, grad_clip=config.grad_clip,
+            seed=config.seed, dropout=config.dropout, n_embd=config.n_embd,
+            n_head=config.n_head, n_layer=config.n_layer, vocab_size=64,
+            device=config.device,
+        )
+        with self.assertRaisesRegex(ValueError, "não corresponde ao tokenizador"):
+            train_model(config=config, datasets=self.datasets, auto_checkpoint=False)
 
     def test_short_training_updates_weights_and_records_losses(self):
         for device in DEVICES:
@@ -76,7 +91,7 @@ class TestTraining(unittest.TestCase):
             batch_size=2, block_size=16, learning_rate=0.001,
             max_iters=3, eval_interval=2, eval_iters=1, grad_clip=1.0,
             seed=123, dropout=0.0, n_embd=32, n_head=4, n_layer=1,
-            vocab_size=64, device=torch.device("cpu"),
+            vocab_size=vocab_size, device=torch.device("cpu"),
         )
         with tempfile.TemporaryDirectory(prefix="questforge_auto_ckpt_") as temp_dir:
             result = train_model(

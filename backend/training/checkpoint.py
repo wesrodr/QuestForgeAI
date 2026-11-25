@@ -11,7 +11,12 @@ import torch
 
 from backend.model import MiniGPT
 from backend.training.config import DEFAULT_CONFIG, TrainingConfig
-from backend.training.tokenizer import chars, itos, stoi, vocab_size
+from backend.training.tokenizer import (
+    LEGACY_TOKENIZER_VERSION,
+    TOKENIZER_VERSION,
+    UNICODE_NORMALIZATION,
+    _default_tokenizer,
+)
 
 
 FORMAT_NAME = "questforge_minigpt_checkpoint"
@@ -108,13 +113,45 @@ def _config_from_dict(payload: Dict[str, Any], device_override=None) -> Training
     return TrainingConfig(**values)
 
 
-def _tokenizer_snapshot() -> Dict[str, Any]:
-    return {
-        "chars": list(chars),
-        "vocab_size": int(vocab_size),
-        "stoi": dict(stoi),
-        "itos": {int(index): character for index, character in itos.items()},
-    }
+def _tokenizer_snapshot(tokenizer=None) -> Dict[str, Any]:
+    tokenizer = tokenizer or _default_tokenizer
+    return tokenizer.to_state()
+
+
+def _validate_tokenizer_snapshot(state: Dict[str, Any], expected_size: int) -> Dict[str, Any]:
+    """Valida e identifica mapas atuais e snapshots sem versionamento legado."""
+    try:
+        chars = state["chars"]
+        size = state["vocab_size"]
+        stoi = state["stoi"]
+        itos = state["itos"]
+        if not isinstance(chars, list) or any(not isinstance(char, str) or len(char) != 1 for char in chars):
+            raise ValueError("chars deve ser uma lista de caracteres individuais.")
+        expected_stoi = {char: index for index, char in enumerate(chars)}
+        expected_itos = {index: char for index, char in enumerate(chars)}
+        actual_stoi = {str(char): int(index) for char, index in stoi.items()}
+        actual_itos = {int(index): str(char) for index, char in itos.items()}
+        if len(chars) != len(set(chars)) or size != len(chars):
+            raise ValueError("Tamanho ou unicidade de chars inválidos.")
+        if actual_stoi != expected_stoi or actual_itos != expected_itos:
+            raise ValueError("Mapas stoi/itos não são bijetivos nem contíguos.")
+        if size != expected_size:
+            raise ValueError(
+                f"tokenizer.vocab_size ({size}) não corresponde à configuração "
+                f"({expected_size})."
+            )
+        version = state.get("version")
+        if version is None:
+            # Checkpoints anteriores guardavam os mapas, mas não a versão.
+            version = LEGACY_TOKENIZER_VERSION
+        elif not isinstance(version, str) or not version:
+            raise ValueError("Versão do tokenizador inválida.")
+        normalized = dict(state)
+        normalized["version"] = version
+        normalized.setdefault("normalization", UNICODE_NORMALIZATION if version == TOKENIZER_VERSION else "legacy-unspecified")
+        return normalized
+    except (KeyError, AttributeError, TypeError, ValueError) as exc:
+        raise ValueError(f"Snapshot do tokenizador inválido: {exc}") from exc
 
 
 def save_checkpoint(
@@ -139,9 +176,18 @@ def save_checkpoint(
         raise ValueError("iteration deve ser um inteiro não negativo.")
     if destination.exists() and not overwrite:
         raise FileExistsError(f"O destino do checkpoint já existe: {destination}")
+    if getattr(model, "vocab_size", None) != config.vocab_size:
+        raise ValueError(
+            f"O modelo usa vocab_size={getattr(model, 'vocab_size', None)}, "
+            f"mas a configuração usa {config.vocab_size}."
+        )
     destination.parent.mkdir(parents=True, exist_ok=True)
 
     records = list(history or [])
+    serialized_tokenizer = _validate_tokenizer_snapshot(
+        tokenizer_state if tokenizer_state is not None else _tokenizer_snapshot(),
+        config.vocab_size,
+    )
     payload = {
         "format": FORMAT_NAME,
         "format_version": FORMAT_VERSION,
@@ -155,7 +201,7 @@ def save_checkpoint(
         "history": records,
         "train_losses": [float(item["train_loss"]) for item in records if "train_loss" in item],
         "val_losses": [float(item["val_loss"]) for item in records if "val_loss" in item],
-        "tokenizer": tokenizer_state if tokenizer_state is not None else _tokenizer_snapshot(),
+        "tokenizer": serialized_tokenizer,
         "rng_state": rng_state if rng_state is not None else capture_rng_state(),
     }
 
@@ -227,6 +273,13 @@ def load_checkpoint(
     except Exception as exc:
         raise ValueError(f"Configuração inválida no checkpoint: {exc}") from exc
 
+    tokenizer_state = _validate_tokenizer_snapshot(payload["tokenizer"], config.vocab_size)
+    if model is not None and model.vocab_size != config.vocab_size:
+        raise ValueError(
+            f"Checkpoint usa vocab_size={config.vocab_size}, mas o modelo fornecido "
+            f"usa vocab_size={model.vocab_size}; os pesos não podem ser carregados diretamente."
+        )
+
     if model is None:
         model = MiniGPT(
             vocab_size=config.vocab_size,
@@ -267,7 +320,7 @@ def load_checkpoint(
         history=history,
         train_losses=list(payload.get("train_losses", [])),
         val_losses=list(payload.get("val_losses", [])),
-        tokenizer=payload["tokenizer"],
+        tokenizer=tokenizer_state,
         rng_state=payload.get("rng_state"),
     )
 

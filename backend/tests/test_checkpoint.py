@@ -20,8 +20,9 @@ from backend.training.checkpoint import (
     restore_rng_state,
     save_checkpoint,
 )
-from backend.training.config import TrainingConfig
+from backend.training.config import DEFAULT_CONFIG, TrainingConfig
 from backend.training.prepare_data import prepare_data
+from backend.training.tokenizer import FIXED_CHARACTERS, LEGACY_TOKENIZER_VERSION, TOKENIZER_VERSION
 from backend.training.train import train_model
 
 
@@ -92,6 +93,8 @@ class TestCheckpoint(unittest.TestCase):
                 self.assertEqual(restored.train_losses, [4.1, 3.9])
                 self.assertEqual(restored.val_losses, [4.2, 4.0])
                 self.assertEqual(restored.tokenizer["vocab_size"], config.vocab_size)
+                self.assertEqual(restored.tokenizer["version"], TOKENIZER_VERSION)
+                self.assertEqual(restored.tokenizer["normalization"], "none")
                 self.assertEqual(restored.tokenizer["stoi"], {ch: i for i, ch in enumerate(restored.tokenizer["chars"])})
                 self.assertEqual(restored.tokenizer["itos"], {i: ch for i, ch in enumerate(restored.tokenizer["chars"])})
                 self.assertIsInstance(restored.rng_state, dict)
@@ -217,6 +220,42 @@ class TestCheckpoint(unittest.TestCase):
             restored = load_checkpoint(path, map_location="cpu")
             self.assertEqual(restored.iteration, 1)
             self.assertIsNone(restored.rng_state)
+
+    def test_legacy_vocabulary_is_identified_and_rejected_by_new_model(self):
+        with tempfile.TemporaryDirectory(prefix="questforge_ckpt_legacy_vocab_") as temp_dir:
+            legacy_chars = list(FIXED_CHARACTERS[:64])
+            legacy_stoi = {char: index for index, char in enumerate(legacy_chars)}
+            legacy_itos = {index: char for index, char in enumerate(legacy_chars)}
+            legacy_tokenizer = {
+                "chars": legacy_chars,
+                "vocab_size": 64,
+                "stoi": legacy_stoi,
+                "itos": legacy_itos,
+            }
+            config = replace(self._config(torch.device("cpu")), vocab_size=64)
+            legacy_model = MiniGPT(
+                vocab_size=64, block_size=config.block_size,
+                n_embd=config.n_embd, n_head=config.n_head,
+                n_layer=config.n_layer, dropout=config.dropout,
+            )
+            path = Path(temp_dir) / "legacy_vocab.pt"
+            save_checkpoint(
+                path, legacy_model, iteration=0, config=config,
+                tokenizer_state=legacy_tokenizer,
+            )
+
+            restored = load_checkpoint(path, map_location="cpu")
+            self.assertEqual(restored.tokenizer["version"], LEGACY_TOKENIZER_VERSION)
+            self.assertEqual(restored.config.vocab_size, 64)
+            self.assertEqual(restored.model.vocab_size, 64)
+
+            new_model = MiniGPT(
+                vocab_size=DEFAULT_CONFIG.vocab_size, block_size=config.block_size,
+                n_embd=config.n_embd, n_head=config.n_head,
+                n_layer=config.n_layer, dropout=config.dropout,
+            )
+            with self.assertRaisesRegex(ValueError, "não podem ser carregados diretamente"):
+                load_checkpoint(path, model=new_model, map_location="cpu")
 
 
 if __name__ == "__main__":

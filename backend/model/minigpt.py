@@ -5,6 +5,7 @@ import torch.nn as nn
 
 from backend.model.embeddings import PositionalEmbedding, TokenEmbedding
 from backend.model.transformer_block import TransformerBlock
+from backend.training.tokenizer import vocab_size as TOKENIZER_VOCAB_SIZE
 
 
 _INTEGER_DTYPES = (torch.int8, torch.int16, torch.int32, torch.int64, torch.uint8)
@@ -15,7 +16,7 @@ class MiniGPT(nn.Module):
 
     def __init__(
         self,
-        vocab_size: int = 64,
+        vocab_size: int = TOKENIZER_VOCAB_SIZE,
         block_size: int = 64,
         n_embd: int = 128,
         n_head: int = 4,

@@ -17,7 +17,8 @@ from backend.model import MiniGPT
 from backend.training.checkpoint import capture_rng_state, restore_rng_state, save_checkpoint
 from backend.training.config import DEFAULT_CONFIG, TrainingConfig
 from backend.training.evaluate import evaluate_model
-from backend.training.prepare_data import get_batch, prepare_data
+from backend.training.prepare_data import DEFAULT_TOKENIZER, get_batch, prepare_data
+from backend.training.tokenizer import CharacterTokenizer
 
 
 BatchFunction = Callable[..., Tuple[torch.Tensor, torch.Tensor]]
@@ -72,6 +73,7 @@ def train_model(
     checkpoint_dir: Union[str, Path] = "checkpoints",
     checkpoint_interval: int = 50,
     rng_state: Optional[Dict[str, Any]] = None,
+    tokenizer: Optional[CharacterTokenizer] = None,
 ) -> TrainingResult:
     """Treina e avalia o MiniGPT por ``config.max_iters`` atualizações.
 
@@ -79,6 +81,13 @@ def train_model(
     história inclui a avaliação inicial (step 0), avaliações periódicas e a
     avaliação final quando ela não coincide com um intervalo já registrado.
     """
+    if tokenizer is None:
+        tokenizer = DEFAULT_TOKENIZER
+    if config.vocab_size != tokenizer.vocab_size:
+        raise ValueError(
+            f"config.vocab_size ({config.vocab_size}) não corresponde ao "
+            f"tokenizador {tokenizer.version} ({tokenizer.vocab_size})."
+        )
     if isinstance(log_interval, bool) or not isinstance(log_interval, int) or log_interval <= 0:
         raise ValueError("log_interval deve ser um inteiro maior que zero.")
     if isinstance(start_iteration, bool) or not isinstance(start_iteration, int) or not 0 <= start_iteration <= config.max_iters:
@@ -88,13 +97,18 @@ def train_model(
     if rng_state is None:
         set_seed(config.seed)
     if datasets is None:
-        datasets = prepare_data(seed=config.seed)
+        datasets = prepare_data(seed=config.seed, tokenizer=tokenizer)
     if not isinstance(datasets, dict) or not all(k in datasets for k in ("train", "val")):
         raise ValueError("datasets deve conter os splits 'train' e 'val'.")
 
     if model is None:
         model = build_model(config)
     else:
+        if model.vocab_size != tokenizer.vocab_size:
+            raise ValueError(
+                f"O modelo usa vocab_size={model.vocab_size}, mas o tokenizador "
+                f"{tokenizer.version} usa {tokenizer.vocab_size}."
+            )
         model = model.to(device=config.device, dtype=config.dtype)
 
     optimizer = torch.optim.AdamW(
@@ -150,6 +164,7 @@ def train_model(
                     iteration=step,
                     config=config,
                     history=history,
+                    tokenizer_state=tokenizer.to_state(),
                     rng_state=capture_rng_state(generators=generators),
                 )
                 last_checkpoint_iteration = step

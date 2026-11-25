@@ -1,135 +1,118 @@
-"""
-tokenizer.py - Tokenizador por Caracteres para o MiniGPT (QuestForge)
+"""Tokenizador de caracteres fixo e versionado do QuestForge.
 
-Este módulo implementa a tokenização em nível de caracteres para o projeto QuestForge,
-seguindo a metodologia clássica de construção de modelos de linguagem autorregressivos
-(como na aula de construção de um MiniGPT do zero).
-
-Funcionamento:
-1. Lê o arquivo de dados (dataset/quests.txt).
-2. Extrai o conjunto de caracteres únicos e os ordena alfabeticamente.
-3. Constrói os dicionários de mapeamento bidirecional:
-   - stoi (string to integer): mapeia cada caractere para um índice numérico.
-   - itos (integer to string): mapeia cada índice numérico de volta para o caractere.
-4. Fornece as funções encode() e decode():
-   - encode(text): converte texto em lista de inteiros.
-   - decode(ids): converte lista de inteiros em texto.
-
-Nenhuma biblioteca externa de tokenização (Hugging Face, SentencePiece, BPE) é utilizada.
+O vocabulário não é inferido do dataset. A ordem de ``FIXED_CHARACTERS`` é
+parte do formato do modelo: não a reordene dentro da mesma versão. O tokenizador
+não normaliza Unicode; caracteres precompostos e sequências com marcas
+combinantes são diferentes, e sequências combinantes não fazem parte do
+vocabulário atual.
 """
 
 from pathlib import Path
-from typing import Dict, List, Union
+from typing import Dict, List, Optional, Union
+import string
 
-# Definição do caminho padrão para o dataset de missões
+
 DATASET_PATH = Path(__file__).resolve().parent.parent.parent / "dataset" / "quests.txt"
+TOKENIZER_VERSION = "questforge-char-v1"
+LEGACY_TOKENIZER_VERSION = "questforge-char-legacy-dataset-v0"
+UNICODE_NORMALIZATION = "none"
+
+# Ordem explícita e estável: ASCII, vogais usadas em português, cedilha,
+# dígitos, espaços e pontuação ASCII/typográfica prevista para missões.
+_ACCENTED_UPPER = "ÀÁÂÃÄÈÉÊËÌÍÎÏĨÒÓÔÕÖÙÚÛÜŨ"
+_ACCENTED_LOWER = "àáâãäèéêëìíîïĩòóôõöùúûüũ"
+_PORTUGUESE_LETTERS = _ACCENTED_UPPER + _ACCENTED_LOWER + "Çç"
+_WHITESPACE = " \n\r\t"
+_TYPOGRAPHIC_PUNCTUATION = "…—–“”‘’«»"
+FIXED_CHARACTERS = "".join(dict.fromkeys(
+    string.ascii_uppercase
+    + string.ascii_lowercase
+    + _PORTUGUESE_LETTERS
+    + string.digits
+    + _WHITESPACE
+    + string.punctuation
+    + _TYPOGRAPHIC_PUNCTUATION
+))
 
 
 def load_dataset(file_path: Union[str, Path] = DATASET_PATH) -> str:
-    """
-    Lê o arquivo do dataset com codificação UTF-8 e retorna seu conteúdo textual integral.
-    
-    Args:
-        file_path: Caminho para o arquivo de texto do dataset.
-        
-    Returns:
-        str: Texto completo contido no arquivo.
-    """
+    """Lê um arquivo de missões UTF-8 sem alterar seu conteúdo."""
     path = Path(file_path)
     if not path.is_file():
         raise FileNotFoundError(f"Arquivo de dataset não encontrado em: {path}")
-    with open(path, "r", encoding="utf-8") as f:
-        return f.read()
+    return path.read_text(encoding="utf-8")
 
 
 class CharacterTokenizer:
-    """
-    Tokenizador baseado em caracteres.
-    
-    Atributos:
-        chars (List[str]): Lista ordenada de caracteres únicos no vocabulário.
-        vocab_size (int): Quantidade total de caracteres no vocabulário.
-        stoi (Dict[str, int]): Dicionário de caractere para índice numérico (string-to-integer).
-        itos (Dict[int, str]): Dicionário de índice numérico para caractere (integer-to-string).
+    """Tokenizador por caracteres com inventário e IDs fixos nesta versão.
+
+    ``text`` é aceito para compatibilidade com a interface anterior, mas não
+    influencia o vocabulário. Caracteres desconhecidos são reportados com a
+    representação e o ponto de código Unicode.
     """
 
-    def __init__(self, text: str):
-        """
-        Inicializa o vocabulário e os dicionários de mapeamento a partir do texto fornecido.
-        
-        Args:
-            text: Corpus de texto utilizado para extrair os caracteres do vocabulário.
-        """
-        # 1. Identificação de todos os caracteres únicos e ordenação alfabética
-        self.chars: List[str] = sorted(list(set(text)))
-        
-        # 2. Cálculo do tamanho do vocabulário
-        self.vocab_size: int = len(self.chars)
-        
-        # 3. Dicionários de mapeamento bidirecional
-        self.stoi: Dict[str, int] = {ch: i for i, ch in enumerate(self.chars)}
-        self.itos: Dict[int, str] = {i: ch for i, ch in enumerate(self.chars)}
+    version = TOKENIZER_VERSION
+    normalization = UNICODE_NORMALIZATION
+
+    def __init__(self, text: Optional[str] = None):
+        if text is not None and not isinstance(text, str):
+            raise TypeError("text deve ser uma string ou None.")
+        self.chars: List[str] = list(FIXED_CHARACTERS)
+        self.vocab_size = len(self.chars)
+        self.stoi: Dict[str, int] = {char: index for index, char in enumerate(self.chars)}
+        self.itos: Dict[int, str] = {index: char for index, char in enumerate(self.chars)}
 
     def encode(self, text: str) -> List[int]:
-        """
-        Transforma uma sequência de caracteres (string) em uma sequência de índices numéricos.
-        
-        Args:
-            text: Texto a ser codificado.
-            
-        Returns:
-            List[int]: Lista de índices correspondentes no vocabulário.
-            
-        Raises:
-            KeyError: Se o texto contiver algum caractere ausente no vocabulário.
-        """
-        try:
-            return [self.stoi[c] for c in text]
-        except KeyError as e:
-            raise KeyError(
-                f"Caractere desconhecido no vocabulário: {repr(e.args[0])}"
-            ) from e
+        if not isinstance(text, str):
+            raise TypeError("text a codificar deve ser uma string.")
+        result = []
+        for char in text:
+            try:
+                result.append(self.stoi[char])
+            except KeyError as exc:
+                raise KeyError(
+                    f"Caractere não suportado: {char!r} (U+{ord(char):04X}); "
+                    f"tokenizador {self.version}, sem normalização Unicode."
+                ) from exc
+        return result
 
     def decode(self, ids: List[int]) -> str:
-        """
-        Reconstrói o texto original a partir de uma lista de índices numéricos.
-        
-        Args:
-            ids: Lista de inteiros representando os tokens.
-            
-        Returns:
-            str: Texto reconstruído.
-            
-        Raises:
-            KeyError: Se algum índice numérico não existir no vocabulário.
-        """
         try:
-            return "".join([self.itos[i] for i in ids])
-        except KeyError as e:
-            raise KeyError(
-                f"Índice desconhecido no vocabulário: {repr(e.args[0])}"
-            ) from e
+            return "".join(self.itos[index] for index in ids)
+        except (KeyError, TypeError, ValueError) as exc:
+            bad = exc.args[0] if exc.args else "?"
+            raise KeyError(f"ID de token desconhecido: {bad!r}.") from exc
+
+    def to_state(self) -> dict:
+        """Retorna um snapshot serializável que identifica versão e mapas."""
+        return {
+            "version": self.version,
+            "normalization": self.normalization,
+            "chars": list(self.chars),
+            "vocab_size": self.vocab_size,
+            "stoi": dict(self.stoi),
+            "itos": dict(self.itos),
+        }
 
 
-# Inicialização padrão utilizando o dataset oficial do projeto
-_dataset_content = load_dataset(DATASET_PATH)
-_default_tokenizer = CharacterTokenizer(_dataset_content)
-
-# Variáveis globais e funções no nível do módulo para importação direta e compatibilidade
-chars: List[str] = _default_tokenizer.chars
-vocab_size: int = _default_tokenizer.vocab_size
-stoi: Dict[str, int] = _default_tokenizer.stoi
-itos: Dict[int, str] = _default_tokenizer.itos
+# Interface de módulo preservada. As tabelas agora são fixas e independentes
+# dos textos carregados; importar o modelo/tokenizador não lê o dataset.
+_default_tokenizer = CharacterTokenizer()
+chars = _default_tokenizer.chars
+vocab_size = _default_tokenizer.vocab_size
+stoi = _default_tokenizer.stoi
+itos = _default_tokenizer.itos
 encode = _default_tokenizer.encode
 decode = _default_tokenizer.decode
 
 
 if __name__ == "__main__":
+    _dataset_content = load_dataset(DATASET_PATH)
     print("=" * 60)
-    print("Tokenizador por Caracteres - QuestForge (MiniGPT)")
-    print("=" * 60)
+    print("Tokenizador fixo do QuestForge")
+    print(f"Versão: {TOKENIZER_VERSION}")
     print(f"Dataset carregado: {DATASET_PATH}")
-    print(f"Total de caracteres no dataset: {len(_dataset_content):,}")
-    print(f"Tamanho do vocabulário (vocab_size): {vocab_size}")
-    print(f"Caracteres únicos ordenados:\n{repr(''.join(chars))}")
+    print(f"Caracteres no dataset: {len(_dataset_content):,}")
+    print(f"Tamanho do vocabulário: {vocab_size}")
+    print(f"Inventário: {''.join(chars)!r}")
     print("=" * 60)

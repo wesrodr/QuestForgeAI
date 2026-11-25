@@ -7,6 +7,7 @@ from typing import Dict, List, Tuple, Union
 import torch
 
 from backend.training.checkpoint import load_checkpoint
+from backend.training.tokenizer import LEGACY_TOKENIZER_VERSION, UNICODE_NORMALIZATION
 
 
 DEFAULT_CHECKPOINT = (
@@ -22,6 +23,8 @@ class CheckpointTokenizer:
 
     stoi: Dict[str, int]
     itos: Dict[int, str]
+    version: str = LEGACY_TOKENIZER_VERSION
+    normalization: str = "legacy-unspecified"
 
     @classmethod
     def from_state(cls, state: dict) -> "CheckpointTokenizer":
@@ -32,13 +35,22 @@ class CheckpointTokenizer:
             raise ValueError("O checkpoint não contém mapas de tokenizador válidos.") from exc
         if not stoi or len(stoi) != len(itos):
             raise ValueError("Os mapas do tokenizador do checkpoint estão vazios ou inconsistentes.")
-        return cls(stoi=stoi, itos=itos)
+        expected_stoi = {char: index for index, char in sorted(itos.items())}
+        if sorted(itos) != list(range(len(itos))) or stoi != expected_stoi:
+            raise ValueError("Os mapas do tokenizador do checkpoint não são contíguos ou bijetivos.")
+        version = state.get("version", LEGACY_TOKENIZER_VERSION)
+        normalization = state.get("normalization", UNICODE_NORMALIZATION if version != LEGACY_TOKENIZER_VERSION else "legacy-unspecified")
+        return cls(stoi=stoi, itos=itos, version=version, normalization=normalization)
 
     def encode(self, text: str) -> List[int]:
         try:
             return [self.stoi[char] for char in text]
         except KeyError as exc:
-            raise KeyError(f"Caractere desconhecido no vocabulário: {exc.args[0]!r}") from exc
+            char = exc.args[0]
+            raise KeyError(
+                f"Caractere não suportado pelo vocabulário {self.version}: "
+                f"{char!r} (U+{ord(char):04X})."
+            ) from exc
 
     def decode(self, ids: List[int]) -> str:
         try:

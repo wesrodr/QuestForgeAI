@@ -310,3 +310,56 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Memória CUDA:** Pico de memória alocada registrado: 75.815.424 bytes.
 - **Checkpoints:** Dez checkpoints automáticos foram gravados e carregados/validados: `questforge_iter_0050.pt`, `questforge_iter_0100.pt`, `questforge_iter_0150.pt`, `questforge_iter_0200.pt`, `questforge_iter_0250.pt`, `questforge_iter_0300.pt`, `questforge_iter_0350.pt`, `questforge_iter_0400.pt`, `questforge_iter_0450.pt` e `questforge_iter_0500.pt`. O checkpoint final foi carregado em CUDA com sucesso, incluindo os pesos do MiniGPT e o estado do AdamW.
 - **Aviso observado:** NumPy não está instalado no ambiente isolado e PyTorch emitiu o aviso correspondente; não houve impacto observado no treinamento. Nenhuma dependência foi instalada durante a execução.
+## Etapa 9.2 — Laboratório de testes do QuestForge
+
+- **Data:** 24/11/2026.
+- **Objetivo:** Disponibilizar uma interface de terminal interativa para experimentar prompts e parâmetros com o MiniGPT treinado, carregando o modelo uma única vez por sessão.
+- **Arquivos criados:** `backend/generation/laboratory.py` e `backend/tests/test_laboratory.py`.
+- **Funcionamento:** O laboratório prioriza `cuda:0` quando disponível e permite selecionar CPU. Carrega `checkpoints/questforge_iter_0500.pt` por meio de `load_generator()` uma vez ao iniciar; apresenta o caminho do checkpoint e dispositivo. No menu é possível fornecer ou alterar o prompt, alterar temperatura e limite de novos tokens, repetir uma geração com o prompt atual e encerrar. Cada resultado mostra prompt, parâmetros, dispositivo, tempo medido e texto retornado por `generate_text()`. Erros de arquivo, carregamento, prompt e geração são informados no terminal; nenhum texto é pré-programado.
+- **Testes:** `backend/tests/test_laboratory.py` e `backend/tests/test_generation.py`: 14 testes aprovados, código nativo 0, no ambiente Python 3.14.4 e PyTorch 2.14.1+cu130. Os 6 testes do laboratório usaram entradas simuladas e mocks para validar carregamento único, mudança de parâmetros, repetição, prompt vazio, checkpoint ausente ou inválido, seleção CPU quando CUDA está indisponível e falha de geração. Os 8 testes do gerador também passaram, incluindo o carregamento do checkpoint real e execução em CPU e CUDA disponíveis.
+- **Aviso observado:** PyTorch emitiu o aviso de NumPy ausente; os testes passaram e nenhuma dependência foi instalada.
+- **Limites:** Não foi iniciado treinamento. Não foi feita sessão manual de laboratório nesta etapa, portanto nenhum exemplo de saída interativa é registrado como resultado. A tokenização permanece limitada aos caracteres presentes no vocabulário do checkpoint; prompts com caracteres desconhecidos serão informados como erro pelo gerador.
+
+## Etapa 10.2.4 — Incorporação do Lote 001
+
+- **Data:** 25/11/2026.
+- **Incorporação:** As 25 missões aprovadas de `dataset/expansao/lote_001.txt` foram anexadas a `dataset/quests.txt`. Os 150 registros que já estavam no dataset foram preservados byte a byte. Nenhum ID ou metadado de família foi incorporado ao texto de treinamento; o arquivo lateral `dataset/expansao/lote_001_familias.md` foi mantido.
+- **Validação estrutural:** O dataset contém 175 missões. Todos os registros possuem os nove campos esperados e não há campos vazios. Não foram encontradas duplicações textuais exatas.
+- **Tokenização:** O vocabulário continuou com 64 caracteres. O corpus completo foi codificado em 61.480 tokens e reconstruído por encode/decode sem perda. O carregador `load_quests()` reconheceu 175 missões.
+- **Distribuição por tema:** Fantasia 44; Ficção Científica 44; Medieval 40; Futurista 40; Contemporâneo 7.
+- **Distribuição por tipo:** Exploração 42; Combate 41; Investigação 42; Sobrevivência 40; Diplomacia e intriga social 10.
+- **Dificuldade:** Fácil 60; Média 58; Difícil 57.
+- **Limite:** Nenhum treinamento foi iniciado. Tokenizador, arquitetura, configuração de treinamento e checkpoints não foram alterados.
+
+## Etapa 10.3 — Planejamento e criação do Lote 002
+
+- **Data:** 25/11/2026.
+- **Arquivos criados:** `dataset/expansao/lote_002.txt` e `dataset/expansao/lote_002_familias.md`. O dataset principal não foi alterado e permanece com 175 missões. A incorporação futura do lote elevará o total a 200 registros.
+- **Lote:** Foram criadas exatamente 25 missões com nove campos cada e sem campos vazios. O arquivo lateral associa os IDs `L002-001` a `L002-025` a 25 códigos de família únicos e repete corretamente tema, tipo e dificuldade.
+- **Distribuição por tema:** Contemporâneo 10; Fantasia 4; Ficção Científica 4; Medieval 4; Futurista 3.
+- **Distribuição por tipo:** Exploração 5; Combate 4; Investigação 5; Sobrevivência 5; Diplomacia e intriga social 6.
+- **Dificuldade:** Fácil 2; Média 13; Difícil 10.
+- **Deduplicação:** Não foram encontradas missões idênticas, objetivos repetidos no lote ou registros idênticos às 175 missões atuais. Os pares com maior semelhança textual foram revisados manualmente; as situações e sequências de resolução são distintas.
+- **Tokenizador:** Nenhum caractere do lote está ausente no vocabulário atual de 64 caracteres. As 25 missões passaram por encode/decode sem perda de informação.
+- **Limite:** O Lote 002 permanece separado de `dataset/quests.txt`. Nenhum treinamento foi iniciado e tokenizador, arquitetura e checkpoints não foram alterados.
+
+
+## Etapa 10.3.1 — Revisão narrativa do Lote 002
+
+- **Data:** 25/11/2026.
+- **Revisões:** O objetivo de “A Cúpula do Teatro” passou a pedir a localização e o registro da viga para validação técnica. A descrição familiar de “A Piscina das Vozes” agora corresponde ao ambiente de piscina pública em transformação em centro cultural. “A Melodia de Duas Aldeias” prevê um verso de cada aldeia e anúncio de coautoria. Contexto, objetivo e obstáculo de “As Enguias Ionizadas” explicitam a ameaça ao submarino e mantêm a solução não letal. Os títulos “A Massa de Quinta-feira” e “A Quarentena do Recife” receberam a capitalização solicitada.
+- **Validação estrutural:** Permanecem 25 missões, com nove campos preenchidos. Os 25 IDs e códigos de família são únicos e os metadados laterais correspondem a tema, tipo e dificuldade de cada missão. As distribuições não mudaram: temas — Contemporâneo 10, Fantasia 4, Ficção Científica 4, Medieval 4 e Futurista 3; tipos — Exploração 5, Combate 4, Investigação 5, Sobrevivência 5 e Diplomacia e intriga social 6; dificuldades — Fácil 2, Média 13 e Difícil 10.
+- **Tokenizador:** O vocabulário vigente tem 64 caracteres e não contém Q maiúsculo. O encode/decode foi sem perda em 23 de 25 missões; as missões 4 e 6 falham por esse caractere nos títulos com “Quinta-feira” e “Quarentena”. A incompatibilidade foi mantida registrada porque esta revisão não alterou o tokenizador.
+- **Limites:** dataset/quests.txt, lotes anteriores, modelo, tokenizador e checkpoints não foram modificados. Nenhum treinamento foi iniciado.
+
+
+## Etapa 10.3.4 — Implementação do vocabulário fixo
+
+- **Data:** 25/11/2026.
+- **Motivação:** O vocabulário anterior era derivado apenas de dataset/quests.txt e tinha 64 caracteres. O Q maiúsculo presente nos títulos do Lote 002 não era codificável. A expansão precisava ainda evitar que a adição de textos alterasse silenciosamente os IDs já atribuídos.
+- **Estratégia:** Substituído o vocabulário derivado do corpus por inventário explícito e ordenado, identificado como questforge-char-v1, com **157 caracteres** e IDs contíguos de 0 a 156. Inclui A–Z, a–z, vogais acentuadas em maiúsculas e minúsculas, Ç/ç, dígitos, espaços, quebras de linha, pontuação ASCII e sinais tipográficos selecionados. A codificação não normaliza Unicode: caracteres precompostos são aceitos conforme o inventário e marcas combinantes não suportadas são rejeitadas com caractere e ponto de código no erro.
+- **Integração:** O tamanho do vocabulário padrão em TrainingConfig, MiniGPT e TokenEmbedding agora vem do tokenizador. A preparação de dados e o treinamento usam a mesma instância; o treinamento rejeita divergência de tamanho e salva seu snapshot versionado no checkpoint. O carregador valida mapas bijetivos/contíguos e tamanho compatível com a configuração. O gerador reconstrói o mapeamento guardado no checkpoint.
+- **Arquivos alterados:** backend/training/tokenizer.py, backend/training/prepare_data.py, backend/training/config.py, backend/training/train.py, backend/training/checkpoint.py, backend/model/minigpt.py, backend/model/embeddings.py, backend/generation/generator.py, backend/training/test_tokenizer.py, backend/tests/test_tokenizer.py, backend/tests/test_training_config.py, backend/tests/test_training.py, backend/tests/test_minigpt.py, backend/tests/test_prepare_data.py, backend/tests/test_checkpoint.py e backend/tests/test_generation.py.
+- **Testes executados:** No Python 3.14.4 e PyTorch 2.14.1+cu130 do ambiente isolado, o smoke test python -m backend.training.test_tokenizer passou. python -m unittest discover -s backend/tests -t . executou **45 testes, todos aprovados**. A bateria python -m backend.tests.test_prepare_data também passou seus 10 testes; incluiu validação de lotes na NVIDIA GeForce GTX 1650 via CUDA. Os testes de modelo, treinamento e checkpoint executaram em CPU e CUDA disponíveis. A verificação comprovou round-trip sem perda para o dataset principal e para lote_002.txt, além do erro explícito para marca combinante U+0301.
+- **Checkpoint e compatibilidade:** Os dez checkpoints existentes não foram alterados nem sobrescritos. Snapshots sem versão passam a ser identificados em memória como questforge-char-legacy-dataset-v0, preservando os mapas antigos; o checkpoint real da iteração 500 continuou carregável pelo gerador com seu vocabulário original. Foi testado que um checkpoint legado de tamanho 64 é recusado quando se fornece um modelo do novo tamanho, sem tentativa de migração de pesos. Checkpoints novos registram versão, política de normalização e os mapas do vocabulário usado.
+- **Limites:** Nenhum treinamento definitivo foi iniciado; a suíte executou ciclos automatizados curtos de 1 a 3 iterações para validar o código. Nenhum peso foi migrado e o Lote 002 continua fora do dataset principal. PyTorch emitiu o aviso já conhecido de NumPy ausente; nenhuma dependência foi instalada.

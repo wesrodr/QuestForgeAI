@@ -5,6 +5,8 @@ import math
 
 import torch
 
+from backend.training.tokenizer import vocab_size as TOKENIZER_VOCAB_SIZE
+
 
 def _default_device() -> torch.device:
     """Seleciona CUDA quando disponível e CPU nos demais casos."""
@@ -32,7 +34,7 @@ class TrainingConfig:
     n_embd: int = 128
     n_head: int = 4
     n_layer: int = 4
-    vocab_size: int = 64
+    vocab_size: int = TOKENIZER_VOCAB_SIZE
     optimizer_name: str = "AdamW"
     dtype: torch.dtype = torch.float32
     device: torch.device = field(default_factory=_default_device)

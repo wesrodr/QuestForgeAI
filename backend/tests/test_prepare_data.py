@@ -2,7 +2,7 @@
 test_prepare_data.py - Testes da Preparação de Dados (Etapa 5.2)
 
 Valida:
-1. Carregamento dos 150 registros.
+1. Carregamento dos 175 registros atuais do dataset principal.
 2. Quantidade de missões em cada divisão (treino e validação).
 3. Reprodutibilidade da divisão com semente fixa.
 4. Tipos dos tensores (torch.long).
@@ -44,7 +44,7 @@ def run_tests():
     # 1. Carregamento dos registros
     print("\n[TESTE 1] Carregamento dos registros...")
     quests = load_quests()
-    assert len(quests) == 150, f"Esperado 150 missões, obtido {len(quests)}."
+    assert len(quests) == 175, f"Esperado 175 missões, obtido {len(quests)}."
     for q in quests:
         assert q.startswith("[TEMA]") and q.endswith("[FIM]"), "Missão fora do formato esperado."
     print(f" -> Sucesso: {len(quests)} missões completas carregadas.")
@@ -52,8 +52,9 @@ def run_tests():
     # 2. Quantidade de missões em cada divisão
     print("\n[TESTE 2] Quantidade de missões em cada divisão (train_split=0.9)...")
     train_q, val_q = split_quests(quests, train_split=TRAIN_SPLIT, seed=SEED)
-    assert len(train_q) == 135, f"Esperado 135 missões de treino, obtido {len(train_q)}."
-    assert len(val_q) == 15, f"Esperado 15 missões de validação, obtido {len(val_q)}."
+    expected_train = int(len(quests) * TRAIN_SPLIT)
+    assert len(train_q) == expected_train, f"Esperado {expected_train} missões de treino, obtido {len(train_q)}."
+    assert len(val_q) == len(quests) - expected_train, f"Quantidade de validação incorreta: {len(val_q)}."
     assert set(train_q).isdisjoint(set(val_q)), "Vazamento detectado entre treino e validação!"
     print(f" -> Sucesso: Treino={len(train_q)} missões, Validação={len(val_q)} missões (sem sobreposição).")
 

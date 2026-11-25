@@ -12,6 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.model import MiniGPT, TransformerBlock
 from backend.training.prepare_data import get_batch, prepare_data
+from backend.training.tokenizer import vocab_size
 
 
 DEVICES = [torch.device("cpu")]
@@ -52,9 +53,9 @@ class TestMiniGPT(unittest.TestCase):
         for device in DEVICES:
             model = MiniGPT().to(device).eval()
             for batch, length in ((1, 1), (3, 12), (2, 64)):
-                idx = torch.randint(0, 64, (batch, length), device=device)
+                idx = torch.randint(0, vocab_size, (batch, length), device=device)
                 logits, loss = model(idx)
-                self.assertEqual(logits.shape, (batch, length, 64))
+                self.assertEqual(logits.shape, (batch, length, vocab_size))
                 self.assertEqual(logits.device.type, device.type)
                 self.assertIsNone(loss)
                 self.assertTrue(torch.isfinite(logits).all().item())
@@ -62,10 +63,10 @@ class TestMiniGPT(unittest.TestCase):
     def test_targets_loss_and_backward(self):
         for device in DEVICES:
             model = MiniGPT().to(device)
-            idx = torch.randint(0, 64, (3, 17), device=device)
-            targets = torch.randint(0, 64, (3, 17), device=device)
+            idx = torch.randint(0, vocab_size, (3, 17), device=device)
+            targets = torch.randint(0, vocab_size, (3, 17), device=device)
             logits, loss = model(idx, targets)
-            self.assertEqual(logits.shape, (3, 17, 64))
+            self.assertEqual(logits.shape, (3, 17, vocab_size))
             self.assertEqual(loss.ndim, 0)
             self.assertTrue(torch.isfinite(loss).item())
             loss.backward()
@@ -78,22 +79,22 @@ class TestMiniGPT(unittest.TestCase):
         with self.assertRaises(ValueError):
             model(torch.zeros(1, 65, dtype=torch.long))
         with self.assertRaises(ValueError):
-            model(torch.tensor([[64]]))
+            model(torch.tensor([[vocab_size]]))
         with self.assertRaises(TypeError):
             model(torch.ones(1, 2, dtype=torch.float32))
         with self.assertRaises(ValueError):
             model(torch.zeros(1, 2, dtype=torch.long), torch.zeros(1, 3, dtype=torch.long))
         with self.assertRaises(ValueError):
-            model(torch.zeros(1, 2, dtype=torch.long), torch.tensor([[0, 64]]))
+            model(torch.zeros(1, 2, dtype=torch.long), torch.tensor([[0, vocab_size]]))
         with self.assertRaises(ValueError):
             MiniGPT(n_embd=30, n_head=4)
 
     def test_full_model_causality(self):
         for device in DEVICES:
             model = MiniGPT().to(device).eval()
-            first = torch.randint(0, 64, (2, 16), device=device)
+            first = torch.randint(0, vocab_size, (2, 16), device=device)
             second = first.clone()
-            second[:, 9] = (second[:, 9] + 1) % 64
+            second[:, 9] = (second[:, 9] + 1) % vocab_size
             with torch.no_grad():
                 logits_a, _ = model(first)
                 logits_b, _ = model(second)
@@ -107,7 +108,7 @@ class TestMiniGPT(unittest.TestCase):
         logits, loss = model(idx, targets)
         self.assertEqual(idx.shape, (2, 64))
         self.assertEqual(targets.shape, (2, 64))
-        self.assertEqual(logits.shape, (2, 64, 64))
+        self.assertEqual(logits.shape, (2, 64, vocab_size))
         self.assertTrue(torch.isfinite(loss).item())
 
 

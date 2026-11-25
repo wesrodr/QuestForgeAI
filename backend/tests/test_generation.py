@@ -7,7 +7,7 @@ import torch
 from torch import nn
 
 from backend.generation.generator import generate_text, load_generator
-from backend.training.tokenizer import CharacterTokenizer
+from backend.training.tokenizer import CharacterTokenizer, LEGACY_TOKENIZER_VERSION
 
 
 class ControlledModel(nn.Module):
@@ -72,6 +72,7 @@ class GenerationTests(unittest.TestCase):
         model, tokenizer = load_generator(path, device="cpu")
         self.assertFalse(model.training)
         self.assertEqual(model.vocab_size, len(tokenizer.stoi))
+        self.assertEqual(tokenizer.version, LEGACY_TOKENIZER_VERSION)
         prompt = "A"
         generated = generate_text(model, tokenizer, prompt, max_new_tokens=4, temperature=0.8)
         self.assertTrue(generated.startswith(prompt))

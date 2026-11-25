@@ -1,0 +1,249 @@
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O Jardim de Vidro - Fantasia
+[CONTEXTO] Uma faixa de vidro verde surge na encosta do Pinhal depois da geada. Ao meio-dia as placas perdem o brilho.
+[OBJETIVO] Recolher uma amostra de cada uma das três camadas antes que o sol apague as cores.
+[OBSTACULO] Ferramentas de ferro racham o vidro e as placas finas cedem sob peso.
+[RECOMPENSA] Um prisma de vidro para o observatório local.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] Guardas do Forno - Fantasia
+[CONTEXTO] O treino de um artesão é interrompido quando seus quatro guardas de barro saem do forno. Eles atacam qualquer escudo que reflita a luz do braseiro.
+[OBJETIVO] Desarmar os quatro guardas sem quebrar o forno que os mantém ativos.
+[OBSTACULO] Espelhos giratórios mudam os reflexos e cobrem o único acesso ao forno.
+[RECOMPENSA] Um molde de barro gravado pelo artesão.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] As Telhas da Capela - Fantasia
+[CONTEXTO] As telhas de três casas recolhem água mesmo quando a chuva cai no lado oposto do vale. O oleiro afirma que os desenhos vieram do mesmo molde.
+[OBJETIVO] Comparar os desenhos das telhas e provar qual molde inverte o rumo da água.
+[OBSTACULO] A tinta some quando a telha fica molhada e os moldes foram guardados em oficinas diferentes.
+[RECOMPENSA] Um molde de cobre para reparar os telhados.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O Pacto das Abelhas - Fantasia
+[CONTEXTO] A guilda dos apicultores quer colher flores de vidro antes da lua cheia. O coro dos espíritos diz que as mesmas flores aquecem as colmeias durante a noite.
+[OBJETIVO] Levar uma testemunha de cada grupo para observar a floração e marcar uma área de flores que ficará reservada às colmeias.
+[OBSTACULO] Cada grupo só aceita falar diante de uma testemunha indicada pela outra parte.
+[RECOMPENSA] Um frasco de mel de vidro entregue pela guilda.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] Pedras em órbita - Ficção Científica
+[CONTEXTO] Um planeta de baixa gravidade tem rochas que circulam acima de um lago subterrâneo. A expedição precisa observar o ciclo antes de escolher o local de pouso.
+[OBJETIVO] Registrar a duração de uma volta completa das rochas sem entrar na faixa instável.
+[OBSTACULO] O campo oscila sem aviso e a sonda perde o relógio quando se aproxima.
+[RECOMPENSA] Dados de órbita para a próxima expedição.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] A Oficina sem Gravidade - Ficção Científica
+[CONTEXTO] Robôs de reparo fecham as portas da estação enquanto técnicos trocam um filtro de ar. As unidades confundem toda ferramenta solta com uma peça fora do lugar.
+[OBJETIVO] Desativar as quatro unidades antes que elas soldem a válvula manual que mantém o ar em circulação.
+[OBSTACULO] A gravidade local gira quando as ferramentas magnéticas são ativadas.
+[RECOMPENSA] Um conjunto de chaves magnéticas de manutenção.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A Estufa no Escuro - Ficção Científica
+[CONTEXTO] Um defeito na rotação do habitat deixa as mudas sem luz por dois ciclos. O banco de sementes precisa ser conservado até a equipe substituir o eixo.
+[OBJETIVO] Reposicionar os refletores para manter iluminadas duas fileiras de sementes durante os dois ciclos seguintes.
+[OBSTACULO] A rotação manual aquece um setor e deixa o outro no escuro.
+[RECOMPENSA] Um lote de sementes de uma espécie resistente.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A Cota de Oxigênio - Ficção Científica
+[CONTEXTO] A estufa de algas precisa de mais energia para produzir oxigênio. Os moradores do anel usam a mesma reserva para aquecer os dormitórios.
+[OBJETIVO] Definir com os dois grupos uma divisão de energia por sete dias e um limite mínimo para o aquecimento dos dormitórios.
+[OBSTACULO] As medições ficam sob controle de cada grupo e nenhuma das partes aceita ceder energia sem acompanhar o consumo durante o acordo.
+[RECOMPENSA] Acesso autorizado ao laboratório de algas.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Exploração
+[TITULO] As Aves do Estuário - Medieval
+[CONTEXTO] O priorado mantém um registro das marés para orientar os barcos de pesca. Bandos de aves mudam de pouso a cada maré e os pescadores perdem a passagem segura pelo estuário.
+[OBJETIVO] Identificar três pontos de repouso e anotar a altura da maré em cada chegada antes da próxima lua nova.
+[OBSTACULO] As aves partem quando embarcações cruzam o canal e uma enseada não pode ser vista da margem.
+[RECOMPENSA] Um manto impermeável com o selo de viagem do priorado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A Besta sem Freio - Medieval
+[CONTEXTO] Durante a vigília numa torre de pedra uma rajada solta o contrapeso da besta da muralha. A arma passa a apontar para as casas junto ao fosso.
+[OBJETIVO] Travar a roda de disparo e retirar a corda da besta antes da próxima rajada.
+[OBSTACULO] O contrapeso só para enquanto duas alavancas forem mantidas no mesmo nível.
+[RECOMPENSA] Peças de bronze reaproveitáveis entregues pelo mestre armeiro.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O Peso do Pedágio - Medieval
+[CONTEXTO] Carroças com a mesma carga pagam pedágios diferentes na ponte do condado. O tesoureiro afirma que as balanças foram aferidas no início do mês para a feira da colheita.
+[OBJETIVO] Comparar os pesos oficiais com as marcas das balanças e localizar quando a cobrança começou a variar.
+[OBSTACULO] A balança principal foi recalibrada durante a feira e os registros anotam apenas o nome do cobrador.
+[RECOMPENSA] Um peso oficial de bronze com o selo do condado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] A Safra de Ervas - Medieval
+[CONTEXTO] Uma geada chega durante a secagem das folhas medicinais colhidas para a enfermaria da vila. O telhado do galpão perdeu telhas depois de um vendaval.
+[OBJETIVO] Proteger as folhas de três canteiros da umidade e concluir a secagem antes do amanhecer.
+[OBSTACULO] O forno divide a lenha com a cozinha da estalagem e a fumaça entra no galpão quando a porta fica aberta.
+[RECOMPENSA] Um lote de pomada preparado pela curandeira com as folhas salvas.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A Paz do Moinho - Medieval
+[CONTEXTO] Dois povoados dependem da mesma roda de moinho antes do plantio. Uma família precisa moer o grão de semente e a outra tem farinha prometida para a feira do condado.
+[OBJETIVO] Organizar uma ordem de moagem que entregue o grão de semente antes do plantio e cumpra a promessa feita para a feira.
+[OBSTACULO] O livro de turnos foi queimado e cada povoado apresenta uma promessa verbal diferente sobre a prioridade.
+[RECOMPENSA] A primeira carga de farinha moída pela guilda do moinho.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O Pomar Suspenso - Futurista
+[CONTEXTO] Um conjunto de hortas ocupa plataformas presas ao lado externo de um prédio automatizado. A cidade quer abrir o local para visitas sem interromper a irrigação.
+[OBJETIVO] Registrar em que ponto da rotação diária cada nível recebe luz suficiente para as plantas.
+[OBSTACULO] O prédio gira por ciclos e os sensores fecham a plataforma quando a carga muda.
+[RECOMPENSA] Um módulo de cultivo do pomar.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] A Falha do Elevador - Futurista
+[CONTEXTO] O elevador de serviço para em um andar vazio sempre que a lavanderia inicia um ciclo. A equipe acusa falha no painel. O erro não aparece em outros horários.
+[OBJETIVO] Reproduzir a parada e apontar qual sensor envia o comando incorreto.
+[OBSTACULO] O registro se apaga a cada troca de turno e as máquinas só funcionam em horário limitado.
+[RECOMPENSA] Acesso ao painel de manutenção do prédio.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] O Calor do Bairro - Futurista
+[CONTEXTO] Uma onda de calor atinge um conjunto habitacional depois que o sistema de sombra falha. Os corredores precisam continuar acessíveis durante o reparo.
+[OBJETIVO] Instalar telas em três pátios e manter uma sala comum ventilada até o reparo do sistema.
+[OBSTACULO] As telas disputam energia com os ventiladores e a rede reduz a carga a cada hora.
+[RECOMPENSA] Uso autorizado do sistema reserva de sombra.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] Janelas de Privacidade - Futurista
+[CONTEXTO] O consórcio quer instalar sensores nas janelas dos prédios para prever o consumo de energia. Os moradores aceitam economizar. Ainda assim não querem divulgar os horários de cada casa.
+[OBJETIVO] Condicionar a instalação a uma demonstração pública de que os sensores medem o consumo coletivo sem registrar horários por morador.
+[OBSTACULO] O consórcio aceita mostrar os dados. Ainda assim não abre a configuração dos sensores e o conselho não autoriza a instalação sem essa prova.
+[RECOMPENSA] Acesso a um painel com consumo coletivo sem nomes.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A Faixa de Carga - Futurista
+[CONTEXTO] Dois coletivos de entregas usam a mesma faixa automatizada diante do mercado. Um atende farmácias e o outro leva produtos frescos antes da abertura.
+[OBJETIVO] Definir uma ordem de prioridade para as entregas com base nos comprovantes de atraso e manter livre a passagem de emergência.
+[OBSTACULO] O sistema reserva a faixa para quem registra a rota primeiro e cada coletivo guarda os comprovantes que podem justificar sua prioridade.
+[RECOMPENSA] Credenciais para consultar os horários e registros da faixa.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] Trégua no Corredor da Feira - Contemporâneo
+[CONTEXTO] Uma briga começa entre duas equipes na feira do bairro depois que ambas recebem o mesmo espaço para descarregar carrinhos. Os feirantes precisam liberar a passagem antes do fechamento.
+[OBJETIVO] Conseguir que as equipes parem a disputa e retirem juntas os carrinhos do corredor sob a orientação de uma feirante neutra.
+[OBSTACULO] Cada grupo só aceita mover os carrinhos depois que o outro começar e a passagem lateral está fechada por caixas.
+[RECOMPENSA] Uma credencial de apoio para os próximos eventos da feira.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] A Conta da Lavanderia - Contemporâneo
+[CONTEXTO] A lavanderia comunitária cobra o dobro depois da troca de um medidor. O técnico diz que o consumo não mudou e as notas dos moradores mostram ciclos diferentes.
+[OBJETIVO] Comparar o registro do medidor com três ciclos de lavagem e apontar onde a cobrança se desvia.
+[OBSTACULO] O medidor antigo foi retirado e os ciclos longos misturam roupas de várias famílias.
+[RECOMPENSA] A tabela de consumo corrigida pela cooperativa.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A Cozinha sem Frio - Contemporâneo
+[CONTEXTO] Uma falha elétrica desliga as geladeiras da cozinha comunitária antes de um evento. As refeições prontas precisam ser transferidas enquanto ainda estão seguras.
+[OBJETIVO] Mover os alimentos para caixas térmicas e priorizar as entregas antes que o gerador portátil descarregue.
+[OBSTACULO] Há poucas caixas e o gerador só mantém um ponto refrigerado por vez.
+[RECOMPENSA] Um cartão de refeição da equipe da cozinha.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A quadra ao anoitecer - Contemporâneo
+[CONTEXTO] O clube juvenil usa a quadra depois da escola. Moradores dos prédios vizinhos tentam dormir após o turno noturno e reclamam do ruído dos treinos.
+[OBJETIVO] Testar duas posições de treino com os grupos e escolher a que reduz o som nos quartos sem deixar a quadra sem luz.
+[OBSTACULO] O clube precisa de iluminação para treinar e os moradores têm horários de sono diferentes.
+[RECOMPENSA] Uso da quadra para um torneio comunitário.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A Rampa da Feira - Contemporâneo
+[CONTEXTO] As bancas de uma feira de rua ocupam a rampa usada por cadeirantes e carrinhos de bebê. Os vendedores dizem que a passagem alternativa fica longe das tomadas.
+[OBJETIVO] Conduzir vendedores e usuários por uma marcação provisória do espaço e aprovar um arranjo que mantenha a rampa livre e alcance os pontos de energia.
+[OBSTACULO] As extensões só chegam a duas bancas por vez e a feira abre em poucas horas.
+[RECOMPENSA] Uma vaga de banca em uma feira futura.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A Horta do Composto - Contemporâneo
+[CONTEXTO] A horta do bairro recebe composto de dois fornecedores. Alguns moradores recusam um deles por causa do cheiro e outros dizem que o material melhora o solo.
+[OBJETIVO] Convencer os fornecedores a dividir o canteiro por períodos e comparar os resultados numa reunião aberta.
+[OBSTACULO] Cada fornecedor exige uso exclusivo e só há um canteiro livre para o primeiro teste.
+[RECOMPENSA] Um kit de ferramentas para a horta comunitária.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O Fundo do Prédio - Contemporâneo
+[CONTEXTO] Moradores precisam usar um fundo comum para reformar o elevador ou consertar o telhado. Cada ala apresenta relatos de prejuízo e o orçamento não cobre os dois serviços.
+[OBJETIVO] Organizar uma vistoria com representantes de todas as alas e submeter um plano de etapas para os dois reparos a uma votação por prioridade.
+[OBSTACULO] O fundo cobre um reparo por inteiro ou parte dos dois e cada ala considera mais urgente o problema que a afeta.
+[RECOMPENSA] Acesso ao salão de reuniões para acompanhar as obras.
+[FIM]

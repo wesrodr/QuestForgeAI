@@ -12,6 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.model import MiniGPT
 from backend.training.config import DEFAULT_CONFIG, TrainingConfig
+from backend.training.tokenizer import vocab_size
 
 
 class TestTrainingConfig(unittest.TestCase):
@@ -30,7 +31,7 @@ class TestTrainingConfig(unittest.TestCase):
         self.assertEqual(config.n_embd, 128)
         self.assertEqual(config.n_head, 4)
         self.assertEqual(config.n_layer, 4)
-        self.assertEqual(config.vocab_size, 64)
+        self.assertEqual(config.vocab_size, vocab_size)
         self.assertEqual(config.optimizer_name, "AdamW")
         self.assertIs(config.dtype, torch.float32)
 
