@@ -1747,3 +1747,253 @@
 [OBSTACULO] O fundo cobre um reparo por inteiro ou parte dos dois e cada ala considera mais urgente o problema que a afeta.
 [RECOMPENSA] Acesso ao salão de reuniões para acompanhar as obras.
 [FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A Cúpula do Teatro - Contemporâneo
+[CONTEXTO] O teatro municipal reabre sua cúpula manual depois de décadas. A equipe de palco quer pendurar lanternas leves e as plantas não mostram os reforços instalados em reformas antigas.
+[OBJETIVO] Localizar a viga adequada e registrar sua posição para que a equipe técnica valide sua capacidade de sustentação.
+[OBSTACULO] Os contrapesos movem os painéis sem aviso e a poeira cobre as marcas das vigas.
+[RECOMPENSA] Acesso à primeira montagem de luz do teatro.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] A Piscina das Vozes - Contemporâneo
+[CONTEXTO] Uma antiga piscina pública será transformada em centro cultural. O grupo de acústica local quer preservar o eco diferente de cada domo antes da reforma.
+[OBJETIVO] Achar o ladrilho de onde um ator consegue ser ouvido nos três domos sem levantar a voz.
+[OBSTACULO] A bomba de drenagem liga em intervalos e os domos devolvem ecos que se cruzam.
+[RECOMPENSA] Participação na primeira gravação do centro cultural.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] A Faixa Final - Contemporâneo
+[CONTEXTO] Dois esgrimistas disputam a final do torneio do clube municipal. A pista é estreita e a equipe de arbitragem testa sensores novos nas roupas.
+[OBJETIVO] Marcar três toques válidos antes do limite de penalidades e sem sair da faixa.
+[OBSTACULO] A adversária alterna ataques diretos e recuos rápidos enquanto os sensores falham quando as lâminas se cruzam.
+[RECOMPENSA] O troféu de treino do clube.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] A Massa de Quinta-feira - Contemporâneo
+[CONTEXTO] Uma padaria de bairro produz pães macios todos os dias e a massa desaba nas fornadas de quinta-feira. A receita e a farinha parecem iguais.
+[OBJETIVO] Acompanhar a subida de três massas com fermentos diferentes e apontar em que fase uma delas perde força.
+[OBSTACULO] Há um único armário morno para a prova e a padaria não pode interromper a produção da manhã.
+[RECOMPENSA] Uma fornada especial preparada com o fermento aprovado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O Negativo sem Relógio - Contemporâneo
+[CONTEXTO] O arquivo comunitário recebe fotografias em papel de uma festa de rua antiga. As quatro imagens mostram o palanque em etapas que ninguém consegue ordenar.
+[OBJETIVO] Colocar as quatro imagens em sequência usando as sombras e a montagem visível do palanque.
+[OBSTACULO] Duas fotos mostram a mesma faixa e os negativos foram cortados antes de chegar ao arquivo.
+[RECOMPENSA] Crédito na exposição sobre a história do bairro.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A Quarentena do Recife - Contemporâneo
+[CONTEXTO] Um vazamento de água doce dilui o tanque de recife de um aquário público. A equipe precisa retirar as espécies mais sensíveis antes da abertura.
+[OBJETIVO] Transferir corais e crustáceos sensíveis para um tanque de quarentena e recuperar a salinidade do tanque.
+[OBSTACULO] O tanque de quarentena comporta metade dos animais e as outras espécies não podem ser colocadas juntas.
+[RECOMPENSA] Um tanque de quarentena dedicado ao recife.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] As Vozes de Cera - Contemporâneo
+[CONTEXTO] O armário de um arquivo sonoro perde o controle de umidade durante o fim de semana. Uma camada branca começa a surgir nos cilindros de cera mais antigos.
+[OBJETIVO] Separar os cilindros frágeis e estabilizar o restante da coleção no único armário seco antes que a camada se espalhe.
+[OBSTACULO] As etiquetas se desfazem ao toque e o ar seco alcança apenas uma prateleira por vez.
+[RECOMPENSA] Acesso ao acervo restaurado de gravações locais.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O Mural de Duas Camadas - Contemporâneo
+[CONTEXTO] Dois grupos de moradores querem pintar a mesma parede de um centro comunitário. Um teme que sua história desapareça sob a imagem do outro.
+[OBJETIVO] Criar com os dois grupos um desenho em camadas no qual cada história continue visível no mural final.
+[OBSTACULO] A parede tem uma única superfície protegida e nenhum grupo aceita que sua imagem seja coberta por completo.
+[RECOMPENSA] Convite para a abertura do mural.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A Oficina de Reparo - Contemporâneo
+[CONTEXTO] Voluntários experientes de uma oficina comunitária querem ensinar reparos seguros. Os jovens participantes pedem para trabalhar nos objetos desde o início.
+[OBJETIVO] Realizar um reparo em dupla no qual cada participante ensine uma etapa que domina e aprenda outra.
+[OBSTACULO] Os voluntários não entregam as ferramentas antes da demonstração e os jovens não querem passar a sessão inteira assistindo.
+[RECOMPENSA] Uma bancada reservada para o próximo encontro.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O Programa de Vozes - Contemporâneo
+[CONTEXTO] Uma rádio comunitária prepara um programa com histórias do bairro. Moradores mais velhos querem preservar as gravações integrais e músicos jovens pedem autorização para usar trechos em novas composições.
+[OBJETIVO] Definir com cada narrador quais trechos podem ser usados e criar uma regra para creditar as vozes nas composições.
+[OBSTACULO] Os narradores não aceitam gravações editadas sem consentimento e os músicos precisam receber as autorizações antes da apresentação.
+[RECOMPENSA] Apresentar o programa de abertura no estúdio.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O Pátio das Portas de Vento - Fantasia
+[CONTEXTO] Um pátio de pedra tem quatro arcos sem portas. O vento sopra de uma direção diferente em cada arco apesar de todos darem para a mesma praça.
+[OBJETIVO] Encontrar o par de arcos que mantém uma chama baixa acesa mesmo quando o vento muda.
+[OBSTACULO] O vento muda quando uma nuvem cobre o sol e as correntes de ar se cruzam no centro do pátio.
+[RECOMPENSA] Um sino de mão feito pelo guardião do pátio.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A Coroa de Espinhos - Fantasia
+[CONTEXTO] Uma criatura de espinhos invade um pomar e lança cipós contra quem se aproxima. Ela recua quando um escudo repele seus golpes.
+[OBJETIVO] Fazer a criatura recuar para dentro do anel de pedra com golpes de escudo e mantê-la presa antes que alcance as árvores jovens.
+[OBSTACULO] A criatura finca raízes quando recebe um golpe direto e a corrente só fecha quando ela cruza o anel de pedra.
+[RECOMPENSA] Uma coroa de madeira viva que protege as árvores jovens.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O Fio que Perde a Cor - Fantasia
+[CONTEXTO] Fios de seda encantada perdem a cor depois de tecidos em mantos para a feira. A tintureira culpa a água do poço e o tecelão culpa um dos corantes.
+[OBJETIVO] Testar amostras dos três corantes e descobrir qual desbota o fio quando exposto ao vapor.
+[OBSTACULO] Há seda suficiente para três amostras pequenas e o vapor só aparece quando o tear está aquecido.
+[RECOMPENSA] A receita de corante que mantém a cor da seda.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A Melodia de Duas Aldeias - Fantasia
+[CONTEXTO] Duas aldeias dizem ter criado a mesma melodia que faz as árvores florescerem. Cada uma teme perder sua parte da canção se a outra a cantar primeiro.
+[OBJETIVO] Preparar uma apresentação conjunta com um verso de cada aldeia e anunciar ambas como coautoras da melodia.
+[OBSTACULO] Os músicos não concordam sobre quem inicia o refrão e as árvores só florescem durante a próxima noite de lua.
+[RECOMPENSA] Uma flauta de madeira oferecida pelas duas aldeias.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Exploração
+[TITULO] Chaminés sob o Oceano - Ficção Científica
+[CONTEXTO] Uma sonda encontra três chaminés minerais no fundo de um oceano sob o gelo. Cada uma libera calor em intervalos diferentes.
+[OBJETIVO] Traçar o limite seguro de aproximação de cada chaminé e escolher onde a sonda pode permanecer sem tocar nas prateleiras minerais.
+[OBSTACULO] A corrente empurra a sonda para o fundo das chaminés e o cabo não pode ser preso às prateleiras minerais.
+[RECOMPENSA] Um mapa térmico para a equipe científica.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] As Enguias Ionizadas - Ficção Científica
+[CONTEXTO] Um grupo de enguias luminosas ataca o submarino de pesquisa. Seus pulsos elétricos interrompem a propulsão e as enguias se prendem ao cabo do sensor perto de uma chaminé térmica.
+[OBJETIVO] Atrair as enguias para uma placa condutora isolada e afastá-las do submarino sem feri-las antes de recuperar o sensor.
+[OBSTACULO] As enguias investem contra o casco quando a propulsão volta e a placa condutora só pode ser lançada pela escotilha lateral.
+[RECOMPENSA] Dados completos da leitura do fundo oceânico.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A Porta de Poeira - Ficção Científica
+[CONTEXTO] Uma tempestade de poeira carregada se aproxima de um abrigo em uma planície marciana. A carga estática compactou grãos na vedação externa da câmara de entrada e três pesquisadores ficaram do lado de fora.
+[OBJETIVO] Liberar a vedação e trazer os pesquisadores para dentro sem abrir a porta interna antes que a câmara recupere pressão.
+[OBSTACULO] A poeira gruda em ferramentas metálicas e só uma pessoa consegue girar a roda da eclusa por vez.
+[RECOMPENSA] Um traje isolante de reparo para a próxima saída.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O Primeiro Acordo - Ficção Científica
+[CONTEXTO] Uma espécie distante responde aos sinais da estação. Cada resposta muda o ritmo e a duração dos pulsos. A equipe discorda se deve enviar dados ou aguardar.
+[OBJETIVO] Criar um protocolo de troca com três sinais que a equipe e a outra espécie consigam repetir e reconhecer.
+[OBSTACULO] A equipe humana quer respostas rápidas e os sinais recebidos só se repetem após longas pausas.
+[RECOMPENSA] Participação na primeira sessão de comunicação.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A Face da Pedreira - Medieval
+[CONTEXTO] A guilda dos pedreiros reabre uma pedreira fechada após um deslizamento. Uma nova face de pedra pode render blocos para reconstruir o arco do mosteiro.
+[OBJETIVO] Examinar três faixas da face exposta e marcar quais fornecem blocos largos sem fissuras.
+[OBSTACULO] O vento solta lascas da parte alta e as fissuras ficam escondidas sob pó de calcário.
+[RECOMPENSA] Um bloco escolhido pelos mestres pedreiros para o novo arco.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] A Fissura do Campanário - Medieval
+[CONTEXTO] Uma rachadura fina surge no arco do campanário após a troca de duas vigas. O carpinteiro culpa a pedra e o pedreiro afirma que o sino faz a fenda avançar.
+[OBJETIVO] Registrar o avanço da fenda em duas alturas do arco e descobrir se ela se alarga quando o sino vibra.
+[OBSTACULO] O sino não pode ser silenciado durante a reunião da vila e uma coluna oculta a parte mais alta do arco.
+[RECOMPENSA] O direito de escolher uma pedra para a oficina da guilda.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A Praga do Celeiro - Medieval
+[CONTEXTO] Besouros atravessam o assoalho rachado do celeiro antes da distribuição anual de grãos. As sacas mais próximas da parede já estão comprometidas.
+[OBJETIVO] Isolar as sacas afetadas e proteger o grão restante até o celeiro ser reparado.
+[OBSTACULO] Há apenas uma lona para separar as sacas e os insetos passam pelas frestas sob o piso.
+[RECOMPENSA] Uma parte da colheita preservada para o plantio.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O Aprendiz sem Emblema - Medieval
+[CONTEXTO] Um aprendiz de ferreiro não recebe o emblema da guilda após a prova final. O mestre diz que o trabalho falhou e outros aprendizes alegam que a avaliação mudou.
+[OBJETIVO] Convencer o mestre e os aprendizes a definir uma prova prática com critérios públicos e um avaliador neutro.
+[OBSTACULO] O mestre não quer alterar o costume e os aprendizes não confiam em um avaliador escolhido pela guilda.
+[RECOMPENSA] Um lugar na próxima reunião da guilda.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] Arena de Exoesqueletos - Futurista
+[CONTEXTO] Duas equipes de resgate treinam em uma arena com exoesqueletos de força. Um novo piso móvel muda o equilíbrio das armaduras durante a simulação.
+[OBJETIVO] Desativar os três marcadores da equipe rival sem atingir o painel de energia que encerra a prova.
+[OBSTACULO] O piso inclina em ciclos irregulares e a equipe rival usa os braços reforçados para cobrir os marcadores.
+[RECOMPENSA] Acesso ao exoesqueleto de treino mais leve.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O Gesto sem Distinção - Futurista
+[CONTEXTO] O guia visual de um distrito traduz duas expressões locais de sinais como a mesma instrução. O centro de acessibilidade diz que isso envia visitantes para entradas diferentes.
+[OBJETIVO] Recriar as duas expressões com voluntários e identificar qual movimento das mãos o guia confunde.
+[OBSTACULO] O painel de teste registra apenas a frase final e o fundo espelhado mistura os movimentos durante a calibração.
+[RECOMPENSA] Acesso ao painel de testes do sistema de trânsito.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] O Filtro de Musgo - Futurista
+[CONTEXTO] Um filtro vivo de musgo mantém respirável o salão de uma estação subterrânea. Uma falha reduz a circulação de ar em três corredores.
+[OBJETIVO] Manter o ar circulando nos três corredores até a equipe substituir o filtro principal.
+[OBSTACULO] A bomba reserva atende apenas um corredor por vez e o musgo perde umidade quando o fluxo é interrompido.
+[RECOMPENSA] Um módulo de filtro reserva para a estação.
+[FIM]
