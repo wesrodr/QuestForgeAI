@@ -1,0 +1,5087 @@
+{
+  "schema_version": 1,
+  "seed": 20261125,
+  "algorithm": "backend.training.data_splits.reproduce_family_split: seeded family-order search; 3,000 candidate seeds; exact split sizes; minimize marginal theme/type/difficulty imbalance; never split family",
+  "source": "dataset/quests.txt",
+  "source_sha256": "eb411d72cb621781fb3347004c9f34bc8ece4fa1c2a7d791fca266c0ecf3e5d6",
+  "ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "counts": {
+    "train": 400,
+    "validation": 50,
+    "test": 50
+  },
+  "records": [
+    {
+      "index": 0,
+      "id": "Q001",
+      "family": "legacy-F01",
+      "split": "train",
+      "title": "Trilha Oculta da Bruma - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 1,
+      "id": "Q002",
+      "family": "legacy-F02",
+      "split": "train",
+      "title": "Sinal na Altura do Norte - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 2,
+      "id": "Q003",
+      "family": "legacy-F03",
+      "split": "train",
+      "title": "Rota das águas da Aurora - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 3,
+      "id": "Q004",
+      "family": "legacy-F04",
+      "split": "train",
+      "title": "Marco Perdido de Arven - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 4,
+      "id": "Q005",
+      "family": "legacy-F05",
+      "split": "train",
+      "title": "Passagem Secreta do Cedro - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 5,
+      "id": "Q006",
+      "family": "legacy-F06",
+      "split": "train",
+      "title": "Mapa Rasgado das Lanternas - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 6,
+      "id": "Q007",
+      "family": "legacy-F07",
+      "split": "train",
+      "title": "Luzes Distantes de Nacar - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 7,
+      "id": "Q008",
+      "family": "legacy-F08",
+      "split": "test",
+      "title": "Câmara de Pedra da Vigília - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 8,
+      "id": "Q009",
+      "family": "legacy-F09",
+      "split": "train",
+      "title": "Atalho do Vale do Eco - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 9,
+      "id": "Q010",
+      "family": "legacy-F10",
+      "split": "train",
+      "title": "Torre no Horizonte das Pontes - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 10,
+      "id": "Q011",
+      "family": "legacy-F11",
+      "split": "test",
+      "title": "Defesa do Posto da Bruma - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 11,
+      "id": "Q012",
+      "family": "legacy-F12",
+      "split": "train",
+      "title": "Duelista Errante do Norte - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 12,
+      "id": "Q013",
+      "family": "legacy-F13",
+      "split": "validation",
+      "title": "Ninho Hostil da Aurora - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 13,
+      "id": "Q014",
+      "family": "legacy-F14",
+      "split": "train",
+      "title": "Resgate sob Fogo de Arven - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 14,
+      "id": "Q015",
+      "family": "legacy-F15",
+      "split": "train",
+      "title": "Carga Interceptada do Cedro - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 15,
+      "id": "Q016",
+      "family": "legacy-F16",
+      "split": "train",
+      "title": "Ponte em Disputa das Lanternas - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 16,
+      "id": "Q017",
+      "family": "legacy-F17",
+      "split": "train",
+      "title": "Guarda do Portão de Nacar - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 17,
+      "id": "Q018",
+      "family": "legacy-F18",
+      "split": "train",
+      "title": "Ronda Interrompida da Vigília - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 18,
+      "id": "Q019",
+      "family": "legacy-F19",
+      "split": "train",
+      "title": "A última barricada do Eco - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 19,
+      "id": "Q020",
+      "family": "legacy-F20",
+      "split": "train",
+      "title": "Caçada ao Saqueador das Pontes - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 20,
+      "id": "Q021",
+      "family": "legacy-F21",
+      "split": "train",
+      "title": "Pegadas Cruzadas da Bruma - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 21,
+      "id": "Q022",
+      "family": "legacy-F22",
+      "split": "train",
+      "title": "Carta sem Selo do Norte - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 22,
+      "id": "Q023",
+      "family": "legacy-F23",
+      "split": "train",
+      "title": "Luzes Apagadas da Aurora - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 23,
+      "id": "Q024",
+      "family": "legacy-F24",
+      "split": "train",
+      "title": "Furto no Armazém de Arven - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 24,
+      "id": "Q025",
+      "family": "legacy-F25",
+      "split": "train",
+      "title": "Voz no Rádio do Cedro - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 25,
+      "id": "Q026",
+      "family": "legacy-F26",
+      "split": "train",
+      "title": "Símbolo na Parede das Lanternas - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 26,
+      "id": "Q027",
+      "family": "legacy-F27",
+      "split": "train",
+      "title": "Poços Amargos de Nacar - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 27,
+      "id": "Q028",
+      "family": "legacy-F28",
+      "split": "train",
+      "title": "Registro Alterado da Vigília - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 28,
+      "id": "Q029",
+      "family": "legacy-F29",
+      "split": "test",
+      "title": "Sombra no Muro do Eco - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 29,
+      "id": "Q030",
+      "family": "legacy-F30",
+      "split": "validation",
+      "title": "Pacote Trocado das Pontes - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 30,
+      "id": "Q031",
+      "family": "legacy-F31",
+      "split": "train",
+      "title": "Noite Gelada da Bruma - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 31,
+      "id": "Q032",
+      "family": "legacy-F32",
+      "split": "train",
+      "title": "A água para todos do Norte - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 32,
+      "id": "Q033",
+      "family": "legacy-F33",
+      "split": "train",
+      "title": "Rota de Evacuação da Aurora - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 33,
+      "id": "Q034",
+      "family": "legacy-F34",
+      "split": "train",
+      "title": "Fumaça no Vale de Arven - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 34,
+      "id": "Q035",
+      "family": "legacy-F35",
+      "split": "train",
+      "title": "Ração Perdida do Cedro - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 35,
+      "id": "Q036",
+      "family": "legacy-F36",
+      "split": "train",
+      "title": "Travessia de Gelo das Lanternas - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 36,
+      "id": "Q037",
+      "family": "legacy-F37",
+      "split": "validation",
+      "title": "Refúgio Seguro de Nacar - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 37,
+      "id": "Q038",
+      "family": "legacy-F38",
+      "split": "train",
+      "title": "Farol sem Lenha da Vigília - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 38,
+      "id": "Q039",
+      "family": "legacy-F39",
+      "split": "test",
+      "title": "Remédio Raro do Eco - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 39,
+      "id": "Q040",
+      "family": "legacy-F40",
+      "split": "train",
+      "title": "Abrigo Inundado das Pontes - Fantasia",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 40,
+      "id": "Q041",
+      "family": "legacy-F01",
+      "split": "train",
+      "title": "Trilha Oculta da Bruma - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 41,
+      "id": "Q042",
+      "family": "legacy-F02",
+      "split": "train",
+      "title": "Sinal na Altura do Norte - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 42,
+      "id": "Q043",
+      "family": "legacy-F03",
+      "split": "train",
+      "title": "Rota das águas da Aurora - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 43,
+      "id": "Q044",
+      "family": "legacy-F04",
+      "split": "train",
+      "title": "Marco Perdido de Arven - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 44,
+      "id": "Q045",
+      "family": "legacy-F05",
+      "split": "train",
+      "title": "Passagem Secreta do Cedro - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 45,
+      "id": "Q046",
+      "family": "legacy-F06",
+      "split": "train",
+      "title": "Mapa Rasgado das Lanternas - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 46,
+      "id": "Q047",
+      "family": "legacy-F07",
+      "split": "train",
+      "title": "Luzes Distantes de Nacar - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 47,
+      "id": "Q048",
+      "family": "legacy-F08",
+      "split": "test",
+      "title": "Câmara de Pedra da Vigília - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 48,
+      "id": "Q049",
+      "family": "legacy-F09",
+      "split": "train",
+      "title": "Atalho do Vale do Eco - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 49,
+      "id": "Q050",
+      "family": "legacy-F10",
+      "split": "train",
+      "title": "Torre no Horizonte das Pontes - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 50,
+      "id": "Q051",
+      "family": "legacy-F11",
+      "split": "test",
+      "title": "Defesa do Posto da Bruma - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 51,
+      "id": "Q052",
+      "family": "legacy-F12",
+      "split": "train",
+      "title": "Duelista Errante do Norte - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 52,
+      "id": "Q053",
+      "family": "legacy-F13",
+      "split": "validation",
+      "title": "Ninho Hostil da Aurora - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 53,
+      "id": "Q054",
+      "family": "legacy-F14",
+      "split": "train",
+      "title": "Resgate sob Fogo de Arven - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 54,
+      "id": "Q055",
+      "family": "legacy-F15",
+      "split": "train",
+      "title": "Carga Interceptada do Cedro - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 55,
+      "id": "Q056",
+      "family": "legacy-F16",
+      "split": "train",
+      "title": "Ponte em Disputa das Lanternas - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 56,
+      "id": "Q057",
+      "family": "legacy-F17",
+      "split": "train",
+      "title": "Guarda do Portão de Nacar - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 57,
+      "id": "Q058",
+      "family": "legacy-F18",
+      "split": "train",
+      "title": "Ronda Interrompida da Vigília - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 58,
+      "id": "Q059",
+      "family": "legacy-F19",
+      "split": "train",
+      "title": "A última barricada do Eco - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 59,
+      "id": "Q060",
+      "family": "legacy-F20",
+      "split": "train",
+      "title": "Caçada ao Saqueador das Pontes - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 60,
+      "id": "Q061",
+      "family": "legacy-F21",
+      "split": "train",
+      "title": "Pegadas Cruzadas da Bruma - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 61,
+      "id": "Q062",
+      "family": "legacy-F22",
+      "split": "train",
+      "title": "Carta sem Selo do Norte - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 62,
+      "id": "Q063",
+      "family": "legacy-F23",
+      "split": "train",
+      "title": "Luzes Apagadas da Aurora - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 63,
+      "id": "Q064",
+      "family": "legacy-F24",
+      "split": "train",
+      "title": "Furto no Armazém de Arven - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 64,
+      "id": "Q065",
+      "family": "legacy-F25",
+      "split": "train",
+      "title": "Voz no Rádio do Cedro - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 65,
+      "id": "Q066",
+      "family": "legacy-F26",
+      "split": "train",
+      "title": "Símbolo na Parede das Lanternas - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 66,
+      "id": "Q067",
+      "family": "legacy-F27",
+      "split": "train",
+      "title": "Poços Amargos de Nacar - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 67,
+      "id": "Q068",
+      "family": "legacy-F28",
+      "split": "train",
+      "title": "Registro Alterado da Vigília - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 68,
+      "id": "Q069",
+      "family": "legacy-F29",
+      "split": "test",
+      "title": "Sombra no Muro do Eco - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 69,
+      "id": "Q070",
+      "family": "legacy-F30",
+      "split": "validation",
+      "title": "Pacote Trocado das Pontes - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 70,
+      "id": "Q071",
+      "family": "legacy-F31",
+      "split": "train",
+      "title": "Noite Gelada da Bruma - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 71,
+      "id": "Q072",
+      "family": "legacy-F32",
+      "split": "train",
+      "title": "A água para todos do Norte - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 72,
+      "id": "Q073",
+      "family": "legacy-F33",
+      "split": "train",
+      "title": "Rota de Evacuação da Aurora - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 73,
+      "id": "Q074",
+      "family": "legacy-F34",
+      "split": "train",
+      "title": "Fumaça no Vale de Arven - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 74,
+      "id": "Q075",
+      "family": "legacy-F35",
+      "split": "train",
+      "title": "Ração Perdida do Cedro - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 75,
+      "id": "Q076",
+      "family": "legacy-F36",
+      "split": "train",
+      "title": "Travessia de Gelo das Lanternas - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 76,
+      "id": "Q077",
+      "family": "legacy-F37",
+      "split": "validation",
+      "title": "Refúgio Seguro de Nacar - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 77,
+      "id": "Q078",
+      "family": "legacy-F38",
+      "split": "train",
+      "title": "Farol sem Lenha da Vigília - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 78,
+      "id": "Q079",
+      "family": "legacy-F39",
+      "split": "test",
+      "title": "Remédio Raro do Eco - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 79,
+      "id": "Q080",
+      "family": "legacy-F40",
+      "split": "train",
+      "title": "Abrigo Inundado das Pontes - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 80,
+      "id": "Q081",
+      "family": "legacy-F01",
+      "split": "train",
+      "title": "Trilha Oculta da Bruma - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 81,
+      "id": "Q082",
+      "family": "legacy-F02",
+      "split": "train",
+      "title": "Sinal na Altura do Norte - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 82,
+      "id": "Q083",
+      "family": "legacy-F03",
+      "split": "train",
+      "title": "Rota das águas da Aurora - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 83,
+      "id": "Q084",
+      "family": "legacy-F04",
+      "split": "train",
+      "title": "Marco Perdido de Arven - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 84,
+      "id": "Q085",
+      "family": "legacy-F05",
+      "split": "train",
+      "title": "Passagem Secreta do Cedro - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 85,
+      "id": "Q086",
+      "family": "legacy-F06",
+      "split": "train",
+      "title": "Mapa Rasgado das Lanternas - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 86,
+      "id": "Q087",
+      "family": "legacy-F07",
+      "split": "train",
+      "title": "Luzes Distantes de Nacar - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 87,
+      "id": "Q088",
+      "family": "legacy-F08",
+      "split": "test",
+      "title": "Câmara de Pedra da Vigília - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 88,
+      "id": "Q089",
+      "family": "legacy-F09",
+      "split": "train",
+      "title": "Atalho do Vale do Eco - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 89,
+      "id": "Q090",
+      "family": "legacy-F11",
+      "split": "test",
+      "title": "Defesa do Posto da Bruma - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 90,
+      "id": "Q091",
+      "family": "legacy-F12",
+      "split": "train",
+      "title": "Duelista Errante do Norte - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 91,
+      "id": "Q092",
+      "family": "legacy-F13",
+      "split": "validation",
+      "title": "Ninho Hostil da Aurora - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 92,
+      "id": "Q093",
+      "family": "legacy-F14",
+      "split": "train",
+      "title": "Resgate sob Fogo de Arven - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 93,
+      "id": "Q094",
+      "family": "legacy-F15",
+      "split": "train",
+      "title": "Carga Interceptada do Cedro - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 94,
+      "id": "Q095",
+      "family": "legacy-F16",
+      "split": "train",
+      "title": "Ponte em Disputa das Lanternas - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 95,
+      "id": "Q096",
+      "family": "legacy-F17",
+      "split": "train",
+      "title": "Guarda do Portão de Nacar - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 96,
+      "id": "Q097",
+      "family": "legacy-F18",
+      "split": "train",
+      "title": "Ronda Interrompida da Vigília - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 97,
+      "id": "Q098",
+      "family": "legacy-F19",
+      "split": "train",
+      "title": "A última barricada do Eco - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 98,
+      "id": "Q099",
+      "family": "legacy-F21",
+      "split": "train",
+      "title": "Pegadas Cruzadas da Bruma - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 99,
+      "id": "Q100",
+      "family": "legacy-F22",
+      "split": "train",
+      "title": "Carta sem Selo do Norte - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 100,
+      "id": "Q101",
+      "family": "legacy-F23",
+      "split": "train",
+      "title": "Luzes Apagadas da Aurora - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 101,
+      "id": "Q102",
+      "family": "legacy-F24",
+      "split": "train",
+      "title": "Furto no Armazém de Arven - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 102,
+      "id": "Q103",
+      "family": "legacy-F25",
+      "split": "train",
+      "title": "Voz no Rádio do Cedro - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 103,
+      "id": "Q104",
+      "family": "legacy-F26",
+      "split": "train",
+      "title": "Símbolo na Parede das Lanternas - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 104,
+      "id": "Q105",
+      "family": "legacy-F27",
+      "split": "train",
+      "title": "Poços Amargos de Nacar - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 105,
+      "id": "Q106",
+      "family": "legacy-F28",
+      "split": "train",
+      "title": "Registro Alterado da Vigília - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 106,
+      "id": "Q107",
+      "family": "legacy-F29",
+      "split": "test",
+      "title": "Sombra no Muro do Eco - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 107,
+      "id": "Q108",
+      "family": "legacy-F31",
+      "split": "train",
+      "title": "Noite Gelada da Bruma - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 108,
+      "id": "Q109",
+      "family": "legacy-F32",
+      "split": "train",
+      "title": "A água para todos do Norte - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 109,
+      "id": "Q110",
+      "family": "legacy-F33",
+      "split": "train",
+      "title": "Rota de Evacuação da Aurora - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 110,
+      "id": "Q111",
+      "family": "legacy-F34",
+      "split": "train",
+      "title": "Fumaça no Vale de Arven - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 111,
+      "id": "Q112",
+      "family": "legacy-F35",
+      "split": "train",
+      "title": "Ração Perdida do Cedro - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 112,
+      "id": "Q113",
+      "family": "legacy-F36",
+      "split": "train",
+      "title": "Travessia de Gelo das Lanternas - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 113,
+      "id": "Q114",
+      "family": "legacy-F37",
+      "split": "validation",
+      "title": "Refúgio Seguro de Nacar - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 114,
+      "id": "Q115",
+      "family": "legacy-F38",
+      "split": "train",
+      "title": "Farol sem Lenha da Vigília - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 115,
+      "id": "Q116",
+      "family": "legacy-F01",
+      "split": "train",
+      "title": "Trilha Oculta da Bruma - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 116,
+      "id": "Q117",
+      "family": "legacy-F02",
+      "split": "train",
+      "title": "Sinal na Altura do Norte - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 117,
+      "id": "Q118",
+      "family": "legacy-F03",
+      "split": "train",
+      "title": "Rota das águas da Aurora - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 118,
+      "id": "Q119",
+      "family": "legacy-F04",
+      "split": "train",
+      "title": "Marco Perdido de Arven - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 119,
+      "id": "Q120",
+      "family": "legacy-F05",
+      "split": "train",
+      "title": "Passagem Secreta do Cedro - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 120,
+      "id": "Q121",
+      "family": "legacy-F06",
+      "split": "train",
+      "title": "Mapa Rasgado das Lanternas - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 121,
+      "id": "Q122",
+      "family": "legacy-F07",
+      "split": "train",
+      "title": "Luzes Distantes de Nacar - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 122,
+      "id": "Q123",
+      "family": "legacy-F08",
+      "split": "test",
+      "title": "Câmara de Pedra da Vigília - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 123,
+      "id": "Q124",
+      "family": "legacy-F09",
+      "split": "train",
+      "title": "Atalho do Vale do Eco - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 124,
+      "id": "Q125",
+      "family": "legacy-F11",
+      "split": "test",
+      "title": "Defesa do Posto da Bruma - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 125,
+      "id": "Q126",
+      "family": "legacy-F12",
+      "split": "train",
+      "title": "Duelista Errante do Norte - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 126,
+      "id": "Q127",
+      "family": "legacy-F13",
+      "split": "validation",
+      "title": "Ninho Hostil da Aurora - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 127,
+      "id": "Q128",
+      "family": "legacy-F14",
+      "split": "train",
+      "title": "Resgate sob Fogo de Arven - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 128,
+      "id": "Q129",
+      "family": "legacy-F15",
+      "split": "train",
+      "title": "Carga Interceptada do Cedro - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 129,
+      "id": "Q130",
+      "family": "legacy-F16",
+      "split": "train",
+      "title": "Ponte em Disputa das Lanternas - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 130,
+      "id": "Q131",
+      "family": "legacy-F17",
+      "split": "train",
+      "title": "Guarda do Portão de Nacar - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 131,
+      "id": "Q132",
+      "family": "legacy-F18",
+      "split": "train",
+      "title": "Ronda Interrompida da Vigília - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 132,
+      "id": "Q133",
+      "family": "legacy-F19",
+      "split": "train",
+      "title": "A última barricada do Eco - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 133,
+      "id": "Q134",
+      "family": "legacy-F21",
+      "split": "train",
+      "title": "Pegadas Cruzadas da Bruma - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 134,
+      "id": "Q135",
+      "family": "legacy-F22",
+      "split": "train",
+      "title": "Carta sem Selo do Norte - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 135,
+      "id": "Q136",
+      "family": "legacy-F23",
+      "split": "train",
+      "title": "Luzes Apagadas da Aurora - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 136,
+      "id": "Q137",
+      "family": "legacy-F24",
+      "split": "train",
+      "title": "Furto no Armazém de Arven - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 137,
+      "id": "Q138",
+      "family": "legacy-F25",
+      "split": "train",
+      "title": "Voz no Rádio do Cedro - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 138,
+      "id": "Q139",
+      "family": "legacy-F26",
+      "split": "train",
+      "title": "Símbolo na Parede das Lanternas - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 139,
+      "id": "Q140",
+      "family": "legacy-F27",
+      "split": "train",
+      "title": "Poços Amargos de Nacar - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 140,
+      "id": "Q141",
+      "family": "legacy-F28",
+      "split": "train",
+      "title": "Registro Alterado da Vigília - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 141,
+      "id": "Q142",
+      "family": "legacy-F29",
+      "split": "test",
+      "title": "Sombra no Muro do Eco - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 142,
+      "id": "Q143",
+      "family": "legacy-F31",
+      "split": "train",
+      "title": "Noite Gelada da Bruma - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 143,
+      "id": "Q144",
+      "family": "legacy-F32",
+      "split": "train",
+      "title": "A água para todos do Norte - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 144,
+      "id": "Q145",
+      "family": "legacy-F33",
+      "split": "train",
+      "title": "Rota de Evacuação da Aurora - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 145,
+      "id": "Q146",
+      "family": "legacy-F34",
+      "split": "train",
+      "title": "Fumaça no Vale de Arven - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 146,
+      "id": "Q147",
+      "family": "legacy-F35",
+      "split": "train",
+      "title": "Ração Perdida do Cedro - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 147,
+      "id": "Q148",
+      "family": "legacy-F36",
+      "split": "train",
+      "title": "Travessia de Gelo das Lanternas - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 148,
+      "id": "Q149",
+      "family": "legacy-F37",
+      "split": "validation",
+      "title": "Refúgio Seguro de Nacar - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 149,
+      "id": "Q150",
+      "family": "legacy-F38",
+      "split": "train",
+      "title": "Farol sem Lenha da Vigília - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 150,
+      "id": "Q151",
+      "family": "batchL001-F01",
+      "split": "test",
+      "title": "O Jardim de Vidro - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 151,
+      "id": "Q152",
+      "family": "batchL001-F02",
+      "split": "train",
+      "title": "Guardas do Forno - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 152,
+      "id": "Q153",
+      "family": "batchL001-F03",
+      "split": "train",
+      "title": "As Telhas da Capela - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 153,
+      "id": "Q154",
+      "family": "batchL001-F04",
+      "split": "train",
+      "title": "O Pacto das Abelhas - Fantasia",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 154,
+      "id": "Q155",
+      "family": "batchL001-F05",
+      "split": "train",
+      "title": "Pedras em órbita - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 155,
+      "id": "Q156",
+      "family": "batchL001-F06",
+      "split": "validation",
+      "title": "A Oficina sem Gravidade - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 156,
+      "id": "Q157",
+      "family": "batchL001-F07",
+      "split": "train",
+      "title": "A Estufa no Escuro - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 157,
+      "id": "Q158",
+      "family": "batchL001-F08",
+      "split": "train",
+      "title": "A Cota de Oxigênio - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 158,
+      "id": "Q159",
+      "family": "batchL001-F09",
+      "split": "train",
+      "title": "As Aves do Estuário - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 159,
+      "id": "Q160",
+      "family": "batchL001-F10",
+      "split": "validation",
+      "title": "A Besta sem Freio - Medieval",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 160,
+      "id": "Q161",
+      "family": "batchL001-F11",
+      "split": "train",
+      "title": "O Peso do Pedágio - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 161,
+      "id": "Q162",
+      "family": "batchL001-F12",
+      "split": "test",
+      "title": "A Safra de Ervas - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 162,
+      "id": "Q163",
+      "family": "batchL001-F13",
+      "split": "test",
+      "title": "A Paz do Moinho - Medieval",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 163,
+      "id": "Q164",
+      "family": "batchL001-F14",
+      "split": "train",
+      "title": "O Pomar Suspenso - Futurista",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 164,
+      "id": "Q165",
+      "family": "batchL001-F15",
+      "split": "train",
+      "title": "A Falha do Elevador - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 165,
+      "id": "Q166",
+      "family": "batchL001-F16",
+      "split": "train",
+      "title": "O Calor do Bairro - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 166,
+      "id": "Q167",
+      "family": "batchL001-F17",
+      "split": "test",
+      "title": "Janelas de Privacidade - Futurista",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 167,
+      "id": "Q168",
+      "family": "batchL001-F18",
+      "split": "train",
+      "title": "A Faixa de Carga - Futurista",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 168,
+      "id": "Q169",
+      "family": "batchL001-F19",
+      "split": "train",
+      "title": "Trégua no Corredor da Feira - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 169,
+      "id": "Q170",
+      "family": "batchL001-F20",
+      "split": "train",
+      "title": "A Conta da Lavanderia - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 170,
+      "id": "Q171",
+      "family": "batchL001-F21",
+      "split": "train",
+      "title": "A Cozinha sem Frio - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 171,
+      "id": "Q172",
+      "family": "batchL001-F22",
+      "split": "test",
+      "title": "A quadra ao anoitecer - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 172,
+      "id": "Q173",
+      "family": "batchL001-F23",
+      "split": "test",
+      "title": "A Rampa da Feira - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 173,
+      "id": "Q174",
+      "family": "batchL001-F24",
+      "split": "train",
+      "title": "A Horta do Composto - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 174,
+      "id": "Q175",
+      "family": "batchL001-F25",
+      "split": "train",
+      "title": "O Fundo do Prédio - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 175,
+      "id": "Q176",
+      "family": "batchL002-F01",
+      "split": "train",
+      "title": "A Cúpula do Teatro - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 176,
+      "id": "Q177",
+      "family": "batchL002-F02",
+      "split": "validation",
+      "title": "A Piscina das Vozes - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 177,
+      "id": "Q178",
+      "family": "batchL002-F03",
+      "split": "train",
+      "title": "A Faixa Final - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 178,
+      "id": "Q179",
+      "family": "batchL002-F04",
+      "split": "train",
+      "title": "A Massa de Quinta-feira - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 179,
+      "id": "Q180",
+      "family": "batchL002-F05",
+      "split": "train",
+      "title": "O Negativo sem Relógio - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 180,
+      "id": "Q181",
+      "family": "batchL002-F06",
+      "split": "test",
+      "title": "A Quarentena do Recife - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 181,
+      "id": "Q182",
+      "family": "batchL002-F07",
+      "split": "train",
+      "title": "As Vozes de Cera - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 182,
+      "id": "Q183",
+      "family": "batchL002-F08",
+      "split": "train",
+      "title": "O Mural de Duas Camadas - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 183,
+      "id": "Q184",
+      "family": "batchL002-F09",
+      "split": "train",
+      "title": "A Oficina de Reparo - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 184,
+      "id": "Q185",
+      "family": "batchL002-F10",
+      "split": "train",
+      "title": "O Programa de Vozes - Contemporâneo",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 185,
+      "id": "Q186",
+      "family": "batchL002-F11",
+      "split": "train",
+      "title": "O Pátio das Portas de Vento - Fantasia",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 186,
+      "id": "Q187",
+      "family": "batchL002-F12",
+      "split": "train",
+      "title": "A Coroa de Espinhos - Fantasia",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 187,
+      "id": "Q188",
+      "family": "batchL002-F13",
+      "split": "validation",
+      "title": "O Fio que Perde a Cor - Fantasia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 188,
+      "id": "Q189",
+      "family": "batchL002-F14",
+      "split": "train",
+      "title": "A Melodia de Duas Aldeias - Fantasia",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 189,
+      "id": "Q190",
+      "family": "batchL002-F15",
+      "split": "train",
+      "title": "Chaminés sob o Oceano - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 190,
+      "id": "Q191",
+      "family": "batchL002-F16",
+      "split": "train",
+      "title": "As Enguias Ionizadas - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 191,
+      "id": "Q192",
+      "family": "batchL002-F17",
+      "split": "train",
+      "title": "A Porta de Poeira - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 192,
+      "id": "Q193",
+      "family": "batchL002-F18",
+      "split": "train",
+      "title": "O Primeiro Acordo - Ficção Científica",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 193,
+      "id": "Q194",
+      "family": "batchL002-F19",
+      "split": "train",
+      "title": "A Face da Pedreira - Medieval",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 194,
+      "id": "Q195",
+      "family": "batchL002-F20",
+      "split": "validation",
+      "title": "A Fissura do Campanário - Medieval",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 195,
+      "id": "Q196",
+      "family": "batchL002-F21",
+      "split": "train",
+      "title": "A Praga do Celeiro - Medieval",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 196,
+      "id": "Q197",
+      "family": "batchL002-F22",
+      "split": "train",
+      "title": "O Aprendiz sem Emblema - Medieval",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 197,
+      "id": "Q198",
+      "family": "batchL002-F23",
+      "split": "train",
+      "title": "Arena de Exoesqueletos - Futurista",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 198,
+      "id": "Q199",
+      "family": "batchL002-F24",
+      "split": "train",
+      "title": "O Gesto sem Distinção - Futurista",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 199,
+      "id": "Q200",
+      "family": "batchL002-F25",
+      "split": "train",
+      "title": "O Filtro de Musgo - Futurista",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 200,
+      "id": "Q201",
+      "family": "L003-F001",
+      "split": "validation",
+      "title": "O mapa das calhas do mercado",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 201,
+      "id": "Q202",
+      "family": "L003-F002",
+      "split": "train",
+      "title": "O túnel dos ensaios",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 202,
+      "id": "Q203",
+      "family": "L003-F003",
+      "split": "train",
+      "title": "O circuito de precisão",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 203,
+      "id": "Q204",
+      "family": "L003-F004",
+      "split": "train",
+      "title": "A quadra dividida",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 204,
+      "id": "Q205",
+      "family": "L003-F005",
+      "split": "train",
+      "title": "As etiquetas trocadas",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 205,
+      "id": "Q206",
+      "family": "L003-F006",
+      "split": "train",
+      "title": "A sala sempre fria",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 206,
+      "id": "Q207",
+      "family": "L003-F007",
+      "split": "train",
+      "title": "A pauta sem autoria",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 207,
+      "id": "Q208",
+      "family": "L003-F008",
+      "split": "train",
+      "title": "A cozinha de emergência",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 208,
+      "id": "Q209",
+      "family": "L003-F009",
+      "split": "validation",
+      "title": "O toldo do cais",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 209,
+      "id": "Q210",
+      "family": "L003-F010",
+      "split": "train",
+      "title": "A ala sem refrigeração",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 210,
+      "id": "Q211",
+      "family": "L003-F011",
+      "split": "train",
+      "title": "O mural em três idiomas",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 211,
+      "id": "Q212",
+      "family": "L003-F012",
+      "split": "train",
+      "title": "A feira e o silêncio",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 212,
+      "id": "Q213",
+      "family": "L003-F013",
+      "split": "train",
+      "title": "O arquivo de retratos",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 213,
+      "id": "Q214",
+      "family": "L003-F014",
+      "split": "test",
+      "title": "A última banca coberta",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 214,
+      "id": "Q215",
+      "family": "L003-F015",
+      "split": "train",
+      "title": "A escadaria que muda de lado",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 215,
+      "id": "Q216",
+      "family": "L003-F016",
+      "split": "train",
+      "title": "O jardim das sombras curtas",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 216,
+      "id": "Q217",
+      "family": "L003-F017",
+      "split": "train",
+      "title": "O torneio dos sinos ocos",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 217,
+      "id": "Q218",
+      "family": "L003-F018",
+      "split": "test",
+      "title": "O círculo das máscaras",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 218,
+      "id": "Q219",
+      "family": "L003-F019",
+      "split": "train",
+      "title": "O sino que conta errado",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 219,
+      "id": "Q220",
+      "family": "L003-F020",
+      "split": "train",
+      "title": "As receitas de tinta viva",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 220,
+      "id": "Q221",
+      "family": "L003-F021",
+      "split": "train",
+      "title": "A ponte de casca fina",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 221,
+      "id": "Q222",
+      "family": "L003-F022",
+      "split": "train",
+      "title": "O banquete das tigelas iguais",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 222,
+      "id": "Q223",
+      "family": "L003-F023",
+      "split": "train",
+      "title": "A voz emprestada",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 223,
+      "id": "Q224",
+      "family": "L003-F024",
+      "split": "test",
+      "title": "A biblioteca de gravidade",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 224,
+      "id": "Q225",
+      "family": "L003-F025",
+      "split": "train",
+      "title": "O recife de antenas",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 225,
+      "id": "Q226",
+      "family": "L003-F026",
+      "split": "train",
+      "title": "O tabuleiro de impulso",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 226,
+      "id": "Q227",
+      "family": "L003-F027",
+      "split": "test",
+      "title": "A doca sem gravidade",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 227,
+      "id": "Q228",
+      "family": "L003-F028",
+      "split": "train",
+      "title": "O eco de um planeta vazio",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 228,
+      "id": "Q229",
+      "family": "L003-F029",
+      "split": "train",
+      "title": "A colônia de amostras",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 229,
+      "id": "Q230",
+      "family": "L003-F030",
+      "split": "train",
+      "title": "O filtro de algas",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 230,
+      "id": "Q231",
+      "family": "L003-F031",
+      "split": "train",
+      "title": "A noite da radiação",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 231,
+      "id": "Q232",
+      "family": "L003-F032",
+      "split": "validation",
+      "title": "O direito de desligar",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 232,
+      "id": "Q233",
+      "family": "L003-F033",
+      "split": "train",
+      "title": "As fachadas respirantes",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 233,
+      "id": "Q234",
+      "family": "L003-F034",
+      "split": "validation",
+      "title": "O arquivo de cheiros",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 234,
+      "id": "Q235",
+      "family": "L003-F035",
+      "split": "train",
+      "title": "A pista de braços mecânicos",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 235,
+      "id": "Q236",
+      "family": "L003-F036",
+      "split": "train",
+      "title": "O ringue de avatares",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 236,
+      "id": "Q237",
+      "family": "L003-F037",
+      "split": "train",
+      "title": "O bairro duplicado",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 237,
+      "id": "Q238",
+      "family": "L003-F038",
+      "split": "train",
+      "title": "O circuito da aquaponia",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 238,
+      "id": "Q239",
+      "family": "L003-F039",
+      "split": "train",
+      "title": "O elevador de sementes",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 239,
+      "id": "Q240",
+      "family": "L003-F040",
+      "split": "train",
+      "title": "O nome do novo parque",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 240,
+      "id": "Q241",
+      "family": "L003-F041",
+      "split": "train",
+      "title": "O crédito da invenção",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 241,
+      "id": "Q242",
+      "family": "L003-F042",
+      "split": "train",
+      "title": "A cidade que prevê faltas",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 242,
+      "id": "Q243",
+      "family": "L003-F043",
+      "split": "train",
+      "title": "O claustro dos ventos",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 243,
+      "id": "Q244",
+      "family": "L003-F044",
+      "split": "train",
+      "title": "A ponte de escudos",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 244,
+      "id": "Q245",
+      "family": "L003-F045",
+      "split": "train",
+      "title": "O selo de cera azul",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 245,
+      "id": "Q246",
+      "family": "L003-F046",
+      "split": "test",
+      "title": "O forno da hospedaria",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 246,
+      "id": "Q247",
+      "family": "L003-F047",
+      "split": "train",
+      "title": "A vez dos artesãos",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 247,
+      "id": "Q248",
+      "family": "L003-F048",
+      "split": "validation",
+      "title": "A capela das duas aldeias",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 248,
+      "id": "Q249",
+      "family": "L003-F049",
+      "split": "train",
+      "title": "O aprendiz sem brasão",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 249,
+      "id": "Q250",
+      "family": "L003-F050",
+      "split": "validation",
+      "title": "As medidas da ponte",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 250,
+      "id": "Q251",
+      "family": "L004-F001",
+      "split": "train",
+      "title": "A rota das abelhas sem ferrão",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 251,
+      "id": "Q252",
+      "family": "L004-F002",
+      "split": "train",
+      "title": "O mangue das raízes aéreas",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 252,
+      "id": "Q253",
+      "family": "L004-F003",
+      "split": "train",
+      "title": "A trilha do faro",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 253,
+      "id": "Q254",
+      "family": "L004-F004",
+      "split": "train",
+      "title": "A regata de garrafas",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 254,
+      "id": "Q255",
+      "family": "L004-F005",
+      "split": "train",
+      "title": "O sumiço dos sabiás",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 255,
+      "id": "Q256",
+      "family": "L004-F006",
+      "split": "train",
+      "title": "A espuma no córrego",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 256,
+      "id": "Q257",
+      "family": "L004-F007",
+      "split": "test",
+      "title": "O pomar que floresce cedo",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 257,
+      "id": "Q258",
+      "family": "L004-F008",
+      "split": "test",
+      "title": "O filhote no telhado baixo",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 258,
+      "id": "Q259",
+      "family": "L004-F009",
+      "split": "train",
+      "title": "O aquário de água quente",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 259,
+      "id": "Q260",
+      "family": "L004-F010",
+      "split": "train",
+      "title": "A fumaça sobre o parque",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 260,
+      "id": "Q261",
+      "family": "L004-F011",
+      "split": "train",
+      "title": "O canteiro dos gatos",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 261,
+      "id": "Q262",
+      "family": "L004-F012",
+      "split": "train",
+      "title": "A colmeia na varanda",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 262,
+      "id": "Q263",
+      "family": "L004-F013",
+      "split": "train",
+      "title": "O lago sem carpas",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 263,
+      "id": "Q264",
+      "family": "L004-F014",
+      "split": "train",
+      "title": "A sombra da figueira",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 264,
+      "id": "Q265",
+      "family": "L004-F015",
+      "split": "test",
+      "title": "A rota das mariposas de vidro",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 265,
+      "id": "Q266",
+      "family": "L004-F016",
+      "split": "train",
+      "title": "O coral da montanha",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 266,
+      "id": "Q267",
+      "family": "L004-F017",
+      "split": "train",
+      "title": "O rebanho das centelhas",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 267,
+      "id": "Q268",
+      "family": "L004-F018",
+      "split": "train",
+      "title": "A corrida das lesmas couraçadas",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 268,
+      "id": "Q269",
+      "family": "L004-F019",
+      "split": "test",
+      "title": "As maçãs que sussurram",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 269,
+      "id": "Q270",
+      "family": "L004-F020",
+      "split": "train",
+      "title": "A muda de pele do basilisco",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 270,
+      "id": "Q271",
+      "family": "L004-F021",
+      "split": "train",
+      "title": "O ninho de inverno",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 271,
+      "id": "Q272",
+      "family": "L004-F022",
+      "split": "train",
+      "title": "O pasto dos unicórnios",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 272,
+      "id": "Q273",
+      "family": "L004-F023",
+      "split": "train",
+      "title": "A plumagem do grifo",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 273,
+      "id": "Q274",
+      "family": "L004-F024",
+      "split": "train",
+      "title": "Os líquens da face noturna",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 274,
+      "id": "Q275",
+      "family": "L004-F025",
+      "split": "train",
+      "title": "A rota das baleias de amônia",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 275,
+      "id": "Q276",
+      "family": "L004-F026",
+      "split": "test",
+      "title": "A captura do drone-pólen",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 276,
+      "id": "Q277",
+      "family": "L004-F027",
+      "split": "train",
+      "title": "O enxame de sílica",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 277,
+      "id": "Q278",
+      "family": "L004-F028",
+      "split": "train",
+      "title": "A planta que não respira",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 278,
+      "id": "Q279",
+      "family": "L004-F029",
+      "split": "train",
+      "title": "As conchas de órbita baixa",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 279,
+      "id": "Q280",
+      "family": "L004-F030",
+      "split": "train",
+      "title": "A horta de metano",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 280,
+      "id": "Q281",
+      "family": "L004-F031",
+      "split": "train",
+      "title": "O reator dos líquens",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 281,
+      "id": "Q282",
+      "family": "L004-F032",
+      "split": "train",
+      "title": "O pasto da espécie visitante",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 282,
+      "id": "Q283",
+      "family": "L004-F033",
+      "split": "train",
+      "title": "O corredor das borboletas robóticas",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 283,
+      "id": "Q284",
+      "family": "L004-F034",
+      "split": "train",
+      "title": "A floresta de microalgas",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 284,
+      "id": "Q285",
+      "family": "L004-F035",
+      "split": "train",
+      "title": "A arena dos besouros drones",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 285,
+      "id": "Q286",
+      "family": "L004-F036",
+      "split": "train",
+      "title": "A colônia fora de controle",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 286,
+      "id": "Q287",
+      "family": "L004-F037",
+      "split": "test",
+      "title": "O gene das folhas prateadas",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 287,
+      "id": "Q288",
+      "family": "L004-F038",
+      "split": "validation",
+      "title": "A lagoa sob o pavimento",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 288,
+      "id": "Q289",
+      "family": "L004-F039",
+      "split": "train",
+      "title": "O abrigo de sementes móveis",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 289,
+      "id": "Q290",
+      "family": "L004-F040",
+      "split": "train",
+      "title": "O jardim dos polinizadores",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 290,
+      "id": "Q291",
+      "family": "L004-F041",
+      "split": "validation",
+      "title": "Quem cuida do recife impresso",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 291,
+      "id": "Q292",
+      "family": "L004-F042",
+      "split": "train",
+      "title": "O caminho dos falcões",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 292,
+      "id": "Q293",
+      "family": "L004-F043",
+      "split": "train",
+      "title": "A defesa do apiário",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 293,
+      "id": "Q294",
+      "family": "L004-F044",
+      "split": "train",
+      "title": "O leite que azeda na torre",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 294,
+      "id": "Q295",
+      "family": "L004-F045",
+      "split": "train",
+      "title": "A praga no celeiro de linho",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 295,
+      "id": "Q296",
+      "family": "L004-F046",
+      "split": "train",
+      "title": "O pasto das cabras da torre",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 296,
+      "id": "Q297",
+      "family": "L004-F047",
+      "split": "train",
+      "title": "A colheita dos pombais",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 297,
+      "id": "Q298",
+      "family": "L004-F048",
+      "split": "train",
+      "title": "A floresta dos porcos de trufa",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 298,
+      "id": "Q299",
+      "family": "L004-F049",
+      "split": "train",
+      "title": "Os cães da ponte",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 299,
+      "id": "Q300",
+      "family": "L004-F050",
+      "split": "train",
+      "title": "O bosque de coleta",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 300,
+      "id": "Q301",
+      "family": "L005-F001",
+      "split": "train",
+      "title": "O negativo da estação",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 301,
+      "id": "Q302",
+      "family": "L005-F002",
+      "split": "test",
+      "title": "A câmara sob o palco",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 302,
+      "id": "Q303",
+      "family": "L005-F003",
+      "split": "train",
+      "title": "A disputa das miniaturas",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 303,
+      "id": "Q304",
+      "family": "L005-F004",
+      "split": "train",
+      "title": "O duelo de robôs de papelão",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 304,
+      "id": "Q305",
+      "family": "L005-F005",
+      "split": "train",
+      "title": "O carimbo de outro mês",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 305,
+      "id": "Q306",
+      "family": "L005-F006",
+      "split": "train",
+      "title": "A nota fora da pauta",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 306,
+      "id": "Q307",
+      "family": "L005-F007",
+      "split": "test",
+      "title": "O acervo sem licença",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 307,
+      "id": "Q308",
+      "family": "L005-F008",
+      "split": "train",
+      "title": "A tinta da sala de aula",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 308,
+      "id": "Q309",
+      "family": "L005-F009",
+      "split": "train",
+      "title": "O arquivo durante a fumaça",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 309,
+      "id": "Q310",
+      "family": "L005-F010",
+      "split": "train",
+      "title": "A oficina no temporal",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 310,
+      "id": "Q311",
+      "family": "L005-F011",
+      "split": "train",
+      "title": "A placa com duas datas",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 311,
+      "id": "Q312",
+      "family": "L005-F012",
+      "split": "train",
+      "title": "A fotografia da turma",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 312,
+      "id": "Q313",
+      "family": "L005-F013",
+      "split": "train",
+      "title": "O nome da sala de leitura",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 313,
+      "id": "Q314",
+      "family": "L005-F014",
+      "split": "test",
+      "title": "As cartas do bairro",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 314,
+      "id": "Q315",
+      "family": "L005-F015",
+      "split": "train",
+      "title": "O arquivo dos espelhos baços",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 315,
+      "id": "Q316",
+      "family": "L005-F016",
+      "split": "validation",
+      "title": "A biblioteca de folhas douradas",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 316,
+      "id": "Q317",
+      "family": "L005-F017",
+      "split": "train",
+      "title": "O desafio das peças encantadas",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 317,
+      "id": "Q318",
+      "family": "L005-F018",
+      "split": "validation",
+      "title": "A disputa pelo tomo errante",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 318,
+      "id": "Q319",
+      "family": "L005-F019",
+      "split": "train",
+      "title": "A runa na tapeçaria",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 319,
+      "id": "Q320",
+      "family": "L005-F020",
+      "split": "train",
+      "title": "O retrato sem sombra",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 320,
+      "id": "Q321",
+      "family": "L005-F021",
+      "split": "train",
+      "title": "O mapa que devora lembranças",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 321,
+      "id": "Q322",
+      "family": "L005-F022",
+      "split": "validation",
+      "title": "O título da crônica",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 322,
+      "id": "Q323",
+      "family": "L005-F023",
+      "split": "train",
+      "title": "O julgamento das máscaras",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 323,
+      "id": "Q324",
+      "family": "L005-F024",
+      "split": "train",
+      "title": "O depósito de meteoritos",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 324,
+      "id": "Q325",
+      "family": "L005-F025",
+      "split": "test",
+      "title": "As ruínas em órbita",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 325,
+      "id": "Q326",
+      "family": "L005-F026",
+      "split": "train",
+      "title": "A captura dos marcadores",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 326,
+      "id": "Q327",
+      "family": "L005-F027",
+      "split": "train",
+      "title": "O escudo de plasma instável",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 327,
+      "id": "Q328",
+      "family": "L005-F028",
+      "split": "train",
+      "title": "O mineral que muda de peso",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 328,
+      "id": "Q329",
+      "family": "L005-F029",
+      "split": "train",
+      "title": "A assinatura no gelo",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 329,
+      "id": "Q330",
+      "family": "L005-F030",
+      "split": "test",
+      "title": "O museu sem pressão",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 330,
+      "id": "Q331",
+      "family": "L005-F031",
+      "split": "train",
+      "title": "A sonda no gelo negro",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 331,
+      "id": "Q332",
+      "family": "L005-F032",
+      "split": "train",
+      "title": "O nome do sinal",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 332,
+      "id": "Q333",
+      "family": "L005-F033",
+      "split": "train",
+      "title": "A galeria de hologramas falhos",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 333,
+      "id": "Q334",
+      "family": "L005-F034",
+      "split": "validation",
+      "title": "O arquivo de cheiros perdidos",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 334,
+      "id": "Q335",
+      "family": "L005-F035",
+      "split": "train",
+      "title": "O tabuleiro de luz",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 335,
+      "id": "Q336",
+      "family": "L005-F036",
+      "split": "train",
+      "title": "A arena de drones silenciosos",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 336,
+      "id": "Q337",
+      "family": "L005-F037",
+      "split": "train",
+      "title": "O alerta que veio do futuro",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 337,
+      "id": "Q338",
+      "family": "L005-F038",
+      "split": "train",
+      "title": "O abrigo das esculturas",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 338,
+      "id": "Q339",
+      "family": "L005-F039",
+      "split": "train",
+      "title": "A nuvem de tinta",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 339,
+      "id": "Q340",
+      "family": "L005-F040",
+      "split": "train",
+      "title": "O memorial em realidade mista",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 340,
+      "id": "Q341",
+      "family": "L005-F041",
+      "split": "validation",
+      "title": "A senha dos arquivos",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 341,
+      "id": "Q342",
+      "family": "L005-F042",
+      "split": "train",
+      "title": "O escaneamento do bairro",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 342,
+      "id": "Q343",
+      "family": "L005-F043",
+      "split": "train",
+      "title": "O inventário das iluminuras",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 343,
+      "id": "Q344",
+      "family": "L005-F044",
+      "split": "test",
+      "title": "A defesa dos livros de sal",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 344,
+      "id": "Q345",
+      "family": "L005-F045",
+      "split": "train",
+      "title": "A tinta dos dois escribas",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 345,
+      "id": "Q346",
+      "family": "L005-F046",
+      "split": "train",
+      "title": "O pergaminho na chuva",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 346,
+      "id": "Q347",
+      "family": "L005-F047",
+      "split": "train",
+      "title": "A crônica do moinho",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 347,
+      "id": "Q348",
+      "family": "L005-F048",
+      "split": "train",
+      "title": "Os mapas da peregrinação",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 348,
+      "id": "Q349",
+      "family": "L005-F049",
+      "split": "train",
+      "title": "O testamento das três chaves",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 349,
+      "id": "Q350",
+      "family": "L005-F050",
+      "split": "train",
+      "title": "A memória do cerco",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 350,
+      "id": "Q351",
+      "family": "L006-F001",
+      "split": "train",
+      "title": "O palco do cortejo",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 351,
+      "id": "Q352",
+      "family": "L006-F002",
+      "split": "train",
+      "title": "A cozinha das migrações",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 352,
+      "id": "Q353",
+      "family": "L006-F003",
+      "split": "train",
+      "title": "A batalha de versos",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 353,
+      "id": "Q354",
+      "family": "L006-F004",
+      "split": "validation",
+      "title": "A final de capoeira de roda",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 354,
+      "id": "Q355",
+      "family": "L006-F005",
+      "split": "train",
+      "title": "O refrão de duas ruas",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 355,
+      "id": "Q356",
+      "family": "L006-F006",
+      "split": "train",
+      "title": "A receita que mudou de medida",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 356,
+      "id": "Q357",
+      "family": "L006-F007",
+      "split": "train",
+      "title": "A máscara da escola de samba",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 357,
+      "id": "Q358",
+      "family": "L006-F008",
+      "split": "train",
+      "title": "O figurino na enchente",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 358,
+      "id": "Q359",
+      "family": "L006-F009",
+      "split": "train",
+      "title": "O cortejo sob o calor",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 359,
+      "id": "Q360",
+      "family": "L006-F010",
+      "split": "train",
+      "title": "A oficina sem ventilação",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 360,
+      "id": "Q361",
+      "family": "L006-F011",
+      "split": "train",
+      "title": "O lugar da bandeira",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 361,
+      "id": "Q362",
+      "family": "L006-F012",
+      "split": "validation",
+      "title": "A tradução do cordel",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 362,
+      "id": "Q363",
+      "family": "L006-F013",
+      "split": "train",
+      "title": "O palco da praça",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 363,
+      "id": "Q364",
+      "family": "L006-F014",
+      "split": "train",
+      "title": "A canção de despedida",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 364,
+      "id": "Q365",
+      "family": "L006-F015",
+      "split": "train",
+      "title": "O teatro de folhas caídas",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 365,
+      "id": "Q366",
+      "family": "L006-F016",
+      "split": "train",
+      "title": "A galeria de vozes ancestrais",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 366,
+      "id": "Q367",
+      "family": "L006-F017",
+      "split": "train",
+      "title": "A dança das lâminas cegas",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 367,
+      "id": "Q368",
+      "family": "L006-F018",
+      "split": "train",
+      "title": "O jogo das lanternas vivas",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 368,
+      "id": "Q369",
+      "family": "L006-F019",
+      "split": "train",
+      "title": "O poema com estrofe a mais",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 369,
+      "id": "Q370",
+      "family": "L006-F020",
+      "split": "validation",
+      "title": "A coroa sem cerimônia",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 370,
+      "id": "Q371",
+      "family": "L006-F021",
+      "split": "train",
+      "title": "A festa no nevoeiro",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 371,
+      "id": "Q372",
+      "family": "L006-F022",
+      "split": "train",
+      "title": "O livro de nomes proibidos",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 372,
+      "id": "Q373",
+      "family": "L006-F023",
+      "split": "train",
+      "title": "A máscara do rei morto",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 373,
+      "id": "Q374",
+      "family": "L006-F024",
+      "split": "train",
+      "title": "Os tambores de Europa",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 374,
+      "id": "Q375",
+      "family": "L006-F025",
+      "split": "validation",
+      "title": "O corredor de esculturas orbitais",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 375,
+      "id": "Q376",
+      "family": "L006-F026",
+      "split": "train",
+      "title": "A corrida de tambores magnéticos",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 376,
+      "id": "Q377",
+      "family": "L006-F027",
+      "split": "train",
+      "title": "O duelo dos tradutores",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 377,
+      "id": "Q378",
+      "family": "L006-F028",
+      "split": "train",
+      "title": "A canção da caixa preta",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 378,
+      "id": "Q379",
+      "family": "L006-F029",
+      "split": "train",
+      "title": "O hino da nave esquecida",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 379,
+      "id": "Q380",
+      "family": "L006-F030",
+      "split": "validation",
+      "title": "O jardim de esporos",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 380,
+      "id": "Q381",
+      "family": "L006-F031",
+      "split": "train",
+      "title": "A colônia de coral cantador",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 381,
+      "id": "Q382",
+      "family": "L006-F032",
+      "split": "train",
+      "title": "A ópera das duas espécies",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 382,
+      "id": "Q383",
+      "family": "L006-F033",
+      "split": "train",
+      "title": "O museu das mãos",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 383,
+      "id": "Q384",
+      "family": "L006-F034",
+      "split": "train",
+      "title": "O jardim de ruídos",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 384,
+      "id": "Q385",
+      "family": "L006-F035",
+      "split": "train",
+      "title": "A arena de sombras",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 385,
+      "id": "Q386",
+      "family": "L006-F036",
+      "split": "test",
+      "title": "O duelo de enxames",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 386,
+      "id": "Q387",
+      "family": "L006-F037",
+      "split": "train",
+      "title": "A dança sem dançarinos",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 387,
+      "id": "Q388",
+      "family": "L006-F038",
+      "split": "test",
+      "title": "O arquivo de vozes",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 388,
+      "id": "Q389",
+      "family": "L006-F039",
+      "split": "train",
+      "title": "O palco inundado",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 389,
+      "id": "Q390",
+      "family": "L006-F040",
+      "split": "train",
+      "title": "O avatar da praça",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 390,
+      "id": "Q391",
+      "family": "L006-F041",
+      "split": "validation",
+      "title": "A pausa no festival",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 391,
+      "id": "Q392",
+      "family": "L006-F042",
+      "split": "train",
+      "title": "A galeria das tapeçarias",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 392,
+      "id": "Q393",
+      "family": "L006-F043",
+      "split": "validation",
+      "title": "A justa dos sinos",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 393,
+      "id": "Q394",
+      "family": "L006-F044",
+      "split": "validation",
+      "title": "O alaúde de corda dupla",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 394,
+      "id": "Q395",
+      "family": "L006-F045",
+      "split": "train",
+      "title": "A aldeia sem canto",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 395,
+      "id": "Q396",
+      "family": "L006-F046",
+      "split": "train",
+      "title": "A dança das duas guildas",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 396,
+      "id": "Q397",
+      "family": "L006-F047",
+      "split": "train",
+      "title": "O canto dos barqueiros",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 397,
+      "id": "Q398",
+      "family": "L006-F048",
+      "split": "train",
+      "title": "O teatro do sermão",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 398,
+      "id": "Q399",
+      "family": "L006-F049",
+      "split": "train",
+      "title": "A língua dos mercadores",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 399,
+      "id": "Q400",
+      "family": "L006-F050",
+      "split": "train",
+      "title": "O salão dos contadores",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 400,
+      "id": "Q401",
+      "family": "L007-F001",
+      "split": "train",
+      "title": "A rota dos entregadores de bicicleta",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 401,
+      "id": "Q402",
+      "family": "L007-F002",
+      "split": "validation",
+      "title": "O terminal de carga noturna",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 402,
+      "id": "Q403",
+      "family": "L007-F003",
+      "split": "train",
+      "title": "A corrida dos carrinhos de feira",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 403,
+      "id": "Q404",
+      "family": "L007-F004",
+      "split": "train",
+      "title": "A interceptação no galpão",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 404,
+      "id": "Q405",
+      "family": "L007-F005",
+      "split": "train",
+      "title": "O pacote com destino invertido",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 405,
+      "id": "Q406",
+      "family": "L007-F006",
+      "split": "train",
+      "title": "A fila que não anda",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 406,
+      "id": "Q407",
+      "family": "L007-F007",
+      "split": "train",
+      "title": "A balsa do último horário",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 407,
+      "id": "Q408",
+      "family": "L007-F008",
+      "split": "validation",
+      "title": "A plataforma de calor",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 408,
+      "id": "Q409",
+      "family": "L007-F009",
+      "split": "train",
+      "title": "O caminhão de oxigênio",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 409,
+      "id": "Q410",
+      "family": "L007-F010",
+      "split": "train",
+      "title": "A vez no cais",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 410,
+      "id": "Q411",
+      "family": "L007-F011",
+      "split": "train",
+      "title": "O preço da entrega solidária",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 411,
+      "id": "Q412",
+      "family": "L007-F012",
+      "split": "train",
+      "title": "O corredor de ambulâncias",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 412,
+      "id": "Q413",
+      "family": "L007-F013",
+      "split": "test",
+      "title": "O frete das cooperativas",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 413,
+      "id": "Q414",
+      "family": "L007-F014",
+      "split": "train",
+      "title": "O mercado das pontes móveis",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 414,
+      "id": "Q415",
+      "family": "L007-F015",
+      "split": "train",
+      "title": "O torneio dos cestos voadores",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 415,
+      "id": "Q416",
+      "family": "L007-F016",
+      "split": "validation",
+      "title": "A caravana dos espantalhos",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 416,
+      "id": "Q417",
+      "family": "L007-F017",
+      "split": "train",
+      "title": "A moeda que volta ao bolso",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 417,
+      "id": "Q418",
+      "family": "L007-F018",
+      "split": "train",
+      "title": "O correio das três luas",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 418,
+      "id": "Q419",
+      "family": "L007-F019",
+      "split": "train",
+      "title": "A balsa de conchas",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 419,
+      "id": "Q420",
+      "family": "L007-F020",
+      "split": "train",
+      "title": "A licença dos cocheiros",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 420,
+      "id": "Q421",
+      "family": "L007-F021",
+      "split": "test",
+      "title": "O comboio dos gigantes",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 421,
+      "id": "Q422",
+      "family": "L007-F022",
+      "split": "train",
+      "title": "O cargueiro dos anéis",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 422,
+      "id": "Q423",
+      "family": "L007-F023",
+      "split": "train",
+      "title": "A doca dos elevadores orbitais",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 423,
+      "id": "Q424",
+      "family": "L007-F024",
+      "split": "train",
+      "title": "A disputa dos rebocadores",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 424,
+      "id": "Q425",
+      "family": "L007-F025",
+      "split": "validation",
+      "title": "A ponte de transferência",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 425,
+      "id": "Q426",
+      "family": "L007-F026",
+      "split": "test",
+      "title": "O manifesto de duas naves",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 426,
+      "id": "Q427",
+      "family": "L007-F027",
+      "split": "train",
+      "title": "A carga que vibra",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 427,
+      "id": "Q428",
+      "family": "L007-F028",
+      "split": "train",
+      "title": "O cabo de resgate",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 428,
+      "id": "Q429",
+      "family": "L007-F029",
+      "split": "test",
+      "title": "A rota sem combustível",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 429,
+      "id": "Q430",
+      "family": "L007-F030",
+      "split": "train",
+      "title": "A rota do bonde aéreo",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 430,
+      "id": "Q431",
+      "family": "L007-F031",
+      "split": "train",
+      "title": "O depósito de cápsulas",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 431,
+      "id": "Q432",
+      "family": "L007-F032",
+      "split": "validation",
+      "title": "O rali dos veículos autônomos",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 432,
+      "id": "Q433",
+      "family": "L007-F033",
+      "split": "train",
+      "title": "O comboio de escudos móveis",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 433,
+      "id": "Q434",
+      "family": "L007-F034",
+      "split": "validation",
+      "title": "A encomenda fantasma",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 434,
+      "id": "Q435",
+      "family": "L007-F035",
+      "split": "train",
+      "title": "O atraso dos corredores",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 435,
+      "id": "Q436",
+      "family": "L007-F036",
+      "split": "train",
+      "title": "O elevador preso entre jardins",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 436,
+      "id": "Q437",
+      "family": "L007-F037",
+      "split": "train",
+      "title": "A estação de recarga inundada",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 437,
+      "id": "Q438",
+      "family": "L007-F038",
+      "split": "train",
+      "title": "A vaga do veículo compartilhado",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 438,
+      "id": "Q439",
+      "family": "L007-F039",
+      "split": "train",
+      "title": "O direito à rota lenta",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 439,
+      "id": "Q440",
+      "family": "L007-F040",
+      "split": "train",
+      "title": "O trajeto dos mensageiros",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 440,
+      "id": "Q441",
+      "family": "L007-F041",
+      "split": "train",
+      "title": "A estrada dos carros de sal",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 441,
+      "id": "Q442",
+      "family": "L007-F042",
+      "split": "train",
+      "title": "A prova dos cocheiros",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Média"
+    },
+    {
+      "index": 442,
+      "id": "Q443",
+      "family": "L007-F043",
+      "split": "train",
+      "title": "O pedágio repetido",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 443,
+      "id": "Q444",
+      "family": "L007-F044",
+      "split": "train",
+      "title": "A carroça de água limpa",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 444,
+      "id": "Q445",
+      "family": "L007-F045",
+      "split": "train",
+      "title": "A marcha dos refugiados",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 445,
+      "id": "Q446",
+      "family": "L007-F046",
+      "split": "train",
+      "title": "O cais dos dois senhores",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 446,
+      "id": "Q447",
+      "family": "L007-F047",
+      "split": "train",
+      "title": "A guilda dos carregadores",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 447,
+      "id": "Q448",
+      "family": "L007-F048",
+      "split": "train",
+      "title": "A ponte das três jurisdições",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 448,
+      "id": "Q449",
+      "family": "L007-F049",
+      "split": "validation",
+      "title": "O comboio do mosteiro",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 449,
+      "id": "Q450",
+      "family": "L007-F050",
+      "split": "train",
+      "title": "As cores dos estandartes",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 450,
+      "id": "Q451",
+      "family": "L008-F001",
+      "split": "train",
+      "title": "O mapa das cozinhas migrantes",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 451,
+      "id": "Q452",
+      "family": "L008-F002",
+      "split": "test",
+      "title": "A horta do telhado de zinco",
+      "theme": "Contemporâneo",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 452,
+      "id": "Q453",
+      "family": "L008-F003",
+      "split": "train",
+      "title": "O campeonato de truco silencioso",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 453,
+      "id": "Q454",
+      "family": "L008-F004",
+      "split": "test",
+      "title": "A disputa do galpão de reciclagem",
+      "theme": "Contemporâneo",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 454,
+      "id": "Q455",
+      "family": "L008-F005",
+      "split": "train",
+      "title": "O troco da máquina",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 455,
+      "id": "Q456",
+      "family": "L008-F006",
+      "split": "validation",
+      "title": "A água com gosto de metal",
+      "theme": "Contemporâneo",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 456,
+      "id": "Q457",
+      "family": "L008-F007",
+      "split": "validation",
+      "title": "O abrigo para a madrugada",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 457,
+      "id": "Q458",
+      "family": "L008-F008",
+      "split": "train",
+      "title": "O salão sem saída",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 458,
+      "id": "Q459",
+      "family": "L008-F009",
+      "split": "validation",
+      "title": "A clínica móvel na estrada",
+      "theme": "Contemporâneo",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 459,
+      "id": "Q460",
+      "family": "L008-F010",
+      "split": "train",
+      "title": "A receita da avó",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 460,
+      "id": "Q461",
+      "family": "L008-F011",
+      "split": "train",
+      "title": "A mudança do ponto final",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 461,
+      "id": "Q462",
+      "family": "L008-F012",
+      "split": "train",
+      "title": "A coleta de histórias de trabalho",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 462,
+      "id": "Q463",
+      "family": "L008-F013",
+      "split": "train",
+      "title": "A praça para todos os cultos",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 463,
+      "id": "Q464",
+      "family": "L008-F014",
+      "split": "train",
+      "title": "A cota do brechó",
+      "theme": "Contemporâneo",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 464,
+      "id": "Q465",
+      "family": "L008-F015",
+      "split": "train",
+      "title": "O pomar de frutas emprestadas",
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 465,
+      "id": "Q466",
+      "family": "L008-F016",
+      "split": "validation",
+      "title": "O desafio dos escudos pintados",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 466,
+      "id": "Q467",
+      "family": "L008-F017",
+      "split": "validation",
+      "title": "A passagem dos espelhos vivos",
+      "theme": "Fantasia",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 467,
+      "id": "Q468",
+      "family": "L008-F018",
+      "split": "train",
+      "title": "O mosaico dos doze retornos",
+      "theme": "Fantasia",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 468,
+      "id": "Q469",
+      "family": "L008-F019",
+      "split": "train",
+      "title": "A barraca das nuvens",
+      "theme": "Fantasia",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 469,
+      "id": "Q470",
+      "family": "L008-F020",
+      "split": "test",
+      "title": "A partilha do nome do dragão",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 470,
+      "id": "Q471",
+      "family": "L008-F021",
+      "split": "train",
+      "title": "A licença dos artistas invisíveis",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 471,
+      "id": "Q472",
+      "family": "L008-F022",
+      "split": "train",
+      "title": "O acordo das estações",
+      "theme": "Fantasia",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 472,
+      "id": "Q473",
+      "family": "L008-F023",
+      "split": "train",
+      "title": "O mercado da estação cega",
+      "theme": "Ficção Científica",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 473,
+      "id": "Q474",
+      "family": "L008-F024",
+      "split": "train",
+      "title": "A coleta de cápsulas azuis",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 474,
+      "id": "Q475",
+      "family": "L008-F025",
+      "split": "train",
+      "title": "O confronto dos cargueiros autônomos",
+      "theme": "Ficção Científica",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 475,
+      "id": "Q476",
+      "family": "L008-F026",
+      "split": "train",
+      "title": "O bilhete de outro planeta",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 476,
+      "id": "Q477",
+      "family": "L008-F027",
+      "split": "validation",
+      "title": "As pegadas no módulo fechado",
+      "theme": "Ficção Científica",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 477,
+      "id": "Q478",
+      "family": "L008-F028",
+      "split": "train",
+      "title": "O comboio sem mapa estelar",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Média"
+    },
+    {
+      "index": 478,
+      "id": "Q479",
+      "family": "L008-F029",
+      "split": "train",
+      "title": "A estufa sob micrometeoritos",
+      "theme": "Ficção Científica",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 479,
+      "id": "Q480",
+      "family": "L008-F030",
+      "split": "train",
+      "title": "A fila dos refugiados orbitais",
+      "theme": "Ficção Científica",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 480,
+      "id": "Q481",
+      "family": "L008-F031",
+      "split": "test",
+      "title": "O túnel de encomendas",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 481,
+      "id": "Q482",
+      "family": "L008-F032",
+      "split": "train",
+      "title": "O mercado de créditos de energia",
+      "theme": "Futurista",
+      "type": "Exploração",
+      "difficulty": "Média"
+    },
+    {
+      "index": 482,
+      "id": "Q483",
+      "family": "L008-F033",
+      "split": "train",
+      "title": "O jogo de travessia segura",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 483,
+      "id": "Q484",
+      "family": "L008-F034",
+      "split": "train",
+      "title": "A arena de guindastes",
+      "theme": "Futurista",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 484,
+      "id": "Q485",
+      "family": "L008-F035",
+      "split": "train",
+      "title": "O contrato que se autorrenovou",
+      "theme": "Futurista",
+      "type": "Investigação",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 485,
+      "id": "Q486",
+      "family": "L008-F036",
+      "split": "train",
+      "title": "A escada de emergência dobrável",
+      "theme": "Futurista",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 486,
+      "id": "Q487",
+      "family": "L008-F037",
+      "split": "train",
+      "title": "A praça sem anúncios",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 487,
+      "id": "Q488",
+      "family": "L008-F038",
+      "split": "train",
+      "title": "A renda do mapa colaborativo",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 488,
+      "id": "Q489",
+      "family": "L008-F039",
+      "split": "train",
+      "title": "A fila do atendimento preditivo",
+      "theme": "Futurista",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 489,
+      "id": "Q490",
+      "family": "L008-F040",
+      "split": "train",
+      "title": "O mercado das três balanças",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 490,
+      "id": "Q491",
+      "family": "L008-F041",
+      "split": "train",
+      "title": "A rota dos estandartes de casamento",
+      "theme": "Medieval",
+      "type": "Exploração",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 491,
+      "id": "Q492",
+      "family": "L008-F042",
+      "split": "train",
+      "title": "A prova das carroças de mão",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 492,
+      "id": "Q493",
+      "family": "L008-F043",
+      "split": "train",
+      "title": "A defesa do comboio de vitrais",
+      "theme": "Medieval",
+      "type": "Combate",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 493,
+      "id": "Q494",
+      "family": "L008-F044",
+      "split": "train",
+      "title": "O selo da bolsa de viagem",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 494,
+      "id": "Q495",
+      "family": "L008-F045",
+      "split": "train",
+      "title": "A carga de vinho trocada",
+      "theme": "Medieval",
+      "type": "Investigação",
+      "difficulty": "Média"
+    },
+    {
+      "index": 495,
+      "id": "Q496",
+      "family": "L008-F046",
+      "split": "test",
+      "title": "O trenó da serra",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 496,
+      "id": "Q497",
+      "family": "L008-F047",
+      "split": "train",
+      "title": "A cidade sem farinha",
+      "theme": "Medieval",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil"
+    },
+    {
+      "index": 497,
+      "id": "Q498",
+      "family": "L008-F048",
+      "split": "validation",
+      "title": "O lugar dos mascates",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Fácil"
+    },
+    {
+      "index": 498,
+      "id": "Q499",
+      "family": "L008-F049",
+      "split": "test",
+      "title": "A caravana das noivas",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Média"
+    },
+    {
+      "index": 499,
+      "id": "Q500",
+      "family": "L008-F050",
+      "split": "train",
+      "title": "O tratado das medidas",
+      "theme": "Medieval",
+      "type": "Diplomacia e intriga social",
+      "difficulty": "Difícil"
+    }
+  ],
+  "test_set_policy": "reserved exclusively for final evaluation; prepare_data exposes only train and validation",
+  "candidate_seed": 20263179,
+  "search_count": 3000,
+  "counts_by_split": {
+    "train": {
+      "theme": {
+        "Fantasia": 79,
+        "Ficção Científica": 80,
+        "Medieval": 81,
+        "Futurista": 82,
+        "Contemporâneo": 78
+      },
+      "type": {
+        "Exploração": 82,
+        "Combate": 76,
+        "Investigação": 82,
+        "Sobrevivência": 80,
+        "Diplomacia e intriga social": 80
+      },
+      "difficulty": {
+        "Fácil": 144,
+        "Média": 133,
+        "Difícil": 123
+      }
+    },
+    "validation": {
+      "theme": {
+        "Fantasia": 11,
+        "Ficção Científica": 9,
+        "Medieval": 10,
+        "Futurista": 10,
+        "Contemporâneo": 10
+      },
+      "type": {
+        "Combate": 14,
+        "Investigação": 9,
+        "Sobrevivência": 10,
+        "Exploração": 7,
+        "Diplomacia e intriga social": 10
+      },
+      "difficulty": {
+        "Fácil": 20,
+        "Difícil": 13,
+        "Média": 17
+      }
+    },
+    "test": {
+      "theme": {
+        "Fantasia": 10,
+        "Ficção Científica": 11,
+        "Medieval": 9,
+        "Futurista": 8,
+        "Contemporâneo": 12
+      },
+      "type": {
+        "Exploração": 11,
+        "Combate": 10,
+        "Investigação": 9,
+        "Sobrevivência": 10,
+        "Diplomacia e intriga social": 10
+      },
+      "difficulty": {
+        "Média": 22,
+        "Difícil": 14,
+        "Fácil": 14
+      }
+    }
+  }
+}

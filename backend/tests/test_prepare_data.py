@@ -2,7 +2,7 @@
 test_prepare_data.py - Testes da Preparação de Dados (Etapa 5.2)
 
 Valida:
-1. Carregamento dos 175 registros atuais do dataset principal.
+1. Integridade e carregamento dos 500 registros consolidados.
 2. Quantidade de missões em cada divisão (treino e validação).
 3. Reprodutibilidade da divisão com semente fixa.
 4. Tipos dos tensores (torch.long).
@@ -14,6 +14,8 @@ Valida:
 10. Funcionamento em CUDA quando disponível.
 """
 
+import json
+from collections import Counter
 import sys
 from pathlib import Path
 
@@ -33,7 +35,8 @@ from backend.training.prepare_data import (
     prepare_data,
     split_quests,
 )
-from backend.training.tokenizer import decode, vocab_size
+from backend.training.tokenizer import CharacterTokenizer, FIXED_CHARACTERS, decode, vocab_size
+from backend.training.prepare_data import SPLIT_MANIFEST_PATH
 
 
 def run_tests():
@@ -44,30 +47,65 @@ def run_tests():
     # 1. Carregamento dos registros
     print("\n[TESTE 1] Carregamento dos registros...")
     quests = load_quests()
-    assert len(quests) == 175, f"Esperado 175 missões, obtido {len(quests)}."
+    assert len(quests) == 500, f"Esperado 500 registros, obtido {len(quests)}."
+    expected_fields = (
+        "[TEMA] ", "[DIFICULDADE] ", "[TIPO] ", "[TITULO] ",
+        "[CONTEXTO] ", "[OBJETIVO] ", "[OBSTACULO] ", "[RECOMPENSA] ",
+    )
     for q in quests:
-        assert q.startswith("[TEMA]") and q.endswith("[FIM]"), "Missão fora do formato esperado."
-    print(f" -> Sucesso: {len(quests)} missões completas carregadas.")
+        lines = q.splitlines()
+        assert len(lines) == 9 and lines[-1] == "[FIM]"
+        assert all(line.startswith(prefix) and line[len(prefix):].strip()
+                   for line, prefix in zip(lines, expected_fields))
+    print(f" -> Sucesso: {len(quests)} registros completos carregados.")
 
     # 2. Quantidade de missões em cada divisão
-    print("\n[TESTE 2] Quantidade de missões em cada divisão (train_split=0.9)...")
-    train_q, val_q = split_quests(quests, train_split=TRAIN_SPLIT, seed=SEED)
-    expected_train = int(len(quests) * TRAIN_SPLIT)
+    print("\n[TESTE 2] Divisao generica em fixture controlada (train_split=0.75)...")
+    fixture = quests[:20]
+    train_q, val_q = split_quests(fixture, train_split=0.75, seed=SEED)
+    expected_train = int(len(fixture) * 0.75)
     assert len(train_q) == expected_train, f"Esperado {expected_train} missões de treino, obtido {len(train_q)}."
-    assert len(val_q) == len(quests) - expected_train, f"Quantidade de validação incorreta: {len(val_q)}."
+    assert len(val_q) == len(fixture) - expected_train, f"Quantidade de validação incorreta: {len(val_q)}."
     assert set(train_q).isdisjoint(set(val_q)), "Vazamento detectado entre treino e validação!"
     print(f" -> Sucesso: Treino={len(train_q)} missões, Validação={len(val_q)} missões (sem sobreposição).")
 
     # 3. Reprodutibilidade da divisão
     print("\n[TESTE 3] Reprodutibilidade da divisão com semente fixa...")
-    train_q2, val_q2 = split_quests(quests, train_split=TRAIN_SPLIT, seed=SEED)
-    train_diff, val_diff = split_quests(quests, train_split=TRAIN_SPLIT, seed=SEED + 1)
+    train_q2, val_q2 = split_quests(fixture, train_split=0.75, seed=SEED)
+    train_diff, val_diff = split_quests(fixture, train_split=0.75, seed=SEED + 1)
     assert train_q == train_q2 and val_q == val_q2, "Divisão não foi reprodutível com a mesma semente!"
     assert train_q != train_diff, "Divisão não variou ao alterar a semente!"
     print(" -> Sucesso: Divisão idêntica com mesma seed e distinta com seed diferente.")
 
     # Prepara dados codificados
-    datasets = prepare_data(train_split=TRAIN_SPLIT, seed=SEED)
+    datasets = prepare_data()
+    manifest = json.loads(SPLIT_MANIFEST_PATH.read_text(encoding="utf-8"))
+    split_records = {name: [r for r in manifest["records"] if r["split"] == name]
+                     for name in ("train", "validation", "test")}
+    train_q = [quests[r["index"]] for r in split_records["train"]]
+    val_q = [quests[r["index"]] for r in split_records["validation"]]
+    assert len(datasets["train"]) == 400 and len(datasets["val"]) == 50
+    family_sets = {name: {r["family"] for r in rows} for name, rows in split_records.items()}
+    assert family_sets["train"].isdisjoint(family_sets["validation"])
+    assert family_sets["train"].isdisjoint(family_sets["test"])
+    assert family_sets["validation"].isdisjoint(family_sets["test"])
+    assert len({r["id"] for rows in split_records.values() for r in rows}) == 500
+    assert Counter(r["theme"] for r in manifest["records"]) == Counter({
+        "Fantasia": 100, "Ficção Científica": 100, "Medieval": 100,
+        "Futurista": 100, "Contemporâneo": 100,
+    })
+    assert Counter(r["type"] for r in manifest["records"]) == Counter({
+        "Exploração": 100, "Combate": 100, "Investigação": 100,
+        "Sobrevivência": 100, "Diplomacia e intriga social": 100,
+    })
+    assert Counter(r["difficulty"] for r in manifest["records"]) == Counter({
+        "Fácil": 178, "Média": 172, "Difícil": 150,
+    })
+    assert manifest["source_sha256"]
+    assert len(CharacterTokenizer().chars) == len(FIXED_CHARACTERS) == vocab_size == 157
+    raw_text = Path(__file__).resolve().parents[2].joinpath("dataset", "quests.txt").read_text(encoding="utf-8")
+    tokenizer = CharacterTokenizer()
+    assert tokenizer.decode(tokenizer.encode(raw_text)) == raw_text
 
     # 4. Tipos dos tensores
     print("\n[TESTE 4] Tipos dos tensores codificados e dos lotes...")

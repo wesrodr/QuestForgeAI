@@ -7,6 +7,8 @@ dividi-las de forma reprodutível entre treino e validação por missão complet
 existente e gerar lotes (batches) de entrada (x) e alvo (y) para o MiniGPT.
 """
 
+import json
+import hashlib
 import random
 import sys
 from pathlib import Path
@@ -36,6 +38,7 @@ BATCH_SIZE: int = 32
 TRAIN_SPLIT: float = 0.9
 SEED: int = 42
 DEFAULT_DEVICE: str = "cuda" if torch.cuda.is_available() else "cpu"
+SPLIT_MANIFEST_PATH = PROJECT_ROOT / "dataset" / "splits_manifest.json"
 
 
 def load_quests(file_path: Union[str, Path] = DATASET_PATH) -> List[str]:
@@ -131,7 +134,21 @@ def prepare_data(
         Dict[str, List[torch.Tensor]]: Dicionário com chaves 'train' e 'val'.
     """
     quests = load_quests(file_path)
-    train_quests, val_quests = split_quests(quests, train_split=train_split, seed=seed)
+    manifest_path = Path(file_path).resolve().parent / "splits_manifest.json"
+    if Path(file_path).resolve() == DATASET_PATH.resolve() and manifest_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        records = manifest.get("records", [])
+        digest = hashlib.sha256(Path(file_path).read_bytes()).hexdigest()
+        if (
+            len(records) != len(quests)
+            or any(item.get("index") != i for i, item in enumerate(records))
+            or manifest.get("source_sha256") != digest
+        ):
+            raise ValueError("Manifesto de divisao nao corresponde ao dataset atual.")
+        train_quests = [quests[item["index"]] for item in records if item["split"] == "train"]
+        val_quests = [quests[item["index"]] for item in records if item["split"] == "validation"]
+    else:
+        train_quests, val_quests = split_quests(quests, train_split=train_split, seed=seed)
     return {
         "train": encode_quests(train_quests, tokenizer=tokenizer),
         "val": encode_quests(val_quests, tokenizer=tokenizer),

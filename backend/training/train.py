@@ -123,6 +123,10 @@ def train_model(
     generators = {"batch": batch_generator, "evaluation": evaluation_generator}
     restore_rng_state(rng_state, generators)
     history = list(history) if history is not None else []
+    best_val_loss = min(
+        (float(item["val_loss"]) for item in history if "val_loss" in item),
+        default=float("inf"),
+    )
     memory_history: List[Dict[str, Any]] = []
     last_checkpoint_iteration: Optional[int] = None
 
@@ -174,6 +178,7 @@ def train_model(
                 suffix += 1
 
     def record_evaluation(step: int) -> None:
+        nonlocal best_val_loss
         metrics = evaluation_fn(
             model,
             datasets,
@@ -195,6 +200,30 @@ def train_model(
             flush=True,
         )
         record_memory(step)
+        if auto_checkpoint and entry["val_loss"] < best_val_loss:
+            best_val_loss = entry["val_loss"]
+            directory = Path(checkpoint_dir)
+            directory.mkdir(parents=True, exist_ok=True)
+            base_name = f"questforge_best_val_iter_{step:04d}"
+            suffix = 0
+            while True:
+                name = f"{base_name}.pt" if suffix == 0 else f"{base_name}_{suffix:03d}.pt"
+                target = directory / name
+                try:
+                    save_checkpoint(
+                        target,
+                        model,
+                        optimizer=optimizer,
+                        iteration=step,
+                        config=config,
+                        history=history,
+                        tokenizer_state=tokenizer.to_state(),
+                        rng_state=capture_rng_state(generators=generators),
+                    )
+                    print(f"melhor checkpoint de validação salvo: {target}", flush=True)
+                    break
+                except FileExistsError:
+                    suffix += 1
 
     model.train()
     if not history or history[-1].get("step") != start_iteration:

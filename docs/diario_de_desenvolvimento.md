@@ -394,3 +394,19 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Tokenizador:** `questforge-char-v1`, inventário de 157 caracteres; os 300 registros completaram encode/decode sem perda em 120.123 caracteres/tokens. Nenhum caractere fora do vocabulário foi encontrado.
 - **Testes executados:** Auditoria Python temporária dos seis lotes (contagem, campos, IDs, unicidade das famílias e concordância dos metadados), comparação de duplicações e títulos, cálculo das distribuições, round-trip integral do tokenizador, `load_quests()` e `prepare_data()` sobre o dataset atual. Resultado: aprovações em todas as verificações; preparação principal retornou 180 amostras de treino e 20 de validação. O script temporário foi removido.
 - **Integridade e limites:** `dataset/quests.txt` corresponde ao conteúdo versionado e permanece com 200 missões. Lotes 001 e 002, metadados originais, arquitetura e checkpoints não foram alterados; nenhum treinamento foi iniciado. Os lotes 003–008 não foram incorporados. A distribuição de dificuldade é equilibrada de forma aproximada, com 28 registros de diferença entre Fácil e Difícil.
+
+## Etapa 10.5 — Consolidação do dataset (25/11/2026)
+
+- Incorporados em ordem os lotes 003–008 ao conjunto de 200 registros, sem mudar os 200 registros prévios. Backup byte a byte em `dataset/local-backups/quests_pre_etapa_10_5.txt`, ignorado pelo Git; lotes e metadados preservados.
+- Corpus: 500 registros válidos de oito campos e `[FIM]`; 500 títulos únicos, sem duplicações exatas; 100 registros por tema e tipo; dificuldades Fácil 178, Média 172, Difícil 150. `questforge-char-v1` inalterado, 157 caracteres, round-trip completo sem perda em 195.398 caracteres nos registros (196.397 no arquivo com separadores).
+- Famílias: F01–F40 do planejamento para os 150 originais; metadados de lotes para os 350 restantes, com códigos qualificados por lote. `dataset/splits_manifest.json` registra Q001–Q500, famílias, categorias, splits, seed-base 20261125, hash e busca determinística de 3.000 ordenações. Divisão 400/50/50; sem sobreposição de registros/famílias. `prepare_data()` expõe treino e validação, nunca teste.
+- `prepare_data.py` confirma o hash do dataset antes de usar o manifesto. Testes de preparação passaram em CPU/CUDA. A suite `python -m unittest discover -s backend/tests -v` passou 47 testes. O treino salva snapshots de novas menores losses de validação com nomes exclusivos; checkpoints existentes não são sobrescritos.
+- Ambiente: Python 3.14.4 global, PyTorch 2.14.1+cu130 e GTX 1650/CUDA. O `.venv` aponta para Python 3.15.2 inacessível; não reinstalei nem recriei ambiente. Dez checkpoints presentes usam vocab_size 64 e ficaram intactos; pesos não serão migrados.
+- Perfil medido (2 iterações): 4 camadas, dimensão 128, 4 cabeças, contexto 384, batch 4: 882.845 parâmetros, pico PyTorch 171,4 MiB, 4,105 s incluindo avaliação/salvamento. Contexto 256: 866.461 parâmetros, 101,44 MiB. Alternativa 3 camadas/contexto128/batch8: 651.805 parâmetros, 67,2 MiB. Missões: média 390,8 chars, mediana 381, P90 500, máximo 676. São medidas curtas, sem extrapolação de duração ou qualidade.
+- Nenhum treinamento definitivo foi iniciado. Limitações: sem pytest instalado; validação lexical não prova distinção semântica; interrupção pode perder até um intervalo de checkpoint. Recomendações/comandos: `docs/CONTEXTO_QUESTFORGE.md`.
+
+
+### Auditoria final (26/11/2026)
+
+- Conferencia final: os 200 registros do backup correspondem aos 200 primeiros registros do corpus; os seis lotes 003-008 correspondem aos 300 registros finais, na ordem. Hash do manifesto, codificacao e distribuicoes permanecem consistentes.
+- Su?te completa repetida: 47 testes aprovados; teste de preparacao: 10 verificacoes aprovadas, inclusive CUDA. Nenhum checkpoint permanente foi alterado e o treinamento definitivo nao foi iniciado.

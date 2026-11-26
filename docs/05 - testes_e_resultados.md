@@ -133,3 +133,27 @@ O aviso de NumPy ausente apareceu no stderr, mas não causou falhas. Nenhuma dep
 Foram gerados e validados dez checkpoints: `questforge_iter_0050.pt`, `questforge_iter_0100.pt`, `questforge_iter_0150.pt`, `questforge_iter_0200.pt`, `questforge_iter_0250.pt`, `questforge_iter_0300.pt`, `questforge_iter_0350.pt`, `questforge_iter_0400.pt`, `questforge_iter_0450.pt` e `questforge_iter_0500.pt`. O checkpoint da iteração 500 foi carregado em `cuda:0` com pesos e estado do AdamW restaurados.
 
 O ambiente emitiu o aviso de NumPy ausente, sem impacto observado. Nenhuma dependência foi instalada. As notas anteriores que diziam que o treinamento completo ainda não havia ocorrido refletem o estado registrado na auditoria pré-treinamento.
+## Etapa 10.5 — Dataset, divisão e treinamento futuro
+
+Ambiente observado: Python 3.14.4, PyTorch 2.14.1+cu130 e GTX 1650/CUDA. O `.venv` aponta para Python 3.15.2 inacessível; nenhuma dependência foi instalada. Dez checkpoints existentes usam vocab_size 64 e permaneceram intactos.
+
+Corpus validado: 500 registros/títulos, zero duplicações exatas; 100 por tema e tipo; dificuldades 178/172/150; 196.397 caracteres com round-trip integral no vocabulário fixo de 157. Backup: `dataset/local-backups/quests_pre_etapa_10_5.txt` (ignorado pelo Git). Manifesto com seed, hash, IDs/famílias e divisão exata 400/50/50. Não há sobreposição; treino só recebe train/validation.
+
+- `python backend/tests/test_prepare_data.py`: 10 verificações aprovadas, CPU/CUDA.
+- `python -m unittest discover -s backend/tests -v`: 47 testes aprovados, incluindo geração, checkpoints legados/novos, treino curto e snapshots de melhor validação.
+- pytest não está instalado e não foi adicionado.
+
+| Perfil CUDA | Camadas × dimensão × cabeças | Batch/contexto | Parâmetros | Pico PyTorch | Tempo de 2 iterações |
+|---|---|---:|---:|---:|---:|
+| Principal | 4 × 128 × 4 | 4 / 384 | 882.845 | 171,4 MiB | 4,105 s |
+| Leve | 3 × 128 × 4 | 8 / 128 | 651.805 | 67,2 MiB | 0,483 s |
+
+Contexto 256/batch4/4 camadas: 866.461 parâmetros e 101,44 MiB. Missões: média 390,8 caracteres, mediana 381, P90 500, máximo 676. Tempos incluem inicialização/avaliação/checkpoints e não devem ser extrapolados; medições não indicam qualidade.
+
+Recomendação: 4 camadas, dimensão128, 4 cabeças, contexto384, batch4, FP32, AdamW, LR 0,0003, dropout0,1, weight decay0,01, grad clip1,0, seed42, teto inicial 2.500 iterações, avaliar a cada100 por25 batches, checkpoint a cada100. Alternativa: 3 camadas/contexto128/batch8, teto1.500. Monitorar train/validation; snapshots de menor validation loss ficam em `questforge_best_val_iter_*.pt`. Consulte `docs/CONTEXTO_QUESTFORGE.md` para o comando. Nenhum treino definitivo foi iniciado.
+
+
+### Auditoria final (26/11/2026)
+
+- Conferencia final: os 200 registros do backup correspondem aos 200 primeiros registros do corpus; os seis lotes 003-008 correspondem aos 300 registros finais, na ordem. Hash do manifesto, codificacao e distribuicoes permanecem consistentes.
+- Su?te completa repetida: 47 testes aprovados; teste de preparacao: 10 verificacoes aprovadas, inclusive CUDA. Nenhum checkpoint permanente foi alterado e o treinamento definitivo nao foi iniciado.

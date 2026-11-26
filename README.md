@@ -8,16 +8,16 @@ QuestForge é um projeto acadêmico de Inteligência Artificial Generativa para 
 
 Organizar e desenvolver, de forma documentada, um sistema experimental que explore fundamentos de redes neurais e Transformers em uma tarefa de geração de texto para jogos.
 
-## Tecnologias previstas
+## Ambiente observado
 
-- Python 3.15.2
-- PyTorch 2.14.1 com CUDA 13.0
+- Python 3.14.4
+- PyTorch 2.14.1+cu130
 - NVIDIA GeForce GTX 1650 com 4 GB de VRAM
 - Arquitetura MiniGPT baseada em Transformers
 - Flask para comunicação entre backend e frontend
 - HTML, CSS e JavaScript no frontend
 
-As versões e a disponibilidade do ambiente foram informadas para o projeto; ainda não foram verificadas nesta etapa.
+O Python global e CUDA foram verificados. O `.venv` existente aponta para Python 3.15.2 em um caminho inacessível; não foi recriado.
 
 ## Estrutura do projeto
 
@@ -49,8 +49,9 @@ QuestForgeAI/
 
 ## Situação atual
 
-- **Dataset:** Concluído em `dataset/quests.txt` com 150 missões originais em português (47.311 caracteres), estruturadas em 9 tags canônicas.
-- **Tokenizador:** Implementado e validado em `backend/training/tokenizer.py` (tokenização por caracteres do zero, `vocab_size = 64`, 9 testes unitários aprovados em `backend/training/test_tokenizer.py`).
-- **Auditoria de Dados:** Concluída para fontes externas (LIGHT-Quests, Värtinen et al., Torchlight II e WoW).
-- **Guia de Continuidade (Handoff):** Documentado em detalhe em [`docs/HANDOFF_PROJETO_QUESTFORGE.md`](docs/HANDOFF_PROJETO_QUESTFORGE.md).
-- **Próximas etapas:** Implementação da arquitetura Transformer / MiniGPT (`backend/model/`), treinamento e geração.
+- **Dataset:** 500 missões em `dataset/quests.txt`, sem títulos repetidos, com distribuição equilibrada por tema/tipo e 157 caracteres compatíveis com o tokenizador.
+- **Divisão:** manifesto agrupado por famílias em `dataset/splits_manifest.json` (400 treino, 50 validação, 50 teste). O carregador de treinamento não expõe o conjunto de teste.
+- **Modelo:** MiniGPT, treinamento, geração e checkpoints implementados. Os dez checkpoints existentes usam vocabulário legado de 64 caracteres e não devem ser migrados.
+- **Continuidade:** Consulte [`docs/CONTEXTO_QUESTFORGE.md`](docs/CONTEXTO_QUESTFORGE.md) para o estado técnico, resultados, configuração sugerida e comandos.
+- **Testes:** `python backend/tests/test_prepare_data.py` e `python -m unittest discover -s backend/tests -v`.
+- **Próxima etapa:** Revisar e, em execução futura, iniciar treinamento do zero e avaliar uma única vez no conjunto de teste.

@@ -106,6 +106,16 @@ class TestTraining(unittest.TestCase):
             periodic_state = torch.load(periodic, map_location="cpu", weights_only=True)
             self.assertEqual(periodic_state["iteration"], 2)
             self.assertEqual(periodic_state["history"][-1]["step"], 2)
+            best_files = list(checkpoint_dir.glob("questforge_best_val_iter_*.pt"))
+            self.assertTrue(best_files)
+            best_state = min(
+                (torch.load(path, map_location="cpu", weights_only=True) for path in best_files),
+                key=lambda state: state["history"][-1]["val_loss"],
+            )
+            self.assertAlmostEqual(
+                best_state["history"][-1]["val_loss"],
+                min(item["val_loss"] for item in result.history),
+            )
 
             # Another run at the same iteration receives a unique suffixed name.
             train_model(
@@ -114,6 +124,7 @@ class TestTraining(unittest.TestCase):
             )
             self.assertTrue((checkpoint_dir / "questforge_iter_0002_001.pt").is_file())
             self.assertTrue((checkpoint_dir / "questforge_iter_0003_001.pt").is_file())
+            self.assertGreaterEqual(len(list(checkpoint_dir.glob("questforge_best_val_iter_*.pt"))), 2)
             self.assertEqual(hashlib.sha256(periodic.read_bytes()).hexdigest(), before_hash)
             self.assertEqual(result.iteration, 3)
 

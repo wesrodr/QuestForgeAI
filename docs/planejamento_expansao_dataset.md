@@ -259,3 +259,17 @@ A comparação computacional cobriu 104.850 pares relevantes (cada nova missão 
 Round-trip com `questforge-char-v1` (157 caracteres) aprovou os 300 registros: 120.123 caracteres/tokens codificados, decodificados sem perda e nenhum caractere desconhecido. Os lotes foram aceitos por `load_quests()` individualmente (50 cada); o dataset principal continua carregando 200. `prepare_data()` no principal gerou 180 tensores de treino e 20 de validação.
 
 Arquivos criados: `dataset/expansao/lote_003.txt` a `lote_008.txt` e seus seis arquivos `_familias.md`. `dataset/quests.txt`, lotes 001 e 002, respectivos metadados, tokenizador, modelo, configuração e checkpoints não foram modificados. Nenhum treinamento foi iniciado.
+
+## 12. Etapa 10.5 — Consolidação e divisão congelada
+
+Em 25/11/2026, os lotes 003–008 foram incorporados em ordem ao arquivo principal, mantendo intactos os 200 registros anteriores e preservando fontes/metadados. O backup local está ignorado pelo Git. O corpus contém 500 registros/títulos, zero duplicações exatas, 100 por tema, 100 por tipo e dificuldades 178/172/150 (Fácil/Média/Difícil). O tokenizer fixo continua com 157 caracteres; round-trip sem perda em 195.398 caracteres nos registros (196.397 no arquivo com separadores).
+
+### Famílias e separação
+
+Os 150 registros originais usam as famílias F01–F40 classificadas neste plano. Q151–Q175 correspondem ao Lote 001; Q176–Q200, ao Lote 002; Q201–Q500, em ordem, aos Lotes 003–008. IDs, família, tema, tipo e dificuldade foram conferidos com os metadados por posição. Os códigos locais foram qualificados pelo lote, evitando que, por exemplo, L003-F001 e L004-F001 sejam confundidos pelo sufixo. A triagem lexical de 104.850 pares já documentada teve Dice máximo 0,0923; ela não comprova distinção semântica. Não houve fundamento documentado para fundir famílias dos lotes novos.
+
+`dataset/splits_manifest.json` congela IDs, famílias, categorias, split, seed-base 20261125, algoritmo/3.000 candidatos e SHA-256. A alocação mantém famílias completas e resulta em 400 treino, 50 validação e 50 teste. O carregador usa somente treino/validação; teste fica reservado para avaliação final. Nenhum ID ou família se sobrepõe. Alterar o corpus invalida o hash e exige revisão de novo manifesto.
+
+### Resultado
+
+Preparação e teste foram executados em CPU e CUDA. Detalhes de medições, testes e limites estão em `docs/05 - testes_e_resultados.md` e `docs/CONTEXTO_QUESTFORGE.md`. Nenhum texto de missão, tokenizador ou checkpoint legado foi alterado.
