@@ -18,19 +18,19 @@ Componentes Transformer/MiniGPT, tokenizador, preparação de dados, treino CPU/
 ## Manifesto e não vazamento
 `dataset/splits_manifest.json` documenta Q001–Q500, família/categorias/split, seed-base 20261125, busca determinística de 3.000 ordenações e SHA-256. Famílias 001–150 usam F01–F40 do planejamento; as restantes vêm dos metadados com códigos qualificados por lote. Resultado 400 treino / 50 validação / 50 teste; nenhuma família/registro sobreposto. `prepare_data()` expõe apenas train e val. O teste é reservado para avaliação final; não o use para seleção.
 
-## Treinamento recomendado
-Principal: 4 camadas, dimensão128, 4 cabeças; contexto384, batch4; FP32/AdamW, LR0,0003, dropout0,1, weight decay0,01, clipping1,0, seed42; teto inicial 2.500 iterações; avaliação a cada100 por25 batches; checkpoint a cada100. Monitore train/validation e selecione menor val loss em `questforge_best_val_iter_*.pt`.
+## Treinamento realizado e avaliação generativa (Etapa 11.1)
 
-Alternativa leve: 3 camadas, dimensão128, 4 cabeças, contexto128, batch8, teto1.500 iterações.
+O treinamento definitivo foi executado manualmente em 26/11/2026 e atingiu 2.500/2.500 iterações. Não repita o treinamento sem solicitação. Configuração recuperada do checkpoint: batch 4, contexto 384, LR 0,0003, avaliação a cada 100 por 25 batches, weight decay 0,01, grad clip 1,0, seed 42, dropout 0,1, dimensão 128, 4 cabeças, 4 camadas, vocab 157, FP32, AdamW, CUDA. Parâmetros: 882.845.
 
-Medições curtas na GTX1650: perfil principal 882.845 parâmetros, pico PyTorch171,4MiB, 4,105s por duas iterações; alternativa 651.805 parâmetros, 67,2MiB. Contexto256: 866.461 parâmetros, 101,44MiB. Missões mediana381, média390,8, P90 500, máxima676 caracteres. Tempos são só duas iterações com inicialização/avaliação/salvamento e não permitem projetar duração nem qualidade. Sem early stopping automático. Checkpoints periódicos guardam estado para retomada; interrupção pode perder até um intervalo. Novos snapshots são exclusivos; não sobrescrevem checkpoints.
+Histórico completo no checkpoint: 26 pontos, passos 0–2500. Loss inicial treino/validação 5,2167/5,2199; final 1,6246/1,6997. Melhor validation loss 1,6997 na iteração 2500. Arquivos: `checkpoints/questforge_iter_2500.pt` e `checkpoints/questforge_best_val_iter_2500.pt`; os pesos são idênticos. Ambos contêm estado AdamW e RNG; versão/mapas `questforge-char-v1` conferem exatamente com os 157 caracteres oficiais. Tempo total e histórico de memória não foram salvos no payload.
 
-## Comando futuro (não executar sem autorização posterior)
-Na raiz do projeto:
-```powershell
-python -c "from dataclasses import replace; from backend.training.config import DEFAULT_CONFIG; from backend.training.train import train_model; c=replace(DEFAULT_CONFIG, batch_size=4, block_size=384, learning_rate=0.0003, max_iters=2500, eval_interval=100, eval_iters=25, weight_decay=0.01, grad_clip=1.0, seed=42, dropout=0.1, n_embd=128, n_head=4, n_layer=4); train_model(config=c, checkpoint_interval=100)"
-```
-O manifesto é aplicado pelo carregador e os checkpoints vão para `checkpoints/` com nomes únicos. Retomada usa `load_checkpoint(..., restore_optimizer=True)` e os argumentos de estado correspondentes de `train_model`; confirme assinatura/teste existente antes da execução.
+Os checkpoints legados de iterações 50–500 continuam iguais aos blobs do Git e usam vocab 64. Onde os nomes periódicos colidiram, os arquivos do novo treino foram criados com `_001` (iterações 100–500); a partir de 600 os nomes estavam livres. Nenhum legado foi sobrescrito.
+
+Avaliação gerativa pareada: 15 prompts (3 por tema), cada um amostrado nas três configurações com a mesma seed por prompt; 45 saídas brutas, teto de 800 tokens/caracteres, encerramento por `[FIM]`. O teste reservado não foi usado. Resultados, configuração, histórico CSV, gráfico e amostras estão em `artifacts/evaluation_preliminar_2026-11-26/`.
+
+Completude estrutural estrita (oito campos uma vez, em ordem, valores não vazios e `[FIM]`): top-k 10/temperatura 0,5 = 11/15 (73,3%); top-k 20/0,7 = 15/15 (100%); top-k 40/0,9 = 12/15 (80%). Apesar da estrutura, a leitura qualitativa encontrou texto amplamente ininteligível, objetivos não verificáveis, fragmentos de tags e baixa coerência nas três configurações. 0,7/top-k 20 foi a melhor apenas na forma; nenhuma configuração está pronta para interface. Similaridade lexical Dice de bigramas contra treino: médias 0,056/0,065/0,068, máximos 0,112/0,133/0,118. Não houve duplicações exatas nem títulos repetidos. Baixa sobreposição lexical não prova qualidade nem novidade semântica.
+
+**Decisão:** não iniciar treinamento adicional automaticamente. Primeiro investigar a desconexão entre loss e qualidade gerada e melhorar a avaliação generativa; não usar o conjunto de teste nessa investigação. Não integrar o modelo atual à interface até que a geração produza missões legíveis e acionáveis.
 
 ## Comandos
 ```powershell
@@ -41,4 +41,4 @@ python -m unittest discover -s backend/tests -v
 ```
 
 ## Próximas etapas e limites
-Não instale dependências, não migre checkpoints, não mude o corpus/tokenizador e não use o conjunto de teste na seleção. A triagem lexical não prova distinção semântica absoluta. Próximo: iniciar o treinamento do zero, monitorar validação, congelar o melhor checkpoint e então avaliar uma vez no teste.
+Não migre checkpoints, não mude o corpus/tokenizador e não use o conjunto de teste na seleção. A triagem lexical não prova distinção semântica absoluta. Próximo: investigar a qualidade textual do modelo e corrigir a causa antes de decidir sobre novo treinamento; congelar uma versão legível e só então avaliar uma vez no teste.

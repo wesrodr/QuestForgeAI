@@ -1,0 +1,19 @@
+{
+  "batch_size": 4,
+  "block_size": 384,
+  "learning_rate": 0.0003,
+  "max_iters": 2500,
+  "eval_interval": 100,
+  "eval_iters": 25,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "seed": 42,
+  "dropout": 0.1,
+  "n_embd": 128,
+  "n_head": 4,
+  "n_layer": 4,
+  "vocab_size": 157,
+  "optimizer_name": "AdamW",
+  "dtype": "torch.float32",
+  "device": "cpu"
+}

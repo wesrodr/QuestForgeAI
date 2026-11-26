@@ -51,7 +51,8 @@ QuestForgeAI/
 
 - **Dataset:** 500 missões em `dataset/quests.txt`, sem títulos repetidos, com distribuição equilibrada por tema/tipo e 157 caracteres compatíveis com o tokenizador.
 - **Divisão:** manifesto agrupado por famílias em `dataset/splits_manifest.json` (400 treino, 50 validação, 50 teste). O carregador de treinamento não expõe o conjunto de teste.
-- **Modelo:** MiniGPT, treinamento, geração e checkpoints implementados. Os dez checkpoints existentes usam vocabulário legado de 64 caracteres e não devem ser migrados.
+- **Modelo:** treinamento manual concluído em 2.500 iterações; checkpoint usa o tokenizador de 157 caracteres. Os dez checkpoints antigos de vocabulário 64 foram preservados e não devem ser migrados.
+- **Qualidade generativa:** avaliação preliminar produziu texto majoritariamente ininteligível; o modelo ainda não está pronto para a interface. Não iniciar novo treinamento antes de investigar essa diferença entre loss e geração.
 - **Continuidade:** Consulte [`docs/CONTEXTO_QUESTFORGE.md`](docs/CONTEXTO_QUESTFORGE.md) para o estado técnico, resultados, configuração sugerida e comandos.
 - **Testes:** `python backend/tests/test_prepare_data.py` e `python -m unittest discover -s backend/tests -v`.
-- **Próxima etapa:** Revisar e, em execução futura, iniciar treinamento do zero e avaliar uma única vez no conjunto de teste.
+- **Resultados e continuidade:** [`artifacts/evaluation_preliminar_2026-11-26/`](artifacts/evaluation_preliminar_2026-11-26/) reúne histórico, gráfico, métricas e saídas brutas. O conjunto de teste permanece reservado.

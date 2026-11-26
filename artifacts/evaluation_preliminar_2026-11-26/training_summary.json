@@ -1,0 +1,160 @@
+{
+  "run_date": "2026-11-26",
+  "source": "checkpoint payload; training was performed manually before this evaluation",
+  "iterations": 2500,
+  "model_parameters": 882845,
+  "config": {
+    "batch_size": 4,
+    "block_size": 384,
+    "learning_rate": 0.0003,
+    "max_iters": 2500,
+    "eval_interval": 100,
+    "eval_iters": 25,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "seed": 42,
+    "dropout": 0.1,
+    "n_embd": 128,
+    "n_head": 4,
+    "n_layer": 4,
+    "vocab_size": 157,
+    "optimizer_name": "AdamW",
+    "dtype": "torch.float32",
+    "device": "cpu"
+  },
+  "initial_losses": {
+    "step": 0,
+    "train_loss": 5.216657638549805,
+    "val_loss": 5.219945430755615
+  },
+  "final_losses": {
+    "step": 2500,
+    "train_loss": 1.624594807624817,
+    "val_loss": 1.6997236013412476
+  },
+  "best_validation": {
+    "step": 2500,
+    "train_loss": 1.624594807624817,
+    "val_loss": 1.6997236013412476
+  },
+  "evaluation_count": 26,
+  "history_steps": [
+    0,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200,
+    1300,
+    1400,
+    1500,
+    1600,
+    1700,
+    1800,
+    1900,
+    2000,
+    2100,
+    2200,
+    2300,
+    2400,
+    2500
+  ],
+  "optimizer_state_present": true,
+  "rng_state_keys": [
+    "python_random_state",
+    "torch_cpu_state",
+    "torch_cuda_states",
+    "generators"
+  ],
+  "checkpoint_tokenizer_version": "questforge-char-v1",
+  "checkpoint_vocab_size": 157,
+  "checkpoint_sha256": "827bbb8e15b002fbd3e8f4b3eb5ce174fa658f44362b4e2fab93cd1eba034efb",
+  "final_checkpoint_sha256": "827bbb8e15b002fbd3e8f4b3eb5ce174fa658f44362b4e2fab93cd1eba034efb",
+  "best_and_final_weights_identical": true,
+  "training_time_seconds": "not stored in checkpoint",
+  "training_memory_history": "not stored in checkpoint",
+  "torch_version_in_checkpoint": "2.14.1+cu130",
+  "legacy_checkpoint_audit": [
+    {
+      "file": "questforge_iter_0050.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0100.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0150.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0200.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0250.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0300.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0350.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0400.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0450.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    },
+    {
+      "file": "questforge_iter_0500.pt",
+      "git_blob_unchanged": true,
+      "vocab_size": 64
+    }
+  ],
+  "plot_available": true,
+  "generation_count": 45,
+  "generation_settings": [
+    {
+      "name": "t0.5_k10",
+      "temperature": 0.5,
+      "top_k": 10
+    },
+    {
+      "name": "t0.7_k20",
+      "temperature": 0.7,
+      "top_k": 20
+    },
+    {
+      "name": "t0.9_k40",
+      "temperature": 0.9,
+      "top_k": 40
+    }
+  ],
+  "best_checkpoint": "checkpoints/questforge_best_val_iter_2500.pt",
+  "final_checkpoint": "checkpoints/questforge_iter_2500.pt",
+  "generation_model_eval_mode": true,
+  "generation_tokenizer_version": "questforge-char-v1",
+  "generation_device": "cuda:0"
+}

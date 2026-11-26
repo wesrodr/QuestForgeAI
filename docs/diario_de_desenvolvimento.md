@@ -409,4 +409,18 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 ### Auditoria final (26/11/2026)
 
 - Conferencia final: os 200 registros do backup correspondem aos 200 primeiros registros do corpus; os seis lotes 003-008 correspondem aos 300 registros finais, na ordem. Hash do manifesto, codificacao e distribuicoes permanecem consistentes.
-- Su?te completa repetida: 47 testes aprovados; teste de preparacao: 10 verificacoes aprovadas, inclusive CUDA. Nenhum checkpoint permanente foi alterado e o treinamento definitivo nao foi iniciado.
+- Suite completa repetida: 47 testes aprovados; teste de preparacao: 10 verificacoes aprovadas, inclusive CUDA. Naquele ponto, nenhum treinamento definitivo havia sido iniciado.
++
+
+## Etapa 11.1 — Treinamento concluído e avaliação generativa preliminar
+
+- **Data:** 26/11/2026. O treinamento foi realizado manualmente no terminal antes desta avaliação e atingiu 2.500/2.500 iterações. Nenhum novo treinamento foi executado aqui.
+- **Checkpoint/configuração:** `questforge_best_val_iter_2500.pt` e `questforge_iter_2500.pt`; batch 4, contexto 384, LR 0,0003, avaliações a cada 100 com 25 batches, weight decay 0,01, grad clip 1, seed 42, dropout 0,1, dimensão 128, 4 cabeças, 4 camadas, vocab 157, FP32/AdamW/CUDA. Contagem de parâmetros: 882.845.
+- **Losses:** histórico completo de 26 pontos (0–2500) recuperado do checkpoint. Inicial: train 5,2167 / validation 5,2199. Final: 1,6246 / 1,6997. Melhor validation loss: 1,6997 na iteração 2500. Os pesos do checkpoint final e do melhor são idênticos. Otimizador e estados RNG presentes. Versão/mapas do tokenizador confirmados como `questforge-char-v1` com 157 caracteres, iguais ao inventário oficial.
+- **Colisões:** os checkpoints legados de 50–500 foram comparados com os blobs do Git, sem divergência; todos usam vocab 64. Nas iterações 100–500, o treino novo foi salvo com sufixo `_001`; os nomes legados foram preservados. Checkpoints 600–2500 usaram nomes livres. Não houve sobrescrita.
+- **Dados ausentes:** os checkpoints não armazenam duração total nem histórico de consumo de memória; esses valores não foram inferidos. O histórico de loss, config e métricas recuperadas está em `artifacts/evaluation_preliminar_2026-11-26/`.
+- **Geração pareada:** 15 prompts, três por tema, repetidos nas três configurações com seed igual por prompt (45 saídas). Limite de 800 tokens/caracteres novos, janela deslizante do modelo, parada exata em `[FIM]`. Não usei o split de teste. Raw em `generation_raw.jsonl`; prompts e métricas ficam no mesmo diretório.
+- **Verificação do gerador:** `python -m unittest backend.tests.test_generation -v` passou 11 testes, incluindo top-k, encerramento em `[FIM]`, modo de avaliação e tokenizador do checkpoint novo. A suíte completa não foi repetida nesta etapa porque inclui testes que executam treinamento/backward, proibidos nesta solicitação.
+- **Completude estrita:** campos únicos, ordenados, não vazios e final `[FIM]`: temperatura/top-k 0,5/10 = 11/15 (73,3%); 0,7/20 = 15/15 (100%); 0,9/40 = 12/15 (80%). Todas as 45 encerraram com `[FIM]`. Saídas duplicadas e títulos repetidos: zero.
+- **Qualidade:** inspeção qualitativa encontrou pseudopalavras, texto majoritariamente ininteligível, tags quebradas, baixa coerência e objetivos não verificáveis em todas as configurações. 0,7/top-k 20 é a melhor apenas na estrutura. Dice médio de bigramas contra treino: 0,056/0,065/0,068; máximo: 0,112/0,133/0,118. Essa medida é triagem lexical, não avaliação semântica. Exemplos literais e parecer estão em `artifacts/evaluation_preliminar_2026-11-26/qualitative_review.md`.
+- **Conclusão:** modelo não está pronto para integração à interface. Não recomendo outro treinamento antes de investigar a discrepância entre loss e geração; nenhuma amostra ou missão foi corrigida.

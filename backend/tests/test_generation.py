@@ -8,7 +8,9 @@ from torch import nn
 
 from backend.generation.generator import generate_text, load_generator
 from backend.training.checkpoint import load_checkpoint
-from backend.training.tokenizer import CharacterTokenizer, LEGACY_TOKENIZER_VERSION
+from backend.training.tokenizer import (
+    CharacterTokenizer, FIXED_CHARACTERS, LEGACY_TOKENIZER_VERSION, TOKENIZER_VERSION,
+)
 
 
 class ControlledModel(nn.Module):
@@ -41,6 +43,19 @@ class GenerationTests(unittest.TestCase):
         prompt = "ab"
         result = generate_text(self.model, self.tokenizer, prompt, 2)
         self.assertEqual(len(result), len(prompt) + 2)
+
+    def test_top_k_sampling_and_stop_marker(self):
+        result = generate_text(
+            self.model, self.tokenizer, "a", 10, temperature=0.7,
+            top_k=1, stop_marker=self.tokenizer.itos[1],
+        )
+        self.assertEqual(result, "a" + self.tokenizer.itos[1])
+
+    def test_rejects_invalid_top_k(self):
+        for top_k in (0, -1, 1.5, True):
+            with self.subTest(top_k=top_k):
+                with self.assertRaises(ValueError):
+                    generate_text(self.model, self.tokenizer, "a", 1, top_k=top_k)
 
     def test_long_prompt_is_cropped_to_block_size_for_each_prediction(self):
         generate_text(self.model, self.tokenizer, "a" * 10, 3)
@@ -81,6 +96,18 @@ class GenerationTests(unittest.TestCase):
         generated = generate_text(model, tokenizer, prompt, max_new_tokens=4, temperature=0.8)
         self.assertTrue(generated.startswith(prompt))
         self.assertEqual(len(generated), len(prompt) + 4)
+
+    def test_loads_new_best_checkpoint_with_official_tokenizer(self):
+        path = Path(__file__).resolve().parents[2] / "checkpoints" / "questforge_best_val_iter_2500.pt"
+        if not path.is_file():
+            self.skipTest("Novo checkpoint melhor não está presente")
+        model, tokenizer = load_generator(path, device="cpu")
+        self.assertFalse(model.training)
+        self.assertEqual(model.vocab_size, 157)
+        self.assertEqual(tokenizer.version, TOKENIZER_VERSION)
+        self.assertEqual([tokenizer.itos[i] for i in range(157)], list(FIXED_CHARACTERS))
+        generated = generate_text(model, tokenizer, "[TEMA] Fantasia\n", 2, top_k=10)
+        self.assertTrue(generated.startswith("[TEMA] Fantasia\n"))
 
 
 if __name__ == "__main__":

@@ -81,6 +81,8 @@ def generate_text(
     prompt: str,
     max_new_tokens: int,
     temperature: float = 1.0,
+    top_k: int = None,
+    stop_marker: str = None,
 ) -> str:
     """Gera texto amostrando um token por passo e devolve prompt mais continuação."""
     if not isinstance(prompt, str):
@@ -91,6 +93,13 @@ def generate_text(
         raise TypeError("temperature deve ser um número maior que zero.")
     if not torch.isfinite(torch.tensor(float(temperature))) or temperature <= 0:
         raise ValueError("temperature deve ser finita e maior que zero.")
+    if top_k is not None and (
+        isinstance(top_k, bool) or not isinstance(top_k, int) or top_k <= 0
+    ):
+        raise ValueError("top_k deve ser um inteiro positivo ou None.")
+    stop_ids = tokenizer.encode(stop_marker) if stop_marker is not None else None
+    if stop_ids is not None and not stop_ids:
+        raise ValueError("stop_marker não pode ser vazio.")
 
     encoded = tokenizer.encode(prompt)
     if not encoded:
@@ -108,9 +117,16 @@ def generate_text(
             output = model(context)
             logits = output[0] if isinstance(output, (tuple, list)) else output
             next_logits = logits[:, -1, :] / float(temperature)
+            if top_k is not None:
+                k = min(top_k, next_logits.size(-1))
+                threshold = torch.topk(next_logits, k=k, dim=-1).values[:, -1, None]
+                next_logits = next_logits.masked_fill(next_logits < threshold, float("-inf"))
             probabilities = torch.softmax(next_logits, dim=-1)
             next_token = torch.multinomial(probabilities, num_samples=1)
             sequence = torch.cat((sequence, next_token), dim=1)
+            if stop_ids is not None and sequence.size(1) >= len(stop_ids):
+                if sequence[0, -len(stop_ids):].tolist() == stop_ids:
+                    break
 
     return tokenizer.decode(sequence[0].tolist())
 

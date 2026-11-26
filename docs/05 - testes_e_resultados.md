@@ -156,4 +156,17 @@ Recomendação: 4 camadas, dimensão128, 4 cabeças, contexto384, batch4, FP32, 
 ### Auditoria final (26/11/2026)
 
 - Conferencia final: os 200 registros do backup correspondem aos 200 primeiros registros do corpus; os seis lotes 003-008 correspondem aos 300 registros finais, na ordem. Hash do manifesto, codificacao e distribuicoes permanecem consistentes.
-- Su?te completa repetida: 47 testes aprovados; teste de preparacao: 10 verificacoes aprovadas, inclusive CUDA. Nenhum checkpoint permanente foi alterado e o treinamento definitivo nao foi iniciado.
+- Suite completa repetida: 47 testes aprovados; teste de preparacao: 10 verificacoes aprovadas, inclusive CUDA. Naquele ponto, nenhum treinamento definitivo havia sido iniciado.
+
+## Etapa 11.1 — Checkpoints e avaliação generativa (26/11/2026)
+
+- Treinamento manual recuperado do checkpoint: 2.500/2.500 iterações; configuração batch 4, contexto 384, LR 0,0003, eval a cada 100/25 batches, weight decay 0,01, clipping 1, seed 42, dropout 0,1, embedding 128, 4 cabeças, 4 camadas, vocab 157, FP32, AdamW e CUDA. Parâmetros: 882.845.
+- Histórico: 26 avaliações de 0 a 2500. Inicial train/val 5,2167/5,2199; final 1,6246/1,6997; melhor val 1,6997 no passo 2500. Estado AdamW e RNG presentes. Tempo total e memória histórica não foram salvos. Melhor e final checkpoint têm pesos idênticos.
+- Tokenizer oficial e mapas conferem exatamente (questforge-char-v1, 157 caracteres). Os dez checkpoints antigos de vocab 64 correspondem byte a byte aos blobs do Git. Colisões de 100–500 geraram novos arquivos com sufixo _001; nenhum checkpoint legado foi substituído.
+- Foram produzidas 45 saídas pareadas: 15 prompts (3 por tema) em três samplers, com prompt e seed iguais entre configurações. Teto 800 tokens, janela deslizante e stop em [FIM]. O split de teste não foi usado.
+- Testes focados do gerador: 11 aprovados, incluindo amostragem top-k, parada em [FIM], modo eval e tokenizador do checkpoint 157. A suite completa não foi repetida nesta etapa porque inclui testes que fazem treinamento/backward, vedados no escopo.
+- Completude estrita (tags únicas/em ordem, valores não vazios, [FIM]): 0,5/top-k10 11/15 (73,3%); 0,7/top-k20 15/15 (100%); 0,9/top-k40 12/15 (80%). FIM: 45/45; duplicatas exatas/títulos repetidos: 0/0. Detalhes em artifacts/evaluation_preliminar_2026-11-26/generation_metrics.json.
+- Avaliação qualitativa: todas as configurações geraram texto majoritariamente ininteligível, pseudopalavras, inconsistências e objetivos sem ação verificável. 0,7/top-k20 é a melhor apenas estruturalmente; nenhuma opção é adequada à interface. Similaridade Dice de bigramas contra o treino teve médias 0,056/0,065/0,068 e máximos 0,112/0,133/0,118; métrica lexical não atesta coerência.
+- Exports: configuração JSON, losses CSV, resumo, gráfico PNG, prompts e saídas brutas JSONL em artifacts/evaluation_preliminar_2026-11-26/. Exemplos sem correção em qualitative_review.md. Nenhum treinamento foi iniciado nesta etapa.
+- Parecer: não integrar ainda e não iniciar treinamento adicional antes de investigar a diferença entre loss e qualidade gerativa. Preservar o conjunto de teste para avaliação final.
+
