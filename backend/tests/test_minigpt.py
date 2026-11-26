@@ -87,6 +87,10 @@ class TestMiniGPT(unittest.TestCase):
         with self.assertRaises(ValueError):
             model(torch.zeros(1, 2, dtype=torch.long), torch.tensor([[0, vocab_size]]))
         with self.assertRaises(ValueError):
+            model(torch.zeros(1, 2, dtype=torch.long), torch.tensor([[-100, -100]]))
+        with self.assertRaises(ValueError):
+            model(torch.zeros(1, 2, dtype=torch.long), torch.tensor([[-101, 0]]))
+        with self.assertRaises(ValueError):
             MiniGPT(n_embd=30, n_head=4)
 
     def test_full_model_causality(self):

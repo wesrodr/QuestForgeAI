@@ -1,0 +1,139 @@
+{
+  "iteration": 5000,
+  "phase_training_seconds_including_eval_and_saves": 75.51642270002048,
+  "phase_seconds_per_iteration": 0.030206569080008194,
+  "cumulative_training_seconds": 162.06761570001254,
+  "train_loss": 1.3588774115544338,
+  "validation_loss": 1.629525734789626,
+  "train_full_metrics": {
+    "loss": 1.3588774115544338,
+    "top1_accuracy": 0.5833704183838657,
+    "records": 400,
+    "tokens": 155049,
+    "windows": 582,
+    "categories": {
+      "structural_tag": {
+        "count": 33200,
+        "mean_cross_entropy": 0.12340409331667171,
+        "top1_accuracy": 0.9776807228915663
+      },
+      "field_TEMA": {
+        "count": 4392,
+        "mean_cross_entropy": 0.15665052355519474,
+        "top1_accuracy": 0.9269125683060109
+      },
+      "delimiter": {
+        "count": 5200,
+        "mean_cross_entropy": 1.1600228111477537,
+        "top1_accuracy": 0.8430769230769231
+      },
+      "field_DIFICULDADE": {
+        "count": 2246,
+        "mean_cross_entropy": 0.21344942723070123,
+        "top1_accuracy": 0.8860195903829029
+      },
+      "field_TIPO": {
+        "count": 5536,
+        "mean_cross_entropy": 0.12986673113419978,
+        "top1_accuracy": 0.942557803468208
+      },
+      "field_TITULO": {
+        "count": 11699,
+        "mean_cross_entropy": 1.3032474157356984,
+        "top1_accuracy": 0.60868450294897
+      },
+      "field_CONTEXTO": {
+        "count": 32271,
+        "mean_cross_entropy": 1.9438421055681228,
+        "top1_accuracy": 0.39320132626816645
+      },
+      "field_OBJETIVO": {
+        "count": 24298,
+        "mean_cross_entropy": 1.862477019458948,
+        "top1_accuracy": 0.4060416495184789
+      },
+      "field_OBSTACULO": {
+        "count": 24971,
+        "mean_cross_entropy": 2.0486606689214386,
+        "top1_accuracy": 0.34800368427375755
+      },
+      "field_RECOMPENSA": {
+        "count": 11236,
+        "mean_cross_entropy": 2.161721141828696,
+        "top1_accuracy": 0.3527055891776433
+      }
+    }
+  },
+  "validation_full_metrics": {
+    "loss": 1.629525734789626,
+    "top1_accuracy": 0.5156959624694315,
+    "records": 50,
+    "tokens": 20037,
+    "windows": 75,
+    "categories": {
+      "structural_tag": {
+        "count": 4150,
+        "mean_cross_entropy": 0.14632063326674152,
+        "top1_accuracy": 0.9720481927710843
+      },
+      "field_TEMA": {
+        "count": 541,
+        "mean_cross_entropy": 0.15845149273505563,
+        "top1_accuracy": 0.9279112754158965
+      },
+      "delimiter": {
+        "count": 650,
+        "mean_cross_entropy": 1.3976597301169638,
+        "top1_accuracy": 0.8107692307692308
+      },
+      "field_DIFICULDADE": {
+        "count": 276,
+        "mean_cross_entropy": 0.21890692995915795,
+        "top1_accuracy": 0.8913043478260869
+      },
+      "field_TIPO": {
+        "count": 676,
+        "mean_cross_entropy": 0.1340263931757449,
+        "top1_accuracy": 0.9497041420118343
+      },
+      "field_TITULO": {
+        "count": 1377,
+        "mean_cross_entropy": 2.065144794984289,
+        "top1_accuracy": 0.4212055192447349
+      },
+      "field_CONTEXTO": {
+        "count": 4305,
+        "mean_cross_entropy": 2.340281229564247,
+        "top1_accuracy": 0.29500580720092917
+      },
+      "field_OBJETIVO": {
+        "count": 3163,
+        "mean_cross_entropy": 2.1551951280815613,
+        "top1_accuracy": 0.33860259247549795
+      },
+      "field_OBSTACULO": {
+        "count": 3276,
+        "mean_cross_entropy": 2.233197094749613,
+        "top1_accuracy": 0.3061660561660562
+      },
+      "field_RECOMPENSA": {
+        "count": 1623,
+        "mean_cross_entropy": 2.370242912454371,
+        "top1_accuracy": 0.28219346888478125
+      }
+    }
+  },
+  "coverage": {
+    "records_total": 400,
+    "records_sampled_at_least_once": 400,
+    "sampled_missions": 20000,
+    "real_target_tokens_processed": 7115586,
+    "training_iterations": 5000,
+    "expected_mission_draws": 20000
+  },
+  "checkpoint": "checkpoints\\etapa_11_3_2026-11-26\\questforge_iter_5000.pt",
+  "checkpoint_bytes": 13068543,
+  "checkpoint_optimizer_state": true,
+  "checkpoint_rng_state": true,
+  "model_parameters": 882845
+}

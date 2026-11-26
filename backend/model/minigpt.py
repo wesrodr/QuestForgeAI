@@ -63,8 +63,14 @@ class MiniGPT(nn.Module):
                 raise TypeError(f"targets deve ter tipo inteiro, recebido {targets.dtype}.")
             if targets.device != idx.device:
                 raise ValueError("idx e targets devem estar no mesmo dispositivo.")
-            if targets.numel() and (int(targets.min().item()) < 0 or int(targets.max().item()) >= self.vocab_size):
-                raise ValueError(f"targets deve estar no intervalo [0, {self.vocab_size - 1}].")
+            valid_targets = targets != -100
+            if not valid_targets.any().item():
+                raise ValueError("targets deve conter ao menos uma posição válida.")
+            if valid_targets.any().item() and (
+                int(targets[valid_targets].min().item()) < 0
+                or int(targets[valid_targets].max().item()) >= self.vocab_size
+            ):
+                raise ValueError(f"targets deve estar no intervalo [0, {self.vocab_size - 1}] ou usar ignore_index=-100.")
 
         x = self.dropout(x + self.position_embedding(seq_len, device=idx.device))
         for block in self.blocks:
@@ -73,6 +79,8 @@ class MiniGPT(nn.Module):
         loss = None
         if targets is not None:
             loss = nn.functional.cross_entropy(
-                logits.reshape(batch * seq_len, self.vocab_size), targets.reshape(batch * seq_len).long()
+                logits.reshape(batch * seq_len, self.vocab_size),
+                targets.reshape(batch * seq_len).long(),
+                ignore_index=-100,
             )
         return logits, loss

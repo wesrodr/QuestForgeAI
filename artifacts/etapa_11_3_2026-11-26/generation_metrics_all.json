@@ -1,0 +1,238 @@
+{
+  "2500": {
+    "checkpoint_iteration": 2500,
+    "checkpoint": "checkpoints\\etapa_11_3_2026-11-26\\questforge_iter_2500.pt",
+    "samples": 45,
+    "generation_seconds": 57.997930800018366,
+    "settings": {
+      "t0.5_k10": {
+        "n": 15,
+        "strict_complete": 14,
+        "strict_complete_percent": 93.33333333333333,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.15986156458409756,
+        "max_train_word_bigram_dice": 0.2037037037037037,
+        "mean_unique_word_ratio": 0.77626050305239,
+        "validation_error_counts": {
+          "unexpected_bracket_in_field:RECOMPENSA": 1
+        }
+      },
+      "t0.7_k20": {
+        "n": 15,
+        "strict_complete": 15,
+        "strict_complete_percent": 100.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.17276366252164654,
+        "max_train_word_bigram_dice": 0.21782178217821782,
+        "mean_unique_word_ratio": 0.8812426616828144,
+        "validation_error_counts": {}
+      },
+      "t0.9_k40": {
+        "n": 15,
+        "strict_complete": 12,
+        "strict_complete_percent": 80.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.1715339857813668,
+        "max_train_word_bigram_dice": 0.2222222222222222,
+        "mean_unique_word_ratio": 0.9291450835641835,
+        "validation_error_counts": {
+          "line_count:10:expected:9": 1,
+          "unexpected_line:5": 1,
+          "unexpected_line:6": 1,
+          "unexpected_line:7": 1,
+          "unexpected_line:8": 1,
+          "missing_or_misplaced_fim": 1,
+          "unexpected_line:10": 1,
+          "unexpected_bracket_in_field:TITULO": 1,
+          "unexpected_bracket_in_field:OBJETIVO": 1
+        }
+      }
+    }
+  },
+  "5000": {
+    "checkpoint_iteration": 5000,
+    "checkpoint": "checkpoints\\etapa_11_3_2026-11-26\\questforge_iter_5000.pt",
+    "samples": 45,
+    "generation_seconds": 70.40753039999981,
+    "settings": {
+      "t0.5_k10": {
+        "n": 15,
+        "strict_complete": 14,
+        "strict_complete_percent": 93.33333333333333,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.17406694047788937,
+        "max_train_word_bigram_dice": 0.24175824175824176,
+        "mean_unique_word_ratio": 0.7997134864394018,
+        "validation_error_counts": {
+          "line_count:10:expected:9": 1,
+          "missing_or_misplaced_fim": 1,
+          "unexpected_line:10": 1
+        }
+      },
+      "t0.7_k20": {
+        "n": 15,
+        "strict_complete": 13,
+        "strict_complete_percent": 86.66666666666667,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.16964914078340637,
+        "max_train_word_bigram_dice": 0.2268041237113402,
+        "mean_unique_word_ratio": 0.8728031362466034,
+        "validation_error_counts": {
+          "unexpected_bracket_in_field:CONTEXTO": 1,
+          "line_count:11:expected:9": 1,
+          "missing_or_misplaced_fim": 1,
+          "unexpected_line:10": 1,
+          "unexpected_line:11": 1
+        }
+      },
+      "t0.9_k40": {
+        "n": 15,
+        "strict_complete": 15,
+        "strict_complete_percent": 100.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.1792188429746117,
+        "max_train_word_bigram_dice": 0.24719101123595505,
+        "mean_unique_word_ratio": 0.9279366672489741,
+        "validation_error_counts": {}
+      }
+    }
+  },
+  "7500": {
+    "checkpoint_iteration": 7500,
+    "checkpoint": "checkpoints\\etapa_11_3_2026-11-26\\questforge_iter_7500.pt",
+    "samples": 45,
+    "generation_seconds": 118.95872200001031,
+    "settings": {
+      "t0.5_k10": {
+        "n": 15,
+        "strict_complete": 15,
+        "strict_complete_percent": 100.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.19904363441429943,
+        "max_train_word_bigram_dice": 0.30952380952380953,
+        "mean_unique_word_ratio": 0.8658958557023805,
+        "validation_error_counts": {}
+      },
+      "t0.7_k20": {
+        "n": 15,
+        "strict_complete": 14,
+        "strict_complete_percent": 93.33333333333333,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.19466849775111741,
+        "max_train_word_bigram_dice": 0.24444444444444444,
+        "mean_unique_word_ratio": 0.9045017068027132,
+        "validation_error_counts": {
+          "line_count:8:expected:9": 1,
+          "unexpected_line:7": 1,
+          "unexpected_line:8": 1,
+          "missing_or_misplaced_fim": 1
+        }
+      },
+      "t0.9_k40": {
+        "n": 15,
+        "strict_complete": 15,
+        "strict_complete_percent": 100.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.18217972925921827,
+        "max_train_word_bigram_dice": 0.23076923076923078,
+        "mean_unique_word_ratio": 0.9196648218284179,
+        "validation_error_counts": {}
+      }
+    }
+  },
+  "10000": {
+    "checkpoint_iteration": 10000,
+    "checkpoint": "checkpoints\\etapa_11_3_2026-11-26\\questforge_iter_10000.pt",
+    "samples": 45,
+    "generation_seconds": 226.7427408999938,
+    "settings": {
+      "t0.5_k10": {
+        "n": 15,
+        "strict_complete": 13,
+        "strict_complete_percent": 86.66666666666667,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.25406905459535545,
+        "max_train_word_bigram_dice": 0.43010752688172044,
+        "mean_unique_word_ratio": 0.8783986522037357,
+        "validation_error_counts": {
+          "line_count:10:expected:9": 2,
+          "missing_or_misplaced_fim": 2,
+          "unexpected_line:10": 2
+        }
+      },
+      "t0.7_k20": {
+        "n": 15,
+        "strict_complete": 15,
+        "strict_complete_percent": 100.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.22112272704337851,
+        "max_train_word_bigram_dice": 0.3695652173913043,
+        "mean_unique_word_ratio": 0.9072717656958569,
+        "validation_error_counts": {}
+      },
+      "t0.9_k40": {
+        "n": 15,
+        "strict_complete": 15,
+        "strict_complete_percent": 100.0,
+        "fim": 15,
+        "duplicate_outputs": 0,
+        "duplicate_titles": 0,
+        "mean_max_train_word_bigram_dice": 0.21229040425354287,
+        "max_train_word_bigram_dice": 0.3404255319148936,
+        "mean_unique_word_ratio": 0.9324856148991749,
+        "validation_error_counts": {}
+      }
+    }
+  },
+  "previous_model_2500_same_word_bigram_method": {
+    "t0.5_k10": {
+      "n": 15,
+      "strict_complete": 10,
+      "fim": 15,
+      "duplicate_outputs": 0,
+      "duplicate_titles": 0,
+      "mean_max_train_word_bigram_dice": 0.10826041107192151,
+      "max_train_word_bigram_dice": 0.16541353383458646
+    },
+    "t0.7_k20": {
+      "n": 15,
+      "strict_complete": 11,
+      "fim": 15,
+      "duplicate_outputs": 0,
+      "duplicate_titles": 0,
+      "mean_max_train_word_bigram_dice": 0.1286540886303569,
+      "max_train_word_bigram_dice": 0.2037037037037037
+    },
+    "t0.9_k40": {
+      "n": 15,
+      "strict_complete": 9,
+      "fim": 15,
+      "duplicate_outputs": 0,
+      "duplicate_titles": 0,
+      "mean_max_train_word_bigram_dice": 0.13067735756382692,
+      "max_train_word_bigram_dice": 0.18018018018018017
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "protocol": "Full deterministic teacher-forced evaluation. Every valid next-character target appears once; chunks do not cross mission boundaries and context restarts at chunk boundaries. No test records loaded.",
+  "checkpoint": "checkpoints\\questforge_best_val_iter_2500.pt",
+  "iteration": 2500,
+  "model_eval": true,
+  "tokenizer": "questforge-char-v1",
+  "vocab_size": 157,
+  "device": "cuda:0",
+  "elapsed_seconds": 10.585309100017184,
+  "metrics": {
+    "train": 1.6473143555328265,
+    "train_metrics": {
+      "loss": 1.6473143555328265,
+      "top1_accuracy": 0.5044663299989036,
+      "records": 400,
+      "tokens": 155049,
+      "windows": 582,
+      "categories": {
+        "structural_tag": {
+          "count": 33200,
+          "mean_cross_entropy": 0.14895351353264988,
+          "top1_accuracy": 0.9726807228915663
+        },
+        "field_TEMA": {
+          "count": 4392,
+          "mean_cross_entropy": 0.334918940775283,
+          "top1_accuracy": 0.8900273224043715
+        },
+        "delimiter": {
+          "count": 5200,
+          "mean_cross_entropy": 2.1859400697795563,
+          "top1_accuracy": 0.6611538461538462
+        },
+        "field_DIFICULDADE": {
+          "count": 2246,
+          "mean_cross_entropy": 0.2372591426849609,
+          "top1_accuracy": 0.8815672306322351
+        },
+        "field_TIPO": {
+          "count": 5536,
+          "mean_cross_entropy": 0.16554511897408908,
+          "top1_accuracy": 0.9438222543352601
+        },
+        "field_TITULO": {
+          "count": 11699,
+          "mean_cross_entropy": 2.2934931645805956,
+          "top1_accuracy": 0.3296008205829558
+        },
+        "field_CONTEXTO": {
+          "count": 32271,
+          "mean_cross_entropy": 2.2221936672429323,
+          "top1_accuracy": 0.3067150072820799
+        },
+        "field_OBJETIVO": {
+          "count": 24298,
+          "mean_cross_entropy": 2.174548815806111,
+          "top1_accuracy": 0.30739155486048236
+        },
+        "field_OBSTACULO": {
+          "count": 24971,
+          "mean_cross_entropy": 2.26065516500648,
+          "top1_accuracy": 0.285411076849145
+        },
+        "field_RECOMPENSA": {
+          "count": 11236,
+          "mean_cross_entropy": 2.523139641202073,
+          "top1_accuracy": 0.2689569241723033
+        }
+      }
+    },
+    "val": 1.6736771962942165,
+    "val_metrics": {
+      "loss": 1.6736771962942165,
+      "top1_accuracy": 0.49288815690971705,
+      "records": 50,
+      "tokens": 20037,
+      "windows": 75,
+      "categories": {
+        "structural_tag": {
+          "count": 4150,
+          "mean_cross_entropy": 0.16735998800780125,
+          "top1_accuracy": 0.9722891566265061
+        },
+        "field_TEMA": {
+          "count": 541,
+          "mean_cross_entropy": 0.3360953299197852,
+          "top1_accuracy": 0.8872458410351202
+        },
+        "delimiter": {
+          "count": 650,
+          "mean_cross_entropy": 2.043197919374249,
+          "top1_accuracy": 0.6738461538461539
+        },
+        "field_DIFICULDADE": {
+          "count": 276,
+          "mean_cross_entropy": 0.23948694707613197,
+          "top1_accuracy": 0.8804347826086957
+        },
+        "field_TIPO": {
+          "count": 676,
+          "mean_cross_entropy": 0.17902972600071487,
+          "top1_accuracy": 0.9289940828402367
+        },
+        "field_TITULO": {
+          "count": 1377,
+          "mean_cross_entropy": 2.284265704657754,
+          "top1_accuracy": 0.3021060275962237
+        },
+        "field_CONTEXTO": {
+          "count": 4305,
+          "mean_cross_entropy": 2.2391731659951,
+          "top1_accuracy": 0.2924506387921022
+        },
+        "field_OBJETIVO": {
+          "count": 3163,
+          "mean_cross_entropy": 2.204195968768245,
+          "top1_accuracy": 0.3120455263989883
+        },
+        "field_OBSTACULO": {
+          "count": 3276,
+          "mean_cross_entropy": 2.2637984642150024,
+          "top1_accuracy": 0.28876678876678874
+        },
+        "field_RECOMPENSA": {
+          "count": 1623,
+          "mean_cross_entropy": 2.4465478321546557,
+          "top1_accuracy": 0.2735674676524954
+        }
+      }
+    }
+  },
+  "old_protocol_eligible": {
+    "train_records": 184,
+    "train_total": 400,
+    "validation_records": 25,
+    "validation_total": 50
+  }
+}

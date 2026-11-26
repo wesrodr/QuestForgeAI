@@ -1,0 +1,30 @@
+{
+  "phase_eval_timing": [
+    {
+      "step": 0.0,
+      "elapsed_seconds": 10.478903899987927,
+      "mean_seconds_per_iteration_including_evaluation": 10.478903899987927
+    },
+    {
+      "step": 2500.0,
+      "elapsed_seconds": 84.44049739997718,
+      "mean_seconds_per_iteration_including_evaluation": 0.03377619895999087
+    },
+    {
+      "step": 5000.0,
+      "elapsed_seconds": 75.38171130002593,
+      "mean_seconds_per_iteration_including_evaluation": 0.03015268452001037
+    },
+    {
+      "step": 7500.0,
+      "elapsed_seconds": 85.14175429998431,
+      "mean_seconds_per_iteration_including_evaluation": 0.034056701719993726
+    },
+    {
+      "step": 10000.0,
+      "elapsed_seconds": 95.07436209998559,
+      "mean_seconds_per_iteration_including_evaluation": 0.03802974483999424
+    }
+  ],
+  "milestone_wall_seconds": 342.537965000025
+}

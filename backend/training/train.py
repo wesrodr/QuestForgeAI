@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import random
 import sys
+import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple, Union
 
@@ -36,6 +37,8 @@ class TrainingResult:
     config: TrainingConfig
     rng_state: Dict[str, Any]
     memory_history: List[Dict[str, Any]]
+    sampling_coverage: Dict[str, Any]
+    timing_history: List[Dict[str, float]]
 
 
 def set_seed(seed: int) -> None:
@@ -128,6 +131,13 @@ def train_model(
         default=float("inf"),
     )
     memory_history: List[Dict[str, Any]] = []
+    timing_history: List[Dict[str, float]] = []
+    run_started = time.perf_counter()
+    sampling_coverage: Dict[str, Any] = {
+        "record_sample_counts": [0] * len(datasets["train"]),
+        "sampled_missions": 0,
+        "real_target_tokens": 0,
+    }
     last_checkpoint_iteration: Optional[int] = None
 
     if config.device.type == "cuda":
@@ -191,6 +201,9 @@ def train_model(
             "train_loss": float(metrics["train"]),
             "val_loss": float(metrics["val"]),
         }
+        for key, value in metrics.items():
+            if key not in {"train", "val"}:
+                entry[key] = value
         if not all(torch.isfinite(torch.tensor(entry[k])).item() for k in ("train_loss", "val_loss")):
             raise RuntimeError("A avaliação retornou uma perda não finita.")
         history.append(entry)
@@ -200,6 +213,12 @@ def train_model(
             flush=True,
         )
         record_memory(step)
+        elapsed = time.perf_counter() - run_started
+        timing_history.append({
+            "step": float(step),
+            "elapsed_seconds": elapsed,
+            "mean_seconds_per_iteration_including_evaluation": elapsed / max(1, step - start_iteration),
+        })
         if auto_checkpoint and entry["val_loss"] < best_val_loss:
             best_val_loss = entry["val_loss"]
             directory = Path(checkpoint_dir)
@@ -229,14 +248,16 @@ def train_model(
     if not history or history[-1].get("step") != start_iteration:
         record_evaluation(start_iteration)
     for step in range(start_iteration + 1, config.max_iters + 1):
-        x, targets = batch_fn(
-            "train",
-            datasets=datasets,
-            batch_size=config.batch_size,
-            block_size=config.block_size,
-            device=config.device,
-            generator=batch_generator,
-        )
+        batch_kwargs = {
+            "datasets": datasets,
+            "batch_size": config.batch_size,
+            "block_size": config.block_size,
+            "device": config.device,
+            "generator": batch_generator,
+        }
+        if batch_fn is get_batch:
+            batch_kwargs["coverage_tracker"] = sampling_coverage
+        x, targets = batch_fn("train", **batch_kwargs)
         optimizer.zero_grad(set_to_none=True)
         _, loss = model(x, targets)
         if loss is None or loss.ndim != 0 or not torch.isfinite(loss).item():
@@ -265,6 +286,8 @@ def train_model(
         config=config,
         rng_state=capture_rng_state(generators=generators),
         memory_history=memory_history,
+        sampling_coverage=sampling_coverage,
+        timing_history=timing_history,
     )
 
 

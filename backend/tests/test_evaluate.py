@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.model import MiniGPT
 from backend.training.config import TrainingConfig
-from backend.training.evaluate import evaluate_model
+from backend.training.evaluate import evaluate_model, evaluate_split_full
 from backend.training.prepare_data import prepare_data
 
 
@@ -49,6 +49,27 @@ class TestEvaluation(unittest.TestCase):
                 model.eval()
                 evaluate_model(model, self.datasets, config)
                 self.assertFalse(model.training)
+
+    def test_deterministic_full_split_covers_every_record_and_transition_once(self):
+        class ZeroLogitModel(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.block_size = 384
+
+            def forward(self, idx):
+                return torch.zeros((*idx.shape, 157), device=idx.device), None
+
+        for split in ("train", "val"):
+            sequences = self.datasets[split]
+            metrics = evaluate_split_full(
+                ZeroLogitModel(), sequences, block_size=384, batch_size=8, device="cpu"
+            )
+            expected_targets = sum(len(sequence) - 1 for sequence in sequences)
+            self.assertEqual(metrics["records"], len(sequences))
+            self.assertEqual(metrics["tokens"], expected_targets)
+            self.assertEqual(sum(item["count"] for item in metrics["categories"].values()), expected_targets)
+            self.assertTrue(torch.isfinite(torch.tensor(metrics["loss"])).item())
+            self.assertGreater(metrics["windows"], len(sequences))
 
 
 if __name__ == "__main__":

@@ -39,6 +39,7 @@ TRAIN_SPLIT: float = 0.9
 SEED: int = 42
 DEFAULT_DEVICE: str = "cuda" if torch.cuda.is_available() else "cpu"
 SPLIT_MANIFEST_PATH = PROJECT_ROOT / "dataset" / "splits_manifest.json"
+PADDING_TOKEN_ID = 0  # ID válido; targets -100 identificam somente posições de padding.
 
 
 def load_quests(file_path: Union[str, Path] = DATASET_PATH) -> List[str]:
@@ -162,11 +163,12 @@ def get_batch(
     block_size: int = BLOCK_SIZE,
     device: Union[str, torch.device] = DEFAULT_DEVICE,
     generator: Optional[torch.Generator] = None,
+    coverage_tracker: Optional[Dict[str, object]] = None,
 ) -> Tuple[torch.Tensor, torch.Tensor]:
     """
-    Gera um lote aleatório de sequências (x, y) para treino ou validação.
-    Cada janela é amostrada integralmente dentro de uma única missão,
-    impedindo que sequências ultrapassem a fronteira entre duas missões.
+    Amostra missões uniformemente e produz pares (x, y) isolados por registro.
+    Sequências curtas recebem padding à direita no x e targets -100 no padding;
+    janelas de registros longos são escolhidas uniformemente.
 
     Args:
         split: 'train' ou 'val'.
@@ -175,6 +177,7 @@ def get_batch(
         block_size: Tamanho da janela de contexto (quantidade de caracteres).
         device: Dispositivo de destino ('cpu' ou 'cuda').
         generator: Gerador opcional de números aleatórios do PyTorch.
+        coverage_tracker: Contador opcional dos registros e targets reais sorteados.
 
     Returns:
         Tuple[torch.Tensor, torch.Tensor]: Tensores (x, y) com shape (batch_size, block_size).
@@ -186,11 +189,13 @@ def get_batch(
         datasets = prepare_data()
 
     quest_tensors = datasets[split]
-    # Filtra missões com comprimento suficiente para fornecer block_size + 1 tokens
-    valid_quests = [q for q in quest_tensors if len(q) >= block_size + 1]
+    if isinstance(block_size, bool) or not isinstance(block_size, int) or block_size <= 0:
+        raise ValueError("block_size deve ser um inteiro positivo.")
+    # A missão é a unidade de amostragem: todas com ao menos uma transição são elegíveis.
+    valid_quests = [(i, q) for i, q in enumerate(quest_tensors) if len(q) >= 2]
     if not valid_quests:
         raise ValueError(
-            f"Nenhuma missão no split '{split}' possui tamanho >= {block_size + 1} tokens."
+            f"Nenhuma missão no split '{split}' possui uma transição previsível."
         )
 
     x_list: List[torch.Tensor] = []
@@ -202,11 +207,24 @@ def get_batch(
     ).tolist()
 
     for q_idx in quest_indices:
-        q_tensor = valid_quests[q_idx]
-        max_start = len(q_tensor) - block_size - 1
+        record_index, q_tensor = valid_quests[q_idx]
+        transition_count = len(q_tensor) - 1
+        max_start = max(0, transition_count - block_size)
         start = int(torch.randint(0, max_start + 1, (1,), generator=generator).item())
-        x_list.append(q_tensor[start : start + block_size])
-        y_list.append(q_tensor[start + 1 : start + block_size + 1])
+        valid_count = min(block_size, transition_count - start)
+        x_real = q_tensor[start : start + valid_count]
+        y_real = q_tensor[start + 1 : start + valid_count + 1]
+        x = torch.full((block_size,), PADDING_TOKEN_ID, dtype=torch.long)
+        y = torch.full((block_size,), -100, dtype=torch.long)
+        x[:valid_count] = x_real
+        y[:valid_count] = y_real
+        x_list.append(x)
+        y_list.append(y)
+        if coverage_tracker is not None:
+            counts = coverage_tracker.setdefault("record_sample_counts", [0] * len(quest_tensors))
+            counts[record_index] += 1
+            coverage_tracker["sampled_missions"] = int(coverage_tracker.get("sampled_missions", 0)) + 1
+            coverage_tracker["real_target_tokens"] = int(coverage_tracker.get("real_target_tokens", 0)) + valid_count
 
     x = torch.stack(x_list).to(device)
     y = torch.stack(y_list).to(device)

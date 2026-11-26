@@ -1,0 +1,37 @@
+[
+  {
+    "step": 0,
+    "device": "cuda:0",
+    "allocated_bytes": 14410752,
+    "peak_allocated_bytes": 38373376,
+    "reserved_bytes": 56623104
+  },
+  {
+    "step": 2500,
+    "device": "cuda:0",
+    "allocated_bytes": 34515456,
+    "peak_allocated_bytes": 179729920,
+    "reserved_bytes": 224395264
+  },
+  {
+    "step": 5000,
+    "device": "cuda:0",
+    "allocated_bytes": 40406528,
+    "peak_allocated_bytes": 185620992,
+    "reserved_bytes": 230686720
+  },
+  {
+    "step": 7500,
+    "device": "cuda:0",
+    "allocated_bytes": 40406528,
+    "peak_allocated_bytes": 185620992,
+    "reserved_bytes": 230686720
+  },
+  {
+    "step": 10000,
+    "device": "cuda:0",
+    "allocated_bytes": 40406528,
+    "peak_allocated_bytes": 185620992,
+    "reserved_bytes": 230686720
+  }
+]
