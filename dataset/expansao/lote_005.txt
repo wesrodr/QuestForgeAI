@@ -1,0 +1,499 @@
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O negativo da estação
+[CONTEXTO] Um laboratório recebe negativos sem data achados durante a reforma de uma estação.
+[OBJETIVO] Ordenar as imagens antes e depois da cobertura nova.
+[OBSTACULO] O relógio foi trocado e as cópias perderam a ordem.
+[RECOMPENSA] Catálogo digital documentado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A câmara sob o palco
+[CONTEXTO] Uma companhia encontra compartimento fechado sob palco de teatro centenário.
+[OBJETIVO] Mapear a entrada sem desmontar o piso histórico.
+[OBSTACULO] O alçapão suporta pouco peso e o projeto usa medidas obsoletas.
+[RECOMPENSA] Relatório de conservação.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A disputa das miniaturas
+[CONTEXTO] Um clube promove competição tática com peças num tabuleiro modular.
+[OBJETIVO] Conquistar dois pontos sem sair da grade.
+[OBSTACULO] A regra permite uma rotação e a borda muda a cada rodada.
+[RECOMPENSA] Peças de artistas locais.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] O duelo de robôs de papelão
+[CONTEXTO] Uma mostra testa robôs leves que empurram o oponente para fora de um círculo.
+[OBJETIVO] Vencer duas rodadas sem rasgar a própria estrutura.
+[OBSTACULO] A bateria pesa de um lado e a fita perde aderência no calor.
+[RECOMPENSA] Oficina de protótipos.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O carimbo de outro mês
+[CONTEXTO] Um centro encontra recibos marcados com mês que ainda não ocorreu.
+[OBJETIVO] Identificar o carimbo incorreto e os documentos afetados.
+[OBSTACULO] O aparelho imprime datas corretas noutros formulários e há dois calendários.
+[RECOMPENSA] Manual de conferência atualizado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A nota fora da pauta
+[CONTEXTO] Uma ata inclui decisão sobre obra que presentes dizem não ter discutido.
+[OBJETIVO] Localizar a origem comparando versões e gravações.
+[OBSTACULO] Foi usado modelo antigo e duas reuniões ocorreram na mesma sala.
+[RECOMPENSA] Ata retificada com revisão rastreável.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] O acervo sem licença
+[CONTEXTO] Um museu recebe fitas de rádio com entrevistas sem autorização arquivada.
+[OBJETIVO] Separar material publicável do restrito e localizar termos ausentes.
+[OBSTACULO] As caixas misturam datas, há vozes infantis e o produtor não responde.
+[RECOMPENSA] Inventário de direitos.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] A tinta da sala de aula
+[CONTEXTO] Um vazamento atinge tintas escolares no depósito de uma biblioteca infantil.
+[OBJETIVO] Mover materiais secos e isolar recipientes comprometidos.
+[OBSTACULO] O chão escorrega e alguns pigmentos não podem ficar juntos.
+[RECOMPENSA] Estante elevada.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] O arquivo durante a fumaça
+[CONTEXTO] Uma falha elétrica produz fumaça no prédio de uma associação.
+[OBJETIVO] Retirar pessoas e proteger caixas prioritárias conforme o plano.
+[OBSTACULO] O corredor principal fechou e o inventário está incompleto.
+[RECOMPENSA] Caixas resistentes e plano atualizado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A oficina no temporal
+[CONTEXTO] Um temporal rompe a janela de oficina de restauro enquanto obras de papel secam.
+[OBJETIVO] Transferir peças e estabilizar as já molhadas.
+[OBSTACULO] O desumidificador usa outro circuito e duas obras não podem ser empilhadas.
+[RECOMPENSA] Mesa com controle de umidade.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A placa com duas datas
+[CONTEXTO] Uma praça tem duas datas oficiais para sua inauguração, defendidas por prefeitura e moradores.
+[OBJETIVO] Redigir placa que registre ambas sem disputa de autoria.
+[OBSTACULO] O texto cabe numa face e a cerimônia reúne os dois grupos.
+[RECOMPENSA] Placa com acesso aos documentos.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A fotografia da turma
+[CONTEXTO] Ex-alunos querem publicar foto escolar, mas uma pessoa retratada pede para não aparecer.
+[OBJETIVO] Criar versão acessível que preserve o pedido e a memória coletiva.
+[OBSTACULO] A foto já está num mural e a cópia digital circula sem créditos.
+[RECOMPENSA] Álbum revisado com autorização.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O nome da sala de leitura
+[CONTEXTO] Doadores querem nomear biblioteca por empresa; leitores preferem homenagear bibliotecária.
+[OBJETIVO] Acordar critérios, prazo e reconhecimento do financiamento.
+[OBSTACULO] O contrato prevê destaque permanente e a família rejeita publicidade.
+[RECOMPENSA] Termo revisto e placa temporária.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] As cartas do bairro
+[CONTEXTO] Uma coleção será exposta, mas autores temem que relatos pessoais percam contexto.
+[OBJETIVO] Definir seleção, anonimização e revisão pelos autores.
+[OBSTACULO] Cartas citam vizinhos alheios ao projeto e a abertura está próxima.
+[RECOMPENSA] Legendas aprovadas pelos participantes.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O arquivo dos espelhos baços
+[CONTEXTO] Um arquivo arcano guarda mapas em espelhos que refletem lugares visitados pelo observador.
+[OBJETIVO] Encontrar o espelho da antiga sala de aprendizes.
+[OBSTACULO] Fuligem cobre molduras e duas salas mudaram de nome.
+[RECOMPENSA] Chave de leitura do arquivo.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A biblioteca de folhas douradas
+[CONTEXTO] Uma árvore guarda lembranças nas nervuras de folhas que caem em épocas distintas.
+[OBJETIVO] Encontrar a folha do juramento de uma exploradora.
+[OBSTACULO] A chuva embaralha folhas e a lembrança muda conforme quem a observa.
+[RECOMPENSA] Permissão para copiar a lembrança.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O desafio das peças encantadas
+[CONTEXTO] Peões de pedra ganham vida num jogo no salão dos aprendizes.
+[OBJETIVO] Capturar a torre antes da terceira badalada.
+[OBSTACULO] Peões só avançam em ladrilhos claros e uma fileira está quebrada.
+[RECOMPENSA] Peça de obsidiana.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A disputa pelo tomo errante
+[CONTEXTO] Um livro que foge atravessa galeria enquanto dois grupos tentam alcançá-lo.
+[OBJETIVO] Imobilizar o tomo com página marcada e devolvê-lo ao suporte.
+[OBSTACULO] Ele muda de peso conforme a intenção e apaga pegadas.
+[RECOMPENSA] Direito de escolher uma leitura pública.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] A runa na tapeçaria
+[CONTEXTO] Uma tapeçaria repete padrão, mas uma figura muda de direção ao anoitecer.
+[OBJETIVO] Encontrar onde a runa foi bordada ao contrário.
+[OBSTACULO] As cores mudam à luz de vela e a peça não pode sair da parede.
+[RECOMPENSA] Acesso ao ateliê.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O retrato sem sombra
+[CONTEXTO] Um retrato perde a sombra quando uma testemunha mente na sala.
+[OBJETIVO] Verificar qual depoimento coincide com a mudança sem acusar por intuição.
+[OBSTACULO] Vitrais móveis alteram o sol e a moldura tem encanto luminoso.
+[RECOMPENSA] Registro com evidências anotadas.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] O mapa que devora lembranças
+[CONTEXTO] Uma carta encantada apaga lembranças de quem a consulta por muito tempo.
+[OBJETIVO] Levar grupo à saída com marcos físicos e turnos curtos de leitura.
+[OBSTACULO] A caverna repete corredores e cada pessoa esquece detalhe diferente.
+[RECOMPENSA] Cópia em placas de argila.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O título da crônica
+[CONTEXTO] Três bardos reivindicam crônica cantada por décadas sem assinatura.
+[OBJETIVO] Creditar quem compôs, revisou e preservou os versos.
+[OBSTACULO] As versões divergem e a tradição oral não aponta um autor.
+[RECOMPENSA] Cópia coletiva no salão.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O julgamento das máscaras
+[CONTEXTO] Uma trupe quer usar máscaras sagradas, mas guardiões só permitem uso em cerimônias.
+[OBJETIVO] Negociar adaptação teatral e regras de guarda.
+[OBSTACULO] A peça foi anunciada e as máscaras ecoam aplausos sobre as falas.
+[RECOMPENSA] Cenário aprovado.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O depósito de meteoritos
+[CONTEXTO] A rotação de uma estação desloca caixas numeradas de um arquivo de meteoritos.
+[OBJETIVO] Localizar fragmento com gelo sem abrir outros invólucros.
+[OBSTACULO] O leitor magnético falha perto do mineral e há nomes provisórios.
+[RECOMPENSA] Mapa resistente à rotação.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] As ruínas em órbita
+[CONTEXTO] Painéis de nave antiga giram em torno de um planeta e podem guardar registros.
+[OBJETIVO] Fotografar três marcas de série sem contato.
+[OBSTACULO] Painéis refletem radar e fragmentos cruzam a trajetória.
+[RECOMPENSA] Permissão para analisar imagens.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A captura dos marcadores
+[CONTEXTO] Cadetes disputam marcadores numa simulação de gravidade baixa.
+[OBJETIVO] Recolher quatro marcadores e voltar antes do cronômetro.
+[OBSTACULO] Os marcadores aderem ao traje e o impulso continua após cada toque.
+[RECOMPENSA] Certificado de navegação.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] O escudo de plasma instável
+[CONTEXTO] Um exercício testa escudos contra pulsos de uma estrela variável.
+[OBJETIVO] Proteger três setores alternando energia antes da sobrecarga.
+[OBSTACULO] Pulsos chegam fora de ritmo e sensores aquecem.
+[RECOMPENSA] Relatório de calibração.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O mineral que muda de peso
+[CONTEXTO] Uma amostra parece ganhar massa perto do comunicador da nave.
+[OBJETIVO] Repetir medições a distâncias diferentes para testar interferência.
+[OBSTACULO] A balança compensa vibrações e a amostra exige pinças.
+[RECOMPENSA] Tabelas para o laboratório.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A assinatura no gelo
+[CONTEXTO] Um núcleo de gelo alienígena contém padrões que lembram números primos.
+[OBJETIVO] Verificar se a sequência é natural ou gravada em camadas.
+[OBSTACULO] O núcleo derrete com calor e fissuras interrompem a leitura.
+[RECOMPENSA] Imagem tridimensional.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] O museu sem pressão
+[CONTEXTO] Uma vedação falha numa galeria de objetos de civilização extinta.
+[OBJETIVO] Fechar setor e transferir visitantes sem despressurizar vitrines.
+[OBSTACULO] O selo reserva cobre uma porta e o sistema confunde pessoas e carga.
+[RECOMPENSA] Módulo de contenção.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A sonda no gelo negro
+[CONTEXTO] Uma equipe fica presa numa fenda quando a sonda de retorno para de transmitir.
+[OBJETIVO] Criar rota de volta e racionar calor dos trajes.
+[OBSTACULO] A fenda muda e a bateria precisa alimentar comunicação ou aquecimento.
+[RECOMPENSA] Balizas térmicas.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O nome do sinal
+[CONTEXTO] Dois institutos reivindicam primeira detecção de sinal estelar.
+[OBJETIVO] Publicar dados e reconhecer ambas as equipes.
+[OBSTACULO] As antenas pertencem a países distintos e a gravação inicial tem lacuna.
+[RECOMPENSA] Artigo conjunto aberto.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] A galeria de hologramas falhos
+[CONTEXTO] Uma exposição projeta edifícios demolidos em paredes de corredor.
+[OBJETIVO] Identificar posição de três fachadas por plantas e referências.
+[OBSTACULO] A projeção troca de escala em zonas de sombra.
+[RECOMPENSA] Mapa histórico corrigido.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O arquivo de cheiros perdidos
+[CONTEXTO] Uma cidade preserva aromas de ofícios desaparecidos com automação.
+[OBJETIVO] Encontrar a cápsula de encadernador por fichas e amostras.
+[OBSTACULO] O sistema trocou dois lotes e a descrição é metafórica.
+[RECOMPENSA] Registro sensorial com entrevista.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O tabuleiro de luz
+[CONTEXTO] Uma liga usa hologramas que alteram terreno após cada jogada.
+[OBJETIVO] Capturar duas zonas antes do reinício.
+[OBSTACULO] Sensores contam peça transparente como cenário.
+[RECOMPENSA] Inscrição para liga local.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] A arena de drones silenciosos
+[CONTEXTO] Drones disputam arena sem áudio para testar comandos visuais de emergência.
+[OBJETIVO] Levar um drone a dois pontos sem colisões.
+[OBSTACULO] Luzes refletem em espelhos e a conexão cai por segundos.
+[RECOMPENSA] Simulador de resgate.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O alerta que veio do futuro
+[CONTEXTO] Um sistema prevê enchente para rua elevada meses antes.
+[OBJETIVO] Descobrir qual mapa antigo ainda alimenta a previsão.
+[OBSTACULO] Sensores funcionam, mas a base de relevo guarda versões conflitantes.
+[RECOMPENSA] Mapa de risco auditável.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O abrigo das esculturas
+[CONTEXTO] Um apagão ameaça esculturas sensíveis ao calor numa galeria automatizada.
+[OBJETIVO] Levar peças ao setor de temperatura passiva.
+[OBSTACULO] A porta de serviço exige energia e carrinhos não passam no corredor.
+[RECOMPENSA] Suportes móveis.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] A nuvem de tinta
+[CONTEXTO] Uma impressora libera pigmento na ventilação de um ateliê fechado.
+[OBJETIVO] Retirar equipe e impedir que tinta alcance filtros de água.
+[OBSTACULO] Robô de limpeza espalha o material e a saída fica atrás da máquina.
+[RECOMPENSA] Filtro substituto.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O memorial em realidade mista
+[CONTEXTO] Uma praça exibe protesto antigo em realidade mista, mas participantes divergem sobre imagens.
+[OBJETIVO] Selecionar imagens com legenda e opção de ocultar rostos.
+[OBSTACULO] O aparelho tem pouca memória e retratados ainda vivem no bairro.
+[RECOMPENSA] Roteiro com opção de retirada.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A senha dos arquivos
+[CONTEXTO] Uma cooperativa quer proteger arquivos e permitir consulta presencial a moradores idosos.
+[OBJETIVO] Criar acesso não digital com registro de uso.
+[OBSTACULO] Chaves expiram sem rede e documentos incluem endereços pessoais.
+[RECOMPENSA] Cartão e balcão protegido.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O escaneamento do bairro
+[CONTEXTO] Uma empresa oferece digitalizar casas para planejar serviços automatizados.
+[OBJETIVO] Definir captura, retenção e acesso aos modelos.
+[OBSTACULO] Câmeras refletem interiores e desconto exige adesão total.
+[RECOMPENSA] Acordo de dados comunitário.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O inventário das iluminuras
+[CONTEXTO] Um mosteiro procura páginas soltas emprestadas para cerimônias diferentes.
+[OBJETIVO] Associar três iluminuras às capas por pigmentos e dobras.
+[OBSTACULO] A tinta reflete a janela e capas foram renumeradas.
+[RECOMPENSA] Índice ilustrado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A defesa dos livros de sal
+[CONTEXTO] Saqueadores procuram cartas comerciais num depósito de mapas da cidade.
+[OBJETIVO] Retirar mapas únicos e impedir acesso à sala de cópias.
+[OBSTACULO] Um corredor atravessa sal corrosivo e há duas rotas de entrada.
+[RECOMPENSA] Cópias preservadas.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A tinta dos dois escribas
+[CONTEXTO] Duas cartas têm a mesma assinatura, mas uma parece escrita por outra mão.
+[OBJETIVO] Comparar pressão, abreviações e composição da tinta.
+[OBSTACULO] O original foi dobrado sobre inscrição e a cópia recebeu calor.
+[RECOMPENSA] Parecer independente.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O pergaminho na chuva
+[CONTEXTO] Uma tempestade surpreende copistas com tratado estendido para secar.
+[OBJETIVO] Recolher e separar folhas antes que a tinta migre.
+[OBSTACULO] A janela quebrou e as folhas continuam úmidas.
+[RECOMPENSA] Prateleira elevada.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A crônica do moinho
+[CONTEXTO] Duas famílias divergem sobre quem construiu o moinho da vila.
+[OBJETIVO] Redigir inscrição reconhecendo registros de ambas sem escolher sem prova.
+[OBSTACULO] Uma família doou a mó e outra cedeu água do canal.
+[RECOMPENSA] Crônica assinada pelos anciãos.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] Os mapas da peregrinação
+[CONTEXTO] Duas confrarias publicam mapas diferentes e acusam a outra de omitir santuário.
+[OBJETIVO] Acordar edição com critérios para desvios e descanso.
+[OBSTACULO] O pergaminho cabe uma rota e guias recebem por visita.
+[RECOMPENSA] Mapa com rotas alternativas.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O testamento das três chaves
+[CONTEXTO] Um colecionador deixa biblioteca a três herdeiros, cada qual com uma chave.
+[OBJETIVO] Definir guarda, consulta e cópia sem concentrar controle.
+[OBSTACULO] Uma chave abre porta, outra a caixa e a terceira é de herdeiro ausente.
+[RECOMPENSA] Termo de guarda.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A memória do cerco
+[CONTEXTO] Uma peça sobre um cerco omite artesãos que construíram máquinas de defesa.
+[OBJETIVO] Revisar o texto com famílias sem alterar relato documentado.
+[OBSTACULO] O dramaturgo foi contratado pelo senhor local e a estreia está próxima.
+[RECOMPENSA] Versão com notas históricas.
+[FIM]

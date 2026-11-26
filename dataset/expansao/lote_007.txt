@@ -1,0 +1,499 @@
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] A rota dos entregadores de bicicleta
+[CONTEXTO] Uma cooperativa precisa mapear ruas para levar amostras médicas sem cruzar avenidas perigosas.
+[OBJETIVO] Traçar dois percursos entre clínica, laboratório e ponto de coleta.
+[OBSTACULO] Uma ciclovia termina em obra e o mapa ignora ladeira interditada.
+[RECOMPENSA] Mapa validado pelos entregadores.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Exploração
+[TITULO] O terminal de carga noturna
+[CONTEXTO] Um terminal ferroviário remaneja contêineres à noite e cada plataforma tem limite de peso.
+[OBJETIVO] Encontrar sequência de plataformas para três cargas frágeis sem cruzar a linha de manutenção.
+[OBSTACULO] Horários mudam com atrasos e sensores falham em dois trilhos.
+[RECOMPENSA] Plano de embarque assinado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A corrida dos carrinhos de feira
+[CONTEXTO] Feirantes testam carrinhos numa pista com curvas estreitas e caixas de tamanhos distintos.
+[OBJETIVO] Completar o circuito com caixas presas e dentro do tempo.
+[OBSTACULO] Uma curva inclina e a roda dianteira trava ao girar.
+[RECOMPENSA] Carrinho ajustado para a feira.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A interceptação no galpão
+[CONTEXTO] Um exercício simula dois grupos disputando controle de um galpão de encomendas.
+[OBJETIVO] Recuperar o pacote de treino e manter livres as três saídas.
+[OBSTACULO] Divisórias móveis, rádios com interferência e objetos que não podem ser tocados complicam a ação.
+[RECOMPENSA] Certificação tática.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O pacote com destino invertido
+[CONTEXTO] Um centro recebe caixas etiquetadas corretamente, mas todas seguem para a cidade errada.
+[OBJETIVO] Localizar onde o código de destino foi trocado na impressão.
+[OBSTACULO] A impressora atende três empresas e o manifesto está incompleto.
+[RECOMPENSA] Rótulo corrigido e protocolo.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A fila que não anda
+[CONTEXTO] Um posto mostra tempos de espera diferentes na tela e no balcão.
+[OBJETIVO] Descobrir se a diferença vem do relógio, das senhas ou da chamada manual.
+[OBSTACULO] Uma senha repetiu durante a queda da rede e chamadas orais não ficaram no log.
+[RECOMPENSA] Relatório de auditoria.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] A balsa do último horário
+[CONTEXTO] Uma balsa fica sem motor perto da margem com pessoas e remédios refrigerados.
+[OBJETIVO] Manter todos seguros e sinalizar a margem antes que a luz acabe.
+[OBSTACULO] A bateria alimenta lanterna ou rádio e a corrente afasta a embarcação.
+[RECOMPENSA] Rádio marítimo.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] A plataforma de calor
+[CONTEXTO] Um metrô para numa tarde quente com passageiros retidos em plataforma subterrânea.
+[OBJETIVO] Distribuir água, identificar quem precisa de atendimento e manter corredor livre.
+[OBSTACULO] Elevador parado e saídas recebem passageiros de dois trens.
+[RECOMPENSA] Ponto de hidratação permanente.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] O caminhão de oxigênio
+[CONTEXTO] Um caminhão hospitalar perde pressão numa válvula durante a rota urbana.
+[OBJETIVO] Isolar a área e manter a entrega prioritária sem aproximar pessoas do tanque.
+[OBSTACULO] O desvio aumenta o trajeto, trânsito bloqueia a rua e o estoque é limitado.
+[RECOMPENSA] Válvula certificada de reserva.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A vez no cais
+[CONTEXTO] Pescadores e uma escola de vela dividem um pequeno cais nos fins de semana.
+[OBJETIVO] Criar ordem de horários que mantenha livre o acesso de emergência.
+[OBSTACULO] Barcos ocupam espaços distintos e a escola só tem instrutor de manhã.
+[RECOMPENSA] Quadro de horários.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O preço da entrega solidária
+[CONTEXTO] Mercados querem reduzir taxas para entregas a idosos, mas entregadores temem perder renda.
+[OBJETIVO] Negociar tabela de taxas e comprovação simples de cada entrega.
+[OBSTACULO] Distâncias variam e o fundo acaba em dois meses.
+[RECOMPENSA] Acordo piloto com revisão mensal.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O corredor de ambulâncias
+[CONTEXTO] Uma avenida vira corredor de emergência, alterando acesso de comerciantes e ônibus.
+[OBJETIVO] Definir horários, pontos de carga e exceções verificáveis.
+[OBSTACULO] A escola abre antes do comércio e o desvio passa por rua estreita.
+[RECOMPENSA] Plano de circulação revisável.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O frete das cooperativas
+[CONTEXTO] Três cooperativas rurais dividem caminhão refrigerado para vender em bairros distantes.
+[OBJETIVO] Acordar dias, capacidade e responsabilidade por perdas.
+[OBSTACULO] Uma cooperativa produz mais no verão e outra precisa de entregas diárias menores.
+[RECOMPENSA] Calendário e fundo comum.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O mercado das pontes móveis
+[CONTEXTO] Uma feira flutua entre ilhas e muda de ponte quando o vento troca.
+[OBJETIVO] Localizar barracas de três artesãos antes da próxima ancoragem.
+[OBSTACULO] Placas apontam para ilhas antigas e pontes recolhem ao ouvir um sino.
+[RECOMPENSA] Mapa que se redesenha.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O torneio dos cestos voadores
+[CONTEXTO] Equipes disputam cestos que planam entre torres e pontuam ao pousar em plataformas.
+[OBJETIVO] Pousar dois cestos na torre escolhida sem atingir mensageiros.
+[OBSTACULO] Correntes mudam conforme o ronco de dragões adormecidos.
+[RECOMPENSA] Convite para treinar jovens.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A caravana dos espantalhos
+[CONTEXTO] Espantalhos encantados bloqueiam caravana e só podem ser vencidos com remoção de fitas.
+[OBJETIVO] Abrir passagem e desativar quatro guardiões sem pisar no trigo.
+[OBSTACULO] Eles trocam de lugar quando encarados e a colheita está pronta.
+[RECOMPENSA] Escolha do próximo vigia.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] A moeda que volta ao bolso
+[CONTEXTO] Uma moeda de pedágio reaparece na bolsa após ser entregue ao cobrador.
+[OBJETIVO] Descobrir em qual trecho o encanto se ativa.
+[OBSTACULO] A moeda passa por três mãos e o feitiço funciona só sob lamparina.
+[RECOMPENSA] Registro do encanto.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] O correio das três luas
+[CONTEXTO] Cartas chegam com marcas de cera de uma lua que ainda não nasceu.
+[OBJETIVO] Determinar se são previsões, falsificações ou mensagens de outro ciclo.
+[OBSTACULO] O correio muda de rota e a cera reage a nomes ditos em voz alta.
+[RECOMPENSA] Livro de padrões.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] A balsa de conchas
+[CONTEXTO] Uma balsa de conchas precisa levar remédios a uma ilha antes que a maré luminosa recue.
+[OBJETIVO] Reforçar flutuadores e atravessar com carga equilibrada.
+[OBSTACULO] Conchas rachadas cantam e atraem predadores.
+[RECOMPENSA] Kit de remendos de coral.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A licença dos cocheiros
+[CONTEXTO] Cocheiros de duas cidades disputam o direito de levar viajantes ao portal da feira.
+[OBJETIVO] Definir rodízio que inclua guias locais.
+[OBSTACULO] O portal abre seis horas e as tarifas divergem.
+[RECOMPENSA] Licença compartilhada.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O comboio dos gigantes
+[CONTEXTO] Gigantes querem transportar pedra por estrada usada por carroças e peregrinos.
+[OBJETIVO] Negociar horários e reforços sem fechar caminho por dias.
+[OBSTACULO] A estrada cruza campo sagrado e as pontes são estreitas.
+[RECOMPENSA] Passagem protegida e reparos pagos.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O cargueiro dos anéis
+[CONTEXTO] Uma nave perdeu caixas numa faixa de detritos ao redor de uma estação.
+[OBJETIVO] Localizar módulos à deriva por etiquetas e trajetória recente.
+[OBSTACULO] Detritos refletem sinal e o motor tem alcance curto.
+[RECOMPENSA] Inventário recuperado.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A doca dos elevadores orbitais
+[CONTEXTO] Uma plataforma recebe cápsulas em seis níveis e um braço bloqueia parte do anel.
+[OBJETIVO] Encontrar sequência de atracação sem cruzar exaustão.
+[OBSTACULO] O braço muda de faixa por temperatura e cápsulas usam relógios diferentes.
+[RECOMPENSA] Plano revisado.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A disputa dos rebocadores
+[CONTEXTO] Pilotos conduzem módulos vazios numa pista de gravidade artificial.
+[OBJETIVO] Empurrar dois módulos às docas sem tocar paredes.
+[OBSTACULO] O campo atrasa um segundo e os módulos mantêm impulso.
+[RECOMPENSA] Medalha de manobra.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A ponte de transferência
+[CONTEXTO] Um exercício simula drones hostis numa ponte externa durante troca de tripulação.
+[OBJETIVO] Abrir corredor para astronautas e desativar drones sem atingir cabos.
+[OBSTACULO] Trajes limitam movimentos e os drones usam sinais da equipe.
+[RECOMPENSA] Acesso ao simulador externo.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O manifesto de duas naves
+[CONTEXTO] Uma caixa aparece no inventário de duas naves que nunca compartilharam doca.
+[OBJETIVO] Reconstruir qual manifesto recebeu a caixa duplicada.
+[OBSTACULO] O sistema mescla viagens e um relógio está atrasado.
+[RECOMPENSA] Manifesto sincronizado.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A carga que vibra
+[CONTEXTO] Um contêiner vibra em intervalos regulares durante viagem entre estações.
+[OBJETIVO] Determinar se a vibração vem da carga ou da fixação.
+[OBSTACULO] Acelerômetro reinicia a cada curva e abrir invalida o lacre.
+[RECOMPENSA] Análise sem violar lacre.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O cabo de resgate
+[CONTEXTO] Uma cápsula fica presa entre módulos depois que o braço de transporte para.
+[OBJETIVO] Ligar cápsula ao módulo seguro pelo cabo manual.
+[OBSTACULO] O cabo alcança a trava, mas a alça está atrás de painel pressurizado.
+[RECOMPENSA] Kit de ancoragem.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A rota sem combustível
+[CONTEXTO] Uma nave perde metade do combustível perto de uma rede de satélites ativos.
+[OBJETIVO] Chegar à estação de recarga evitando colisões e preservando suporte de vida.
+[OBSTACULO] Mapas omitem satélites novos e motor auxiliar aquece a cabine.
+[RECOMPENSA] Reserva de propelente.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] A rota do bonde aéreo
+[CONTEXTO] Bondes suspensos desviam para evitar ninhos instalados entre torres.
+[OBJETIVO] Mapear percurso que mantenha acesso às escolas sem cruzar ninhos.
+[OBSTACULO] Desvios são publicados com atraso e aves trocam de árvore ao entardecer.
+[RECOMPENSA] Mapa vivo.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O depósito de cápsulas
+[CONTEXTO] Torres automatizadas guardam cápsulas de entrega ao redor de um centro de saúde.
+[OBJETIVO] Localizar torres no alcance de bateria portátil.
+[OBSTACULO] O mapa usa dados de verão e vegetação bloqueia sinais no inverno.
+[RECOMPENSA] Mapa sazonal.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O rali dos veículos autônomos
+[CONTEXTO] Uma feira testa veículos pequenos num circuito fechado ao público.
+[OBJETIVO] Completar três voltas dentro da faixa de segurança.
+[OBSTACULO] Reconhecimento de gestos confunde bandeiras com desvios.
+[RECOMPENSA] Prêmio de condução segura.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] O comboio de escudos móveis
+[CONTEXTO] Um treino simula drones atacando uma caravana de veículos elétricos.
+[OBJETIVO] Proteger dois veículos e manter o comboio em movimento.
+[OBSTACULO] Enxame divide atenção entre iscas e escudos duram poucos minutos.
+[RECOMPENSA] Protocolo defensivo.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] A encomenda fantasma
+[CONTEXTO] Um armário abre sozinho à noite, mas a câmera não registra usuário.
+[OBJETIVO] Comparar logs e detectar origem do comando.
+[OBSTACULO] Rede reinicia à meia-noite e sensor mede vibrações da rua.
+[RECOMPENSA] Fechadura com registro local.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O atraso dos corredores
+[CONTEXTO] Robôs chegam no horário, mas deixam encomendas no bairro errado.
+[OBJETIVO] Descobrir onde o cálculo perde a localização dos cruzamentos.
+[OBSTACULO] Prédios mudaram de numeração e o mapa atualiza semanalmente.
+[RECOMPENSA] Mapa corrigido.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O elevador preso entre jardins
+[CONTEXTO] Um elevador para entre jardins verticais com um jardineiro dentro.
+[OBJETIVO] Abrir a cabine e manter plantas irrigadas até a equipe chegar.
+[OBSTACULO] Bateria alimenta luz ou bomba, não ambas.
+[RECOMPENSA] Chave manual.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A estação de recarga inundada
+[CONTEXTO] Uma enchente alcança recarga de bicicletas usada por equipe de resgate.
+[OBJETIVO] Desligar módulos e manter bicicletas secas para evacuar uma escola.
+[OBSTACULO] Água cobre painel e a rota passa por ruas baixas.
+[RECOMPENSA] Estação elevada com corte remoto.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A vaga do veículo compartilhado
+[CONTEXTO] Moradores disputam única vaga de carga para veículos autônomos de serviço.
+[OBJETIVO] Definir prioridade transparente para clínica, entregas e manutenção.
+[OBSTACULO] Pedidos coincidem e painel não mostra motivos de reserva.
+[RECOMPENSA] Regra publicada.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O direito à rota lenta
+[CONTEXTO] Entregadores querem corredores rápidos, mas pedestres reivindicam faixa sem veículos.
+[OBJETIVO] Negociar limites e horários por corredor.
+[OBSTACULO] Sensores confundem cadeira de rodas com carrinho e a cidade cobra metas.
+[RECOMPENSA] Faixa com auditoria.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O trajeto dos mensageiros
+[CONTEXTO] Uma cidade murada quer reduzir entregas entre portões e tribunal.
+[OBJETIVO] Identificar passagens abertas durante troca da guarda.
+[OBSTACULO] Uma escada termina em pátio privado e o mapa antecede a torre nova.
+[RECOMPENSA] Roteiro autorizado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Exploração
+[TITULO] A estrada dos carros de sal
+[CONTEXTO] Uma caravana leva sal a três feiras sem cruzar pontes em reparo.
+[OBJETIVO] Traçar percurso e paradas evitando pedágios duplicados.
+[OBSTACULO] A cheia removeu marcos e o carro pesado atola no barro.
+[RECOMPENSA] Cartas de passagem.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] A prova dos cocheiros
+[CONTEXTO] Cocheiros disputam corrida de entrega por ruas estreitas durante a feira.
+[OBJETIVO] Entregar três mensagens sem atropelar pedestres.
+[OBSTACULO] Chuva apaga marcas e cavalos reagem aos vendedores.
+[RECOMPENSA] Selo de cocheiro.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O pedágio repetido
+[CONTEXTO] Viajantes pagam duas vezes por ponte, embora o registro marque uma cobrança.
+[OBJETIVO] Descobrir onde o cobrador duplicou o lançamento.
+[OBSTACULO] Equipes usam moedas parecidas e livros têm colunas sem título.
+[RECOMPENSA] Livro corrigido.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] A carroça de água limpa
+[CONTEXTO] Uma carroça quebra antes de levar água potável a aldeia isolada.
+[OBJETIVO] Transferir barris sem contaminação e concluir entrega antes do anoitecer.
+[OBSTACULO] A roda reserva não serve e a fonte próxima é turva.
+[RECOMPENSA] Eixo reforçado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A marcha dos refugiados
+[CONTEXTO] Famílias chegam após uma ponte cair e a hospedaria comporta metade do grupo.
+[OBJETIVO] Distribuir abrigo, alimento e atendimento sem separar vulneráveis.
+[OBSTACULO] Há três portões, estoque contado por inverno e moradores temem doença.
+[RECOMPENSA] Registro e reserva de acolhimento.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O cais dos dois senhores
+[CONTEXTO] Dois senhores cobram taxa pelo trecho de rio usado por barqueiros locais.
+[OBJETIVO] Acordar cobrança única e divisão transparente da manutenção.
+[OBSTACULO] Um forneceu pedras e outro guarda a margem.
+[RECOMPENSA] Termo gravado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A guilda dos carregadores
+[CONTEXTO] Carregadores pedem tarifa maior por peso, comerciantes defendem preço por volume.
+[OBJETIVO] Criar tabela que considere peso, risco e distância.
+[OBSTACULO] Balanças divergem e carga frágil exige ajudantes extras.
+[RECOMPENSA] Tabela selada.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A ponte das três jurisdições
+[CONTEXTO] Uma rota atravessa terras de três casas, cada qual com regra de passagem própria.
+[OBJETIVO] Negociar salvo-conduto comum e responsabilidade por reparos.
+[OBSTACULO] As casas disputam ordem dos selos e uma exige escolta armada.
+[RECOMPENSA] Carta reconhecida pelos três.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O comboio do mosteiro
+[CONTEXTO] Um mosteiro empresta carroças, mas comerciantes querem prioridade na próxima viagem.
+[OBJETIVO] Definir cotas e critérios de urgência para o comboio.
+[OBSTACULO] Remédios ocupam pouco espaço, mas farinha alimenta mais pessoas.
+[RECOMPENSA] Livro de prioridade aprovado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] As cores dos estandartes
+[CONTEXTO] Duas companhias usam a mesma cor ao entrar no mercado durante a feira.
+[OBJETIVO] Escolher sinais distintos sem abandonar seus símbolos.
+[OBSTACULO] Tecido tem poucas cores e vento encobre marcas pequenas.
+[RECOMPENSA] Fitas identificadoras.
+[FIM]

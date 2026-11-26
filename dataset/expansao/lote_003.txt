@@ -1,0 +1,499 @@
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O mapa das calhas do mercado
+[CONTEXTO] A cobertura do mercado recebe água da chuva por calhas que ninguém catalogou.
+[OBJETIVO] Traçar o caminho da água desde três bancas até a cisterna.
+[OBSTACULO] As reformas sobrepuseram tubos sem etiquetas e uma calha termina atrás de um painel.
+[RECOMPENSA] Planta hidráulica validada pelos comerciantes.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O túnel dos ensaios
+[CONTEXTO] Uma estação desativada abriga salas com acústicas distintas para o festival do bairro.
+[OBJETIVO] Encontrar uma sala onde um quarteto seja ouvido sem amplificação.
+[OBSTACULO] O mapa de manutenção usa nomes antigos e uma porta abre apenas do lado interno.
+[RECOMPENSA] Crédito e horário de uso para o quarteto.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O circuito de precisão
+[CONTEXTO] Uma feira esportiva testa uma modalidade de arremesso em alvos que deslizam por trilhos.
+[OBJETIVO] Concluir três rodadas acertando alvos dentro do limite de tentativas.
+[OBSTACULO] Os trilhos mudam de velocidade a cada apito e a zona de arremesso é estreita.
+[RECOMPENSA] Inscrição para a final da feira.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A quadra dividida
+[CONTEXTO] Dois times disputam uma partida de captura de bandeiras numa quadra com corredores estreitos.
+[OBJETIVO] Recuperar duas bandeiras sem deixar a própria base desprotegida.
+[OBSTACULO] Um placar falha, os corredores bloqueiam a visão e cada equipe tem apenas um substituto.
+[RECOMPENSA] Troféu coletivo e escolha do próximo formato.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] As etiquetas trocadas
+[CONTEXTO] Uma cozinha escolar recebe caixas corretas, mas o inventário aponta ingredientes nos armários errados.
+[OBJETIVO] Reconstruir a sequência de trocas usando etiquetas e horários de entrega.
+[OBSTACULO] Duas caixas têm o mesmo peso e um voluntário reutilizou adesivos antigos.
+[RECOMPENSA] Inventário corrigido e convite para a equipe de compras.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A sala sempre fria
+[CONTEXTO] Em um centro de saúde, uma sala fica abaixo da temperatura registrada no painel central.
+[OBJETIVO] Identificar qual sensor ou válvula explica a diferença em três medições.
+[OBSTACULO] O sensor foi movido durante pintura e a válvula só pode ser observada em ciclos curtos.
+[RECOMPENSA] Relatório de calibração assinado pela manutenção.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] A pauta sem autoria
+[CONTEXTO] Atas de uma associação citam uma proposta aprovada, mas ninguém encontra quem a apresentou.
+[OBJETIVO] Reconstituir a origem da proposta sem atribuí-la por suposição.
+[OBSTACULO] Rascunhos foram copiados, dois nomes aparecem em abreviações iguais e a gravação tem lacunas.
+[RECOMPENSA] Ata corrigida com fontes anexadas.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] A cozinha de emergência
+[CONTEXTO] Uma queda de energia atinge um centro de convivência durante uma oficina infantil.
+[OBJETIVO] Manter os alimentos seguros e servir uma refeição fria para todos os presentes.
+[OBSTACULO] A geladeira começa a aquecer e há restrições alimentares diferentes.
+[RECOMPENSA] Plano de despensa para futuras oficinas.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] O toldo do cais
+[CONTEXTO] Durante uma onda de calor, o toldo do cais cede sobre as bancas de pescado e a fila de ônibus continua exposta.
+[OBJETIVO] Levar vendedores e visitantes à sombra e manter o pescado refrigerado até a equipe reabrir a feira.
+[OBSTACULO] O vento impede o uso de lona solta, a câmara portátil cabe metade das caixas e o acesso de carga é estreito.
+[RECOMPENSA] Cobertura modular para as próximas feiras.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A ala sem refrigeração
+[CONTEXTO] Uma onda de calor coincide com a falha do sistema de refrigeração de uma clínica de vacinação.
+[OBJETIVO] Transferir as doses prioritárias e manter a sala de atendimento operacional.
+[OBSTACULO] A energia reserva suporta apenas um circuito e o transporte demora quarenta minutos.
+[RECOMPENSA] Câmara portátil monitorada para a clínica.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O mural em três idiomas
+[CONTEXTO] A estação de metrô quer trocar avisos antigos por placas compreensíveis a moradores e visitantes.
+[OBJETIVO] Acordar um texto curto que preserve as instruções de segurança em três idiomas.
+[OBSTACULO] As traduções usam palavras com tamanhos diferentes e o espaço das placas é fixo.
+[RECOMPENSA] Painel público com os nomes dos revisores.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A feira e o silêncio
+[CONTEXTO] Moradores e músicos disputam horários para uma feira na praça cercada por apartamentos.
+[OBJETIVO] Negociar uma programação que respeite descanso e apresentações.
+[OBSTACULO] A praça tem apenas uma tomada adequada e os grupos discordam sobre o horário de encerramento.
+[RECOMPENSA] Calendário aprovado e verba para isolamento acústico.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O arquivo de retratos
+[CONTEXTO] Uma família doa retratos à biblioteca, mas parentes divergem sobre nomes e acesso às imagens.
+[OBJETIVO] Definir regras de identificação, consulta e retirada de cópias.
+[OBSTACULO] Alguns retratos mostram pessoas vivas que não deram consentimento e a doação não especifica direitos.
+[RECOMPENSA] Termo de guarda revisado pelos parentes.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A última banca coberta
+[CONTEXTO] Uma reforma reduz o número de bancas protegidas no mercado e três vendedores precisam compartilhar o espaço restante.
+[OBJETIVO] Criar uma escala de uso que considere estoque perecível e tempo de montagem.
+[OBSTACULO] Cada vendedor tem dias de maior movimento diferentes e o corredor precisa continuar livre.
+[RECOMPENSA] Escala assinada e prioridade de carga no novo acesso.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A escadaria que muda de lado
+[CONTEXTO] Uma torre de observação desloca seus lances de escada quando duas luas se alinham.
+[OBJETIVO] Registrar um percurso seguro até o salão dos mapas.
+[OBSTACULO] Os degraus giram em intervalos irregulares e os símbolos só aparecem sob luz azul.
+[RECOMPENSA] Um mapa móvel que não depende das luas.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O jardim das sombras curtas
+[CONTEXTO] Um jardim encantado guarda sementes que florescem apenas quando recebem sombra pelo ângulo certo.
+[OBJETIVO] Localizar três canteiros que mantenham sombra ao meio-dia.
+[OBSTACULO] Estátuas giram lentamente e uma sebe bloqueia a visão do relógio solar.
+[RECOMPENSA] Pacote de sementes de flor-lanterna.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] O torneio dos sinos ocos
+[CONTEXTO] Aprendizes duelam em plataformas circulares e pontuam ao tocar sinos sem derrubar o rival.
+[OBJETIVO] Acionar dois sinos mantendo o próprio equilíbrio até o fim da rodada.
+[OBSTACULO] O som mascara passos e as plataformas inclinam após cada toque.
+[RECOMPENSA] Vaga de aprendiz na oficina de escudos.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] O círculo das máscaras
+[CONTEXTO] Durante um rito, guardiões mascarados tentam tirar uma fita presa ao braço do participante.
+[OBJETIVO] Recuperar a fita de três guardiões sem romper as máscaras cerimoniais.
+[OBSTACULO] As máscaras refletem feitiços de luz e cada guardião imita um movimento diferente.
+[RECOMPENSA] Direito de desenhar uma máscara para o próximo rito.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O sino que conta errado
+[CONTEXTO] O sino do observatório toca uma badalada extra sempre que uma constelação cruza o telhado.
+[OBJETIVO] Descobrir qual engrenagem ou encantamento produz o toque excedente.
+[OBSTACULO] O mecanismo combina rodas dentadas comuns e runas que só brilham durante a noite.
+[RECOMPENSA] Acesso aos registros de manutenção do observatório.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] As receitas de tinta viva
+[CONTEXTO] Manuscritos perdem uma palavra quando a tinta reage a certas plantas do arquivo.
+[OBJETIVO] Identificar quais folhas provocam a reação e em que umidade.
+[OBSTACULO] O copista misturou três tintas e as páginas não podem ser molhadas.
+[RECOMPENSA] Receita de tinta estável e crédito no catálogo.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] A ponte de casca fina
+[CONTEXTO] Uma ponte viva fecha suas fibras ao anoitecer e visitantes ficaram isolados na outra margem.
+[OBJETIVO] Conduzir todos ao abrigo antes que a passagem se feche.
+[OBSTACULO] A ponte tolera pouco peso concentrado e as lanternas atraem mariposas cegas.
+[RECOMPENSA] Corda de fibras resistentes produzida pela árvore.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O banquete das tigelas iguais
+[CONTEXTO] Duas casas feéricas recebem convidados, mas discordam sobre qual lado deve servir primeiro.
+[OBJETIVO] Organizar uma ordem de serviço aceita por ambas as anfitriãs.
+[OBSTACULO] A etiqueta muda conforme a cor da tigela e nenhum manual registra a regra atual.
+[RECOMPENSA] Convite para a próxima reunião de casas.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A voz emprestada
+[CONTEXTO] Uma cantora e um espírito dividem a mesma voz durante a estação dos ecos.
+[OBJETIVO] Redigir um acordo sobre horários, autoria e consentimento para cada apresentação.
+[OBSTACULO] O espírito só consegue responder por melodias e o contrato antigo não prevê duas vontades.
+[RECOMPENSA] Partitura assinada por ambas as partes.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] A biblioteca de gravidade
+[CONTEXTO] Uma nave de pesquisa guarda amostras em armários que mudam de parede quando a gravidade gira.
+[OBJETIVO] Localizar a caixa de cristais sem abrir as amostras vizinhas.
+[OBSTACULO] Os rótulos foram presos antes da rotação e a bússola aponta para o eixo antigo.
+[RECOMPENSA] Mapa de armazenamento com orientação por ciclos.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O recife de antenas
+[CONTEXTO] Um conjunto de antenas submersas forma um recife artificial ao redor de uma lua oceânica.
+[OBJETIVO] Mapear uma rota que permita inspecionar quatro antenas sem cruzar o fluxo de descarte.
+[OBSTACULO] A corrente muda quando a estação transmite e os sensores confundem metal com fauna.
+[RECOMPENSA] Licença para estudar o recife por uma semana.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] O tabuleiro de impulso
+[CONTEXTO] Dois pilotos treinam com drones de carga numa arena onde pontos são marcados ao empurrar discos luminosos.
+[OBJETIVO] Marcar quatro pontos usando manobras controladas, sem colisões com os drones.
+[OBSTACULO] Um campo magnético atrasa os controles perto das bordas.
+[RECOMPENSA] Certificação de piloto de carga.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A doca sem gravidade
+[CONTEXTO] Um exercício de segurança simula a tomada de uma doca por robôs de manutenção desprogramados.
+[OBJETIVO] Desativar os robôs e proteger três módulos de oxigênio.
+[OBSTACULO] As máquinas se prendem ao casco e qualquer impacto pode perfurar os módulos.
+[RECOMPENSA] Acesso ao simulador de reparos externos.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O eco de um planeta vazio
+[CONTEXTO] Uma sonda repete um pulso que não aparece nos registros de transmissão originais.
+[OBJETIVO] Comparar os arquivos para identificar em qual etapa o pulso foi acrescentado.
+[OBSTACULO] O relógio da sonda atrasou durante o eclipse e há cópias em formatos distintos.
+[RECOMPENSA] Crédito de análise no relatório da missão.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A colônia de amostras
+[CONTEXTO] Um laboratório encontra culturas celulares com etiquetas de gravidade trocadas.
+[OBJETIVO] Reconstruir quais frascos passaram pelo ciclo de baixa gravidade.
+[OBSTACULO] O log automático reiniciou e duas câmeras ficaram cobertas por condensação.
+[RECOMPENSA] Protocolo de rastreio aprovado pelo laboratório.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O filtro de algas
+[CONTEXTO] A estufa orbital perde o fluxo de água e as algas comestíveis começam a secar.
+[OBJETIVO] Restabelecer a circulação manual para três tanques prioritários.
+[OBSTACULO] A válvula de reserva está atrás de painéis com travas de segurança.
+[RECOMPENSA] Sementes de algas para o módulo comunitário.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A noite da radiação
+[CONTEXTO] Uma erupção solar chega antes do previsto a uma equipe que trabalha fora do abrigo principal.
+[OBJETIVO] Recolher as pessoas e os instrumentos críticos dentro do limite de exposição.
+[OBSTACULO] Um cabo de segurança se soltou e o elevador de retorno parou entre níveis.
+[RECOMPENSA] Abrigo reforçado com sensores portáteis.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O direito de desligar
+[CONTEXTO] Uma inteligência de bordo pede uma pausa de manutenção, enquanto a tripulação depende de seus sistemas de navegação.
+[OBJETIVO] Negociar uma janela segura de desligamento e um plano de controle manual.
+[OBSTACULO] A equipe discorda sobre o grau de autonomia e a rota atravessa uma região densa.
+[RECOMPENSA] Protocolo de manutenção aprovado por tripulação e sistema.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] As fachadas respirantes
+[CONTEXTO] Uma cidade testa edifícios que abrem painéis conforme a qualidade do ar de cada rua.
+[OBJETIVO] Mapear quais fachadas filtram melhor a poeira no horário de pico.
+[OBSTACULO] Sensores locais enviam dados em intervalos diferentes e uma avenida fica sem rede.
+[RECOMPENSA] Passe de pesquisa para a rede de jardins verticais.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O arquivo de cheiros
+[CONTEXTO] Um museu imersivo preserva aromas de bairros que serão demolidos para uma nova linha elevada.
+[OBJETIVO] Localizar a amostra que corresponde ao antigo cais usando os registros de coleta.
+[OBSTACULO] A máquina mistura notas se as cápsulas forem abertas por mais de um minuto.
+[RECOMPENSA] Curadoria de uma instalação sobre o cais.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A pista de braços mecânicos
+[CONTEXTO] Equipes competem com braços robóticos em uma prova de precisão numa oficina pública.
+[OBJETIVO] Mover três peças por um percurso cronometrado sem derrubar os suportes.
+[OBSTACULO] Os braços compartilham uma bateria e o sensor de distância sofre reflexos.
+[RECOMPENSA] Crédito para a próxima etapa de prototipagem.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Combate
+[TITULO] O ringue de avatares
+[CONTEXTO] Uma liga local testa combates virtuais em que cada avatar tem movimentos limitados por energia.
+[OBJETIVO] Pontuar três vezes alternando ataque e defesa antes do cronômetro zerar.
+[OBSTACULO] O cenário muda a fricção do piso e a energia não recarrega durante a rodada.
+[RECOMPENSA] Vaga na liga de avatares abertos.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] O bairro duplicado
+[CONTEXTO] Um gêmeo digital mostra um prédio que não existe na cidade física e recebe pedidos de manutenção.
+[OBJETIVO] Descobrir qual conjunto de dados criou a construção fantasma e interromper novos pedidos.
+[OBSTACULO] Plantas antigas foram combinadas a imagens recentes e a correção afeta três serviços.
+[RECOMPENSA] Acesso para auditar o cadastro urbano.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] O circuito da aquaponia
+[CONTEXTO] Uma torre de cultivo urbano entra em alerta quando cai o oxigênio dos tanques de peixe e o leito de plantas retém nutrientes.
+[OBJETIVO] Isolar a bomba defeituosa e manter aeração dos peixes enquanto a equipe equaliza o fluxo de nutrientes.
+[OBSTACULO] O sistema alterna válvulas com atraso, a reserva sustenta apenas um circuito e sensores discordam.
+[RECOMPENSA] Aerador modular de reserva.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] O elevador de sementes
+[CONTEXTO] Um elevador vertical de fazenda trava entre níveis com trabalhadores e bandejas vivas.
+[OBJETIVO] Retirar as pessoas e distribuir a água das bandejas antes que sequem.
+[OBSTACULO] A bateria sustenta apenas a cabine ou as bombas de irrigação, não as duas.
+[RECOMPENSA] Plano de descida com bomba de reserva.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O nome do novo parque
+[CONTEXTO] Um algoritmo sugere nomes para uma praça construída sobre três antigos campos esportivos.
+[OBJETIVO] Escolher uma placa que reconheça as três histórias sem ultrapassar o limite de caracteres.
+[OBSTACULO] Os moradores usam apelidos diferentes e o sistema rejeita caracteres fora do padrão local.
+[RECOMPENSA] Placa produzida em material reciclado.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] O crédito da invenção
+[CONTEXTO] Uma cooperativa de robótica quer lançar um assistente doméstico criado por funcionários e por uma ferramenta generativa.
+[OBJETIVO] Definir como os créditos e royalties serão apresentados no produto.
+[OBSTACULO] Os contratos foram escritos antes da ferramenta e os trabalhadores temem perder autoria.
+[RECOMPENSA] Acordo público de crédito e participação.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A cidade que prevê faltas
+[CONTEXTO] Um serviço urbano reduz equipes com base em previsões de ausência e deixa bairros periféricos com menos atendimento.
+[OBJETIVO] Rever os critérios e obter um plano de cobertura que a população possa contestar.
+[OBSTACULO] Dados históricos subestimam faltas em áreas sem registro digital e o orçamento já foi fixado.
+[RECOMPENSA] Painel de auditoria com revisão comunitária.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O claustro dos ventos
+[CONTEXTO] Um mosteiro quer instalar sinos de aviso sem perturbar a enfermaria e os estudos noturnos.
+[OBJETIVO] Encontrar pontos onde o som chegue ao portão e não aos dormitórios.
+[OBSTACULO] As paredes absorvem frequências diferentes e o pátio fica fechado durante a colheita.
+[RECOMPENSA] Acesso ao arquivo de arquitetura do mosteiro.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A ponte de escudos
+[CONTEXTO] Duas companhias treinam uma travessia em formação sobre uma ponte estreita de tábuas removíveis.
+[OBJETIVO] Levar o estandarte ao outro lado sem perder integrantes nem derrubar a ponte.
+[OBSTACULO] O peso concentra-se em três tábuas e o vento muda o ângulo dos escudos.
+[RECOMPENSA] Licença para comandar o próximo exercício.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O selo de cera azul
+[CONTEXTO] Um cobrador apresenta cartas com selo azul para exigir o mesmo tributo em duas aldeias.
+[OBJETIVO] Determinar qual carta foi emitida pelo cartório e qual recebeu selo reaproveitado.
+[OBSTACULO] A cera muda de cor ao aquecer e o escrivão usa uma abreviação pouco comum.
+[RECOMPENSA] Acesso aos livros de cobrança do condado.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O forno da hospedaria
+[CONTEXTO] Uma hospedaria perde a chaminé depois de uma tempestade e ainda abriga viajantes molhados.
+[OBJETIVO] Preparar um espaço seco e aquecer água sem usar o forno danificado.
+[OBSTACULO] A lenha está úmida e o salão tem apenas uma janela que abre.
+[RECOMPENSA] Manta de lã para a hospedaria.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A vez dos artesãos
+[CONTEXTO] O conselho da vila reservou todos os dias de feira para mercadores de fora.
+[OBJETIVO] Negociar uma manhã mensal para artesãos locais venderem seus produtos.
+[OBSTACULO] O mercado tem bancas suficientes, mas a guilda teme perder clientes nos dias maiores.
+[RECOMPENSA] Registro oficial de uma feira de artesãos.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A capela das duas aldeias
+[CONTEXTO] Duas comunidades usam a mesma capela e disputam a ordem das cerimônias sazonais.
+[OBJETIVO] Criar um calendário alternado para seis datas e definir como trocar a chave.
+[OBSTACULO] Uma data depende da colheita, outra da maré e os sinos têm horários incompatíveis.
+[RECOMPENSA] Calendário gravado junto à porta da capela.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O aprendiz sem brasão
+[CONTEXTO] Um jovem artesão conclui a prova, mas duas guildas reivindicam o direito de registrá-lo.
+[OBJETIVO] Acordar uma avaliação pública e uma carta de pertencimento sem apagar sua origem.
+[OBSTACULO] A mãe do aprendiz pertence a uma guilda e o mestre a outra, com regras de sucessão opostas.
+[RECOMPENSA] Carta reconhecida pelas duas guildas.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] As medidas da ponte
+[CONTEXTO] A vila e o senhor local discordam sobre quem pagará a reforma de uma ponte usada por ambos.
+[OBJETIVO] Definir contribuições proporcionais ao uso e uma inspeção conjunta das obras.
+[OBSTACULO] Os registros de passagem contam carroças, mas ignoram pedestres e rebanhos.
+[RECOMPENSA] Livro público de manutenção da ponte.
+[FIM]

@@ -234,3 +234,28 @@ O conjunto de teste fica reservado para a avaliação final. As janelas de carac
 7. Validar o formato dos nove campos e a compatibilidade do corpus com a estratégia de tokenização prevista antes de qualquer treinamento futuro.
 
 **Limite desta etapa:** nenhum registro novo foi escrito. `dataset/quests.txt`, `dataset/quests.original.txt`, tokenizador, modelo e configuração de treinamento não foram alterados; nenhum treinamento foi iniciado.
+
+## 11. Etapa 10.4 — Expansão final criada e validada
+
+A meta da etapa foi concluída em seis lotes independentes, sem incorporar as novas missões em `dataset/quests.txt`. Os registros existentes continuam sendo 200; os arquivos de expansão acrescentam 300 registros para uma composição planejada de 500. Esta seção atualiza o estado operacional descrito na seção 10, que permanece como registro histórico do planejamento anterior.
+
+| Lote | Registros | Fácil | Média | Difícil |
+|---|---:|---:|---:|---:|
+| 003 | 50 | 15 | 21 | 14 |
+| 004 | 50 | 20 | 20 | 10 |
+| 005 | 50 | 19 | 22 | 9 |
+| 006 | 50 | 18 | 17 | 15 |
+| 007 | 50 | 23 | 11 | 16 |
+| 008 | 50 | 21 | 10 | 19 |
+| **Novas missões** | **300** | **116** | **101** | **83** |
+| **Conjunto de 500** | **500** | **178** | **172** | **150** |
+
+Distribuição final planejada e conferida: 100 missões em cada tema (Fantasia, Ficção científica, Medieval, Futurista e Contemporâneo) e 100 em cada tipo (Exploração, Combate, Investigação, Sobrevivência e Diplomacia e intriga social). A distribuição de dificuldade é próxima, sem ser idêntica: 178 Fácil, 172 Média e 150 Difícil.
+
+Os seis arquivos `.txt` têm 50 registros cada, oito campos preenchidos mais `[FIM]` por registro. Cada arquivo `_familias.md` contém 50 IDs consecutivos do lote, códigos de família únicos e metadados de tema, tipo, dificuldade e esqueleto narrativo alinhados aos registros. Os nomes e IDs são únicos em todo o conjunto de 500.
+
+A comparação computacional cobriu 104.850 pares relevantes (cada nova missão contra as 200 anteriores e contra as demais novas), usando Dice de bigramas de palavras nos campos narrativos após remoção de palavras funcionais. Não houve duplicação exata. O maior escore lexical foi 0,0923, entre “O pasto da espécie visitante” e “O jardim de esporos”; a primeira é uma negociação de alimentação com espécie migratória e a segunda, contenção de esporos numa estufa orbital. A checagem lexical serve para sinalizar aproximações e não prova equivalência semântica; os pares de maior pontuação foram revisados editorialmente.
+
+Round-trip com `questforge-char-v1` (157 caracteres) aprovou os 300 registros: 120.123 caracteres/tokens codificados, decodificados sem perda e nenhum caractere desconhecido. Os lotes foram aceitos por `load_quests()` individualmente (50 cada); o dataset principal continua carregando 200. `prepare_data()` no principal gerou 180 tensores de treino e 20 de validação.
+
+Arquivos criados: `dataset/expansao/lote_003.txt` a `lote_008.txt` e seus seis arquivos `_familias.md`. `dataset/quests.txt`, lotes 001 e 002, respectivos metadados, tokenizador, modelo, configuração e checkpoints não foram modificados. Nenhum treinamento foi iniciado.

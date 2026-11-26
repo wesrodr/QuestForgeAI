@@ -1,0 +1,499 @@
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O mapa das cozinhas migrantes
+[CONTEXTO] Um centro cultural reúne cozinhas de famílias recém-chegadas em galpões separados por uma linha de trem.
+[OBJETIVO] Planejar percurso acessível entre quatro galpões para visitantes e fornecedores.
+[OBSTACULO] A passagem fecha durante descarga e a ponte tem escadas.
+[RECOMPENSA] Mapa impresso em quatro idiomas.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] A horta do telhado de zinco
+[CONTEXTO] Moradores procuram locais para plantar num bairro sem terrenos vazios.
+[OBJETIVO] Encontrar telhados com acesso, sombra e capacidade de carga adequados.
+[OBSTACULO] Plantas prediais não mostram caixas-d'água instaladas depois.
+[RECOMPENSA] Lista para vistoria técnica.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O campeonato de truco silencioso
+[CONTEXTO] Um centro organiza truco para participantes com diferentes níveis de audição.
+[OBJETIVO] Concluir uma partida usando sinais visuais acordados.
+[OBSTACULO] Dois sinais têm significados opostos para grupos distintos.
+[RECOMPENSA] Baralho de alto contraste.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A disputa do galpão de reciclagem
+[CONTEXTO] Duas equipes simulam triagem de materiais sob pressão de tempo e espaço.
+[OBJETIVO] Classificar cinco cargas sem misturar resíduos perigosos ou bloquear a prensa.
+[OBSTACULO] Etiquetas molharam e a prensa exige operador certificado.
+[RECOMPENSA] Turno remunerado para a equipe.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O troco da máquina
+[CONTEXTO] Uma máquina de bilhetes devolve troco apenas em certas horas.
+[OBJETIVO] Comparar pagamentos e registros para localizar a configuração errada.
+[OBSTACULO] O visor apaga transações antigas e duas moedas têm valores parecidos.
+[RECOMPENSA] Ajuste de preço revisado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] A água com gosto de metal
+[CONTEXTO] Moradores relatam gosto metálico nas torneiras de um conjunto habitacional.
+[OBJETIVO] Mapear blocos e horários afetados e entregar amostras ao laboratório.
+[OBSTACULO] Tubos mudam de material entre andares e a caixa foi limpa recentemente.
+[RECOMPENSA] Resultado público e plano de inspeção.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O abrigo para a madrugada
+[CONTEXTO] Uma frente fria chega à praça onde pessoas sem moradia aguardam atendimento.
+[OBJETIVO] Montar abrigo aquecido e organizar entrada sem separar animais de companhia.
+[OBSTACULO] Há poucas mantas e o local fecha ao amanhecer.
+[RECOMPENSA] Cobertores de reposição.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] O salão sem saída
+[CONTEXTO] Uma atividade lota o centro comunitário quando a porta principal emperra.
+[OBJETIVO] Abrir uma saída alternativa e retirar pessoas em grupos pequenos.
+[OBSTACULO] A rampa está ocupada por caixas e a luz de emergência falha.
+[RECOMPENSA] Plano de evacuação aprovado.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A clínica móvel na estrada
+[CONTEXTO] Uma clínica itinerante perde um pneu durante onda de calor, levando vacinas e pacientes.
+[OBJETIVO] Levar pacientes à sombra e preservar doses até chegar outro veículo refrigerado.
+[OBSTACULO] A estrada não tem sinal, a água está no fim e alguém precisa de oxigênio.
+[RECOMPENSA] Veículo de apoio com reserva térmica.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A receita da avó
+[CONTEXTO] Uma família quer incluir receita tradicional num livro escolar, mas a cozinheira prefere medidas aproximadas.
+[OBJETIVO] Registrar variações e atribuir crédito à autora.
+[OBSTACULO] Editora exige medidas padronizadas e a receita muda por estação.
+[RECOMPENSA] Página revisada pela cozinheira.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A mudança do ponto final
+[CONTEXTO] Uma linha de ônibus muda o ponto para atender hospital e afasta moradores da feira.
+[OBJETIVO] Acordar ponto intermediário e horário que atenda ambos.
+[OBSTACULO] A rua não comporta dois veículos e não há verba para nova linha.
+[RECOMPENSA] Período experimental com dados públicos.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A coleta de histórias de trabalho
+[CONTEXTO] Um documentário quer gravar aposentados, mas o sindicato teme relatos usados contra colegas atuais.
+[OBJETIVO] Definir consentimento, anonimização e revisão antes da exibição.
+[OBSTACULO] Depoimentos citam gestores vivos e patrocinador quer prazo curto.
+[RECOMPENSA] Contrato revisado pelos participantes.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A praça para todos os cultos
+[CONTEXTO] Grupos religiosos e uma associação laica pedem horários na praça pública.
+[OBJETIVO] Criar regras iguais para reserva, som e limpeza.
+[OBSTACULO] Uma data coincide com festa municipal e símbolos permitidos são contestados.
+[RECOMPENSA] Regulamento aprovado em audiência.
+[FIM]
+
+[TEMA] Contemporâneo
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A cota do brechó
+[CONTEXTO] Um brechó solidário recebe mais roupas do que pode guardar e grupos divergem sobre prioridades.
+[OBJETIVO] Definir critérios de distribuição e destino de peças sem uso.
+[OBSTACULO] Faltam tamanhos infantis e o frio começa antes da nova coleta.
+[RECOMPENSA] Lista de necessidades compartilhada.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O pomar de frutas emprestadas
+[CONTEXTO] Um pomar mágico empresta frutos a viajantes, mas cada árvore só surge em sua estação.
+[OBJETIVO] Localizar três árvores cujos frutos amadurecem na mesma noite.
+[OBSTACULO] Uma árvore muda de lugar ao ouvir nomes de parentes.
+[RECOMPENSA] Cesto de sementes.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O desafio dos escudos pintados
+[CONTEXTO] Escudeiros disputam pontos ao cobrir símbolos sem tocar o adversário.
+[OBJETIVO] Proteger três símbolos durante duas rodadas.
+[OBSTACULO] Tintas brilham em tons parecidos e o chão muda de aderência.
+[RECOMPENSA] Escudo pintado pelo mestre.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A passagem dos espelhos vivos
+[CONTEXTO] Reflexos atrasados guardam salão que dois grupos precisam atravessar.
+[OBJETIVO] Desativar quatro espelhos sem atingir reflexos de aliados.
+[OBSTACULO] O atraso varia e cada espelho protege uma saída diferente.
+[RECOMPENSA] Chave do salão de ensaio.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] O mosaico dos doze retornos
+[CONTEXTO] Um mosaico de sala de audiências mostra doze viajantes entrando, mas apenas onze saindo.
+[OBJETIVO] Determinar qual figura foi coberta por uma reparação recente.
+[OBSTACULO] A cor dos ladrilhos muda com a hora e a obra não pode ser raspada.
+[RECOMPENSA] Cópia anotada para o salão do conselho.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] A barraca das nuvens
+[CONTEXTO] Ventos soltam tendas de feira aérea ancorada em nuvens baixas.
+[OBJETIVO] Prender tendas e levar visitantes ao convés central.
+[OBSTACULO] As cordas flutuam e um cesto bloqueia o corredor.
+[RECOMPENSA] Âncoras leves.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A partilha do nome do dragão
+[CONTEXTO] Duas famílias chamam o mesmo dragão por nomes distintos e disputam quem o anuncia.
+[OBJETIVO] Acordar apresentação que preserve ambos os nomes.
+[OBSTACULO] O dragão responde aos dois e se irrita quando são gritados juntos.
+[RECOMPENSA] Convite conjunto.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A licença dos artistas invisíveis
+[CONTEXTO] Artistas sem corpo pedem licença para apresentar sombras na praça.
+[OBJETIVO] Criar regras de apresentação e responsabilização que respeitem os artistas.
+[OBSTACULO] Sombras se separam dos donos e o conselho exige representante físico.
+[RECOMPENSA] Licença experimental renovável.
+[FIM]
+
+[TEMA] Fantasia
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O acordo das estações
+[CONTEXTO] Espíritos de inverno e verão reivindicam o vale para seus ritos anuais.
+[OBJETIVO] Definir calendário e limites que protejam fontes e colheitas.
+[OBSTACULO] As estações mudam antes da hora quando os espíritos discutem.
+[RECOMPENSA] Calendário reconhecido.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O mercado da estação cega
+[CONTEXTO] Uma estação sem janelas orienta clientes por mapas táteis.
+[OBJETIVO] Localizar três bancas sem anúncios sonoros.
+[OBSTACULO] Uma reforma mudou corredores e o mapa não foi reimpresso.
+[RECOMPENSA] Mapa tátil revisado.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A coleta de cápsulas azuis
+[CONTEXTO] Cadetes disputam cápsulas em gravidade fraca usando bastões magnéticos.
+[OBJETIVO] Levar cinco cápsulas à zona da equipe sem tocar o painel.
+[OBSTACULO] Os bastões atraem peças do traje e uma cápsula perde magnetismo.
+[RECOMPENSA] Prática extra de pilotagem.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] O confronto dos cargueiros autônomos
+[CONTEXTO] Duas frotas precisam passar pelo mesmo corredor orbital numa simulação.
+[OBJETIVO] Escoltar dois módulos à doca e retirar frota rival sem colisões.
+[OBSTACULO] Protocolos de prioridade divergem e há tráfego civil.
+[RECOMPENSA] Licença de operação cooperativa.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O bilhete de outro planeta
+[CONTEXTO] Um bilhete surge com destino a planeta sem rota comercial ativa.
+[OBJETIVO] Descobrir se houve erro de impressão ou rota não publicada.
+[OBSTACULO] A tinta responde ao calor e o terminal apaga buscas a cada ciclo.
+[RECOMPENSA] Arquivo de impressão preservado.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] As pegadas no módulo fechado
+[CONTEXTO] Pegadas aparecem em módulo de carga selado desde a última inspeção.
+[OBJETIVO] Reconstruir se vieram de botas, condensação ou limpeza.
+[OBSTACULO] O módulo foi girado e o lacre trocado no turno noturno.
+[RECOMPENSA] Registro de inspeção com imagens.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Média
+[TIPO] Sobrevivência
+[TITULO] O comboio sem mapa estelar
+[CONTEXTO] Uma tempestade de partículas apaga referências de navegação de frota de carga.
+[OBJETIVO] Reunir cargueiros e alcançar órbita segura por sinalização local.
+[OBSTACULO] Um navio retransmite com atraso e combustível está dividido desigualmente.
+[RECOMPENSA] Balizas independentes.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A estufa sob micrometeoritos
+[CONTEXTO] Uma chuva de micrometeoritos perfura painéis da estufa que abastece estação isolada.
+[OBJETIVO] Isolar módulos danificados e salvar culturas que alimentam a equipe.
+[OBSTACULO] O reparo consome oxigênio e sementes estão em câmara atingida.
+[RECOMPENSA] Painéis multicamada.
+[FIM]
+
+[TEMA] Ficção Científica
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A fila dos refugiados orbitais
+[CONTEXTO] Duas estações oferecem abrigo, mas discordam sobre famílias com necessidades médicas.
+[OBJETIVO] Criar triagem conjunta e dividir espaço sem separar famílias.
+[OBSTACULO] Prontuários usam escalas distintas e ambas temem falta de oxigênio.
+[RECOMPENSA] Protocolo de acolhimento.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O túnel de encomendas
+[CONTEXTO] Uma rede pneumática leva encomendas sob a cidade e uma escola quer observar o trajeto.
+[OBJETIVO] Seguir cápsula até a oficina sem abrir os tubos.
+[OBSTACULO] Rotas se cruzam e painéis usam cores antigas.
+[RECOMPENSA] Mapa de tubos.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] O mercado de créditos de energia
+[CONTEXTO] Uma cooperativa troca créditos de energia entre edifícios e procura perdas.
+[OBJETIVO] Mapear transferência de três créditos até medidores de destino.
+[OBSTACULO] Edifícios registram em intervalos distintos e um medidor foi trocado.
+[RECOMPENSA] Auditoria pública.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] O jogo de travessia segura
+[CONTEXTO] Entregadores competem numa simulação de cruzamentos com tráfego projetado.
+[OBJETIVO] Conduzir cinco entregas sem infringir prioridade de pedestres.
+[OBSTACULO] Projetor cria bicicletas falsas e sensor falha sob chuva simulada.
+[RECOMPENSA] Certificado de trânsito seguro.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A arena de guindastes
+[CONTEXTO] Operadores treinam guindastes robotizados sem tocar construções virtuais.
+[OBJETIVO] Completar três içamentos dentro do limite de oscilação.
+[OBSTACULO] Vento simulado cresce entre torres e controles têm atraso.
+[RECOMPENSA] Autorização para operar.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] O contrato que se autorrenovou
+[CONTEXTO] Uma plataforma renova contratos sem confirmação e cobra antigos residentes.
+[OBJETIVO] Identificar a regra e localizar usuários afetados antes da cobrança.
+[OBSTACULO] O sistema guarda só estados finais e a empresa diz que prazo terminou.
+[RECOMPENSA] Suspensão com trilha auditável.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] A escada de emergência dobrável
+[CONTEXTO] Um prédio perde energia com pessoas no terraço de jardim suspenso.
+[OBJETIVO] Descer o grupo pela escada manual e manter a porta aberta.
+[OBSTACULO] A escada está travada por caixa e sensor ignora modo manual.
+[RECOMPENSA] Placa tátil de operação.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] A praça sem anúncios
+[CONTEXTO] Moradores pedem hora sem anúncios holográficos, comerciantes dependem deles.
+[OBJETIVO] Negociar período silencioso e locais alternativos de divulgação.
+[OBSTACULO] A cidade vendeu horários de tela e a praça recebe visitantes.
+[RECOMPENSA] Painel comunitário.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A renda do mapa colaborativo
+[CONTEXTO] Ciclistas mantêm mapa de buracos vendido por empresa a entregadores autônomos.
+[OBJETIVO] Definir crédito, remuneração e retirada de dados pessoais.
+[OBSTACULO] O mapa usa apelidos e a empresa diz que dados são públicos.
+[RECOMPENSA] Licença comunitária.
+[FIM]
+
+[TEMA] Futurista
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] A fila do atendimento preditivo
+[CONTEXTO] Uma clínica distribui senhas por risco algorítmico e pacientes contestam a ordem.
+[OBJETIVO] Criar revisão humana sem atrasar urgências.
+[OBSTACULO] Dados minoritários são escassos e funcionários não veem justificativas.
+[RECOMPENSA] Regra auditável.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] O mercado das três balanças
+[CONTEXTO] Uma feira usa balanças de cidades distintas e compradores pedem comparação.
+[OBJETIVO] Medir carga nos três padrões e registrar diferenças.
+[OBSTACULO] Uma balança usa pedra úmida e a referência rachou.
+[RECOMPENSA] Tabela pública.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Exploração
+[TITULO] A rota dos estandartes de casamento
+[CONTEXTO] Uma comitiva atravessa feudos para entregar símbolos antes de três juramentos.
+[OBJETIVO] Traçar rota que mantenha estandartes secos e respeite turnos.
+[OBSTACULO] Chuva rompeu ponte e duas casas barram bandeiras rivais.
+[RECOMPENSA] Cartas de passagem.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Combate
+[TITULO] A prova das carroças de mão
+[CONTEXTO] Aprendizes disputam condução por ruas de pedra.
+[OBJETIVO] Levar saco de grãos ao peso indicado sem derramar.
+[OBSTACULO] Pedras soltas mudam e a roda não tem freio.
+[RECOMPENSA] Prêmio de aprendiz.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Combate
+[TITULO] A defesa do comboio de vitrais
+[CONTEXTO] Uma companhia escolta carroças com vitrais para catedral em reconstrução.
+[OBJETIVO] Levar painéis ao destino e proteger retaguarda.
+[OBSTACULO] A rota tem passagem estreita e saqueadores usam iscas.
+[RECOMPENSA] Contrato da catedral.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Investigação
+[TITULO] O selo da bolsa de viagem
+[CONTEXTO] Uma bolsa de tributos chega selada, mas falta uma moeda.
+[OBJETIVO] Comparar pesagem, testemunhas e entrada para localizar diferença.
+[OBSTACULO] A balança oscila e o mensageiro trocou montaria.
+[RECOMPENSA] Registro corrigido.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] A carga de vinho trocada
+[CONTEXTO] Duas carroças chegam com barris iguais, mas destinos trocados no manifesto.
+[OBJETIVO] Descobrir qual vai ao mosteiro e qual à feira.
+[OBSTACULO] Ambas usam o mesmo brasão e uma marca foi apagada pela chuva.
+[RECOMPENSA] Manifesto refeito.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Sobrevivência
+[TITULO] O trenó da serra
+[CONTEXTO] Um trenó perde correia numa passagem coberta de neve.
+[OBJETIVO] Prender a carga e chegar ao abrigo antes do anoitecer.
+[OBSTACULO] A correia reserva é curta e o cavalo não sobe trecho íngreme.
+[RECOMPENSA] Corda trançada.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Sobrevivência
+[TITULO] A cidade sem farinha
+[CONTEXTO] Uma ponte desaba e interrompe moinho durante semana de feira.
+[OBJETIVO] Racionar farinha e manter pão para enfermarias usando rotas alternativas.
+[OBSTACULO] Celeiros pertencem a guildas e moagem manual demora horas.
+[RECOMPENSA] Reserva e mós portáteis.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Fácil
+[TIPO] Diplomacia e intriga social
+[TITULO] O lugar dos mascates
+[CONTEXTO] Mascates querem bancas, mas artesãos dizem pagar taxas maiores.
+[OBJETIVO] Definir taxa e espaço iguais para visitantes e residentes.
+[OBSTACULO] Mascates ficam um dia e artesãos pagam aluguel anual.
+[RECOMPENSA] Regra publicada.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Média
+[TIPO] Diplomacia e intriga social
+[TITULO] A caravana das noivas
+[CONTEXTO] Dois cortejos usam caminho estreito no mesmo dia.
+[OBJETIVO] Combinar horários sem atrasar cerimônias.
+[OBSTACULO] Um leva músicos e o outro transporta dote em carroças largas.
+[RECOMPENSA] Ordem aceita.
+[FIM]
+
+[TEMA] Medieval
+[DIFICULDADE] Difícil
+[TIPO] Diplomacia e intriga social
+[TITULO] O tratado das medidas
+[CONTEXTO] Cidades disputam preço da lã porque cada mercado usa peso diferente.
+[OBJETIVO] Acordar padrão e prazo para recalcular dívidas antigas.
+[OBSTACULO] Credores temem perdas e a cidade maior controla a pedra padrão.
+[RECOMPENSA] Padrão sob guarda comum.
+[FIM]
