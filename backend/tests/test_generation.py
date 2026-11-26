@@ -44,6 +44,10 @@ class GenerationTests(unittest.TestCase):
         result = generate_text(self.model, self.tokenizer, prompt, 2)
         self.assertEqual(len(result), len(prompt) + 2)
 
+    def test_greedy_uses_argmax(self):
+        result = generate_text(self.model, self.tokenizer, "a", 3, greedy=True)
+        self.assertEqual(result, "a" + self.tokenizer.itos[1] * 3)
+
     def test_top_k_sampling_and_stop_marker(self):
         result = generate_text(
             self.model, self.tokenizer, "a", 10, temperature=0.7,

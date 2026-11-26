@@ -1,0 +1,83 @@
+{
+  "prompts": [
+    {
+      "id": "known_word",
+      "source_split": "train",
+      "source_record_index": 0,
+      "prompt": "[TITULO] Trilha Oculta da Bruma - Fantas"
+    },
+    {
+      "id": "portuguese_phrase",
+      "source_split": "validation",
+      "source_record_index": 12,
+      "prompt": "[CONTEXTO] Um ninho de lodo faminto ameaça a rota do pântan"
+    },
+    {
+      "id": "partial_quest",
+      "source_split": "train",
+      "source_record_index": 0,
+      "prompt": "[TEMA] Fantasia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] Trilha Oculta da Bruma - Fantasia\n[CONTEXTO] Um caminho recém-aberto cruza o bo\n[OBJETIVO] Mapear a tril"
+    },
+    {
+      "id": "full_mission_header",
+      "source_split": "validation",
+      "source_record_index": 12,
+      "prompt": "[TEMA] Fantasia\n[DIFICULDADE] Fácil\n[TIPO] Combate\n[TITULO] "
+    }
+  ],
+  "settings": [
+    {
+      "name": "greedy",
+      "greedy": true,
+      "temperature": 1.0,
+      "top_k": null
+    },
+    {
+      "name": "temp_0.2_k5",
+      "greedy": false,
+      "temperature": 0.2,
+      "top_k": 5
+    },
+    {
+      "name": "temp_0.3_k10",
+      "greedy": false,
+      "temperature": 0.3,
+      "top_k": 10
+    },
+    {
+      "name": "temp_0.5_k5",
+      "greedy": false,
+      "temperature": 0.5,
+      "top_k": 5
+    },
+    {
+      "name": "temp_0.5_k10",
+      "greedy": false,
+      "temperature": 0.5,
+      "top_k": 10
+    },
+    {
+      "name": "temp_0.5_k20",
+      "greedy": false,
+      "temperature": 0.5,
+      "top_k": 20
+    },
+    {
+      "name": "temp_0.7_k20",
+      "greedy": false,
+      "temperature": 0.7,
+      "top_k": 20
+    }
+  ],
+  "seeds": {
+    "known_word": 5101,
+    "portuguese_phrase": 5102,
+    "partial_quest": 5103,
+    "full_mission_header": 5104
+  },
+  "checkpoint": "checkpoints\\questforge_best_val_iter_2500.pt",
+  "model_eval": true,
+  "tokenizer": "questforge-char-v1",
+  "max_new_tokens": 500,
+  "stop_marker": "[FIM]"
+}

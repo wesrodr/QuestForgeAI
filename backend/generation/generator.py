@@ -83,6 +83,7 @@ def generate_text(
     temperature: float = 1.0,
     top_k: int = None,
     stop_marker: str = None,
+    greedy: bool = False,
 ) -> str:
     """Gera texto amostrando um token por passo e devolve prompt mais continuação."""
     if not isinstance(prompt, str):
@@ -97,6 +98,8 @@ def generate_text(
         isinstance(top_k, bool) or not isinstance(top_k, int) or top_k <= 0
     ):
         raise ValueError("top_k deve ser um inteiro positivo ou None.")
+    if not isinstance(greedy, bool):
+        raise TypeError("greedy deve ser booleano.")
     stop_ids = tokenizer.encode(stop_marker) if stop_marker is not None else None
     if stop_ids is not None and not stop_ids:
         raise ValueError("stop_marker não pode ser vazio.")
@@ -121,8 +124,11 @@ def generate_text(
                 k = min(top_k, next_logits.size(-1))
                 threshold = torch.topk(next_logits, k=k, dim=-1).values[:, -1, None]
                 next_logits = next_logits.masked_fill(next_logits < threshold, float("-inf"))
-            probabilities = torch.softmax(next_logits, dim=-1)
-            next_token = torch.multinomial(probabilities, num_samples=1)
+            if greedy:
+                next_token = torch.argmax(next_logits, dim=-1, keepdim=True)
+            else:
+                probabilities = torch.softmax(next_logits, dim=-1)
+                next_token = torch.multinomial(probabilities, num_samples=1)
             sequence = torch.cat((sequence, next_token), dim=1)
             if stop_ids is not None and sequence.size(1) >= len(stop_ids):
                 if sequence[0, -len(stop_ids):].tolist() == stop_ids:

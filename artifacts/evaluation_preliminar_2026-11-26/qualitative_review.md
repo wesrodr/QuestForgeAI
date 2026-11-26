@@ -10,9 +10,9 @@ Completude estrita exige cada um dos oito campos exatamente uma vez e na ordem d
 
 | Temperatura / top-k | Completas | Todos os campos e FIM presentes | FIM | Tags malformadas em amostras | Duplicações exatas / títulos repetidos |
 |---|---:|---:|---:|---:|---:|
-| 0,5 / 10 | 11/15 (73,3%) | 14/15 | 15/15 | 3/15 | 0 / 0 |
-| 0,7 / 20 | 15/15 (100%) | 15/15 | 15/15 | 3/15 | 0 / 0 |
-| 0,9 / 40 | 12/15 (80%) | 13/15 | 15/15 | 5/15 | 0 / 0 |
+| 0,5 / 10 | 10/15 (66,67%) | 14/15 | 15/15 | 3/15 | 0 / 0 |
+| 0,7 / 20 | 11/15 (73,33%) | 15/15 | 15/15 | 3/15 | 0 / 0 |
+| 0,9 / 40 | 9/15 (60%) | 13/15 | 15/15 | 5/15 | 0 / 0 |
 
 Dice médio de bigramas em relação à missão de treino mais próxima: 0,056; 0,065; 0,068. Máximos: 0,112; 0,133; 0,118. Essa triagem lexical não substitui avaliação semântica. A razão de palavras distintas foi maior nas temperaturas mais altas, mas isso também não indica melhor texto.
 

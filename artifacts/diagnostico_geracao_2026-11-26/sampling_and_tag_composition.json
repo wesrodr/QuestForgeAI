@@ -1,0 +1,42 @@
+{
+  "coverage": {
+    "train": {
+      "records": 400,
+      "eligible_at_block_plus_one": 184,
+      "excluded_by_original_get_batch": 216,
+      "min_chars": 283,
+      "median_chars": 378,
+      "mean_chars": 388.62,
+      "p90_chars": 499,
+      "max_chars": 672
+    },
+    "validation": {
+      "records": 50,
+      "eligible_at_block_plus_one": 25,
+      "excluded_by_original_get_batch": 25,
+      "min_chars": 290,
+      "median_chars": 390,
+      "mean_chars": 401.74,
+      "p90_chars": 503,
+      "max_chars": 573
+    }
+  },
+  "composition": {
+    "train": {
+      "record_chars": 155449,
+      "tag_occurrences": 3600,
+      "tag_chars": 32400,
+      "records": 400,
+      "avg_chars_per_record": 388.6225
+    },
+    "validation": {
+      "record_chars": 20087,
+      "tag_occurrences": 450,
+      "tag_chars": 4050,
+      "records": 50,
+      "avg_chars_per_record": 401.74
+    }
+  },
+  "original_get_batch_rule": "filters each split to records with length >= 385; samples eligible records uniformly, then samples a fixed-width window uniformly within each chosen record",
+  "train_manifest_seed": 20261125
+}

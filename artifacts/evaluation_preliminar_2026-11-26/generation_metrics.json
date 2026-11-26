@@ -1,5 +1,5 @@
 {
-  "method": "15 paired prompts; same per-prompt seed across all samplers; top-k supported by the evaluator extension; max 800 new character tokens; stop at [FIM]; similarity against 400 TRAIN records only; TEST split not opened; strict completeness is reported separately from tag-presence-only counts",
+  "method": "15 paired prompts; same per-prompt seed across all samplers; top-k supported by the evaluator extension; max 800 new character tokens; stop at [FIM]; similarity against 400 TRAIN records only; TEST split not opened; strict completeness is reported separately from tag-presence-only counts; strict counts recalculated with the repository validator; unexpected lines and malformed tags are rejected",
   "settings": {
     "t0.5_k10": {
       "n": 15,
@@ -16,10 +16,22 @@
       "mean_unique_word_ratio": 0.5701606776555899,
       "mean_generation_seconds": 2.693513333333333,
       "fields_and_fim_present": 14,
-      "strict_complete_records": 11,
-      "strict_complete_percent": 73.33,
+      "strict_complete_records": 10,
+      "strict_complete_percent": 66.67,
       "malformed_tag_like_samples": 3,
-      "completion_definition": "Each of the eight tags occurs exactly once in order, each value is nonempty, and output terminates at [FIM]."
+      "completion_definition": "Each of the eight tags occurs exactly once in order, each value is nonempty, and output terminates at [FIM].",
+      "strict_validator": "backend.generation.validation.validate_generated_quest; exact 9 lines, eight expected fields once/in order/nonempty, exact final [FIM], no extra lines or brackets in values",
+      "validation_error_counts": {
+        "line_count:12:expected:9": 2,
+        "missing_or_misplaced_fim": 5,
+        "unexpected_line:10": 5,
+        "unexpected_line:11": 3,
+        "unexpected_line:12": 2,
+        "line_count:10:expected:9": 2,
+        "unexpected_line:7": 1,
+        "unexpected_line:8": 1,
+        "line_count:11:expected:9": 1
+      }
     },
     "t0.7_k20": {
       "n": 15,
@@ -36,10 +48,21 @@
       "mean_unique_word_ratio": 0.78554949401788,
       "mean_generation_seconds": 2.5052266666666667,
       "fields_and_fim_present": 15,
-      "strict_complete_records": 15,
-      "strict_complete_percent": 100.0,
+      "strict_complete_records": 11,
+      "strict_complete_percent": 73.33,
       "malformed_tag_like_samples": 3,
-      "completion_definition": "Each of the eight tags occurs exactly once in order, each value is nonempty, and output terminates at [FIM]."
+      "completion_definition": "Each of the eight tags occurs exactly once in order, each value is nonempty, and output terminates at [FIM].",
+      "strict_validator": "backend.generation.validation.validate_generated_quest; exact 9 lines, eight expected fields once/in order/nonempty, exact final [FIM], no extra lines or brackets in values",
+      "validation_error_counts": {
+        "line_count:11:expected:9": 1,
+        "missing_or_misplaced_fim": 3,
+        "unexpected_line:10": 3,
+        "unexpected_line:11": 2,
+        "line_count:10:expected:9": 1,
+        "unexpected_bracket_in_field:RECOMPENSA": 1,
+        "line_count:12:expected:9": 1,
+        "unexpected_line:12": 1
+      }
     },
     "t0.9_k40": {
       "n": 15,
@@ -56,10 +79,27 @@
       "mean_unique_word_ratio": 0.8754943615426516,
       "mean_generation_seconds": 2.45442,
       "fields_and_fim_present": 13,
-      "strict_complete_records": 12,
-      "strict_complete_percent": 80.0,
+      "strict_complete_records": 9,
+      "strict_complete_percent": 60.0,
       "malformed_tag_like_samples": 5,
-      "completion_definition": "Each of the eight tags occurs exactly once in order, each value is nonempty, and output terminates at [FIM]."
+      "completion_definition": "Each of the eight tags occurs exactly once in order, each value is nonempty, and output terminates at [FIM].",
+      "strict_validator": "backend.generation.validation.validate_generated_quest; exact 9 lines, eight expected fields once/in order/nonempty, exact final [FIM], no extra lines or brackets in values",
+      "validation_error_counts": {
+        "line_count:10:expected:9": 2,
+        "missing_or_misplaced_fim": 5,
+        "unexpected_line:10": 5,
+        "line_count:11:expected:9": 1,
+        "unexpected_line:6": 1,
+        "unexpected_line:8": 2,
+        "unexpected_line:11": 3,
+        "line_count:14:expected:9": 1,
+        "unexpected_line:7": 2,
+        "unexpected_line:12": 2,
+        "unexpected_line:13": 1,
+        "unexpected_line:14": 1,
+        "unexpected_bracket_in_field:RECOMPENSA": 1,
+        "line_count:12:expected:9": 1
+      }
     }
   },
   "samples": [

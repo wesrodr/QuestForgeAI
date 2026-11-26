@@ -1,0 +1,357 @@
+{
+  "protocol": "Matched prompts and per-prompt seeds across settings; greedy + six stochastic settings. Four prompt styles from train/validation only; no test split. Same checkpoint and prompt within each comparison.",
+  "checkpoint": "checkpoints/questforge_best_val_iter_2500.pt",
+  "model_eval": true,
+  "tokenizer": "questforge-char-v1",
+  "vocab_size": 157,
+  "max_new_tokens": 500,
+  "sliding_context": true,
+  "stop_marker": "[FIM]",
+  "samples": 28,
+  "prompts": {
+    "full_mission_header": {
+      "source_split": "validation",
+      "n_settings": 7,
+      "interpretation": "Full structural completeness is comparable only for full_mission_header; other prompts intentionally start mid-record or mid-word.",
+      "per_setting": {
+        "greedy": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:6:expected:9",
+            "unexpected_line:6",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.2_k5": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:8:expected:9",
+            "unexpected_line:8",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.3_k10": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:8:expected:9",
+            "unexpected_line:7",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k5": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k10": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.5_k20": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.7_k20": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        }
+      }
+    },
+    "known_word": {
+      "source_split": "train",
+      "n_settings": 7,
+      "interpretation": "Full structural completeness is comparable only for full_mission_header; other prompts intentionally start mid-record or mid-word.",
+      "per_setting": {
+        "greedy": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:2:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "missing_line:TIPO",
+            "missing_line:TITULO",
+            "missing_line:CONTEXTO",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.2_k5": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:4:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "missing_line:CONTEXTO",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.3_k10": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k5": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k10": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k20": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.7_k20": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        }
+      }
+    },
+    "partial_quest": {
+      "source_split": "train",
+      "n_settings": 7,
+      "interpretation": "Full structural completeness is comparable only for full_mission_header; other prompts intentionally start mid-record or mid-word.",
+      "per_setting": {
+        "greedy": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:8:expected:9",
+            "unexpected_bracket_in_field:OBSTACULO",
+            "unexpected_bracket_in_field:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.2_k5": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.3_k10": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.5_k5": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.5_k10": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.5_k20": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        },
+        "temp_0.7_k20": {
+          "strict_valid": true,
+          "fim": true,
+          "errors": []
+        }
+      }
+    },
+    "portuguese_phrase": {
+      "source_split": "validation",
+      "n_settings": 7,
+      "interpretation": "Full structural completeness is comparable only for full_mission_header; other prompts intentionally start mid-record or mid-word.",
+      "per_setting": {
+        "greedy": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:2:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "missing_line:TIPO",
+            "missing_line:TITULO",
+            "missing_line:CONTEXTO",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.2_k5": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.3_k10": {
+          "strict_valid": false,
+          "fim": false,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k5": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k10": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:5:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "missing_line:OBJETIVO",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.5_k20": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:6:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "unexpected_line:6",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        },
+        "temp_0.7_k20": {
+          "strict_valid": false,
+          "fim": true,
+          "errors": [
+            "line_count:6:expected:9",
+            "unexpected_line:1",
+            "unexpected_line:2",
+            "unexpected_line:3",
+            "unexpected_line:4",
+            "unexpected_line:5",
+            "unexpected_line:6",
+            "missing_line:OBSTACULO",
+            "missing_line:RECOMPENSA",
+            "missing_or_misplaced_fim"
+          ]
+        }
+      }
+    }
+  },
+  "decision": "Greedy and low temperatures frequently repeat fragments or fail to reach FIM. For the full header only, strict validity: 3/7 settings (temp 0.5 top-k 10, temp 0.5 top-k 20, temp 0.7 top-k 20); all valid samples remain linguistically poor. Exploratory only, n=1 full-header prompt per setting."
+}
