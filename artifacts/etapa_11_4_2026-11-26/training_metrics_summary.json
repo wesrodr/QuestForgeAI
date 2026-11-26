@@ -1,0 +1,36 @@
+{
+  "run_id": "etapa_11_4_2026-11-26",
+  "tokenizer": "questforge-byte-bpe-v1",
+  "tokenizer_vocabulary": 4096,
+  "pretraining": {
+    "updates": 10000,
+    "nominal_targets": 10240000,
+    "initial_train_loss": 8.350802437059892,
+    "initial_validation_loss": 8.349303886498724,
+    "final_train_loss": 4.3666915514977465,
+    "final_validation_loss": 4.557176838818264,
+    "best_step": 10000,
+    "best_validation_loss": 4.557176838818264,
+    "unique_transition_coverage_percent": 81.53142390224177,
+    "documents_sampled_at_least_once": 69,
+    "checkpoint": "checkpoints/etapa_11_4_2026-11-26/pretraining/questforge_pretraining_best_010000.pt",
+    "parameter_count": 5857280,
+    "peak_cuda_memory_bytes": 422862848
+  },
+  "specialization": {
+    "updates": 2000,
+    "initial_mission_validation_loss": 6.225126123239871,
+    "mission_validation_loss": 3.4302468401641244,
+    "best_step": 2000,
+    "literature_validation_loss_before": 4.557176838818264,
+    "literature_validation_loss_after": 5.448862764641806,
+    "all_training_missions_sampled": 400,
+    "narrative_transition_coverage_percent": 83.6451037542959,
+    "checkpoint": "checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/questforge_specialization_from_best_v3_best_002000.pt"
+  },
+  "training_time_seconds_across_resumed_runs": 2891.3377217,
+  "final_specialization_time_seconds_across_resumed_runs": 237.4027,
+  "final_lineage_compute_seconds_including_evaluation": 3128.7404217,
+  "time_note": "Somatório dos tempos registrados nos processos que compõem os checkpoints finais. Inclui validações e salvamentos; exclui tokenização, benchmarks e avaliação generativa.",
+  "test_split_used": false
+}

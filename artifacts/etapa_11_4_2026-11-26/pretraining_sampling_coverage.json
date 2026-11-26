@@ -1,0 +1,17 @@
+{
+  "checkpoint_iteration": 10000,
+  "batch_size": 4,
+  "block_size": 256,
+  "nominal_processed_targets": 10240000,
+  "replayed_sampler_stream_targets": 10117120,
+  "duplicate_targets_due_to_missing_step120_sampler_state": 122880,
+  "training_transitions": 5972285,
+  "unique_training_transitions_sampled": 4869289,
+  "unique_transition_coverage_percent": 81.53142390224177,
+  "sampler_rng_replay_draws": 9880,
+  "documents": 69,
+  "documents_sampled_at_least_once": 69,
+  "documents_never_sampled": [],
+  "rng_replay_matches_checkpoint": true,
+  "audit_note": "The step-120 checkpoint predates sampler RNG persistence. Resuming it restarted the seed-43 sampler; the first 120 draws are a subset of the restarted stream. Later saved RNG states match exactly. Coverage is an exact replay of the observed stream; no test or mission-validation text was read."
+}

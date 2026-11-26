@@ -2,4 +2,4 @@ checkpoints/*.pt
 checkpoints/**/*.pt
 .pt
 .venv
-
+dataset/external/

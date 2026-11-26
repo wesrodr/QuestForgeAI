@@ -1,0 +1,13 @@
+{
+  "checkpoint_iteration": 2000,
+  "training_missions": 400,
+  "mission_records_sampled_at_least_once": 400,
+  "nominal_padded_target_slots": 2048000,
+  "supervised_narrative_targets": 801030,
+  "unique_supervised_narrative_targets": 38455,
+  "trainable_narrative_transitions": 45974,
+  "unique_narrative_transition_coverage_percent": 83.6451037542959,
+  "rng_replay_matches_checkpoint": true,
+  "test_split_used": false,
+  "note": "Replay da amostragem de treino; a loss dos tokens do prompt at\u00e9 [TITULO] \u00e9 mascarada. O teste n\u00e3o \u00e9 tokenizado."
+}

@@ -122,6 +122,15 @@ def _tokenizer_snapshot(tokenizer=None) -> Dict[str, Any]:
 def _validate_tokenizer_snapshot(state: Dict[str, Any], expected_size: int) -> Dict[str, Any]:
     """Valida e identifica mapas atuais e snapshots sem versionamento legado."""
     try:
+        if state.get("version") == "questforge-byte-bpe-v1":
+            from backend.training.byte_bpe import ByteBPETokenizer
+            tokenizer = ByteBPETokenizer.from_state(state)
+            if tokenizer.vocab_size != expected_size:
+                raise ValueError(
+                    f"tokenizer.vocab_size ({tokenizer.vocab_size}) não corresponde "
+                    f"à configuração ({expected_size})."
+                )
+            return tokenizer.to_state()
         chars = state["chars"]
         size = state["vocab_size"]
         stoi = state["stoi"]
@@ -303,6 +312,7 @@ def load_checkpoint(
             n_head=config.n_head,
             n_layer=config.n_layer,
             dropout=config.dropout,
+            tie_embeddings=config.tie_embeddings,
         )
         target_device = map_location if isinstance(map_location, (str, torch.device)) else "cpu"
         model = model.to(device=target_device, dtype=config.dtype)

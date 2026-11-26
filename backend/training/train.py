@@ -58,6 +58,7 @@ def build_model(config: TrainingConfig = DEFAULT_CONFIG) -> MiniGPT:
         n_head=config.n_head,
         n_layer=config.n_layer,
         dropout=config.dropout,
+        tie_embeddings=config.tie_embeddings,
     )
     return model.to(device=config.device, dtype=config.dtype)
 

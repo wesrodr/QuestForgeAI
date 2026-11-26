@@ -1,0 +1,96 @@
+{
+  "tokenizer_version": "questforge-byte-bpe-v1",
+  "source_sha256": "5e23cf0d4f4e2b4dceae092d8bd9d4f917099e1793913ec92a6c0bc2aa4d0f6d",
+  "literature_training_works": 69,
+  "literature_validation_works": 12,
+  "mission_training_records": 400,
+  "mission_validation_records_used_for_tokenizer": 0,
+  "mission_test_records_used_for_tokenizer": 0,
+  "bpe_train_seconds": 45.73491530001047,
+  "vocab_benchmarks": [
+    {
+      "vocab_size": 2048,
+      "literature_train": {
+        "documents": 69,
+        "characters": 20157114,
+        "utf8_bytes": 20650860,
+        "tokens": 6817964,
+        "chars_per_token": 2.9564711693989585,
+        "bytes_per_token": 3.028889562925237
+      },
+      "literature_validation": {
+        "documents": 12,
+        "characters": 2609924,
+        "utf8_bytes": 2676140,
+        "tokens": 888828,
+        "chars_per_token": 2.936365641046412,
+        "bytes_per_token": 3.0108637441664756
+      },
+      "missions_train": {
+        "documents": 400,
+        "characters": 155449,
+        "utf8_bytes": 159337,
+        "tokens": 51783,
+        "chars_per_token": 3.0019311357009055,
+        "bytes_per_token": 3.0770136917521196
+      },
+      "benchmark_seconds": 13.386028800014174
+    },
+    {
+      "vocab_size": 4096,
+      "literature_train": {
+        "documents": 69,
+        "characters": 20157114,
+        "utf8_bytes": 20650860,
+        "tokens": 5972354,
+        "chars_per_token": 3.375070198451063,
+        "bytes_per_token": 3.4577421231226415
+      },
+      "literature_validation": {
+        "documents": 12,
+        "characters": 2609924,
+        "utf8_bytes": 2676140,
+        "tokens": 784811,
+        "chars_per_token": 3.325544621571308,
+        "bytes_per_token": 3.4099165276735417
+      },
+      "missions_train": {
+        "documents": 400,
+        "characters": 155449,
+        "utf8_bytes": 159337,
+        "tokens": 46374,
+        "chars_per_token": 3.352072281882089,
+        "bytes_per_token": 3.435912364687109
+      },
+      "benchmark_seconds": 13.931042800017167
+    },
+    {
+      "vocab_size": 8192,
+      "literature_train": {
+        "documents": 69,
+        "characters": 20157114,
+        "utf8_bytes": 20650860,
+        "tokens": 5347263,
+        "chars_per_token": 3.7696133517277906,
+        "bytes_per_token": 3.8619495618599644
+      },
+      "literature_validation": {
+        "documents": 12,
+        "characters": 2609924,
+        "utf8_bytes": 2676140,
+        "tokens": 705162,
+        "chars_per_token": 3.7011693766822376,
+        "bytes_per_token": 3.7950712034965015
+      },
+      "missions_train": {
+        "documents": 400,
+        "characters": 155449,
+        "utf8_bytes": 159337,
+        "tokens": 39861,
+        "chars_per_token": 3.899776724116304,
+        "bytes_per_token": 3.9973156719600613
+      },
+      "benchmark_seconds": 14.771200899995165
+    }
+  ]
+}

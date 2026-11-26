@@ -1,0 +1,1345 @@
+{
+  "schema_version": "questforge-literature-corpus-v1",
+  "source_directory": "C:\\Users\\wesle\\OneDrive\\Desktop\\QuestForgeAI\\dataset\\external\\brazilian_literature",
+  "processed_directory": "C:\\Users\\wesle\\OneDrive\\Desktop\\QuestForgeAI\\dataset\\external\\brazilian_literature\\processed",
+  "provenance": "Brazilian Portuguese Literature Corpus by rtatman: https://www.kaggle.com/datasets/rtatman/brazilian-portuguese-literature-corpus . The Kaggle data card identifies 81 works and CC0/Public Domain.",
+  "initial_txt_files": 162,
+  "unique_exact_works": 81,
+  "exact_duplicate_files": 81,
+  "surface_duplicate_groups": 0,
+  "surface_duplicate_extra_works": 0,
+  "unique_surface_hashes": 81,
+  "words": 3805817,
+  "characters": 22767038,
+  "processed_bytes": 23327000,
+  "encoding_counts": {
+    "cp1252": 81
+  },
+  "author_distribution": {
+    "Adolfo Caminha": 4,
+    "Aluisio Azevedo": 15,
+    "Bernardo Guimaraes": 6,
+    "Joaquim Manuel de Macedo": 15,
+    "Jose de Alencar": 23,
+    "Machado de Assis": 17,
+    "Manuel Antonio de Almeida": 1
+  },
+  "split_counts": {
+    "train": 69,
+    "validation": 12
+  },
+  "cleaning_counts": {
+    "editorial_lines": 1071,
+    "replacement_characters": 0,
+    "page_number_lines": 3370
+  },
+  "cleaning_criteria": [
+    "UTF-8 BOM/UTF-8 first, then strict Windows-1252, then Latin-1",
+    "NFC normalization and newline normalization",
+    "remove control/replacement characters, page-number-only lines, identified publisher/editorial lines and short URL lines",
+    "retain prose, accents, punctuation and paragraph breaks; originals untouched"
+  ],
+  "works": [
+    {
+      "id": "W001",
+      "source_path": "Jose de Alencar/O Sertanejo.txt",
+      "source_sha256": "06c11b568afbe33731426720d8f736a9d89bc50b16abf0ea88dd0725d6b16028",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 577835,
+        "output_words": 95817
+      },
+      "surface_sha256": "aed3dc046e752b73ff18717e4c22747a01da70007717469c74e70053c5dd5936",
+      "split": "train",
+      "processed_path": "train/W001.txt"
+    },
+    {
+      "id": "W002",
+      "source_path": "Jose de Alencar/O Demonio Familiar.txt",
+      "source_sha256": "0983c4638ec42536bbf34793f755e15029bae923aa882d5bb7fcf77a525a5caf",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 106484,
+        "output_words": 17674
+      },
+      "surface_sha256": "c1488150de23b01aa25a77ee0c29ee90a238b076249916dd483be304209ea14d",
+      "split": "train",
+      "processed_path": "train/W002.txt"
+    },
+    {
+      "id": "W003",
+      "source_path": "Bernardo Guimaraes/A Escrava Isaura.txt",
+      "source_sha256": "0b569a056d1ac70f6d9ef311999ac09a65e4e2e86f318114fba50366009c70d1",
+      "encoding_detected": "cp1252",
+      "author_folder": "Bernardo Guimaraes",
+      "cleaning": {
+        "editorial_lines": 102,
+        "page_number_lines": 101,
+        "replacement_characters": 0,
+        "output_chars": 323911,
+        "output_words": 53379
+      },
+      "surface_sha256": "c6a6d41f9dfc4a2b09c5bb4f26d2fbe903f38b00f952521151af3d2a667fcd06",
+      "split": "train",
+      "processed_path": "train/W003.txt"
+    },
+    {
+      "id": "W004",
+      "source_path": "Bernardo Guimaraes/Historias e Tradicoes da Provincia de Minas Gerais.txt",
+      "source_sha256": "0ba7cd5b29a1aaeca94766eb9db79f5ddae5f95931994fff2ac32cbfb7376cec",
+      "encoding_detected": "cp1252",
+      "author_folder": "Bernardo Guimaraes",
+      "cleaning": {
+        "page_number_lines": 102,
+        "replacement_characters": 0,
+        "output_chars": 272576,
+        "output_words": 46507
+      },
+      "surface_sha256": "345dcd2aa24e26ea51232354d40897cfae8be29ba1c3cc72c8f3bc27386a9814",
+      "split": "train",
+      "processed_path": "train/W004.txt"
+    },
+    {
+      "id": "W005",
+      "source_path": "Jose de Alencar/Mae.txt",
+      "source_sha256": "0e8f00abd321f4555e91c8c32cac2482f9f7182d547cf8a7d8894cf141c9bfc2",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 99801,
+        "output_words": 17096
+      },
+      "surface_sha256": "07cf60fd73ac05599c45cd0b2fa8e07215d1120995d2e9297a270676eeacedef",
+      "split": "train",
+      "processed_path": "train/W005.txt"
+    },
+    {
+      "id": "W006",
+      "source_path": "Jose de Alencar/A Viuvinha.txt",
+      "source_sha256": "121cd408f0afcb77a359696548e6b17fcd5e5df47107ba4c60be1839031ef072",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "page_number_lines": 33,
+        "replacement_characters": 0,
+        "output_chars": 101071,
+        "output_words": 17738
+      },
+      "surface_sha256": "7e4cb831539fa03b53b595d5e49e4c671de3181cd41ec98a7084058c1715c5ad",
+      "split": "train",
+      "processed_path": "train/W006.txt"
+    },
+    {
+      "id": "W007",
+      "source_path": "Jose de Alencar/O que e o casamento.txt",
+      "source_sha256": "132ee8c291bc104c109c4fb189e27c1eb1c0caad64f5506ca72fca5f25e50636",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 54,
+        "page_number_lines": 54,
+        "replacement_characters": 0,
+        "output_chars": 128546,
+        "output_words": 21593
+      },
+      "surface_sha256": "930b8ebf0b41e9f1f25cbd8d74afccf7fd7d996a356dd71e1d109c500384fe56",
+      "split": "train",
+      "processed_path": "train/W007.txt"
+    },
+    {
+      "id": "W008",
+      "source_path": "Machado de Assis/Papeis Avulsos.txt",
+      "source_sha256": "1bdabc12eafab965472c8e5b327b1402895b81cbd06dc702fd7f243e55a034e2",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 318272,
+        "output_words": 55249
+      },
+      "surface_sha256": "795bb86176fd75b6d06aa34e68346e7c15c19422b6e32e74f904112127fb3a1e",
+      "split": "train",
+      "processed_path": "train/W008.txt"
+    },
+    {
+      "id": "W009",
+      "source_path": "Joaquim Manuel de Macedo/As Mulheres de Mantilha.txt",
+      "source_sha256": "1e4faeec57355c5d0f429bbe08c711bfe87f8804a16fec2ef42c0b9f09ab9e90",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 202,
+        "replacement_characters": 0,
+        "output_chars": 432062,
+        "output_words": 69843
+      },
+      "surface_sha256": "3092fb4ada1d8a19b48ef31a8d25cef3de9c553a3c419902a80daea4cf9cd2cb",
+      "split": "train",
+      "processed_path": "train/W009.txt"
+    },
+    {
+      "id": "W010",
+      "source_path": "Joaquim Manuel de Macedo/Romance de uma Velha.txt",
+      "source_sha256": "23966f42f031456c6ce0582cf485947144139e9a0d5baafd25c49bfb2390fdba",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 40,
+        "replacement_characters": 0,
+        "output_chars": 116728,
+        "output_words": 17965
+      },
+      "surface_sha256": "de2f1e71be0b9304eb302b8aa273f9a5bebd41a1d27ee638c0c5f78f36db650e",
+      "split": "validation",
+      "processed_path": "validation/W010.txt"
+    },
+    {
+      "id": "W011",
+      "source_path": "Jose de Alencar/Alfarrabios_O Ermitao da Gloria.txt",
+      "source_sha256": "24e882df76b6337b0f4d9c6bea42483101a3cfe788aee62ec0c9f33af810281a",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "page_number_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 173806,
+        "output_words": 29707
+      },
+      "surface_sha256": "59f4b745515f5b359494021abe62ea77bc64f15b010a2502419c912ed1aa3707",
+      "split": "train",
+      "processed_path": "train/W011.txt"
+    },
+    {
+      "id": "W012",
+      "source_path": "Jose de Alencar/As Minas de Prata.txt",
+      "source_sha256": "29111269ba7c68f47ab45b1578d64c214f185062ff5e607cfdaf33eaed6f3b2a",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 385381,
+        "output_words": 65588
+      },
+      "surface_sha256": "3b203c8b7b78d12726bb167df6f66c19a5a05f0177fa5162bab63c9e9a011981",
+      "split": "train",
+      "processed_path": "train/W012.txt"
+    },
+    {
+      "id": "W013",
+      "source_path": "Machado de Assis/Historias da Meia-Noite.txt",
+      "source_sha256": "2cdc99db9e01efe27412cfa26ae9b77ee5c5dd3cdf890901e9edf3d8efd84933",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 247195,
+        "output_words": 42004
+      },
+      "surface_sha256": "f98f7732585d50a914899e4073aa2af376209f8dc1d8027118e695471aeb51d3",
+      "split": "train",
+      "processed_path": "train/W013.txt"
+    },
+    {
+      "id": "W014",
+      "source_path": "Aluisio Azevedo/O Mulato.txt",
+      "source_sha256": "32555502ac1e146f578cfb4e2839765176fb8f424a97ffc290e10ad9ac5a03fd",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "page_number_lines": 19,
+        "replacement_characters": 0,
+        "output_chars": 593595,
+        "output_words": 96172
+      },
+      "surface_sha256": "38cfb350d6b5c7e84b2b6edbd1de5886d579ff2454f4ee5b26ba47785af1ddb6",
+      "split": "train",
+      "processed_path": "train/W014.txt"
+    },
+    {
+      "id": "W015",
+      "source_path": "Aluisio Azevedo/Casa de pensao.txt",
+      "source_sha256": "32e0f2fd0613435750ade6f4f2394e838fd933d4bc539c1d2e04a76b9e535da2",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "page_number_lines": 127,
+        "replacement_characters": 0,
+        "output_chars": 597265,
+        "output_words": 95843
+      },
+      "surface_sha256": "aa1402aca4a582667993f42e8e5b1bc6a8477158af9584905d215ae9e2ea2082",
+      "split": "train",
+      "processed_path": "train/W015.txt"
+    },
+    {
+      "id": "W016",
+      "source_path": "Machado de Assis/Varias Historias.txt",
+      "source_sha256": "33ee912bfa1ec56f557aeb028cf3c534f27f25db911301522d51dbd3474e8ccf",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 252533,
+        "output_words": 44772
+      },
+      "surface_sha256": "bcd391e7ee822f23a71acb8451e582a9704c5730e4b8dc76860a334c144000ef",
+      "split": "validation",
+      "processed_path": "validation/W016.txt"
+    },
+    {
+      "id": "W017",
+      "source_path": "Jose de Alencar/A Pata da Gazela.txt",
+      "source_sha256": "3ba56ba1198bad3c9d99b5ecbcecdaf40d567167a46e48fc2914b6fc790a2b94",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "page_number_lines": 63,
+        "replacement_characters": 0,
+        "output_chars": 217428,
+        "output_words": 35230
+      },
+      "surface_sha256": "d73880c83450d381b2b3ddfc5369cecaddfa1fa28b6d9fe1e4c398114f0b70e7",
+      "split": "train",
+      "processed_path": "train/W017.txt"
+    },
+    {
+      "id": "W018",
+      "source_path": "Bernardo Guimaraes/O Seminarista.txt",
+      "source_sha256": "3bf3b66266a02ce667e2bc129a92751e3851db1f212bea9b3e4f1ebb919e5c57",
+      "encoding_detected": "cp1252",
+      "author_folder": "Bernardo Guimaraes",
+      "cleaning": {
+        "page_number_lines": 2,
+        "replacement_characters": 0,
+        "output_chars": 227662,
+        "output_words": 39103
+      },
+      "surface_sha256": "04804f23e1bae66a374e9590531b9d7875a87ff7c6c7a514c5a82141140c5d05",
+      "split": "validation",
+      "processed_path": "validation/W018.txt"
+    },
+    {
+      "id": "W019",
+      "source_path": "Jose de Alencar/Til.txt",
+      "source_sha256": "3e049693b3ecaf39dfb32e010816b63515896b06bce0667b8cad603aa909055d",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 423299,
+        "output_words": 70738
+      },
+      "surface_sha256": "a80ee1ea003a6b2316a44b1480871958b22c364d67d21cde859978f01c030705",
+      "split": "validation",
+      "processed_path": "validation/W019.txt"
+    },
+    {
+      "id": "W020",
+      "source_path": "Joaquim Manuel de Macedo/A Moreninha.txt",
+      "source_sha256": "3ff8a08cf2b9b0505e447d50878fd5fbe5339954df4700a0b02f56b30be1bd9e",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "editorial_lines": 109,
+        "page_number_lines": 109,
+        "replacement_characters": 0,
+        "output_chars": 273117,
+        "output_words": 47805
+      },
+      "surface_sha256": "b576eb614fe2731fd5b364bbc5fe35daca139d8fbdbe0385bef2a5a73340e2fd",
+      "split": "train",
+      "processed_path": "train/W020.txt"
+    },
+    {
+      "id": "W021",
+      "source_path": "Jose de Alencar/Diva.txt",
+      "source_sha256": "498da08441dafa62160cb6fffd58be134cb5959b0d9f1cda1891ec7ba150ad25",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "page_number_lines": 112,
+        "replacement_characters": 0,
+        "output_chars": 204014,
+        "output_words": 30790
+      },
+      "surface_sha256": "800d3b2d9c35086f1d8fd119fd9e692b7e7a86cdce7f9950fc81f2f0f3d27c86",
+      "split": "train",
+      "processed_path": "train/W021.txt"
+    },
+    {
+      "id": "W022",
+      "source_path": "Aluisio Azevedo/Mattos, Malta ou Matta.txt",
+      "source_sha256": "4f30df616a2b4e970546174e7046de2e79b7cdd97826ee2ba2c76492aba725c3",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 111659,
+        "output_words": 19328
+      },
+      "surface_sha256": "b1ff9ee7995f5dc49da9d201f38857b5f23dcaff95bf96d60c99b7563ca396b6",
+      "split": "train",
+      "processed_path": "train/W022.txt"
+    },
+    {
+      "id": "W023",
+      "source_path": "Aluisio Azevedo/O Touro Negro.txt",
+      "source_sha256": "4f6ad1d54f399b2c6976f4a2d5b4878da670203662dd50a0f8e5d387a78e3ace",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 4761,
+        "output_words": 767
+      },
+      "surface_sha256": "6834fff79d87aedf279d8701c3214b530170beab14d4870315d3ff631f7bf2ad",
+      "split": "validation",
+      "processed_path": "validation/W023.txt"
+    },
+    {
+      "id": "W024",
+      "source_path": "Machado de Assis/Casa Velha.txt",
+      "source_sha256": "5430301a54a4e731f0bb27adcf6652b6e23709f153d622ad7e557923a3f67ff6",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 129768,
+        "output_words": 22653
+      },
+      "surface_sha256": "f21a789e5e6e76f70a338390dec2448e527c9a9267abf36be0339b26b788b224",
+      "split": "train",
+      "processed_path": "train/W024.txt"
+    },
+    {
+      "id": "W025",
+      "source_path": "Jose de Alencar/Ao Correr da Pena.txt",
+      "source_sha256": "5439be84bcd2ea24cea92dd71883da148b6bc8ff827ba73219619e47751d55c0",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "page_number_lines": 2,
+        "replacement_characters": 0,
+        "output_chars": 555203,
+        "output_words": 91214
+      },
+      "surface_sha256": "23f74bf40c2a598dba29d4c8f8490622937dd4ef7985b9fa835f25ae8806dfe0",
+      "split": "train",
+      "processed_path": "train/W025.txt"
+    },
+    {
+      "id": "W026",
+      "source_path": "Aluisio Azevedo/Filomena Borges.txt",
+      "source_sha256": "54b3e054d2de6785308f93c983df1cae0c156a789866bd8ce9a8215f4da35091",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "page_number_lines": 150,
+        "replacement_characters": 0,
+        "output_chars": 331601,
+        "output_words": 53906
+      },
+      "surface_sha256": "b062847b8e5884d1b14696a2478b979ed3785aec4e63969226c08ab35da6967b",
+      "split": "train",
+      "processed_path": "train/W026.txt"
+    },
+    {
+      "id": "W027",
+      "source_path": "Aluisio Azevedo/O Esqueleto.txt",
+      "source_sha256": "5579b803f72e7f0719c1eb4e9bc83acff8e67e80aa070e662af6a3443e44e51c",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 120306,
+        "output_words": 20805
+      },
+      "surface_sha256": "da8aad71416b3a0290ea4ece0e77f624e9a8e05582e888aa36491209543f3d9e",
+      "split": "train",
+      "processed_path": "train/W027.txt"
+    },
+    {
+      "id": "W028",
+      "source_path": "Jose de Alencar/O Garatuja.txt",
+      "source_sha256": "5a7aa11a8ab50073b0f4b7c10a301b2df7e3c48ae10dd462e97b6ba80c51ea62",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 196983,
+        "output_words": 33007
+      },
+      "surface_sha256": "21864e485e4581fe530d2d5d4238211c63215d18ed5583f7abe56ff39e478abb",
+      "split": "train",
+      "processed_path": "train/W028.txt"
+    },
+    {
+      "id": "W029",
+      "source_path": "Aluisio Azevedo/A Condessa Vesper.txt",
+      "source_sha256": "5e02f03cb338db16a6fe72e4a858ebc0118def1f1f4df33e3eac8638e06183fe",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 618082,
+        "output_words": 104773
+      },
+      "surface_sha256": "a3dbe027b6fde10488260b41cbdde70616fe05f45226fe56ae33bd86b14bb58f",
+      "split": "train",
+      "processed_path": "train/W029.txt"
+    },
+    {
+      "id": "W030",
+      "source_path": "Joaquim Manuel de Macedo/As Vitima-Algozes.txt",
+      "source_sha256": "619a635ea16f1c8e89949bb32c824660a0aca6fd630bc7bc03e452f7720e48e5",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 187,
+        "replacement_characters": 0,
+        "output_chars": 608887,
+        "output_words": 97715
+      },
+      "surface_sha256": "c4286b353e860da66ea63acf57dc95dd02f7050556c1a6472d3636de40465548",
+      "split": "train",
+      "processed_path": "train/W030.txt"
+    },
+    {
+      "id": "W031",
+      "source_path": "Machado de Assis/Contos Fluminenses.txt",
+      "source_sha256": "640d4c54c5c59f6e510c582594aee21236f828632ecdc2b7aa8a5379424ad11b",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 333055,
+        "output_words": 56637
+      },
+      "surface_sha256": "64f383cdfb456068a33bebd4916589e9d626f58c8260c142e96b4b4fba77af48",
+      "split": "train",
+      "processed_path": "train/W031.txt"
+    },
+    {
+      "id": "W032",
+      "source_path": "Joaquim Manuel de Macedo/Os Romances da Semana.txt",
+      "source_sha256": "69f37eb096ffa682540bdf2ea2d58a1ce63403af0c00ef62e8f6023f95013330",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 36,
+        "replacement_characters": 0,
+        "output_chars": 344888,
+        "output_words": 55861
+      },
+      "surface_sha256": "8cf9e8256ef24709959148bcba11b5aa84e3ce9e259d32c468431a4db7f7c76f",
+      "split": "train",
+      "processed_path": "train/W032.txt"
+    },
+    {
+      "id": "W033",
+      "source_path": "Joaquim Manuel de Macedo/Remissao de Pecados.txt",
+      "source_sha256": "6d8bd2bf8360769a2666f6341cc0721597380592401d08154315ed5ddd5a9c7c",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 45,
+        "replacement_characters": 0,
+        "output_chars": 131683,
+        "output_words": 19303
+      },
+      "surface_sha256": "794f1d6f4aad639c43914ccadf9738861b32ee49fe3459e759dc7b6b9b00d72f",
+      "split": "train",
+      "processed_path": "train/W033.txt"
+    },
+    {
+      "id": "W034",
+      "source_path": "Jose de Alencar/Luciola.txt",
+      "source_sha256": "6e03cce9c5d1d466504d6d2043e72d33a9857166dd5105a3e563ccaa99731263",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "page_number_lines": 114,
+        "replacement_characters": 0,
+        "output_chars": 279804,
+        "output_words": 46292
+      },
+      "surface_sha256": "a1df40409533f90eb1c0cbd4c373ff54500e186100d201bfdf13761848f6b3f6",
+      "split": "train",
+      "processed_path": "train/W034.txt"
+    },
+    {
+      "id": "W035",
+      "source_path": "Jose de Alencar/Encarnacao.txt",
+      "source_sha256": "73234774f132f9eae3a6e2ac08cc31e3b324f7db229a3ebd3962d9fb9ac6ddd1",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 186370,
+        "output_words": 30292
+      },
+      "surface_sha256": "ddf8f8c9c52a023f5d8ae0b10f003158f54580ef9dc3dea5819b50436be8fd3c",
+      "split": "train",
+      "processed_path": "train/W035.txt"
+    },
+    {
+      "id": "W036",
+      "source_path": "Machado de Assis/Memorias Postumas de Bras Cubas.txt",
+      "source_sha256": "7391020fc0456deb1d587b2f5b6de4ad3aba1fc6c8c6277a181c0149c6080a4c",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 354521,
+        "output_words": 62035
+      },
+      "surface_sha256": "dafe6841ebd3f3989c5c4b03e266c7b983b132676049326fdb9d41caa8535203",
+      "split": "train",
+      "processed_path": "train/W036.txt"
+    },
+    {
+      "id": "W037",
+      "source_path": "Aluisio Azevedo/O Cortico.txt",
+      "source_sha256": "754c716f1c6aaafdebf03d2b7fb064fc96609f0013249b69d82b3ec659ce9b48",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "editorial_lines": 163,
+        "page_number_lines": 162,
+        "replacement_characters": 0,
+        "output_chars": 483207,
+        "output_words": 81825
+      },
+      "surface_sha256": "3792106f235380528ad8de74e8f0e624e72de84e28a1e90ca4310394865c019a",
+      "split": "train",
+      "processed_path": "train/W037.txt"
+    },
+    {
+      "id": "W038",
+      "source_path": "Jose de Alencar/Sonhos D'oro.txt",
+      "source_sha256": "7c3f2188209ad216c2da440ba90b0e9d4cb36daa30e799766683a691ec747bcb",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 426783,
+        "output_words": 73520
+      },
+      "surface_sha256": "dafa446913d880870314cdb2bd8fe3521079e229f6696e33aafcab82e2dbbcd2",
+      "split": "validation",
+      "processed_path": "validation/W038.txt"
+    },
+    {
+      "id": "W039",
+      "source_path": "Jose de Alencar/Cinco Minutos.txt",
+      "source_sha256": "7d837d1ebca76b026484627ded4ceab29b7f6bcae4735231839d6b1cbcfbce83",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 33,
+        "page_number_lines": 32,
+        "replacement_characters": 0,
+        "output_chars": 86462,
+        "output_words": 14695
+      },
+      "surface_sha256": "32d661265823cca865dd34fc7c376bdbaf1e1a97ffdad08a633506184f21b2fd",
+      "split": "train",
+      "processed_path": "train/W039.txt"
+    },
+    {
+      "id": "W040",
+      "source_path": "Joaquim Manuel de Macedo/Amor e Patria.txt",
+      "source_sha256": "7e6c8c413284826877a0629dbacb01c6b0eb5e3399b3c0d0ad26d20b907602ba",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "editorial_lines": 18,
+        "page_number_lines": 17,
+        "replacement_characters": 0,
+        "output_chars": 42476,
+        "output_words": 6723
+      },
+      "surface_sha256": "387f1ff0cd83fd2e0f5e83d6b37a72d49632db8c6a6f3298b323a947153b6d9c",
+      "split": "train",
+      "processed_path": "train/W040.txt"
+    },
+    {
+      "id": "W041",
+      "source_path": "Machado de Assis/Helena.txt",
+      "source_sha256": "85a8f7b28a5c2ad4f06ea51d093904ee05d063261dae89c809d23e5941f1af83",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 330811,
+        "output_words": 56880
+      },
+      "surface_sha256": "b52f6b554255abf81b27bf9ad12d503c5ae906e63b2537b82a4c4c33941fbd59",
+      "split": "train",
+      "processed_path": "train/W041.txt"
+    },
+    {
+      "id": "W042",
+      "source_path": "Jose de Alencar/Iracema.txt",
+      "source_sha256": "85e79156f72868464e010be053bd222915cf7424c08bdb91238dc0515a2163e9",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 151159,
+        "output_words": 25141
+      },
+      "surface_sha256": "da02ed76b53521887b33393a17bf2d16a028fa96574ee8823f0cdeed8d153d5c",
+      "split": "train",
+      "processed_path": "train/W042.txt"
+    },
+    {
+      "id": "W043",
+      "source_path": "Aluisio Azevedo/Uma Lagrima de Mulher.txt",
+      "source_sha256": "87b7fbf5f1c063b953ee15ed4e41d543b2c54c9396555972eb1ee9b783b75a61",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "page_number_lines": 128,
+        "replacement_characters": 0,
+        "output_chars": 205831,
+        "output_words": 33719
+      },
+      "surface_sha256": "df7d8556b57770e0e148e5e23e71238f524659d7f6f1a42e4723d8d025cdab38",
+      "split": "validation",
+      "processed_path": "validation/W043.txt"
+    },
+    {
+      "id": "W044",
+      "source_path": "Jose de Alencar/A Alma do Lazaro.txt",
+      "source_sha256": "88ba354de712744b3376e26cd862f359a183ef975ed9a333c6e8927ed5ded639",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "page_number_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 67566,
+        "output_words": 12172
+      },
+      "surface_sha256": "2999391ff6e3e83fa79f2ed40c7e25cd492b0951f7734e42e56252ab05f20d99",
+      "split": "train",
+      "processed_path": "train/W044.txt"
+    },
+    {
+      "id": "W045",
+      "source_path": "Joaquim Manuel de Macedo/Luneta Magica.txt",
+      "source_sha256": "899d5fad54e5b0d94c8c6c4b7476e06a42489ceb3666610bcf593a577e0cbd94",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 197,
+        "replacement_characters": 0,
+        "output_chars": 347173,
+        "output_words": 56141
+      },
+      "surface_sha256": "9a817d98f964ca1e593c28889e0930115d61939759b1127c425376e11a67f51d",
+      "split": "train",
+      "processed_path": "train/W045.txt"
+    },
+    {
+      "id": "W046",
+      "source_path": "Bernardo Guimaraes/A Danca dos Ossos.txt",
+      "source_sha256": "8c1aa8bac9a8bcb5a8efa2ed86ed1a7a64f57aa105bcd8d6f09728d310d7c5ed",
+      "encoding_detected": "cp1252",
+      "author_folder": "Bernardo Guimaraes",
+      "cleaning": {
+        "editorial_lines": 14,
+        "page_number_lines": 13,
+        "replacement_characters": 0,
+        "output_chars": 38356,
+        "output_words": 6692
+      },
+      "surface_sha256": "e87399d108a8d3ba4ed586820a5e8d2fe17cb50b91ed3e23e590e360fdc50999",
+      "split": "train",
+      "processed_path": "train/W046.txt"
+    },
+    {
+      "id": "W047",
+      "source_path": "Machado de Assis/Ressurreicao.txt",
+      "source_sha256": "8f84a20215be3eed4939c618ef3d0f9f9d772cb5f1fb643d7c5a8d2e0ff36ef4",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 213107,
+        "output_words": 37085
+      },
+      "surface_sha256": "4d421336d2bff717668a600b17f57d2d977a1ead2d040555124ac940cb151773",
+      "split": "validation",
+      "processed_path": "validation/W047.txt"
+    },
+    {
+      "id": "W048",
+      "source_path": "Machado de Assis/Historias Sem Data.txt",
+      "source_sha256": "9a3bbc887944a62282933c155b7f18c61203191cca897b69b15716a8c493d6a2",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 298234,
+        "output_words": 51426
+      },
+      "surface_sha256": "0bcc3dad1de03b37cea352a26949206107f97b0243ac38821485b906f458113b",
+      "split": "train",
+      "processed_path": "train/W048.txt"
+    },
+    {
+      "id": "W049",
+      "source_path": "Aluisio Azevedo/O Japao.txt",
+      "source_sha256": "9fadf38557a90ab4cbf5e9922b0b9e9dc46d12342dbf4c2d2f870535ba41ea48",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 146299,
+        "output_words": 24572
+      },
+      "surface_sha256": "20042cfa7f3680d5c5b302b0623c4f2e0db407e49a0751741f29b08057e00a93",
+      "split": "train",
+      "processed_path": "train/W049.txt"
+    },
+    {
+      "id": "W050",
+      "source_path": "Jose de Alencar/Senhora.txt",
+      "source_sha256": "a4ecc6f18a33c9317b5ff0c3df399fd260ac86cecad1e2f291f433d8b1d865ea",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 452466,
+        "output_words": 78390
+      },
+      "surface_sha256": "734899212779ab906fd3318a84c8e745feff012ce7f658ca8461d6186baa8c1c",
+      "split": "train",
+      "processed_path": "train/W050.txt"
+    },
+    {
+      "id": "W051",
+      "source_path": "Machado de Assis/A Mao e a Luva.txt",
+      "source_sha256": "a66c89aa185d2fa4cf7b895db1595bfe80f0f0392616a6588acffff371c71d66",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 203042,
+        "output_words": 35576
+      },
+      "surface_sha256": "22b09de6922e9fd63cff086afb7fa8500cce9869fe5bf7f2843cfdd4f10d1e01",
+      "split": "train",
+      "processed_path": "train/W051.txt"
+    },
+    {
+      "id": "W052",
+      "source_path": "Machado de Assis/Iaia Garcia.txt",
+      "source_sha256": "ab68c4f01c337af588e1df922d2d9511b70a85e25add83faf1f5ee29e568686e",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 328669,
+        "output_words": 57221
+      },
+      "surface_sha256": "79b2b4508d310df96cb60ee3373821bb05c3ace4932e2a5cefad7af7778d7aad",
+      "split": "train",
+      "processed_path": "train/W052.txt"
+    },
+    {
+      "id": "W053",
+      "source_path": "Joaquim Manuel de Macedo/Antonica da Silva.txt",
+      "source_sha256": "acf7d0660e2a66af935f1dffeb27a91c502d9425637bfa3c3f5e136c84521729",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 52,
+        "replacement_characters": 0,
+        "output_chars": 97056,
+        "output_words": 13589
+      },
+      "surface_sha256": "f022033b0e07a56595e2c9b9931d6409c67d592fefd78b9e778c7fc8b9b3beb9",
+      "split": "train",
+      "processed_path": "train/W053.txt"
+    },
+    {
+      "id": "W054",
+      "source_path": "Machado de Assis/Esau e Jaco.txt",
+      "source_sha256": "afd27ef0171f2dc423a6d9d2ed2d0efdb9b4e3687707c0d894ca5d3f94b536b4",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 420300,
+        "output_words": 72613
+      },
+      "surface_sha256": "869f61a502773f34862c96a11dacd811c1775b6230db010b506d37b9a5270d70",
+      "split": "train",
+      "processed_path": "train/W054.txt"
+    },
+    {
+      "id": "W055",
+      "source_path": "Aluisio Azevedo/O Livro de uma Sogra.txt",
+      "source_sha256": "b22e864d4c262956460f0006fb6a7e3ce9c33dd5a60f0b6d387ccf3cd8ba3c47",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "editorial_lines": 3,
+        "page_number_lines": 25,
+        "replacement_characters": 0,
+        "output_chars": 320814,
+        "output_words": 53988
+      },
+      "surface_sha256": "21ece27cc90969681ad01442d1d02e3c0dd3012374a5d60bca51b937ae3d3860",
+      "split": "train",
+      "processed_path": "train/W055.txt"
+    },
+    {
+      "id": "W056",
+      "source_path": "Aluisio Azevedo/Girandola de amores.txt",
+      "source_sha256": "bb8d8b1290923a2f5f3b3589eaf8849b61193198e3f4febecbcb6c4219ce569d",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 576160,
+        "output_words": 95754
+      },
+      "surface_sha256": "e6492ac4f801fd9b0f585e14ec6faa942f0abb226e404f503b3143a0721c9cce",
+      "split": "train",
+      "processed_path": "train/W056.txt"
+    },
+    {
+      "id": "W057",
+      "source_path": "Joaquim Manuel de Macedo/O Moco Loiro.txt",
+      "source_sha256": "bc04f5ee909bb55403c079c1614ebfbe90c3a89a7741bbace732f5a2afd45c98",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 216,
+        "replacement_characters": 0,
+        "output_chars": 710997,
+        "output_words": 115344
+      },
+      "surface_sha256": "d4785de73f50a58e4e9c00c1f3890eb5c137549b11a559416a4287eff5d228c7",
+      "split": "train",
+      "processed_path": "train/W057.txt"
+    },
+    {
+      "id": "W058",
+      "source_path": "Jose de Alencar/O Guarani.txt",
+      "source_sha256": "bc0bb74675245fafe20883750d7c983ab063dc63591df25a9d3ce6f2cc7d2c8f",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 628191,
+        "output_words": 109144
+      },
+      "surface_sha256": "f364743b8ca6b50c8aa21d67aa35bf8f58f2131ca6773f5ce18c2aecec778348",
+      "split": "train",
+      "processed_path": "train/W058.txt"
+    },
+    {
+      "id": "W059",
+      "source_path": "Machado de Assis/Reliquias de Casa Velha.txt",
+      "source_sha256": "c255de85c4ac5f0446079d4ab184347697f480c824fdc210ae660aa85cd7c206",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 169126,
+        "output_words": 30092
+      },
+      "surface_sha256": "8a0c48faa66c3bad0446d46ef7bc984b783d747ae22bd803efd63a3dcb6d49c3",
+      "split": "validation",
+      "processed_path": "validation/W059.txt"
+    },
+    {
+      "id": "W060",
+      "source_path": "Aluisio Azevedo/O Homem.txt",
+      "source_sha256": "c6a38a29a2b31936b64879216e8f2f30e36f768e08da5b9cd6ae8fbf9d261e06",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 111234,
+        "output_words": 19203
+      },
+      "surface_sha256": "4d3aaaa7dbdc9b0c4716e42be25b20da07df304a8559e1a7d9246ea2867b89ae",
+      "split": "train",
+      "processed_path": "train/W060.txt"
+    },
+    {
+      "id": "W061",
+      "source_path": "Joaquim Manuel de Macedo/O Primo da California.txt",
+      "source_sha256": "cf5f52833661de57daeae2b9aa78cd884fb4a2b77bedc0dc6c2a5956e3c3b475",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "editorial_lines": 38,
+        "page_number_lines": 37,
+        "replacement_characters": 0,
+        "output_chars": 96278,
+        "output_words": 14757
+      },
+      "surface_sha256": "4ef36bf25d79ace5b163e10e78eb3061f155c6ae21a5528f50687ff9b08e7aa9",
+      "split": "train",
+      "processed_path": "train/W061.txt"
+    },
+    {
+      "id": "W062",
+      "source_path": "Machado de Assis/Quincas Borba.txt",
+      "source_sha256": "d06cae908b0907ea911fe0e47349b46b08a555eff9725523fdc58def32519082",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 444332,
+        "output_words": 77895
+      },
+      "surface_sha256": "dda22237086108f9ffc9df13015149734f1b709acc6108215bdb758a0345a8cd",
+      "split": "train",
+      "processed_path": "train/W062.txt"
+    },
+    {
+      "id": "W063",
+      "source_path": "Adolfo Caminha/Bom Crioulo.txt",
+      "source_sha256": "d24f6fe89dda26ff81d0d734929b3fc7d71ef07b8322644d2a249260a9f6ff65",
+      "encoding_detected": "cp1252",
+      "author_folder": "Adolfo Caminha",
+      "cleaning": {
+        "editorial_lines": 79,
+        "page_number_lines": 78,
+        "replacement_characters": 0,
+        "output_chars": 225604,
+        "output_words": 36192
+      },
+      "surface_sha256": "296efe8c3d55059bfd8b5538542f9cab607f0d5e132bcec7d5701ba331b8e6f5",
+      "split": "train",
+      "processed_path": "train/W063.txt"
+    },
+    {
+      "id": "W064",
+      "source_path": "Manuel Antonio de Almeida/Memorias de um Sargento de Milicias.txt",
+      "source_sha256": "d260ed9026774b959ae4770a09c1da002dcbc497d6956a7cf71cc94aac470f2f",
+      "encoding_detected": "cp1252",
+      "author_folder": "Manuel Antonio de Almeida",
+      "cleaning": {
+        "page_number_lines": 110,
+        "replacement_characters": 0,
+        "output_chars": 345451,
+        "output_words": 61140
+      },
+      "surface_sha256": "f8f4bcdd122e4e8d2502e447dc7a51cb2f6eb7086779932ba05da19adfcb1bbd",
+      "split": "train",
+      "processed_path": "train/W064.txt"
+    },
+    {
+      "id": "W065",
+      "source_path": "Aluisio Azevedo/Demonios.txt",
+      "source_sha256": "d4957f8f75065df27c420fd5dd134ab789dcb15487751cb0bb1253461dd2a03f",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 51855,
+        "output_words": 8851
+      },
+      "surface_sha256": "80bceaafe5cc0ea55c688000bae16599f5eebca6f6f4385e23c6529e92ca7b8c",
+      "split": "train",
+      "processed_path": "train/W065.txt"
+    },
+    {
+      "id": "W066",
+      "source_path": "Jose de Alencar/O Gaucho.txt",
+      "source_sha256": "d8af4357dd88bbced09380693b3612a5a5f92d03f665295797fc80b85c911022",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 444527,
+        "output_words": 72888
+      },
+      "surface_sha256": "b23ab29a89b0aaf81e50dcfad49c9aba5d47b07fbd0fde7248f90a6312a67ab6",
+      "split": "train",
+      "processed_path": "train/W066.txt"
+    },
+    {
+      "id": "W067",
+      "source_path": "Adolfo Caminha/No pais dos ianques.txt",
+      "source_sha256": "db6ab38aee458b246c9806fec66193f1feee344c1f198c54ab5e0846dc1023eb",
+      "encoding_detected": "cp1252",
+      "author_folder": "Adolfo Caminha",
+      "cleaning": {
+        "editorial_lines": 48,
+        "page_number_lines": 47,
+        "replacement_characters": 0,
+        "output_chars": 147126,
+        "output_words": 23089
+      },
+      "surface_sha256": "83c52e33ea59d13f19c775d689b2cea847505eb78a737b0dcc20fb20886e984f",
+      "split": "train",
+      "processed_path": "train/W067.txt"
+    },
+    {
+      "id": "W068",
+      "source_path": "Jose de Alencar/O Rio de Janeiro Verso e Reverso.txt",
+      "source_sha256": "dc80c853cc4c0a1df88066c3c4ef0f2473c9a7b4f46fc8c1f35f6c84cfa361fc",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 28,
+        "page_number_lines": 27,
+        "replacement_characters": 0,
+        "output_chars": 62161,
+        "output_words": 10426
+      },
+      "surface_sha256": "8add23de5b8d3a41f960fd1c22db4be54a69366f00d03ebf38c50738d4b4a5fe",
+      "split": "train",
+      "processed_path": "train/W068.txt"
+    },
+    {
+      "id": "W069",
+      "source_path": "Joaquim Manuel de Macedo/Uma Pupila Rica.txt",
+      "source_sha256": "ddb6411b2c6e96a81a2d7f0f95a05fc2432b67f6279f43c8ce9aacdda18acaeb",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 11,
+        "replacement_characters": 0,
+        "output_chars": 174846,
+        "output_words": 19528
+      },
+      "surface_sha256": "8ec2f90e3f36a74a0ef3692dea77f7f0b2ef7be50c26d8a042221e10ef63a9fe",
+      "split": "validation",
+      "processed_path": "validation/W069.txt"
+    },
+    {
+      "id": "W070",
+      "source_path": "Aluisio Azevedo/A Mortalha de Alzira.txt",
+      "source_sha256": "e01b467714cbe9f4edbacdad5f98b68db209724ab9013b87cfabeecf8e183bd4",
+      "encoding_detected": "cp1252",
+      "author_folder": "Aluisio Azevedo",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 326555,
+        "output_words": 51542
+      },
+      "surface_sha256": "2ed47b15f067c506ec7ea9367b72973b48c015907a8735b277f4e887d05b157b",
+      "split": "train",
+      "processed_path": "train/W070.txt"
+    },
+    {
+      "id": "W071",
+      "source_path": "Adolfo Caminha/Tentacao.txt",
+      "source_sha256": "e1135c324ebfefc11e1106f520b9f80c4abcca9eeaad2f2c9aa4552c35e4a92e",
+      "encoding_detected": "cp1252",
+      "author_folder": "Adolfo Caminha",
+      "cleaning": {
+        "page_number_lines": 138,
+        "replacement_characters": 0,
+        "output_chars": 259064,
+        "output_words": 41499
+      },
+      "surface_sha256": "21280602bd6ae1bf88384ad0cd2b1bb315ec17f295ead72b184e6aa7e2dc6152",
+      "split": "validation",
+      "processed_path": "validation/W071.txt"
+    },
+    {
+      "id": "W072",
+      "source_path": "Joaquim Manuel de Macedo/Luxo e Vaidade.txt",
+      "source_sha256": "e4e2b8b9cb283eebd377e34e7cc9e29f91b434c1852d74c9ec7349f5f4bc6fe9",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "editorial_lines": 50,
+        "page_number_lines": 49,
+        "replacement_characters": 0,
+        "output_chars": 128538,
+        "output_words": 21528
+      },
+      "surface_sha256": "772c8e8a3036bace76edb430a2caba8f5108d0c8956d047818e51d8287753ce6",
+      "split": "train",
+      "processed_path": "train/W072.txt"
+    },
+    {
+      "id": "W073",
+      "source_path": "Machado de Assis/Dom Casmurro.txt",
+      "source_sha256": "ec426941dfb248169c084494017f053799a50491ec1eabecd002f06bafd5626d",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 383600,
+        "output_words": 66931
+      },
+      "surface_sha256": "d33635882e1650057b8bb4bbc33cdfcccab99fb5e54d8a3a83489b978c43ffa3",
+      "split": "train",
+      "processed_path": "train/W073.txt"
+    },
+    {
+      "id": "W074",
+      "source_path": "Joaquim Manuel de Macedo/Os Dois Amores.txt",
+      "source_sha256": "ecd6c63e947fbc92d37d01bcf06726df0941ac02b15a2dee7cdb86cbac4e4c22",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "page_number_lines": 250,
+        "replacement_characters": 0,
+        "output_chars": 626243,
+        "output_words": 103149
+      },
+      "surface_sha256": "36af01b4a3ed958945029a25494ec659cf6766978e1df1ce783b15c23bf2d9f4",
+      "split": "train",
+      "processed_path": "train/W074.txt"
+    },
+    {
+      "id": "W075",
+      "source_path": "Machado de Assis/Paginas Recolhidas.txt",
+      "source_sha256": "ed61738568a3f832a1a0424aa75ae9c144b81f691faf817048c8c024676ba0fd",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "replacement_characters": 0,
+        "output_chars": 130064,
+        "output_words": 22951
+      },
+      "surface_sha256": "fa2414e7567b63aba7ce1f78c37437673f543879d1cb3e46ed5f075aebd5b638",
+      "split": "train",
+      "processed_path": "train/W075.txt"
+    },
+    {
+      "id": "W076",
+      "source_path": "Bernardo Guimaraes/O Ermitao de Muquem.txt",
+      "source_sha256": "f0cbb87c0007d0dcf069dc600f4fc559a1f5acb2d6d99f712bfb4229141b0f56",
+      "encoding_detected": "cp1252",
+      "author_folder": "Bernardo Guimaraes",
+      "cleaning": {
+        "editorial_lines": 98,
+        "page_number_lines": 97,
+        "replacement_characters": 0,
+        "output_chars": 278620,
+        "output_words": 46969
+      },
+      "surface_sha256": "f5b37abb198a507813847e2f9f3c0156d7b0cbc444444840b14a7f738ff8b910",
+      "split": "train",
+      "processed_path": "train/W076.txt"
+    },
+    {
+      "id": "W077",
+      "source_path": "Adolfo Caminha/A Normalista.txt",
+      "source_sha256": "f76e1d7dcabbe226cd9a9dc211ef88373d4adade4e36cde26662448ca8acf158",
+      "encoding_detected": "cp1252",
+      "author_folder": "Adolfo Caminha",
+      "cleaning": {
+        "editorial_lines": 130,
+        "page_number_lines": 129,
+        "replacement_characters": 0,
+        "output_chars": 375035,
+        "output_words": 61258
+      },
+      "surface_sha256": "c8de821fe8452e03a7f8123ac36aa3cc3afe221434e9b3918ddae137d3b0473e",
+      "split": "train",
+      "processed_path": "train/W077.txt"
+    },
+    {
+      "id": "W078",
+      "source_path": "Bernardo Guimaraes/O Garimpeiro.txt",
+      "source_sha256": "fd3bdd2725627949005c17c6447aa8557d05a04054dd3195f9c920c7c38cf9a6",
+      "encoding_detected": "cp1252",
+      "author_folder": "Bernardo Guimaraes",
+      "cleaning": {
+        "editorial_lines": 3,
+        "replacement_characters": 0,
+        "output_chars": 255133,
+        "output_words": 43921
+      },
+      "surface_sha256": "e75dceed6c00f076387b4a2099207cf04a1bcbb40cc788c3b5b8e62d2aa22e4d",
+      "split": "train",
+      "processed_path": "train/W078.txt"
+    },
+    {
+      "id": "W079",
+      "source_path": "Machado de Assis/Memorial de Aires.txt",
+      "source_sha256": "fd4f1d3b7116f9e3300082a17b5e5a442a16a1e11867a090c8b4dc00aa30639b",
+      "encoding_detected": "cp1252",
+      "author_folder": "Machado de Assis",
+      "cleaning": {
+        "editorial_lines": 1,
+        "page_number_lines": 2,
+        "replacement_characters": 0,
+        "output_chars": 288641,
+        "output_words": 51456
+      },
+      "surface_sha256": "8908f4762dfad31942d259cec739ab066d111222d01c414f74d875b06c29ce43",
+      "split": "train",
+      "processed_path": "train/W079.txt"
+    },
+    {
+      "id": "W080",
+      "source_path": "Joaquim Manuel de Macedo/Memorias da Rua do Ouvidor.txt",
+      "source_sha256": "fe2bb6bb24e3edbe7665a273691cb24eb21822fae799173018dc96e206ef33ba",
+      "encoding_detected": "cp1252",
+      "author_folder": "Joaquim Manuel de Macedo",
+      "cleaning": {
+        "replacement_characters": 0,
+        "output_chars": 351510,
+        "output_words": 60086
+      },
+      "surface_sha256": "58a631ff7c41b9a05fdb924e7c070101c7203b8b486c0fb9e146b5293c2c3688",
+      "split": "train",
+      "processed_path": "train/W080.txt"
+    },
+    {
+      "id": "W081",
+      "source_path": "Jose de Alencar/Ubirajara.txt",
+      "source_sha256": "fe54079471876d1e3fa93b76c70a8ffec2a6314f9ee9d8f0c6485b017b424738",
+      "encoding_detected": "cp1252",
+      "author_folder": "Jose de Alencar",
+      "cleaning": {
+        "editorial_lines": 52,
+        "page_number_lines": 51,
+        "replacement_characters": 0,
+        "output_chars": 136184,
+        "output_words": 23055
+      },
+      "surface_sha256": "c318ece53b21a7838dc85144c83fec2e01734ab1d0e67700f037b84e84816c2a",
+      "split": "validation",
+      "processed_path": "validation/W081.txt"
+    }
+  ]
+}

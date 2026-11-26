@@ -1,0 +1,64 @@
+{
+  "device": "NVIDIA GeForce GTX 1650",
+  "torch_version": "2.14.1+cu130",
+  "block_size": 256,
+  "n_embd": 256,
+  "n_layer": 6,
+  "n_head": 8,
+  "vocab_size": 4096,
+  "warmup_steps_per_case": 1,
+  "measured_steps_per_case": 8,
+  "benchmarks": [
+    {
+      "batch_size": 2,
+      "tie_embeddings": true,
+      "precision": "float32",
+      "steps_measured": 8,
+      "seconds": 0.2555110000248533,
+      "tokens_per_second": 16030.620989317824,
+      "peak_cuda_memory_bytes": 232619008,
+      "parameter_count": 5857280
+    },
+    {
+      "batch_size": 4,
+      "tie_embeddings": true,
+      "precision": "float32",
+      "steps_measured": 8,
+      "seconds": 0.40441489999648184,
+      "tokens_per_second": 20256.42477582123,
+      "peak_cuda_memory_bytes": 375942144,
+      "parameter_count": 5857280
+    },
+    {
+      "batch_size": 8,
+      "tie_embeddings": true,
+      "precision": "float32",
+      "steps_measured": 8,
+      "seconds": 0.7055542999878526,
+      "tokens_per_second": 23221.45864646007,
+      "peak_cuda_memory_bytes": 662588416,
+      "parameter_count": 5857280
+    },
+    {
+      "batch_size": 4,
+      "tie_embeddings": false,
+      "precision": "float32",
+      "steps_measured": 8,
+      "seconds": 0.39078399998834357,
+      "tokens_per_second": 20962.98722630495,
+      "peak_cuda_memory_bytes": 388525056,
+      "parameter_count": 6905856
+    },
+    {
+      "batch_size": 4,
+      "tie_embeddings": true,
+      "precision": "float16_autocast",
+      "steps_measured": 8,
+      "seconds": 1.016174599993974,
+      "tokens_per_second": 8061.606735740668,
+      "peak_cuda_memory_bytes": 315686400,
+      "parameter_count": 5857280
+    }
+  ],
+  "note": "Synthetic random tokens, identical checkpoint initialization, no saved/update checkpoint weights; short noisy benchmark only."
+}

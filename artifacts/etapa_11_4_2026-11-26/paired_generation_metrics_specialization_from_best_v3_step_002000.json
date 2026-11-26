@@ -1,0 +1,126 @@
+{
+  "prompt_count": 25,
+  "settings": [
+    {
+      "temperature": 0.5,
+      "top_k": 10
+    },
+    {
+      "temperature": 0.7,
+      "top_k": 20
+    },
+    {
+      "temperature": 0.9,
+      "top_k": 40
+    }
+  ],
+  "models": {
+    "legacy": "checkpoints\\etapa_11_3_2026-11-26\\questforge_best_val_iter_5000.pt",
+    "byte_bpe_specialized": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt"
+  },
+  "max_new_tokens": 800,
+  "seed_scheme": "same seed=20261126+prompt_index for each prompt, sampler and model",
+  "results": {
+    "legacy_char|temp=0.5|top_k=10": {
+      "n": 25,
+      "complete_count": 21,
+      "complete_percent": 84.0,
+      "fim_count": 24,
+      "requested_categories_match_count": 25,
+      "mean_unique_word_ratio": 0.7408393990191431,
+      "mean_repeated_4gram_ratio": 0.0034857881136950964,
+      "mean_max_training_bigram_dice": 0.023457242427671582,
+      "exact_training_title_matches": 0,
+      "exact_training_narrative_body_matches": 0,
+      "outputs_with_invalid_utf8_bytes": 0,
+      "invalid_utf8_replacement_characters": 0,
+      "objective_action_stem_heuristic_count": 9,
+      "duplicate_generated_titles": 0
+    },
+    "legacy_char|temp=0.7|top_k=20": {
+      "n": 25,
+      "complete_count": 22,
+      "complete_percent": 88.0,
+      "fim_count": 25,
+      "requested_categories_match_count": 25,
+      "mean_unique_word_ratio": 0.8464028255546927,
+      "mean_repeated_4gram_ratio": 0.0,
+      "mean_max_training_bigram_dice": 0.01337352847577849,
+      "exact_training_title_matches": 0,
+      "exact_training_narrative_body_matches": 0,
+      "outputs_with_invalid_utf8_bytes": 0,
+      "invalid_utf8_replacement_characters": 0,
+      "objective_action_stem_heuristic_count": 5,
+      "duplicate_generated_titles": 0
+    },
+    "legacy_char|temp=0.9|top_k=40": {
+      "n": 25,
+      "complete_count": 19,
+      "complete_percent": 76.0,
+      "fim_count": 25,
+      "requested_categories_match_count": 25,
+      "mean_unique_word_ratio": 0.8984235589945935,
+      "mean_repeated_4gram_ratio": 0.0,
+      "mean_max_training_bigram_dice": 0.012133054171773456,
+      "exact_training_title_matches": 0,
+      "exact_training_narrative_body_matches": 0,
+      "outputs_with_invalid_utf8_bytes": 0,
+      "invalid_utf8_replacement_characters": 0,
+      "objective_action_stem_heuristic_count": 4,
+      "duplicate_generated_titles": 0
+    },
+    "bpe_specialized|temp=0.5|top_k=10": {
+      "n": 25,
+      "complete_count": 13,
+      "complete_percent": 52.0,
+      "fim_count": 25,
+      "requested_categories_match_count": 25,
+      "mean_unique_word_ratio": 0.7974352973139607,
+      "mean_repeated_4gram_ratio": 0.0,
+      "mean_max_training_bigram_dice": 0.08678468321316841,
+      "exact_training_title_matches": 0,
+      "exact_training_narrative_body_matches": 0,
+      "outputs_with_invalid_utf8_bytes": 0,
+      "invalid_utf8_replacement_characters": 0,
+      "objective_action_stem_heuristic_count": 12,
+      "duplicate_generated_titles": 20
+    },
+    "bpe_specialized|temp=0.7|top_k=20": {
+      "n": 25,
+      "complete_count": 12,
+      "complete_percent": 48.0,
+      "fim_count": 25,
+      "requested_categories_match_count": 25,
+      "mean_unique_word_ratio": 0.8472878881263597,
+      "mean_repeated_4gram_ratio": 0.0,
+      "mean_max_training_bigram_dice": 0.06638973279084996,
+      "exact_training_title_matches": 0,
+      "exact_training_narrative_body_matches": 0,
+      "outputs_with_invalid_utf8_bytes": 0,
+      "invalid_utf8_replacement_characters": 0,
+      "objective_action_stem_heuristic_count": 9,
+      "duplicate_generated_titles": 19
+    },
+    "bpe_specialized|temp=0.9|top_k=40": {
+      "n": 25,
+      "complete_count": 16,
+      "complete_percent": 64.0,
+      "fim_count": 25,
+      "requested_categories_match_count": 25,
+      "mean_unique_word_ratio": 0.8760714303730314,
+      "mean_repeated_4gram_ratio": 0.0,
+      "mean_max_training_bigram_dice": 0.0575260730045109,
+      "exact_training_title_matches": 0,
+      "exact_training_narrative_body_matches": 0,
+      "outputs_with_invalid_utf8_bytes": 0,
+      "invalid_utf8_replacement_characters": 0,
+      "objective_action_stem_heuristic_count": 7,
+      "duplicate_generated_titles": 17
+    }
+  },
+  "metric_caveats": [
+    "Exact-copy comparisons and word-bigram Dice use only the 400 training missions.",
+    "Action-stem detection is a heuristic, not a semantic test of measurability.",
+    "Grammar, coherence, theme fit of narrative fields, and objective/reward relevance require qualitative review."
+  ]
+}

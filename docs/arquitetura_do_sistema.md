@@ -78,3 +78,9 @@ flowchart LR
 ## Comunicação entre backend e frontend
 
 O navegador envia as preferências selecionadas pelo usuário (Tema, Dificuldade, Tipo) ao backend por requisições HTTP servidas pelo Flask. O backend formata o prompt de entrada estruturado, executa o `encode()` para transformá-lo em tensores, invoca o MiniGPT, decodifica a resposta com `decode()` e retorna a missão textual formatada para exibição no frontend.
+
+## Tokenização byte-BPE e checkpoints da Etapa 11.4
+
+A interface antiga por caracteres continua disponível para checkpoints legados. A versão nova usa `questforge-byte-bpe-v1`, bytes UTF-8 como fallback, IDs estáveis para os nove marcadores estruturais e merges serializados dentro do checkpoint. `load_generator()` detecta a versão, reconstrói o tokenizador e chama `model.eval()`; a inferência não carrega o corpus de literatura nem o dataset. Bytes inválidos amostrados são exibidos como U+FFFD para deixar a falha visível. A janela de contexto limita cada forward à cauda de até 256 tokens, e `[FIM]` interrompe a geração.
+
+O MiniGPT BPE usa 6 camadas, dimensão256, 8 cabeças, contexto256, vocabulário4096 e embeddings tied. Pré-treinamento e especialização têm diretórios de checkpoint separados; o fluxo de especialização inicializa pelos pesos literários e mascara a loss do prefixo fornecido até `[TITULO]`. Confira as limitações linguísticas no contexto e na revisão qualitativa antes de usar na interface.

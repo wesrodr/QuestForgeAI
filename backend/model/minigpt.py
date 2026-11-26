@@ -22,6 +22,7 @@ class MiniGPT(nn.Module):
         n_head: int = 4,
         n_layer: int = 4,
         dropout: float = 0.1,
+        tie_embeddings: bool = False,
     ):
         super().__init__()
         if vocab_size <= 0 or block_size <= 0 or n_embd <= 0 or n_head <= 0 or n_layer <= 0:
@@ -41,6 +42,14 @@ class MiniGPT(nn.Module):
         )
         self.ln_f = nn.LayerNorm(n_embd)
         self.lm_head = nn.Linear(n_embd, vocab_size)
+        self.tie_embeddings = bool(tie_embeddings)
+        if self.tie_embeddings:
+            self.lm_head.weight = self.token_embedding.embedding.weight
+            # Tied embeddings feed both the residual stream and the softmax.
+            # A standard unit-scale nn.Embedding makes initial logits explode
+            # when vocab_size is in the thousands; use the GPT-style small init.
+            nn.init.normal_(self.token_embedding.embedding.weight, mean=0.0, std=0.02)
+            nn.init.normal_(self.position_embedding.embedding.weight, mean=0.0, std=0.02)
 
     def forward(self, idx: torch.Tensor, targets: torch.Tensor = None):
         if not isinstance(idx, torch.Tensor) or idx.dim() != 2:

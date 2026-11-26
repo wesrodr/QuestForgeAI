@@ -28,6 +28,9 @@ class CheckpointTokenizer:
 
     @classmethod
     def from_state(cls, state: dict) -> "CheckpointTokenizer":
+        if state.get("version") == "questforge-byte-bpe-v1":
+            from backend.training.byte_bpe import ByteBPETokenizer
+            return ByteBPETokenizer.from_state(state)
         try:
             stoi = {str(char): int(index) for char, index in state["stoi"].items()}
             itos = {int(index): str(char) for index, char in state["itos"].items()}
@@ -69,7 +72,8 @@ def load_generator(
         raise RuntimeError(f"Dispositivo CUDA solicitado, mas indisponível: {target_device}.")
     state = load_checkpoint(checkpoint_path, map_location=target_device, restore_optimizer=False)
     tokenizer = CheckpointTokenizer.from_state(state.tokenizer)
-    if len(tokenizer.stoi) != state.model.vocab_size:
+    tokenizer_size = getattr(tokenizer, "vocab_size", len(getattr(tokenizer, "stoi", {})))
+    if tokenizer_size != state.model.vocab_size:
         raise ValueError("O vocabulário do checkpoint não corresponde ao MiniGPT.")
     state.model.eval()
     return state.model, tokenizer

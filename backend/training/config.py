@@ -35,6 +35,7 @@ class TrainingConfig:
     n_head: int = 4
     n_layer: int = 4
     vocab_size: int = TOKENIZER_VOCAB_SIZE
+    tie_embeddings: bool = False
     optimizer_name: str = "AdamW"
     dtype: torch.dtype = torch.float32
     device: torch.device = field(default_factory=_default_device)
@@ -68,6 +69,8 @@ class TrainingConfig:
             raise ValueError("dropout deve estar no intervalo [0, 1).")
         if self.dtype is not torch.float32:
             raise ValueError("Esta etapa fixa a precisão em FP32 (torch.float32).")
+        if not isinstance(self.tie_embeddings, bool):
+            raise TypeError("tie_embeddings deve ser booleano.")
         if not isinstance(self.device, (str, torch.device)):
             raise TypeError("device deve ser uma string ou torch.device.")
         object.__setattr__(self, "device", torch.device(self.device))

@@ -57,3 +57,15 @@ QuestForgeAI/
 - **Continuidade:** Consulte [`docs/CONTEXTO_QUESTFORGE.md`](docs/CONTEXTO_QUESTFORGE.md) para o estado técnico, resultados, configuração sugerida e comandos.
 - **Testes:** `python backend/tests/test_prepare_data.py` e `python -m unittest discover -s backend/tests -v`.
 - **Resultados e continuidade:** [`artifacts/evaluation_preliminar_2026-11-26/`](artifacts/evaluation_preliminar_2026-11-26/) reúne o primeiro histórico e amostras; [`artifacts/etapa_11_3_2026-11-26/`](artifacts/etapa_11_3_2026-11-26/) contém a avaliação corrigida, métricas, gráficos e novas gerações. O conjunto de teste permanece reservado.
+
+## Etapa 11.4 — Modelo BPE experimental
+
+Foi implementado um tokenizer byte-BPE de 4.096 tokens, MiniGPT autoral pré-treinado em literatura local e especializado nas 400 missões de treino. Checkpoints, configs, gráficos e avaliações estão em [`artifacts/etapa_11_4_2026-11-26/`](artifacts/etapa_11_4_2026-11-26/). O melhor checkpoint especializado está em `checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/` (não versionado pelo Git).
+
+A validação estrutural do BPE atingiu no máximo 16/25 no lote pareado; as amostras ainda têm pseudopalavras, títulos repetidos e narrativa incoerente. **O modelo não está pronto para integrar à interface.** As 50 missões do teste permanecem reservadas. Consulte [`docs/CONTEXTO_QUESTFORGE.md`](docs/CONTEXTO_QUESTFORGE.md) e [`docs/05 - testes_e_resultados.md`](docs/05%20-%20testes_e_resultados.md).
+
+Exemplo de geração offline no PowerShell:
+
+```powershell
+python -m backend.generation.bpe_cli --checkpoint checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/questforge_specialization_from_best_v3_best_002000.pt --tema Fantasia --tipo Exploração --dificuldade Média --temperatura 0.9 --top-k 40 --max-new-tokens 800
+```

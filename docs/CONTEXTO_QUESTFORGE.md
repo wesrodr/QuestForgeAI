@@ -32,6 +32,28 @@ Completude estrutural estrita corrigida na Etapa 11.2 (oito campos uma vez, em o
 
 **Decisão:** não iniciar treinamento adicional automaticamente. Primeiro investigar a desconexão entre loss e qualidade gerada e melhorar a avaliação generativa; não usar o conjunto de teste nessa investigação. Não integrar o modelo atual à interface até que a geração produza missões legíveis e acionáveis.
 
+## Etapa 11.4 — BPE literário e especialização narrativa (26/11/2026)
+
+O corpus local foi processado sem alterar originais: 162 TXT, 81 hashes de obra únicos, 81 cópias exatas; 0 duplicatas adicionais por NFC/caixa/espaços. Encoding identificado: Windows-1252 em 81/81. Limpeza removeu 1.071 linhas editoriais e 3.370 linhas com apenas números de página; nenhum U+FFFD foi detectado. O corpus resultante contém 3.805.817 palavras, 22.767.038 caracteres e 23.327.000 bytes; distribuição de 69 obras de treino e 12 de validação, separadas integralmente por obra. O diretório original permanece em `dataset/external/`, ignorado pelo Git. A origem e licença declarada estão no [data card do Kaggle](https://www.kaggle.com/datasets/rtatman/brazilian-portuguese-literature-corpus).
+
+O tokenizer `questforge-byte-bpe-v1` usa bytes UTF-8 com fallback e nove tokens estruturais atômicos; merges e mapa são serializados nos checkpoints. Foi treinado só com literatura de treino e as 400 missões de treino. Benchmark: vocab 2.048 = 6.817.964 tokens literários de treino; 4.096 = 5.972.354; 8.192 = 5.347.263. Selecionado 4.096 para equilibrar compressão e custo da camada de saída. O round-trip válido e reconstrução do snapshot foram testados.
+
+Modelo: MiniGPT próprio, FP32/CUDA, 5.857.280 parâmetros com embeddings compartilhados, 6 camadas, dimensão 256, 8 cabeças, contexto 256, batch 4, AdamW LR 0,0003, dropout 0,1, weight decay 0,01, clipping 1,0, seed 42. Pré-treino até passo global 10.000; 10.240.000 slots-alvo nominais, loss de treino 4,3667 e melhor validação 4,5572 no passo 10.000. Replay exato do sampler: 4.869.289 de 5.972.285 transições únicas (81,53%); todas as 69 obras foram amostradas. O checkpoint do passo 120 não continha RNG do sampler; a retomada repetiu os primeiros 122.880 alvos nominais. Os estados posteriores conferem com replay. Ver `pretraining_sampling_coverage.json`.
+
+Especialização final iniciada pelo checkpoint literário de melhor validação, sem reinicialização: 2.000 atualizações, LR 0,00003, loss do prefixo até `[TITULO]` mascarada. Foram amostradas 400/400 missões e cobertos 83,65% dos targets narrativos únicos. Loss de validação das missões 3,4302 no passo 2.000. A validação literária subiu de 4,5572 para 5,4489 (esquecimento parcial). Melhor checkpoint de missão por loss: `checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/questforge_specialization_from_best_v3_best_002000.pt`. A primeira tentativa de especialização usou por engano o checkpoint literário do passo 60; ficou preservada em diretório separado e não representa o modelo final.
+
+Benchmark curto na GTX 1650 (dados sintéticos): batch 2/4/8, FP32 e tied, alcançou 16.031/20.256/23.221 tokens/s e 232,6/375,9/662,6 MB. Batch 4 untied: 20.963 tokens/s e 6.905.856 parâmetros; tied: 5.857.280 parâmetros, com diferença de velocidade pequena neste benchmark curto. FP16 autocast: 8.062 tokens/s; manteve-se FP32. Os detalhes estão em `gpu_microbenchmark.json`.
+
+Avaliação pareada final: 25 prompts compatíveis com o dataset (5 temas), 3 samplers, mesmas seeds entre BPE e checkpoint por caracteres; 150 saídas, limite 800 e parada em `[FIM]`. BPE: completude estrita 13/25 (0,5/k10), 12/25 (0,7/k20), 16/25 (0,9/k40); `[FIM]` 25/25 cada; categorias preservadas 25/25 pois são fornecidas no prompt. Modelo por caracteres: 21/25, 22/25, 19/25. BPE: títulos duplicados entre gerações 20/25, 19/25 e 17/25; nenhuma cópia exata de título/corpo das 400 missões de treino. Há pseudopalavras, títulos genéricos/desalinhados e baixa coerência entre objetivo, obstáculo e recompensa. O sampler 0,9/k40 foi o melhor apenas nos indicadores automatizados deste conjunto; nenhum está linguisticamente aprovado. O teste reservado não foi usado. Saídas e revisão em `artifacts/etapa_11_4_2026-11-26/`.
+
+Inferência offline disponível em `backend/generation/bpe_cli.py`, com checkpoint e tokenizer serializados, modo `eval`, janela deslizante e parada `[FIM]`. Exemplo PowerShell:
+
+```powershell
+python -m backend.generation.bpe_cli --checkpoint checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/questforge_specialization_from_best_v3_best_002000.pt --tema Fantasia --tipo Exploração --dificuldade Média --temperatura 0.9 --top-k 40 --max-new-tokens 800
+```
+
+A suíte completa passou com 69 testes. Não houve instalação, commit ou push. Parecer: **não integrar ainda**. Mais treinamento sem corrigir formato e coerência não é recomendado; primeiro é necessário ajustar o protocolo/objetivo de especialização e validar qualitativamente. Não abrir o teste até congelar um candidato legível.
+
 ## Comandos
 ```powershell
 python backend/training/tokenizer.py
