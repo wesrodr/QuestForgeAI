@@ -202,3 +202,15 @@ Recomendação: 4 camadas, dimensão128, 4 cabeças, contexto384, batch4, FP32, 
 - Comparação pareada em 25 prompts/3 samplers: completude BPE 13/25, 12/25, 16/25; antigo caracteres 21/25, 22/25, 19/25. Todas as 75 saídas BPE encerraram `[FIM]`; títulos repetidos em 20/25, 19/25 e 17/25. Revisão encontrou pseudopalavras e incoerência narrativa. Maior completude automatizada em 0,9/k40 não equivale a qualidade aprovada. Nenhum modelo está pronto para integração.
 - Checkpoints melhores: pré-treino em passo10.000 e especialização em passo2.000, ambos dentro de `checkpoints/etapa_11_4_2026-11-26/`. O checkpoint inicial de passo120 não tinha RNG do sampler; esse evento e a cobertura exata estão registrados em JSON. Sem uso do teste reservado.
 - Artefatos e saídas brutas em `artifacts/etapa_11_4_2026-11-26/`; revisão qualitativa em `qualitative_review.md`; gráfico `training_validation.png`. Ver também `docs/CONTEXTO_QUESTFORGE.md`.
+
+
+## Etapa 12 — avaliação neuro-simbólica (27/11/2026)
+
+- `backend.tests.test_hybrid`: 9 testes de entradas livres/desconhecidas/compostas, dificuldade inválida, reprodutibilidade, base, checkpoint temporário e compatibilidade legado.
+- Integridade: v1 vazava o rótulo ao usar objetivo/obstáculo como entrada e foi marcado como superseded, preservando arquivos. O v2 ativo exclui esses campos e usa tema, tipo, dificuldade e contexto. Teste de regressão verifica a exclusão.
+- Treino v2: 400 train, 50 validation, 240 épocas; 3.850 parâmetros; 62% de acurácia do rótulo fraco vs 48% maioria e 0% pesos aleatórios. Loss train 2,2226→0,6108; menor val 1,2507 na época 8; val final 2,6423. CUDA, 2,668 s, pico 17.457.664 bytes.
+- Checkpoint ativo `checkpoints/hybrid/narrative_planner_best_v2.pt`; SHA-256 `a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8`.
+- 900 gerações pareadas (300 neural, 300 pesos aleatórios, 300 uniforme) nos grupos A/B/C. Neural: 300/300 estrutura, campos e regras formais; 248 missões distintas, 52 duplicadas, 180 títulos distintos e 120 repetidos; zero cópias exatas; Jaccard de bigramas médio do maior match 0,061, máximo 0,109.
+- Os 100% são verificações programáticas, não prova de coerência geral. Neural não superou as baselines em diversidade. Spot-check do agente; sem avaliador humano externo.
+- Artefatos: `artifacts/etapa_12_2026-11-27/`. Teste reservado preservado. Duração e pico CUDA foram recuperados do processo/artefatos originais: 2,668 s e 17.457.664 bytes; não houve necessidade de repetir o treinamento.
+- Suíte completa `python -m unittest discover -s backend/tests -v`: 79 testes aprovados. CLI executada no PowerShell com tema/tipo livres e descrição.

@@ -69,3 +69,16 @@ Exemplo de geração offline no PowerShell:
 ```powershell
 python -m backend.generation.bpe_cli --checkpoint checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/questforge_specialization_from_best_v3_best_002000.pt --tema Fantasia --tipo Exploração --dificuldade Média --temperatura 0.9 --top-k 40 --max-new-tokens 800
 ```
+
+
+## QuestForgeAI V3 — Etapa 12
+
+Foi acrescentado um gerador neuro-simbólico offline; os MiniGPTs por caracteres e BPE permanecem como modos experimentais. A CLI aceita tema e tipo livres, dificuldade, descrição, universo, restrições, seed, quantidade e JSON. O planejador MLP usou 400 missões de treino e 50 de validação; o teste não foi acessado. A estrutura é válida, mas a narrativa ainda é formulaica. Use como integração experimental, não como gerador padrão sem revisão humana. Consulte [resultados completos](docs/etapa_12_resultados.md).
+
+Com o checkpoint local, comando PowerShell testado na raiz:
+
+```powershell
+python -m backend.hybrid.cli --tema "Terror psicológico" --tipo "Investigação" --dificuldade "Difícil" --descricao "Um hospital abandonado onde os relógios param à meia-noite." --seed 314 --formato texto
+```
+
+O checkpoint ativo `checkpoints/hybrid/narrative_planner_best_v2.pt` é ignorado pelo Git, como os demais pesos. Outra cópia do repositório precisa receber esse arquivo.

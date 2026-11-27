@@ -82,3 +82,14 @@ A suíte completa passou com 63 testes em Python 3.14.4/PyTorch CUDA. O checkpoi
 Todos os 400 registros de treino foram amostrados em cada marco. Total: 40.000 sorteios de missão e 14.234.466 targets reais. Tempo de treino 342,54 s, média 0,0343 s/iteração; gerações 474,11 s adicionais; pico CUDA alocado 177,02 MiB. Gerações comparativas com os mesmos 15 prompts/seeds/samplers mostraram completude estrita 30/45 no modelo anterior e 41/45, 42/45, 44/45, 43/45 nos marcos 2.500/5.000/7.500/10.000. Apesar da melhora estrutural, as saídas ainda têm pseudopalavras, baixa coerência e poucos objetivos verificáveis. O modelo não está pronto para integração. O teste continua reservado.
 
 Resultados, cobertura, comparações, saídas brutas, CSV e gráficos estão em `artifacts/etapa_11_3_2026-11-26/`. Nenhum commit ou push foi feito.
+
+
+## Etapa 12 — QuestForge V3 neuro-simbólico (27/11/2026)
+
+Nova estratégia offline em `backend/hybrid/`: interpretador lexical extensível, base simbólica modular, MLP autoral de 3.850 parâmetros para intenção, máscaras de compatibilidade, plano narrativo compartilhado, realização procedural em português, validador, JSON e CLI. Não substitui os MiniGPT anteriores nem usa serviços, pesos, corpus externo ou o split test. A primeira versão vazava a classe ao incluir objetivo/obstáculo nas entradas; foi preservada como descartada. O v2 exclui esses campos e tem teste contra regressão.
+
+O planejador v2 foi treinado por 240 épocas, seed 20261128, CUDA, com 400 missões; 50 de validação selecionaram a época 8; 50 de teste ficaram reservadas. Loss train 2,2226→0,6108; melhor val 1,2507; val final 2,6423. Acurácia do rótulo fraco de intenção: 62%, contra 48% da classe majoritária e 0% de pesos aleatórios. Treino 2,668 s, pico CUDA 17.457.664 bytes. Checkpoint local: `checkpoints/hybrid/narrative_planner_best_v2.pt`; hash, configuração e métricas em `artifacts/etapa_12_2026-11-27/`.
+
+Avaliação pareada: 300 pedidos por método (A=225, B=45, C=30), mesmos prompts/seeds para neural, pesos aleatórios e seleção uniforme: 900 gerações. Modo neural: 100% estrutura/restrições formais, 100% preservação dos parâmetros, 248 missões únicas/300, 52 duplicações exatas; sem correspondência literal com treino. Isso não mede coerência independente. O neural não superou baselines em diversidade; saídas seguem formulaicas e precisam de revisão humana antes do uso padrão. Trinta amostras estratificadas foram preservadas.
+
+Duração e pico VRAM do treino não foram persistidos e não são recuperáveis sem repetir o treino, portanto não se inventaram valores. O teste reservado continua fechado. Nenhuma dependência foi instalada; sem commit/push. Suíte completa: 78 testes aprovados. Relatório: `docs/etapa_12_resultados.md`.

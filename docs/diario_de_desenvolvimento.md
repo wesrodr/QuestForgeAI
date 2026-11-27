@@ -38,10 +38,13 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
   - O conjunto de caracteres únicos é extraído via `sorted(list(set(raw_text)))`.
   - A ordenação lexicográfica garante determinismo reprodutível nos índices de cada caractere.
   - O tamanho do vocabulário resultante é `vocab_size = 64`.
-  - O vocabulário cobre caracteres de formatação (`\n`, espaço), pontuação (`'`, `-`, `.`), marcadores de controle (`[`, `]`), letras maiúsculas e minúsculas (`A-Z`, `a-z`) e caracteres com acentuação gráfica da língua portuguesa (`à`, `á`, `â`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`).
+  - O vocabulário cobre caracteres de formatação (`
+`, espaço), pontuação (`'`, `-`, `.`), marcadores de controle (`[`, `]`), letras maiúsculas e minúsculas (`A-Z`, `a-z`) e caracteres com acentuação gráfica da língua portuguesa (`à`, `á`, `â`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`).
 - **Funcionamento de stoi e itos:**
-  - `stoi` (*string to integer*): Dicionário de mapeamento direto que associa cada caractere a um número inteiro no intervalo $[0, 63]$. Exemplo: `stoi['\n'] = 0`, `stoi[' '] = 1`, `stoi['A'] = 5`, `stoi['['] = 26`, `stoi['ã'] = 55`.
-  - `itos` (*integer to string*): Dicionário inverso que associa o índice numérico ao respectivo caractere. Exemplo: `itos[0] = '\n'`, `itos[1] = ' '`, `itos[5] = 'A'`, `itos[26] = '['`.
+  - `stoi` (*string to integer*): Dicionário de mapeamento direto que associa cada caractere a um número inteiro no intervalo $[0, 63]$. Exemplo: `stoi['
+'] = 0`, `stoi[' '] = 1`, `stoi['A'] = 5`, `stoi['['] = 26`, `stoi['ã'] = 55`.
+  - `itos` (*integer to string*): Dicionário inverso que associa o índice numérico ao respectivo caractere. Exemplo: `itos[0] = '
+'`, `itos[1] = ' '`, `itos[5] = 'A'`, `itos[26] = '['`.
   - Os dicionários formam uma bijeção estrita: para qualquer caractere $c$ do vocabulário, $itos[stoi[c]] = c$ e para qualquer índice $i$, $stoi[itos[i]] = i$.
 - **Funcionamento de encode e decode:**
   - `encode(text)`: Recebe uma string e aplica uma list comprehension consultando `stoi`, retornando uma lista de inteiros (`List[int]`). Caso encontre algum caractere não mapeado, lança um erro explicativo `KeyError`.
@@ -107,7 +110,9 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
   - Implementado `backend/training/prepare_data.py` com parâmetros configuráveis (`BLOCK_SIZE = 64`, `BATCH_SIZE = 32`, `TRAIN_SPLIT = 0.9`, `SEED = 42`, `DEFAULT_DEVICE = "cuda"` quando disponível).
   - Implementada a bateria de 10 testes unitários em `backend/tests/test_prepare_data.py` (mais `backend/tests/__init__.py`).
 - **Explicação de cada função implementada (`prepare_data.py`):**
-  - `load_quests(file_path)`: Reutiliza `load_dataset()` de `tokenizer.py` e separa os blocos por linha em branco (`\n\n`), retornando as 150 missões completas.
+  - `load_quests(file_path)`: Reutiliza `load_dataset()` de `tokenizer.py` e separa os blocos por linha em branco (`
+
+`), retornando as 150 missões completas.
   - `split_quests(quests, train_split, seed)`: Embaralha os índices das missões com `random.Random(seed)` e separa 90% (`135`) para treino e 10% (`15`) para validação por missão completa, evitando vazamento entre divisões.
   - `encode_quests(quests)`: Codifica cada missão individualmente via `encode()` do tokenizador e converte para um tensor 1D `torch.long`, preservando os limites de cada registro em uma lista de tensores.
   - `prepare_data(file_path, train_split, seed)`: Orquestra carregamento, divisão e codificação, retornando `{"train": ..., "val": ...}`.
@@ -458,3 +463,14 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - **Geração pareada:** 25 prompts × 3 samplers × 2 modelos; seeds iguais, 150 saídas brutas, teto 800 e parada `[FIM]`. BPE completude estrita: 13/25, 12/25, 16/25 para (0,5/k10), (0,7/k20), (0,9/k40); modelo por caracteres: 21/25, 22/25, 19/25. O BPE terminou em `[FIM]` em 25/25 por sampler, porém repetiu títulos em 20/25, 19/25 e 17/25 e continuou com pseudopalavras, baixa coerência e objetivos pouco verificáveis. Sem cópias exatas de título/corpo do treino. Nenhum sampler aprovado qualitativamente.
 - **Implementação e verificação:** checkpoint BPE carregado em `eval()` sem dataset/corpus no caminho de inferência; CLI offline em `backend/generation/bpe_cli.py`. Suite completa: 69 testes aprovados. Gráfico, históricos, configs, métricas, corpus manifest e saídas brutas em `artifacts/etapa_11_4_2026-11-26/`.
 - **Conclusão:** não integrar ainda. Mais passos sem corrigir o aprendizado de formato/coerência não são recomendados. Reestruturar o protocolo de especialização e avaliar outra vez antes de considerar abrir o split de teste. Nenhuma dependência foi instalada e nenhum commit/push foi feito.
+
+
+## 27/11/2026 — Etapa 12: planejador neuro-simbólico offline
+
+- Implementados `backend/hybrid/knowledge_base.py`, `context_interpreter.py`, `neural_model.py`, `constraints.py`, `realization.py`, `validation.py`, `generator.py`, `cli.py` e `run_experiment.py`; MiniGPTs preservados.
+- Interpretador com atributos combináveis, preservação de tema/tipo livres e aviso para termos não reconhecidos. Base autoral com esquemas e relações reutilizáveis, sem missões completas. Um plano alimenta contexto, objetivo, obstáculo, recompensa e validador.
+- MLP 20→48→48→10, 3.850 parâmetros, cross-entropy/AdamW. Rótulos fracos extraídos do primeiro verbo do objetivo. Um treino de 240 épocas, seed 20261128, CUDA, 400 train + 50 val; menor val loss na época 8. Sem acesso ao test nem retreino.
+- Acurácia de validação 62% vs 48% classe majoritária e 0% pesos aleatórios. Após identificar vazamento de rótulo no v1 (objetivo/obstáculo nas entradas), ele foi preservado como descartado. O v2 exclui esses campos: loss train 2,2226→0,6108, melhor val 1,2507 na época 8 e val final 2,6423, ainda com sobreajuste.
+- Avaliação pareada de 300 solicitações por método (900 saídas): estrutura e preservação de entrada em 100%; 248/300 missões únicas e 52 duplicações exatas no neural. Verificabilidade é heurística, não avaliação semântica independente. Amostras inadequadas anteriores e as 30 de revisão preservadas.
+- CLI validada no PowerShell; suíte completa: 79 testes. Duração de 2,668 s e pico CUDA de 17.457.664 bytes recuperados dos artefatos. Sem dependências, commit ou push.
+- Parecer: funcional para demonstração e integração experimental opt-in; não recomendado como gerador padrão sem revisão humana por repetição e fórmulas genéricas.

@@ -29,7 +29,8 @@ O tokenizador atua como a interface essencial de tradução bidirecional entre o
 ### 1. Nível de tokenização adotado: Caracteres (Character-level)
 
 Diferente de modelos de linguagem de fronteira que utilizam tokenização por subpalavras (como BPE, WordPiece ou SentencePiece com dezenas de milhares de tokens), o QuestForge implementa um **tokenizador por caracteres construído do zero**, seguindo a metodologia clássica de construção de modelos autorregressivos (MiniGPT):
-- **Tamanho compacto do vocabulário:** Apenas 64 tokens únicos (`vocab_size = 64`), cobrindo o alfabeto latino, números, caracteres de controle do formato de prompt (`[`, `]`), formatação (`\n`, espaços, pontuação) e acentuação gráfica da língua portuguesa (`à`, `á`, `â`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`).
+- **Tamanho compacto do vocabulário:** Apenas 64 tokens únicos (`vocab_size = 64`), cobrindo o alfabeto latino, números, caracteres de controle do formato de prompt (`[`, `]`), formatação (`
+`, espaços, pontuação) e acentuação gráfica da língua portuguesa (`à`, `á`, `â`, `ã`, `ç`, `é`, `ê`, `í`, `ó`, `ô`, `õ`, `ú`).
 - **Livre de OOV (Out-Of-Vocabulary):** Qualquer sequência construída com os caracteres presentes no vocabulário pode ser codificada e decodificada com precisão exata, sem risco de tokens desconhecidos (`<UNK>`).
 - **Eficiência didática e de hardware:** O vocabulário de 64 tokens reduz substancialmente o tamanho das matrizes de projeção linear de saída e a memória de cálculo do Softmax, garantindo total adequação à VRAM disponível na GPU (NVIDIA GeForce GTX 1650 de 4 GB).
 
@@ -62,7 +63,8 @@ flowchart LR
 ### 3. Detalhamento operacional das etapas
 
 1. **Codificação na Entrada (`encode`):**
-   - O texto de entrada (durante o treino ou a partir do prompt de entrada: ex. `[TEMA] Fantasia\n[DIFICULDADE] Facil...`) é decomposto caractere por caractere.
+   - O texto de entrada (durante o treino ou a partir do prompt de entrada: ex. `[TEMA] Fantasia
+[DIFICULDADE] Facil...`) é decomposto caractere por caractere.
    - Cada caractere $c$ é consultado no dicionário `stoi` (*string to integer*), obtendo seu respectivo índice inteiro $i \in [0, 63]$.
    - A lista de índices é convertida em tensores do PyTorch (`torch.tensor(..., dtype=torch.long)`).
    - O MiniGPT utiliza esses índices para consultar a tabela de `Token Embedding` (`nn.Embedding(vocab_size, n_embd)`), somando as informações de posição (`Positional Embedding`).
@@ -84,3 +86,10 @@ O navegador envia as preferências selecionadas pelo usuário (Tema, Dificuldade
 A interface antiga por caracteres continua disponível para checkpoints legados. A versão nova usa `questforge-byte-bpe-v1`, bytes UTF-8 como fallback, IDs estáveis para os nove marcadores estruturais e merges serializados dentro do checkpoint. `load_generator()` detecta a versão, reconstrói o tokenizador e chama `model.eval()`; a inferência não carrega o corpus de literatura nem o dataset. Bytes inválidos amostrados são exibidos como U+FFFD para deixar a falha visível. A janela de contexto limita cada forward à cauda de até 256 tokens, e `[FIM]` interrompe a geração.
 
 O MiniGPT BPE usa 6 camadas, dimensão256, 8 cabeças, contexto256, vocabulário4096 e embeddings tied. Pré-treinamento e especialização têm diretórios de checkpoint separados; o fluxo de especialização inicializa pelos pesos literários e mascara a loss do prefixo fornecido até `[TITULO]`. Confira as limitações linguísticas no contexto e na revisão qualitativa antes de usar na interface.
+
+
+## V3 neuro-simbólico — etapa experimental
+
+`backend/hybrid/` é uma rota paralela aos dois MiniGPTs. O interpretador identifica eixos lexicais (tecnologia, urbano, histórico, sobrenatural, isolamento, conflito social e risco ambiental), preserva rótulos livres e sinaliza vocabulário desconhecido. Um MLP autoral classifica intenção entre dez famílias; máscaras pelo tipo restringem candidatos e tipos compostos recebem duas ações. Regras simbólicas vinculam intenção, obstáculo, condição de sucesso e recompensa; um realizador parametrizado em português usa o mesmo plano.
+
+A rede escolhe intenção condicionada. Quadros linguísticos, máscaras, compatibilidade formal e estrutura vêm das regras. Não há geração neural de prosa. A base declara sua versão e origem em `backend/hybrid/knowledge_base.py` e é exportada nos artifacts. Inferência offline sem carregar dataset/corpus. Limites e prontidão estão em `docs/etapa_12_resultados.md`.
