@@ -1,0 +1,182 @@
+[
+  {
+    "request": {
+      "tema": "Hospital",
+      "tipo": "Organização",
+      "dificuldade": "Média",
+      "descricao": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35101
+    },
+    "title": "Organizar um plano de resposta para a troca de turno",
+    "target": "um plano de resposta para a troca de turno",
+    "conflict": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+    "objective": "Organizar um plano de resposta para a troca de turno em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para a troca de turno for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+    "profile": "health",
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Pirataria",
+      "tipo": "Diplomacia",
+      "dificuldade": "Difícil",
+      "descricao": "Duas tripulações reivindicam a mesma rota de passagem.",
+      "universo": "",
+      "restricoes": "A carga civil deve permanecer intacta.",
+      "seed": 35102
+    },
+    "title": "Negociar um acordo sobre a mesma rota de passagem",
+    "target": "um acordo sobre a mesma rota de passagem",
+    "conflict": "Duas tripulações reivindicam a mesma rota de passagem",
+    "objective": "Negociar um acordo sobre a mesma rota de passagem, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a mesma rota de passagem.",
+    "profile": "piracy",
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Escola",
+      "tipo": "Investigação",
+      "dificuldade": "Fácil",
+      "descricao": "Uma bibliotecária encontrou anotações no catálogo antigo.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35103
+    },
+    "title": "Investigar circunstâncias da descoberta das anotações no catálogo antigo",
+    "target": "circunstâncias da descoberta das anotações no catálogo antigo",
+    "conflict": "Uma bibliotecária encontrou anotações no catálogo antigo",
+    "objective": "Investigar circunstâncias da descoberta das anotações no catálogo antigo e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da descoberta das anotações no catálogo antigo forem registradas e a sequência do acontecimento puder ser verificada.",
+    "profile": "education",
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Fantasia medieval",
+      "tipo": "Proteção",
+      "dificuldade": "Média",
+      "descricao": "A ponte da aldeia cedeu durante a travessia de mercadores.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35104
+    },
+    "title": "Proteger a travessia de mercadores",
+    "target": "a travessia de mercadores",
+    "conflict": "A ponte da aldeia cedeu durante a travessia de mercadores",
+    "objective": "Proteger a travessia de mercadores durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da travessia de mercadores estiver confirmada e a exposição ao risco tiver cessado.",
+    "profile": null,
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Transporte público",
+      "tipo": "Resgate",
+      "dificuldade": "Difícil",
+      "descricao": "Uma passageira idosa perdeu contato com o grupo durante a evacuação.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35105
+    },
+    "title": "Localizar uma passageira idosa",
+    "target": "uma passageira idosa",
+    "conflict": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+    "objective": "Localizar uma passageira idosa e confirmar que cada pessoa foi encontrada. A missão termina quando a localização de uma passageira idosa for confirmada às equipes responsáveis.",
+    "profile": null,
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Festival",
+      "tipo": "Exploração",
+      "dificuldade": "Média",
+      "descricao": "A equipe encontrou uma saída bloqueada perto do palco.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35106
+    },
+    "title": "Explorar o local relacionado a uma saída bloqueada perto do palco",
+    "target": "o local relacionado a uma saída bloqueada perto do palco",
+    "conflict": "A equipe encontrou uma saída bloqueada perto do palco",
+    "objective": "Explorar o local relacionado a uma saída bloqueada perto do palco, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma saída bloqueada perto do palco e registrado os pontos de referência.",
+    "profile": "celebration",
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Meu universo: arquipélago orbital",
+      "tipo": "Cartografia",
+      "dificuldade": "Fácil",
+      "descricao": "Duas plataformas registraram trajetos diferentes para a mesma carga.",
+      "universo": "Estações flutuantes ligadas por elevadores de carga.",
+      "restricoes": "Não interromper o abastecimento.",
+      "seed": 35107
+    },
+    "title": "Explorar o local relacionado à mesma carga",
+    "target": "o local relacionado a a mesma carga",
+    "conflict": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+    "objective": "Explorar o local relacionado à mesma carga, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado à mesma carga e registrado os pontos de referência.",
+    "profile": null,
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Ateliê de restauração",
+      "tipo": "Investigação",
+      "dificuldade": "Média",
+      "descricao": "Uma gravura foi substituída antes da abertura da exposição.",
+      "universo": "Um ateliê comunitário restaura obras de diferentes bairros.",
+      "restricoes": "Preservar a obra original.",
+      "seed": 35108
+    },
+    "title": "Investigar origem do acontecimento envolvendo gravura",
+    "target": "origem do acontecimento envolvendo gravura",
+    "conflict": "Uma gravura foi substituída antes da abertura da exposição",
+    "objective": "Investigar origem do acontecimento envolvendo gravura e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo gravura forem registradas e a sequência do acontecimento puder ser verificada.",
+    "profile": null,
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Esportes de inverno",
+      "tipo": "Organização",
+      "dificuldade": "Difícil",
+      "descricao": "",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35109
+    },
+    "title": "Organizar um plano para a manifestação da torcida",
+    "target": "um plano para a manifestação da torcida",
+    "conflict": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+    "objective": "Organizar um plano para a manifestação da torcida em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano para a manifestação da torcida for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+    "profile": "sport",
+    "semantic_valid": true,
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Meu universo",
+      "tipo": "Tipo personalizado: mediação comunitária",
+      "dificuldade": "Média",
+      "descricao": "Três comunidades discordam sobre o calendário de acesso a uma fonte.",
+      "universo": "Uma cidade subterrânea organiza o acesso coletivo a fontes termais.",
+      "restricoes": "Garantir quotas iguais.",
+      "seed": 35110
+    },
+    "title": "Negociar um acordo sobre o calendário de acesso a uma fonte",
+    "target": "um acordo sobre o calendário de acesso a uma fonte",
+    "conflict": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+    "objective": "Negociar um acordo sobre o calendário de acesso a uma fonte, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre o calendário de acesso a uma fonte.",
+    "profile": null,
+    "semantic_valid": true,
+    "error": null
+  }
+]

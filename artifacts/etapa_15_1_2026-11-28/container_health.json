@@ -1,0 +1,8 @@
+﻿{
+    "status":  "ok",
+    "backend_disponivel":  true,
+    "gerador_disponivel":  true,
+    "checkpoint_carregado":  true,
+    "base_conhecimento_carregada":  true,
+    "dispositivo_inferencia":  "cpu"
+}

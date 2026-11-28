@@ -1,0 +1,18 @@
+{
+  "baseline_code_commit": "ecc467aaa8f88be1def0fef0ee48c435a588d9ac",
+  "source_hashes": {
+    "backend/hybrid/generator.py": "b7c639bb1daa96cf0a7e979f17836b36902db8ed2a6579034d69db7e47a0a5c2",
+    "backend/hybrid/world_knowledge.py": "e8bb34ee7382d1e9cb2240f16942fbc0b34560e68ab8a61a265d0f8469e141f0",
+    "backend/hybrid/knowledge_base.py": "cc02715525b80c9b9b218bb4e5f4f50cfeb8ef73d778a603370434264dcf8216",
+    "backend/hybrid/neural_model.py": "b8c224f5ca6bde83fc78a09c542cd7c6354347f6e39c201cf8611467370b5e88",
+    "checkpoints/hybrid/narrative_planner_best_v2.pt": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8"
+  },
+  "checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "count": 200,
+  "general_count": 100,
+  "football_count": 100,
+  "seed_policy": "seeds determinísticas declaradas por solicitação",
+  "request_count_includes_failures": true,
+  "generation_errors": [],
+  "baseline_artifact": "artifacts\\etapa_15_1_2026-11-28\\baseline_generations.jsonl"
+}

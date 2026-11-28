@@ -1,0 +1,11 @@
+﻿ Container questforgeai-questforge-ai-run-a7e48585a466 Creating 
+ Container questforgeai-questforge-ai-run-a7e48585a466 Created 
+[TEMA] Futebol
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] Investigar circunstâncias da aprovação da despesa
+[CONTEXTO] A temporada entra em sua etapa decisiva. Uma despesa da equipe foi aprovada sem justificativa nos registros.
+[OBJETIVO] Investigar circunstâncias da aprovação da despesa e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da aprovação da despesa forem registradas e a sequência do acontecimento puder ser verificada.
+[OBSTACULO] O comprovante principal ainda não foi localizado. Uma informação precisa ser confirmada antes de agir.
+[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre a aprovação da despesa são registradas e disponibilizadas às partes envolvidas.
+[FIM]

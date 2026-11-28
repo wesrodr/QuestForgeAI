@@ -18,10 +18,39 @@ FEATURE_CONTEXT = {
 }
 
 
-def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=None) -> dict:
+def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=None, narrative: dict | None = None) -> dict:
     """Render approved plan facts with intent-specific, grammatical clauses."""
     theme=request["theme"]; difficulty=request["difficulty"]; mission_type=request["type"]
     description=request.get("description", "").strip(); constraints=request.get("constraints", "").strip()
+    if narrative is not None:
+        context = narrative["context"].strip()
+        title = narrative["title"].strip()
+        objective = narrative["objective"].strip()
+        if plan.secondary_intent:
+            secondary_target = plan.secondary_target.strip()
+            objective += f"; depois, {INTENTS[plan.secondary_intent]['verb']} {secondary_target}."
+        objective += f" A missão termina quando {narrative['success'].strip().rstrip('.')} .".replace(" .", ".")
+        obstacle = narrative["obstacle"].strip().rstrip(".")
+        if obstacle:
+            obstacle = obstacle[0].upper() + obstacle[1:] + "."
+        if difficulty.casefold() == "difícil":
+            obstacle += " O prazo exige concluir uma etapa intermediária antes da ação final."
+        elif difficulty.casefold() == "média":
+            obstacle += " Uma informação precisa ser confirmada antes de agir."
+        if constraints:
+            obstacle += f" Restrições: {constraints.rstrip('.')} .".replace(" .", ".")
+        reward = narrative["reward"].strip().rstrip(".")
+        reward_text = f"Após a condição de sucesso ser confirmada, {reward.rstrip('.')} .".replace(" .", ".")
+        fields = {"TEMA": theme, "DIFICULDADE": difficulty, "TIPO": mission_type, "TITULO": title,
+                  "CONTEXTO": context, "OBJETIVO": objective, "OBSTACULO": obstacle, "RECOMPENSA": reward_text}
+        for key in ("TITULO", "CONTEXTO", "OBJETIVO", "OBSTACULO", "RECOMPENSA"):
+            value = fields[key]
+            for pattern, replacement in ((r"\bde o\b", "do"), (r"\bde a\b", "da"), (r"\bde os\b", "dos"),
+                                         (r"\bde as\b", "das"), (r"\ba o\b", "ao"), (r"\ba a\b", "à"),
+                                         (r"\bpor o\b", "pelo"), (r"\bpor a\b", "pela")):
+                value = re.sub(pattern, replacement, value)
+            fields[key] = value
+        return fields
     cp=causal_plan.to_dict() if hasattr(causal_plan, "to_dict") else (causal_plan or {})
     event=cp.get("trigger",plan.conflict).strip().rstrip(".").removeprefix("Durante ")
     raw_target=cp.get("target",plan.target).strip()

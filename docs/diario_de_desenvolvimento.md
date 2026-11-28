@@ -1,4 +1,4 @@
-# 03 — Diário de desenvolvimento
+﻿# 03 — Diário de desenvolvimento
 
 Este documento acompanhará o projeto. Preencher cada seção somente quando houver atividades executadas e registrar resultados observados, sem antecipar conclusões.
 
@@ -530,3 +530,13 @@ O frontend implementa gerador com campos livres e limites da API, descrição/un
 Validação: build/Compose concluídos; sete solicitações HTTP reais (Fantasia medieval, Cyberpunk, Terror psicológico, Futebol, organização de festivais, civilização submarina e universo personalizado) foram atendidas e retornaram os oito campos. Lote de cinco retornou cinco seeds sequenciais; repetir prompt/seed reproduziu a resposta; entrada inválida retornou HTTP 422. Suíte do projeto: 92 testes executados, 91 aprovados e um teste da API ignorado no host; os seis testes da API passaram na imagem. CLI anterior executada com sucesso no perfil `cli` e rede `none`. Os testes de saída externa foram bloqueados no backend e no gateway. Saídas e metadados estão em `artifacts/etapa_15_2026-11-28/`.
 
 Chrome confirmou visualmente o indicador real, formulário, geração de duas missões, histórico local, filtro, reabertura e página Sobre com 3.850 parâmetros e CPU. A inspeção também confirma que a narrativa continua experimental: os validadores formais não medem qualidade; exemplos podem conter alvos ou linguagem genéricos. Nenhum treinamento definitivo, alteração de checkpoint/dataset, commit ou push ocorreu. Os testes unitários gerais incluem pequenos treinos sintéticos em diretórios temporários.
+
+## Etapa 15.1 — interpretação contextual e diversidade narrativa (28/11/2026)
+
+- Reproduzida a falha de Corredor na versão anterior: sem campos avançados residuais, a API preservava o contexto literal, mas gerava objetivo procedural genérico; com universo/restrições do exemplo ainda preenchidos, introduzia a navegadora submarina, cristais e habitats. O payload histórico original não estava disponível, portanto a reprodução controlada e sua limitação estão documentadas.
+- Diagnóstico da repetição em Futebol: o conflito de perda de acesso a equipamento apareceu em 100/100 entradas da linha de base, apesar de tipos/intenções variadas; o gargalo observado foi o seletor/compositor simbólico e sua base de quadros, não os pesos do v2.
+- Ajustados interpretador, extrator factual, plano semântico, realização, validação, perfis/quadros e estado do formulário para preservar fatos explícitos, tipos e restrições. Adicionados 57 quadros em 15 domínios. O parser cobre também objetos sem artigo, desaparecimento, perda, disputa, voz passiva e mediação livre.
+- Comparação pareada, mesmo checkpoint e seeds: Futebol teve conflitos distintos de 1 para 24, esqueletos de 18 para 80 e alvos centrais de equipamento de 91 para 3. No geral, preservação da descrição em objetivo foi de 1/90 para 90/90 e aderência lexical de tipo de 29/100 para 100/100, mas repetição por esqueleto aumentou de 52% para 86%. A diversidade geral fica pendente e está apresentada como regressão nesse critério.
+- Testes: 106 passaram, 1 ignorado; seis testes da API passaram em Docker. Imagem final questforgeai:etapa15, 315.872.386 bytes; API e gateway saudáveis. CLI executada; rede externa bloqueada (connect_ex 101); hash do checkpoint inalterado. Cinco respostas API coincidiram exatamente com execução local sob as mesmas entradas/seeds.
+- A inspeção visual automatizada ficou bloqueada pelo host CUA indisponível; HTML/JS/CSS serviram HTTP 200 e o JavaScript passou node --check. Exportação, cópia, histórico visual, mobile e console ainda precisam de inspeção manual.
+- Relatório e artefatos: docs/ETAPA_15_1_COERENCIA_E_DIVERSIDADE.md e artifacts/etapa_15_1_2026-11-28/. Sem treinamento definitivo, dataset modificado, commit ou push.

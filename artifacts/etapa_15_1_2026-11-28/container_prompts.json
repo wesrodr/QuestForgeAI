@@ -1,0 +1,43 @@
+[
+  {
+    "tema": "Futebol",
+    "tipo": "Sabotagem",
+    "dificuldade": "Difícil",
+    "descricao": "Mensagens tentam pressionar a arbitragem antes da partida decisiva.",
+    "seed": 15115,
+    "quantidade": 1
+  },
+  {
+    "tema": "Festas",
+    "tipo": "Investigação",
+    "dificuldade": "Média",
+    "descricao": "A organização perdeu a lista de fornecedores horas antes da festa.",
+    "seed": 15116,
+    "quantidade": 1
+  },
+  {
+    "tema": "Música",
+    "tipo": "Resgate",
+    "dificuldade": "Difícil",
+    "descricao": "A cantora não retornou ao camarim após o ensaio.",
+    "seed": 15117,
+    "quantidade": 1
+  },
+  {
+    "tema": "Meu universo",
+    "tipo": "Exploração",
+    "dificuldade": "Fácil",
+    "descricao": "Uma equipe encontrou uma câmara atrás do recife.",
+    "universo": "Uma civilização submarina que utiliza cristais como fonte de energia",
+    "seed": 15118,
+    "quantidade": 1
+  },
+  {
+    "tema": "Cyberpunk",
+    "tipo": "Diplomacia",
+    "dificuldade": "Média",
+    "descricao": "",
+    "seed": 15119,
+    "quantidade": 1
+  }
+]

@@ -1,4 +1,4 @@
-# 05 — Testes e resultados
+﻿# 05 — Testes e resultados
 
 ## Situação
 
@@ -256,3 +256,11 @@ O frontend implementa gerador com campos livres e limites da API, descrição/un
 Validação: build/Compose concluídos; sete solicitações HTTP reais (Fantasia medieval, Cyberpunk, Terror psicológico, Futebol, organização de festivais, civilização submarina e universo personalizado) foram atendidas e retornaram os oito campos. Lote de cinco retornou cinco seeds sequenciais; repetir prompt/seed reproduziu a resposta; entrada inválida retornou HTTP 422. Suíte do projeto: 92 testes executados, 91 aprovados e um teste da API ignorado no host; os seis testes da API passaram na imagem. CLI anterior executada com sucesso no perfil `cli` e rede `none`. Os testes de saída externa foram bloqueados no backend e no gateway. Saídas e metadados estão em `artifacts/etapa_15_2026-11-28/`.
 
 Chrome confirmou visualmente o indicador real, formulário, geração de duas missões, histórico local, filtro, reabertura e página Sobre com 3.850 parâmetros e CPU. A inspeção também confirma que a narrativa continua experimental: os validadores formais não medem qualidade; exemplos podem conter alvos ou linguagem genéricos. Nenhum treinamento definitivo, alteração de checkpoint/dataset, commit ou push ocorreu. Os testes unitários gerais incluem pequenos treinos sintéticos em diretórios temporários.
+
+## Etapa 15.1 — avaliação pareada (28/11/2026)
+
+Suíte final: 107 executados, 106 aprovados, 1 ignorado; os seis testes de API dentro da imagem passaram. Os casos novos cobrem Corredor, Futebol, troca de universos, perdas/desaparecimentos, objetos sem artigo, voz passiva, disputa, tipo livre de mediação, tipo Sabotagem, descrição, seed e lote. A suíte tem testes sintéticos pequenos de treinamento em diretório temporário; não houve treinamento definitivo.
+
+Comparação com mesmo checkpoint e mesmos 200 pedidos/seeds em cada versão: os detalhes, critérios de esqueleto e avaliação lexical estão em docs/ETAPA_15_1_COERENCIA_E_DIVERSIDADE.md e artifacts/etapa_15_1_2026-11-28/comparison_metrics.json. Futebol melhora claramente; a métrica de repetição geral piora. As métricas são automáticas e limitadas, não uma aprovação humana de qualidade. Dez sondagens inéditas foram aprovadas pelos validadores, mas a revisão manual ainda encontrou limite de perfil amplo para subtemas esportivos.
+
+Docker: configuração/build final aprovados; API/gateway saudáveis; seis testes API passaram; CLI retornou exit 0; cinco pedidos tiveram paridade local/container 5/5; checkpoint preservou SHA-256; conectividade externa bloqueada. HTML/app.js/styles.css serviram HTTP 200. O CUA/browser host estava indisponível, portanto não foi possível confirmar interação visual, mobile, exportações/cópia por clique ou console. A pendência está explicitada no relatório da etapa.

@@ -1,0 +1,33 @@
+﻿questforge-local-gateway-1  | 2026-11-28 17:24:13,188 INFO Gateway local ativo; egress permitido somente para 10.203.14.2:8000
+questforge-local-gateway-1  | 2026-11-28 17:24:18,681 INFO 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:42,786 INFO 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,486 INFO 172.21.0.1 - "POST /api/v1/missions/generate HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,552 INFO 172.21.0.1 - "POST /api/v1/missions/generate HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,582 INFO 172.21.0.1 - "POST /api/v1/missions/generate HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,608 INFO 172.21.0.1 - "POST /api/v1/missions/generate HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,637 INFO 172.21.0.1 - "POST /api/v1/missions/generate HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,698 INFO 172.21.0.1 - "GET /health HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,739 INFO 172.21.0.1 - "GET / HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,860 INFO 172.21.0.1 - "GET /assets/app.js HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:24:47,975 INFO 172.21.0.1 - "GET /assets/styles.css HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:25:04,128 INFO 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+questforge-local-gateway-1  | 2026-11-28 17:25:27,286 INFO 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+questforge-api-1            | INFO:     Started server process [7]
+questforge-api-1            | INFO:     Waiting for application startup.
+questforge-api-1            | INFO:     Application startup complete.
+questforge-api-1            | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+questforge-api-1            | INFO:     127.0.0.1:53540 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:59928 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     127.0.0.1:33348 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:33414 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:54384 - "POST /api/v1/missions/generate HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:54390 - "POST /api/v1/missions/generate HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:54406 - "POST /api/v1/missions/generate HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:54408 - "POST /api/v1/missions/generate HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:54424 - "POST /api/v1/missions/generate HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:54426 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     127.0.0.1:37456 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:35884 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     127.0.0.1:50104 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     10.203.14.3:50782 - "GET /health HTTP/1.1" 200 OK
+questforge-api-1            | INFO:     127.0.0.1:56122 - "GET /health HTTP/1.1" 200 OK

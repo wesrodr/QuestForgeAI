@@ -21,6 +21,7 @@
   let lastRequest = null;
   let busy = false;
   let toastTimer;
+  let exampleContext = null;
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -371,6 +372,7 @@
     } else if (entry && action === "history-txt") exportMission(entry.mission, "txt");
     else if (entry && action === "history-json") exportMission(entry.mission, "json");
     else if (entry && action === "history-open") {
+      exampleContext = null;
       currentMissions = [entry.mission];
       lastRequest = entry.request || { tema: entry.mission.tema, tipo: entry.mission.tipo, dificuldade: entry.mission.dificuldade, quantidade: 1, seed: entry.mission.seed, descricao: "", universo: "", restricoes: "" };
       form.elements.tema.value = lastRequest.tema;
@@ -382,6 +384,7 @@
       form.elements.quantidade.value = "1";
       form.elements.seed.value = String(entry.mission.seed);
       updateCounters();
+      updateAdvancedSummary();
       renderResults(currentMissions);
       switchView("generator");
     }
@@ -399,6 +402,33 @@
     document.querySelector("#description").parentElement.querySelector(".field-hint span").textContent = `${form.elements.descricao.value.length}/2000`;
   }
 
+  function updateAdvancedSummary() {
+    const state = document.querySelector("#advanced-summary-state");
+    if (!state) return;
+    const active = [];
+    if (form.elements.universo.value.trim()) active.push("universo ativo");
+    if (form.elements.restricoes.value.trim()) active.push("restrições ativas");
+    state.textContent = active.length ? ` · ${active.join(" e ")}` : " · sem contexto adicional";
+  }
+
+  function clearUnusedExampleContext() {
+    if (!exampleContext) return;
+    let removed = false;
+    for (const name of ["universo", "restricoes"]) {
+      if (exampleContext[name] !== null && form.elements[name].value === exampleContext[name]) {
+        form.elements[name].value = "";
+        removed = true;
+      }
+      exampleContext[name] = null;
+    }
+    if (removed) {
+      document.querySelector(".advanced-fields details").open = false;
+      updateAdvancedSummary();
+      showToast("O contexto avançado preenchido pelo exemplo foi removido após alterar o pedido.");
+    }
+    exampleContext = null;
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     try { generate(readRequest()); }
@@ -406,12 +436,14 @@
   });
   document.querySelector("#clear-button").addEventListener("click", () => {
     form.reset();
+    exampleContext = null;
     document.querySelector("#quantity").value = "1";
     document.querySelector(".advanced-fields details").open = false;
     showFormError("");
     renderResults([]);
     updateCounters();
     updateGenerateLabel();
+    updateAdvancedSummary();
   });
   document.querySelector("#example-button").addEventListener("click", () => {
     showFormError("");
@@ -423,10 +455,23 @@
     form.elements.universo.value = "Uma civilização submarina que utiliza cristais como fonte de energia";
     form.elements.restricoes.value = "O resgate deve preservar os cristais e evitar danos aos habitats.";
     form.elements.seed.value = "15015";
+    exampleContext = {
+      universo: form.elements.universo.value,
+      restricoes: form.elements.restricoes.value,
+    };
     updateCounters();
+    updateAdvancedSummary();
     form.elements.tema.focus();
   });
-  document.querySelector("#mission-form").addEventListener("input", updateCounters);
+  document.querySelector("#mission-form").addEventListener("input", (event) => {
+    updateCounters();
+    if (["tema", "tipo", "dificuldade", "descricao"].includes(event.target.name)) clearUnusedExampleContext();
+    else if (["universo", "restricoes"].includes(event.target.name) && exampleContext) {
+      exampleContext[event.target.name] = null;
+      if (Object.values(exampleContext).every((value) => value === null)) exampleContext = null;
+    }
+    updateAdvancedSummary();
+  });
   document.querySelector("#quantity").addEventListener("input", updateGenerateLabel);
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
   resultsList.addEventListener("click", handleAction);
@@ -443,6 +488,7 @@
   });
 
   updateCounters();
+  updateAdvancedSummary();
   updateGenerateLabel();
   refreshHealth();
   loadModelInfo();

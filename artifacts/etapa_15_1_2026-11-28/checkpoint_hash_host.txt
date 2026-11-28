@@ -1,0 +1,7 @@
+﻿
+Algorithm       Hash                                                                   Path                            
+---------       ----                                                                   ----                            
+SHA256          A24318A60D281AC662E39515DAFE84972716E325F74824FB4AF1E7CB4E9164B8       C:\Users\wesle\OneDrive\Deskt...
+
+
+

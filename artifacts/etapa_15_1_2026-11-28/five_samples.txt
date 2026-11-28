@@ -1,0 +1,49 @@
+[TEMA] Futebol
+[DIFICULDADE] Difícil
+[TIPO] Sabotagem
+[TITULO] Sabotar a tentativa de pressionar a arbitragem
+[CONTEXTO] Mensagens tentam pressionar a arbitragem antes da partida decisiva
+[OBJETIVO] Sabotar a tentativa de pressionar a arbitragem ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da tentativa de pressionar a arbitragem for comprometida e o efeito da sabotagem puder ser verificado.
+[OBSTACULO] O plano adversário tem etapas redundantes e sua sequência ainda não foi confirmada. O prazo exige concluir uma etapa intermediária antes da ação final.
+[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.
+[FIM]
+
+[TEMA] Festas
+[DIFICULDADE] Média
+[TIPO] Investigação
+[TITULO] Investigar circunstâncias da perda da lista de fornecedores
+[CONTEXTO] A organização perdeu a lista de fornecedores horas antes da festa
+[OBJETIVO] Investigar circunstâncias da perda da lista de fornecedores e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da perda da lista de fornecedores forem registradas e a sequência do acontecimento puder ser verificada.
+[OBSTACULO] Os registros sobre a lista de fornecedores estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.
+[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre a lista de fornecedores são registradas e disponibilizadas às partes envolvidas.
+[FIM]
+
+[TEMA] Música
+[DIFICULDADE] Difícil
+[TIPO] Resgate
+[TITULO] Resgatar a cantora
+[CONTEXTO] A cantora não retornou ao camarim após o ensaio
+[OBJETIVO] Resgatar a cantora da situação de risco e registrar a entrega em segurança. A missão termina quando a retirada da cantora da situação de risco e a entrega em segurança forem confirmadas.
+[OBSTACULO] O acesso ao camarim está restrito e a retirada precisa evitar danos. O prazo exige concluir uma etapa intermediária antes da ação final.
+[RECOMPENSA] Após a condição de sucesso ser confirmada, a entrega segura da cantora é registrada e o grupo recebe apoio para a próxima etapa.
+[FIM]
+
+[TEMA] Meu universo
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] Explorar o local relacionado a uma câmara atrás do recife
+[CONTEXTO] Uma equipe encontrou uma câmara atrás do recife. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia
+[OBJETIVO] Explorar o local relacionado a uma câmara atrás do recife, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma câmara atrás do recife e registrado os pontos de referência.
+[OBSTACULO] O acesso ao local relacionado à câmara atrás do recife não foi verificado por completo.
+[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma câmara atrás do recife e pode compartilhar a descoberta.
+[FIM]
+
+[TEMA] Cyberpunk
+[DIFICULDADE] Média
+[TIPO] Diplomacia
+[TITULO] Negociar um acordo sobre a origem dos acessos inconsistentes
+[CONTEXTO] A auditoria de acesso será fechada hoje. Duas credenciais foram associadas ao mesmo evento em horários distintos.
+[OBJETIVO] Negociar um acordo sobre a origem dos acessos inconsistentes, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a origem dos acessos inconsistentes.
+[OBSTACULO] Parte dos registros usa um fuso horário diferente. Uma informação precisa ser confirmada antes de agir.
+[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a origem dos acessos inconsistentes e convidam o grupo a acompanhar sua execução.
+[FIM]

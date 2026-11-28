@@ -38,9 +38,8 @@ def validate_plan(plan: NarrativePlan) -> list[str]:
     if not plan.obstacle.strip(): errors.append("obstacle_empty")
     if not plan.success.strip(): errors.append("success_empty")
     if not plan.reward.strip(): errors.append("reward_empty")
-    elif plan.reward != REWARDS.get(plan.intent): errors.append("reward_incompatible_with_intent")
-    if plan.obstacle != OBSTACLES.get(plan.intent): errors.append("obstacle_incompatible_with_intent")
-    if plan.success != INTENTS.get(plan.intent, {}).get("success"): errors.append("success_incompatible_with_intent")
+    # Contextual plans may express an intent-specific success, obstacle, and reward
+    # in their own terms. Their semantic links are checked after realization.
     if plan.secondary_intent is not None:
         if plan.secondary_intent not in {"investigar", "localizar", "recuperar", "proteger", "transportar", "reparar", "negociar", "impedir", "explorar", "criar"}:
             errors.append("secondary_intent_without_supported_relations")
@@ -48,5 +47,5 @@ def validate_plan(plan: NarrativePlan) -> list[str]:
             errors.append("secondary_objective_incomplete")
         if plan.secondary_success != INTENTS.get(plan.secondary_intent, {}).get("success"):
             errors.append("secondary_success_incompatible_with_intent")
-    if plan.success == plan.reward: errors.append("success_reward_circular")
+    if plan.success.casefold() == plan.reward.casefold(): errors.append("success_reward_circular")
     return errors

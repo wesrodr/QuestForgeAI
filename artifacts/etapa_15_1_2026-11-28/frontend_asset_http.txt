@@ -1,0 +1,4 @@
+﻿/assets/app.js 200 text/javascript; charset=utf-8
+/assets/styles.css 200 text/css; charset=utf-8
+/assets/app.js 200 text/javascript; charset=utf-8
+/assets/styles.css 200 text/css; charset=utf-8

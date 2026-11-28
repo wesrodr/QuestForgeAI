@@ -1,0 +1,2257 @@
+[
+  {
+    "request": {
+      "tema": "Hospital",
+      "tipo": "Organização",
+      "dificuldade": "Média",
+      "descricao": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35101
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Hospital\n[DIFICULDADE] Média\n[TIPO] Organização\n[TITULO] Organizar um plano de resposta para a troca de turno\n[CONTEXTO] A escala de plantão deixou descoberta a troca de turno da ala pediátrica\n[OBJETIVO] Organizar um plano de resposta para a troca de turno em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para a troca de turno for aprovado pelos envolvidos e suas etapas puderem ser verificadas.\n[OBSTACULO] As pessoas envolvidas ainda não concordaram sobre como responder à troca de turno. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo.\n[FIM]",
+      "fields": {
+        "TEMA": "Hospital",
+        "DIFICULDADE": "Média",
+        "TIPO": "Organização",
+        "TITULO": "Organizar um plano de resposta para a troca de turno",
+        "CONTEXTO": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "OBJETIVO": "Organizar um plano de resposta para a troca de turno em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para a troca de turno for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+        "OBSTACULO": "As pessoas envolvidas ainda não concordaram sobre como responder à troca de turno. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo."
+      },
+      "plan": {
+        "intent": "criar",
+        "target": "um plano de resposta para a troca de turno",
+        "setting": "Hospital",
+        "conflict": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "obstacle": "As pessoas envolvidas ainda não concordaram sobre como responder a a troca de turno.",
+        "success": "um plano de resposta para a troca de turno for aprovado pelos envolvidos e suas etapas puderem ser verificadas",
+        "reward": "as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo",
+        "difficulty": "Média",
+        "features": [
+          "urbano"
+        ],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+          "target:um plano de resposta para a troca de turno"
+        ],
+        "trigger": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "affected_character": "um plano de resposta para a troca de turno",
+        "requester": "grupo responsável pelo cenário",
+        "motivation": "resolver A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "central_problem": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:criar:um plano de resposta para a troca de turno",
+        "target": "um plano de resposta para a troca de turno",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:um plano de resposta para a troca de turno"
+            ],
+            "effects": [
+              "obstacle:overcome:As pessoas envolvidas ainda não concordaram sobre como responder a a troca de turno"
+            ],
+            "entity": "um plano de resposta para a troca de turno"
+          },
+          {
+            "name": "executar_criar",
+            "preconditions": [
+              "problem:A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+              "target:um plano de resposta para a troca de turno",
+              "obstacle:overcome:As pessoas envolvidas ainda não concordaram sobre como responder a a troca de turno"
+            ],
+            "effects": [
+              "goal:criar:um plano de resposta para a troca de turno"
+            ],
+            "entity": "um plano de resposta para a troca de turno"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:criar:um plano de resposta para a troca de turno"
+            ],
+            "effects": [
+              "problem:resolved:A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+              "success:verified:um plano de resposta para a troca de turno"
+            ],
+            "entity": "um plano de resposta para a troca de turno"
+          }
+        ],
+        "obstacles": [
+          "As pessoas envolvidas ainda não concordaram sobre como responder a a troca de turno"
+        ],
+        "success_conditions": [
+          "problem:resolved:A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+          "success:verified:um plano de resposta para a troca de turno"
+        ],
+        "desired_final_state": [
+          "problem:resolved:A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+          "success:verified:um plano de resposta para a troca de turno"
+        ],
+        "reward": "as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo",
+        "difficulty": "Média",
+        "entity_state": "problema ativo",
+        "event": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "criar",
+        "action_target": "um plano de resposta para a troca de turno",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:um plano de resposta para a troca de turno"
+      },
+      "context": {
+        "theme": "Hospital",
+        "type": "Organização",
+        "features": [
+          "urbano"
+        ],
+        "domains": [
+          "health"
+        ],
+        "theme_domains": [
+          "health"
+        ],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [
+          "a rota de transferência está bloqueada",
+          "abertura da nova ala",
+          "ala de emergência",
+          "amostra identificada",
+          "coordenador de plantão",
+          "duas amostras receberam etiquetas trocadas",
+          "enfermeiro",
+          "entrega de medicamentos",
+          "equipamento de monitoramento",
+          "farmacêutica",
+          "farmácia hospitalar",
+          "laboratório clínico",
+          "lote de medicamentos",
+          "médica",
+          "o equipamento de monitoramento parou",
+          "prontuário de transferência",
+          "sala de triagem",
+          "simulado de emergência",
+          "troca de plantão",
+          "um lote foi enviado à ala errada"
+        ],
+        "description": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica.",
+        "universe": "",
+        "constraints": "",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [],
+        "selected_domain": "health",
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+          "subject": "",
+          "object": "a troca de turno",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": [
+            "A escala de plantão",
+            "a troca de turno"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "event": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "actor": "",
+        "entity": "a troca de turno",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Organizar um plano de resposta para a troca de turno em etapas verificáveis e obter a aprovação dos envolvidos.",
+        "success": "um plano de resposta para a troca de turno for aprovado pelos envolvidos e suas etapas puderem ser verificadas",
+        "obstacle": "As pessoas envolvidas ainda não concordaram sobre como responder a a troca de turno.",
+        "reward": "as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo",
+        "title": "Organizar um plano de resposta para a troca de turno",
+        "action_mode": "organizacao",
+        "frame_id": null,
+        "domain_id": "health",
+        "anchors": [
+          "A escala de plantão",
+          "a troca de turno"
+        ],
+        "facts": {
+          "raw": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+          "subject": "",
+          "object": "a troca de turno",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": [
+            "A escala de plantão",
+            "a troca de turno"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Hospital",
+          "DIFICULDADE": "Média",
+          "TIPO": "Organização",
+          "TITULO": "Organizar um plano de resposta para a troca de turno",
+          "CONTEXTO": "A escala de plantão deixou descoberta a troca de turno da ala pediátrica",
+          "OBJETIVO": "Organizar um plano de resposta para a troca de turno em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para a troca de turno for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+          "OBSTACULO": "As pessoas envolvidas ainda não concordaram sobre como responder à troca de turno. Uma informação precisa ser confirmada antes de agir.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35101
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Pirataria",
+      "tipo": "Diplomacia",
+      "dificuldade": "Difícil",
+      "descricao": "Duas tripulações reivindicam a mesma rota de passagem.",
+      "universo": "",
+      "restricoes": "A carga civil deve permanecer intacta.",
+      "seed": 35102
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Pirataria\n[DIFICULDADE] Difícil\n[TIPO] Diplomacia\n[TITULO] Negociar um acordo sobre a mesma rota de passagem\n[CONTEXTO] Duas tripulações reivindicam a mesma rota de passagem\n[OBJETIVO] Negociar um acordo sobre a mesma rota de passagem, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a mesma rota de passagem.\n[OBSTACULO] As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: A carga civil deve permanecer intacta.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a mesma rota de passagem e convidam o grupo a acompanhar sua execução.\n[FIM]",
+      "fields": {
+        "TEMA": "Pirataria",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Diplomacia",
+        "TITULO": "Negociar um acordo sobre a mesma rota de passagem",
+        "CONTEXTO": "Duas tripulações reivindicam a mesma rota de passagem",
+        "OBJETIVO": "Negociar um acordo sobre a mesma rota de passagem, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a mesma rota de passagem.",
+        "OBSTACULO": "As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: A carga civil deve permanecer intacta.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a mesma rota de passagem e convidam o grupo a acompanhar sua execução."
+      },
+      "plan": {
+        "intent": "negociar",
+        "target": "um acordo sobre a mesma rota de passagem",
+        "setting": "Pirataria",
+        "conflict": "Duas tripulações reivindicam a mesma rota de passagem",
+        "obstacle": "As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum.",
+        "success": "as partes aceitarem e registrarem um acordo sobre a mesma rota de passagem",
+        "reward": "as partes registram o acordo sobre a mesma rota de passagem e convidam o grupo a acompanhar sua execução",
+        "difficulty": "Difícil",
+        "features": [
+          "conflito_social",
+          "historico"
+        ],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:Duas tripulações reivindicam a mesma rota de passagem",
+          "target:um acordo sobre a mesma rota de passagem"
+        ],
+        "trigger": "Duas tripulações reivindicam a mesma rota de passagem",
+        "affected_character": "um acordo sobre a mesma rota de passagem",
+        "requester": "Duas tripulações",
+        "motivation": "resolver Duas tripulações reivindicam a mesma rota de passagem",
+        "central_problem": "Duas tripulações reivindicam a mesma rota de passagem",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:negociar:um acordo sobre a mesma rota de passagem",
+        "target": "um acordo sobre a mesma rota de passagem",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:um acordo sobre a mesma rota de passagem"
+            ],
+            "effects": [
+              "obstacle:overcome:As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum"
+            ],
+            "entity": "um acordo sobre a mesma rota de passagem"
+          },
+          {
+            "name": "executar_negociar",
+            "preconditions": [
+              "problem:Duas tripulações reivindicam a mesma rota de passagem",
+              "target:um acordo sobre a mesma rota de passagem",
+              "obstacle:overcome:As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum"
+            ],
+            "effects": [
+              "goal:negociar:um acordo sobre a mesma rota de passagem"
+            ],
+            "entity": "um acordo sobre a mesma rota de passagem"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:negociar:um acordo sobre a mesma rota de passagem"
+            ],
+            "effects": [
+              "problem:resolved:Duas tripulações reivindicam a mesma rota de passagem",
+              "success:verified:um acordo sobre a mesma rota de passagem"
+            ],
+            "entity": "um acordo sobre a mesma rota de passagem"
+          }
+        ],
+        "obstacles": [
+          "As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum"
+        ],
+        "success_conditions": [
+          "problem:resolved:Duas tripulações reivindicam a mesma rota de passagem",
+          "success:verified:um acordo sobre a mesma rota de passagem"
+        ],
+        "desired_final_state": [
+          "problem:resolved:Duas tripulações reivindicam a mesma rota de passagem",
+          "success:verified:um acordo sobre a mesma rota de passagem"
+        ],
+        "reward": "as partes registram o acordo sobre a mesma rota de passagem e convidam o grupo a acompanhar sua execução",
+        "difficulty": "Difícil",
+        "entity_state": "problema ativo",
+        "event": "Duas tripulações reivindicam a mesma rota de passagem",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "negociar",
+        "action_target": "um acordo sobre a mesma rota de passagem",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:um acordo sobre a mesma rota de passagem"
+      },
+      "context": {
+        "theme": "Pirataria",
+        "type": "Diplomacia",
+        "features": [
+          "conflito_social",
+          "historico"
+        ],
+        "domains": [
+          "piracy"
+        ],
+        "theme_domains": [
+          "piracy"
+        ],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [
+          "a carga foi transferida para outra embarcação",
+          "bandeira de sinalização",
+          "capitã",
+          "carga resgatada",
+          "cartógrafo",
+          "chegada da frota ao porto",
+          "contramestre",
+          "convés do navio",
+          "disputa pela carga",
+          "diário de bordo",
+          "dois grupos reivindicam a mesma rota",
+          "enseada protegida",
+          "farol costeiro",
+          "mapa náutico",
+          "mensageira do porto",
+          "o farol deixou de responder",
+          "o mapa aponta para um recife não sinalizado",
+          "porto antigo",
+          "travessia noturna",
+          "troca de prisioneiros"
+        ],
+        "description": "Duas tripulações reivindicam a mesma rota de passagem.",
+        "universe": "",
+        "constraints": "A carga civil deve permanecer intacta.",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [],
+        "selected_domain": "piracy",
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "Duas tripulações reivindicam a mesma rota de passagem",
+          "subject": "Duas tripulações",
+          "object": "a mesma rota de passagem",
+          "verb": "reivindicam",
+          "event_kind": "dispute",
+          "place": "",
+          "anchors": [
+            "Duas tripulações",
+            "a mesma rota de passagem"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "Duas tripulações reivindicam a mesma rota de passagem",
+        "event": "Duas tripulações reivindicam a mesma rota de passagem",
+        "actor": "Duas tripulações",
+        "entity": "a mesma rota de passagem",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: Duas tripulações reivindicam a mesma rota de passagem",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Negociar um acordo sobre a mesma rota de passagem, registrar os termos e obter a aceitação das partes.",
+        "success": "as partes aceitarem e registrarem um acordo sobre a mesma rota de passagem",
+        "obstacle": "As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum.",
+        "reward": "as partes registram o acordo sobre a mesma rota de passagem e convidam o grupo a acompanhar sua execução",
+        "title": "Negociar um acordo sobre a mesma rota de passagem",
+        "action_mode": "diplomacia",
+        "frame_id": null,
+        "domain_id": "piracy",
+        "anchors": [
+          "Duas tripulações",
+          "a mesma rota de passagem"
+        ],
+        "facts": {
+          "raw": "Duas tripulações reivindicam a mesma rota de passagem",
+          "subject": "Duas tripulações",
+          "object": "a mesma rota de passagem",
+          "verb": "reivindicam",
+          "event_kind": "dispute",
+          "place": "",
+          "anchors": [
+            "Duas tripulações",
+            "a mesma rota de passagem"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6813331842422485,
+        0.0,
+        0.0,
+        0.31866687536239624
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Pirataria",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Diplomacia",
+          "TITULO": "Negociar um acordo sobre a mesma rota de passagem",
+          "CONTEXTO": "Duas tripulações reivindicam a mesma rota de passagem",
+          "OBJETIVO": "Negociar um acordo sobre a mesma rota de passagem, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a mesma rota de passagem.",
+          "OBSTACULO": "As partes envolvidas discordam sobre a mesma rota de passagem e ainda não aceitaram uma proposta comum. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: A carga civil deve permanecer intacta.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a mesma rota de passagem e convidam o grupo a acompanhar sua execução."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35102
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Escola",
+      "tipo": "Investigação",
+      "dificuldade": "Fácil",
+      "descricao": "Uma bibliotecária encontrou anotações no catálogo antigo.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35103
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Escola\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO] Investigar circunstâncias da descoberta das anotações no catálogo antigo\n[CONTEXTO] Uma bibliotecária encontrou anotações no catálogo antigo\n[OBJETIVO] Investigar circunstâncias da descoberta das anotações no catálogo antigo e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da descoberta das anotações no catálogo antigo forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre as anotações no catálogo antigo são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+      "fields": {
+        "TEMA": "Escola",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar circunstâncias da descoberta das anotações no catálogo antigo",
+        "CONTEXTO": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "OBJETIVO": "Investigar circunstâncias da descoberta das anotações no catálogo antigo e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da descoberta das anotações no catálogo antigo forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre as anotações no catálogo antigo são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan": {
+        "intent": "investigar",
+        "target": "circunstâncias da descoberta das anotações no catálogo antigo",
+        "setting": "Escola",
+        "conflict": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "obstacle": "Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados.",
+        "success": "as evidências sobre circunstâncias da descoberta das anotações no catálogo antigo forem registradas e a sequência do acontecimento puder ser verificada",
+        "reward": "as evidências verificadas sobre as anotações no catálogo antigo são registradas e disponibilizadas às partes envolvidas",
+        "difficulty": "Fácil",
+        "features": [
+          "historico"
+        ],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:Uma bibliotecária encontrou anotações no catálogo antigo",
+          "target:circunstâncias da descoberta das anotações no catálogo antigo"
+        ],
+        "trigger": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "affected_character": "circunstâncias da descoberta das anotações no catálogo antigo",
+        "requester": "Uma bibliotecária",
+        "motivation": "resolver Uma bibliotecária encontrou anotações no catálogo antigo",
+        "central_problem": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:investigar:circunstâncias da descoberta das anotações no catálogo antigo",
+        "target": "circunstâncias da descoberta das anotações no catálogo antigo",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:circunstâncias da descoberta das anotações no catálogo antigo"
+            ],
+            "effects": [
+              "obstacle:overcome:Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados"
+            ],
+            "entity": "circunstâncias da descoberta das anotações no catálogo antigo"
+          },
+          {
+            "name": "executar_investigar",
+            "preconditions": [
+              "problem:Uma bibliotecária encontrou anotações no catálogo antigo",
+              "target:circunstâncias da descoberta das anotações no catálogo antigo",
+              "obstacle:overcome:Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados"
+            ],
+            "effects": [
+              "goal:investigar:circunstâncias da descoberta das anotações no catálogo antigo"
+            ],
+            "entity": "circunstâncias da descoberta das anotações no catálogo antigo"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:investigar:circunstâncias da descoberta das anotações no catálogo antigo"
+            ],
+            "effects": [
+              "problem:resolved:Uma bibliotecária encontrou anotações no catálogo antigo",
+              "success:verified:circunstâncias da descoberta das anotações no catálogo antigo"
+            ],
+            "entity": "circunstâncias da descoberta das anotações no catálogo antigo"
+          }
+        ],
+        "obstacles": [
+          "Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados"
+        ],
+        "success_conditions": [
+          "problem:resolved:Uma bibliotecária encontrou anotações no catálogo antigo",
+          "success:verified:circunstâncias da descoberta das anotações no catálogo antigo"
+        ],
+        "desired_final_state": [
+          "problem:resolved:Uma bibliotecária encontrou anotações no catálogo antigo",
+          "success:verified:circunstâncias da descoberta das anotações no catálogo antigo"
+        ],
+        "reward": "as evidências verificadas sobre as anotações no catálogo antigo são registradas e disponibilizadas às partes envolvidas",
+        "difficulty": "Fácil",
+        "entity_state": "problema ativo",
+        "event": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "investigar",
+        "action_target": "circunstâncias da descoberta das anotações no catálogo antigo",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:circunstâncias da descoberta das anotações no catálogo antigo"
+      },
+      "context": {
+        "theme": "Escola",
+        "type": "Investigação",
+        "features": [
+          "historico"
+        ],
+        "domains": [
+          "education"
+        ],
+        "theme_domains": [
+          "education"
+        ],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [
+          "a equipe perdeu uma peça do experimento",
+          "apresentação de projetos",
+          "auditório",
+          "biblioteca",
+          "bibliotecário",
+          "chave do laboratório",
+          "competição acadêmica",
+          "coordenadora",
+          "estudante",
+          "feira de ciências",
+          "laboratório escolar",
+          "livro de registros",
+          "material da exposição",
+          "matrícula",
+          "o laboratório ficará fechado durante a apresentação",
+          "os projetos foram misturados",
+          "professora",
+          "projeto científico",
+          "pátio da escola",
+          "um livro necessário foi devolvido no local errado"
+        ],
+        "description": "Uma bibliotecária encontrou anotações no catálogo antigo.",
+        "universe": "",
+        "constraints": "",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [],
+        "selected_domain": "education",
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "Uma bibliotecária encontrou anotações no catálogo antigo",
+          "subject": "Uma bibliotecária",
+          "object": "anotações no catálogo antigo",
+          "verb": "encontrou",
+          "event_kind": "discovery",
+          "place": "",
+          "anchors": [
+            "Uma bibliotecária",
+            "anotações no catálogo antigo"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "event": "Uma bibliotecária encontrou anotações no catálogo antigo",
+        "actor": "Uma bibliotecária",
+        "entity": "anotações no catálogo antigo",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: Uma bibliotecária encontrou anotações no catálogo antigo",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Investigar circunstâncias da descoberta das anotações no catálogo antigo e registrar evidências que permitam verificar o que ocorreu.",
+        "success": "as evidências sobre circunstâncias da descoberta das anotações no catálogo antigo forem registradas e a sequência do acontecimento puder ser verificada",
+        "obstacle": "Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados.",
+        "reward": "as evidências verificadas sobre as anotações no catálogo antigo são registradas e disponibilizadas às partes envolvidas",
+        "title": "Investigar circunstâncias da descoberta das anotações no catálogo antigo",
+        "action_mode": "investigacao",
+        "frame_id": null,
+        "domain_id": "education",
+        "anchors": [
+          "Uma bibliotecária",
+          "anotações no catálogo antigo"
+        ],
+        "facts": {
+          "raw": "Uma bibliotecária encontrou anotações no catálogo antigo",
+          "subject": "Uma bibliotecária",
+          "object": "anotações no catálogo antigo",
+          "verb": "encontrou",
+          "event_kind": "discovery",
+          "place": "",
+          "anchors": [
+            "Uma bibliotecária",
+            "anotações no catálogo antigo"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.8688744902610779,
+        0.1311255246400833,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Escola",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Investigação",
+          "TITULO": "Investigar circunstâncias da descoberta das anotações no catálogo antigo",
+          "CONTEXTO": "Uma bibliotecária encontrou anotações no catálogo antigo",
+          "OBJETIVO": "Investigar circunstâncias da descoberta das anotações no catálogo antigo e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da descoberta das anotações no catálogo antigo forem registradas e a sequência do acontecimento puder ser verificada.",
+          "OBSTACULO": "Os registros sobre as anotações no catálogo antigo estão incompletos e ainda precisam ser confrontados.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre as anotações no catálogo antigo são registradas e disponibilizadas às partes envolvidas."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35103
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Fantasia medieval",
+      "tipo": "Proteção",
+      "dificuldade": "Média",
+      "descricao": "A ponte da aldeia cedeu durante a travessia de mercadores.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35104
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Fantasia medieval\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Proteger a travessia de mercadores\n[CONTEXTO] A ponte da aldeia cedeu durante a travessia de mercadores\n[OBJETIVO] Proteger a travessia de mercadores durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da travessia de mercadores estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+      "fields": {
+        "TEMA": "Fantasia medieval",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger a travessia de mercadores",
+        "CONTEXTO": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "OBJETIVO": "Proteger a travessia de mercadores durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da travessia de mercadores estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan": {
+        "intent": "proteger",
+        "target": "a travessia de mercadores",
+        "setting": "Fantasia medieval",
+        "conflict": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "obstacle": "As condições em torno de a travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura.",
+        "success": "a segurança de a travessia de mercadores estiver confirmada e a exposição ao risco tiver cessado",
+        "reward": "as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo",
+        "difficulty": "Média",
+        "features": [
+          "historico",
+          "sobrenatural"
+        ],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:A ponte da aldeia cedeu durante a travessia de mercadores",
+          "target:a travessia de mercadores"
+        ],
+        "trigger": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "affected_character": "a travessia de mercadores",
+        "requester": "grupo responsável pelo cenário",
+        "motivation": "resolver A ponte da aldeia cedeu durante a travessia de mercadores",
+        "central_problem": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:proteger:a travessia de mercadores",
+        "target": "a travessia de mercadores",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:a travessia de mercadores"
+            ],
+            "effects": [
+              "obstacle:overcome:As condições em torno de a travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura"
+            ],
+            "entity": "a travessia de mercadores"
+          },
+          {
+            "name": "executar_proteger",
+            "preconditions": [
+              "problem:A ponte da aldeia cedeu durante a travessia de mercadores",
+              "target:a travessia de mercadores",
+              "obstacle:overcome:As condições em torno de a travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura"
+            ],
+            "effects": [
+              "goal:proteger:a travessia de mercadores"
+            ],
+            "entity": "a travessia de mercadores"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:proteger:a travessia de mercadores"
+            ],
+            "effects": [
+              "problem:resolved:A ponte da aldeia cedeu durante a travessia de mercadores",
+              "success:verified:a travessia de mercadores"
+            ],
+            "entity": "a travessia de mercadores"
+          }
+        ],
+        "obstacles": [
+          "As condições em torno de a travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura"
+        ],
+        "success_conditions": [
+          "problem:resolved:A ponte da aldeia cedeu durante a travessia de mercadores",
+          "success:verified:a travessia de mercadores"
+        ],
+        "desired_final_state": [
+          "problem:resolved:A ponte da aldeia cedeu durante a travessia de mercadores",
+          "success:verified:a travessia de mercadores"
+        ],
+        "reward": "as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo",
+        "difficulty": "Média",
+        "entity_state": "problema ativo",
+        "event": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "proteger",
+        "action_target": "a travessia de mercadores",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:a travessia de mercadores"
+      },
+      "context": {
+        "theme": "Fantasia medieval",
+        "type": "Proteção",
+        "features": [
+          "historico",
+          "sobrenatural"
+        ],
+        "domains": [],
+        "theme_domains": [],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [],
+        "description": "A ponte da aldeia cedeu durante a travessia de mercadores.",
+        "universe": "",
+        "constraints": "",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [],
+        "selected_domain": null,
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "A ponte da aldeia cedeu durante a travessia de mercadores",
+          "subject": "",
+          "object": "a travessia de mercadores",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": [
+            "A ponte da aldeia",
+            "a travessia de mercadores"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "event": "A ponte da aldeia cedeu durante a travessia de mercadores",
+        "actor": "",
+        "entity": "a travessia de mercadores",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: A ponte da aldeia cedeu durante a travessia de mercadores",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Proteger a travessia de mercadores durante a situação descrita e confirmar que não permaneça exposto ao risco.",
+        "success": "a segurança de a travessia de mercadores estiver confirmada e a exposição ao risco tiver cessado",
+        "obstacle": "As condições em torno de a travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura.",
+        "reward": "as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo",
+        "title": "Proteger a travessia de mercadores",
+        "action_mode": "protecao",
+        "frame_id": null,
+        "domain_id": null,
+        "anchors": [
+          "A ponte da aldeia",
+          "a travessia de mercadores"
+        ],
+        "facts": {
+          "raw": "A ponte da aldeia cedeu durante a travessia de mercadores",
+          "subject": "",
+          "object": "a travessia de mercadores",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": [
+            "A ponte da aldeia",
+            "a travessia de mercadores"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.6697793006896973,
+        0.0,
+        0.0,
+        0.0,
+        0.33022069931030273,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Proteção",
+          "TITULO": "Proteger a travessia de mercadores",
+          "CONTEXTO": "A ponte da aldeia cedeu durante a travessia de mercadores",
+          "OBJETIVO": "Proteger a travessia de mercadores durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da travessia de mercadores estiver confirmada e a exposição ao risco tiver cessado.",
+          "OBSTACULO": "As condições em torno da travessia de mercadores ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35104
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Transporte público",
+      "tipo": "Resgate",
+      "dificuldade": "Difícil",
+      "descricao": "Uma passageira idosa perdeu contato com o grupo durante a evacuação.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35105
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Transporte público\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO] Localizar uma passageira idosa\n[CONTEXTO] Uma passageira idosa perdeu contato com o grupo durante a evacuação\n[OBJETIVO] Localizar uma passageira idosa e confirmar que cada pessoa foi encontrada. A missão termina quando a localização de uma passageira idosa for confirmada às equipes responsáveis.\n[OBSTACULO] Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o contato com o grupo é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+      "fields": {
+        "TEMA": "Transporte público",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Localizar uma passageira idosa",
+        "CONTEXTO": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "OBJETIVO": "Localizar uma passageira idosa e confirmar que cada pessoa foi encontrada. A missão termina quando a localização de uma passageira idosa for confirmada às equipes responsáveis.",
+        "OBSTACULO": "Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o contato com o grupo é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan": {
+        "intent": "localizar",
+        "target": "uma passageira idosa",
+        "setting": "Transporte público",
+        "conflict": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "obstacle": "Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes.",
+        "success": "a localização de uma passageira idosa for confirmada às equipes responsáveis",
+        "reward": "a confirmação sobre o contato com o grupo é transmitida às pessoas que aguardavam a informação",
+        "difficulty": "Difícil",
+        "features": [],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+          "target:uma passageira idosa"
+        ],
+        "trigger": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "affected_character": "uma passageira idosa",
+        "requester": "Uma passageira idosa",
+        "motivation": "resolver Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "central_problem": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:localizar:uma passageira idosa",
+        "target": "uma passageira idosa",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:uma passageira idosa"
+            ],
+            "effects": [
+              "obstacle:overcome:Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes"
+            ],
+            "entity": "uma passageira idosa"
+          },
+          {
+            "name": "executar_localizar",
+            "preconditions": [
+              "problem:Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+              "target:uma passageira idosa",
+              "obstacle:overcome:Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes"
+            ],
+            "effects": [
+              "goal:localizar:uma passageira idosa"
+            ],
+            "entity": "uma passageira idosa"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:localizar:uma passageira idosa"
+            ],
+            "effects": [
+              "problem:resolved:Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+              "success:verified:uma passageira idosa"
+            ],
+            "entity": "uma passageira idosa"
+          }
+        ],
+        "obstacles": [
+          "Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes"
+        ],
+        "success_conditions": [
+          "problem:resolved:Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+          "success:verified:uma passageira idosa"
+        ],
+        "desired_final_state": [
+          "problem:resolved:Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+          "success:verified:uma passageira idosa"
+        ],
+        "reward": "a confirmação sobre o contato com o grupo é transmitida às pessoas que aguardavam a informação",
+        "difficulty": "Difícil",
+        "entity_state": "problema ativo",
+        "event": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "localizar",
+        "action_target": "uma passageira idosa",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:uma passageira idosa"
+      },
+      "context": {
+        "theme": "Transporte público",
+        "type": "Resgate",
+        "features": [],
+        "domains": [],
+        "theme_domains": [],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [],
+        "description": "Uma passageira idosa perdeu contato com o grupo durante a evacuação.",
+        "universe": "",
+        "constraints": "",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [
+          "tema: Transporte público"
+        ],
+        "selected_domain": null,
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+          "subject": "Uma passageira idosa",
+          "object": "contato com o grupo",
+          "verb": "perdeu",
+          "event_kind": "missing",
+          "place": "",
+          "anchors": [
+            "Uma passageira idosa",
+            "contato com o grupo"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "event": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "actor": "Uma passageira idosa",
+        "entity": "contato com o grupo",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Localizar uma passageira idosa e confirmar que cada pessoa foi encontrada.",
+        "success": "a localização de uma passageira idosa for confirmada às equipes responsáveis",
+        "obstacle": "Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes.",
+        "reward": "a confirmação sobre o contato com o grupo é transmitida às pessoas que aguardavam a informação",
+        "title": "Localizar uma passageira idosa",
+        "action_mode": "resgate",
+        "frame_id": null,
+        "domain_id": null,
+        "anchors": [
+          "Uma passageira idosa",
+          "contato com o grupo"
+        ],
+        "facts": {
+          "raw": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+          "subject": "Uma passageira idosa",
+          "object": "contato com o grupo",
+          "verb": "perdeu",
+          "event_kind": "missing",
+          "place": "",
+          "anchors": [
+            "Uma passageira idosa",
+            "contato com o grupo"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.3113320767879486,
+        0.2791648507118225,
+        0.0,
+        0.40950310230255127,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Transporte público",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Resgate",
+          "TITULO": "Localizar uma passageira idosa",
+          "CONTEXTO": "Uma passageira idosa perdeu contato com o grupo durante a evacuação",
+          "OBJETIVO": "Localizar uma passageira idosa e confirmar que cada pessoa foi encontrada. A missão termina quando a localização de uma passageira idosa for confirmada às equipes responsáveis.",
+          "OBSTACULO": "Os últimos registros sobre o contato com o grupo são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o contato com o grupo é transmitida às pessoas que aguardavam a informação."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35105
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Festival",
+      "tipo": "Exploração",
+      "dificuldade": "Média",
+      "descricao": "A equipe encontrou uma saída bloqueada perto do palco.",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35106
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Festival\n[DIFICULDADE] Média\n[TIPO] Exploração\n[TITULO] Explorar o local relacionado a uma saída bloqueada perto do palco\n[CONTEXTO] A equipe encontrou uma saída bloqueada perto do palco\n[OBJETIVO] Explorar o local relacionado a uma saída bloqueada perto do palco, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma saída bloqueada perto do palco e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à saída bloqueada perto do palco não foi verificado por completo. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma saída bloqueada perto do palco e pode compartilhar a descoberta.\n[FIM]",
+      "fields": {
+        "TEMA": "Festival",
+        "DIFICULDADE": "Média",
+        "TIPO": "Exploração",
+        "TITULO": "Explorar o local relacionado a uma saída bloqueada perto do palco",
+        "CONTEXTO": "A equipe encontrou uma saída bloqueada perto do palco",
+        "OBJETIVO": "Explorar o local relacionado a uma saída bloqueada perto do palco, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma saída bloqueada perto do palco e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à saída bloqueada perto do palco não foi verificado por completo. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma saída bloqueada perto do palco e pode compartilhar a descoberta."
+      },
+      "plan": {
+        "intent": "explorar",
+        "target": "o local relacionado a uma saída bloqueada perto do palco",
+        "setting": "Festival",
+        "conflict": "A equipe encontrou uma saída bloqueada perto do palco",
+        "obstacle": "O acesso ao local relacionado a a saída bloqueada perto do palco não foi verificado por completo.",
+        "success": "a equipe tiver mapeado o local relacionado a uma saída bloqueada perto do palco e registrado os pontos de referência",
+        "reward": "a equipe recebe crédito pela rota documentada até uma saída bloqueada perto do palco e pode compartilhar a descoberta",
+        "difficulty": "Média",
+        "features": [],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:A equipe encontrou uma saída bloqueada perto do palco",
+          "target:o local relacionado a uma saída bloqueada perto do palco"
+        ],
+        "trigger": "A equipe encontrou uma saída bloqueada perto do palco",
+        "affected_character": "o local relacionado a uma saída bloqueada perto do palco",
+        "requester": "A equipe",
+        "motivation": "resolver A equipe encontrou uma saída bloqueada perto do palco",
+        "central_problem": "A equipe encontrou uma saída bloqueada perto do palco",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:explorar:o local relacionado a uma saída bloqueada perto do palco",
+        "target": "o local relacionado a uma saída bloqueada perto do palco",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:o local relacionado a uma saída bloqueada perto do palco"
+            ],
+            "effects": [
+              "obstacle:overcome:O acesso ao local relacionado a a saída bloqueada perto do palco não foi verificado por completo"
+            ],
+            "entity": "o local relacionado a uma saída bloqueada perto do palco"
+          },
+          {
+            "name": "executar_explorar",
+            "preconditions": [
+              "problem:A equipe encontrou uma saída bloqueada perto do palco",
+              "target:o local relacionado a uma saída bloqueada perto do palco",
+              "obstacle:overcome:O acesso ao local relacionado a a saída bloqueada perto do palco não foi verificado por completo"
+            ],
+            "effects": [
+              "goal:explorar:o local relacionado a uma saída bloqueada perto do palco"
+            ],
+            "entity": "o local relacionado a uma saída bloqueada perto do palco"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:explorar:o local relacionado a uma saída bloqueada perto do palco"
+            ],
+            "effects": [
+              "problem:resolved:A equipe encontrou uma saída bloqueada perto do palco",
+              "success:verified:o local relacionado a uma saída bloqueada perto do palco"
+            ],
+            "entity": "o local relacionado a uma saída bloqueada perto do palco"
+          }
+        ],
+        "obstacles": [
+          "O acesso ao local relacionado a a saída bloqueada perto do palco não foi verificado por completo"
+        ],
+        "success_conditions": [
+          "problem:resolved:A equipe encontrou uma saída bloqueada perto do palco",
+          "success:verified:o local relacionado a uma saída bloqueada perto do palco"
+        ],
+        "desired_final_state": [
+          "problem:resolved:A equipe encontrou uma saída bloqueada perto do palco",
+          "success:verified:o local relacionado a uma saída bloqueada perto do palco"
+        ],
+        "reward": "a equipe recebe crédito pela rota documentada até uma saída bloqueada perto do palco e pode compartilhar a descoberta",
+        "difficulty": "Média",
+        "entity_state": "problema ativo",
+        "event": "A equipe encontrou uma saída bloqueada perto do palco",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "explorar",
+        "action_target": "o local relacionado a uma saída bloqueada perto do palco",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:o local relacionado a uma saída bloqueada perto do palco"
+      },
+      "context": {
+        "theme": "Festival",
+        "type": "Exploração",
+        "features": [],
+        "domains": [
+          "celebration"
+        ],
+        "theme_domains": [
+          "celebration"
+        ],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [
+          "a atração principal não chegou",
+          "abertura da celebração",
+          "anfitrião",
+          "apresentação principal",
+          "artista convidado",
+          "bolo cerimonial",
+          "cerimônia de premiação",
+          "concurso de fantasias",
+          "convites",
+          "cozinha do evento",
+          "figurino",
+          "instrumento musical",
+          "o sistema de iluminação falhou",
+          "organizadora",
+          "os convites foram trocados",
+          "painel de iluminação",
+          "palco principal",
+          "praça central",
+          "salão de eventos",
+          "técnica de palco",
+          "uma peça da decoração desapareceu"
+        ],
+        "description": "A equipe encontrou uma saída bloqueada perto do palco.",
+        "universe": "",
+        "constraints": "",
+        "understanding": "user_context_only",
+        "unknown_terms": [],
+        "selected_domain": "celebration",
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "A equipe encontrou uma saída bloqueada perto do palco",
+          "subject": "A equipe",
+          "object": "uma saída bloqueada perto do palco",
+          "verb": "encontrou",
+          "event_kind": "discovery",
+          "place": "",
+          "anchors": [
+            "A equipe",
+            "uma saída bloqueada perto do palco"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "A equipe encontrou uma saída bloqueada perto do palco",
+        "event": "A equipe encontrou uma saída bloqueada perto do palco",
+        "actor": "A equipe",
+        "entity": "uma saída bloqueada perto do palco",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: A equipe encontrou uma saída bloqueada perto do palco",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Explorar o local relacionado a uma saída bloqueada perto do palco, mapear o percurso e registrar os pontos verificados.",
+        "success": "a equipe tiver mapeado o local relacionado a uma saída bloqueada perto do palco e registrado os pontos de referência",
+        "obstacle": "O acesso ao local relacionado a a saída bloqueada perto do palco não foi verificado por completo.",
+        "reward": "a equipe recebe crédito pela rota documentada até uma saída bloqueada perto do palco e pode compartilhar a descoberta",
+        "title": "Explorar o local relacionado a uma saída bloqueada perto do palco",
+        "action_mode": "exploracao",
+        "frame_id": null,
+        "domain_id": "celebration",
+        "anchors": [
+          "A equipe",
+          "uma saída bloqueada perto do palco"
+        ],
+        "facts": {
+          "raw": "A equipe encontrou uma saída bloqueada perto do palco",
+          "subject": "A equipe",
+          "object": "uma saída bloqueada perto do palco",
+          "verb": "encontrou",
+          "event_kind": "discovery",
+          "place": "",
+          "anchors": [
+            "A equipe",
+            "uma saída bloqueada perto do palco"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.7488370537757874,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.25116294622421265,
+        0.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Festival",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "Explorar o local relacionado a uma saída bloqueada perto do palco",
+          "CONTEXTO": "A equipe encontrou uma saída bloqueada perto do palco",
+          "OBJETIVO": "Explorar o local relacionado a uma saída bloqueada perto do palco, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma saída bloqueada perto do palco e registrado os pontos de referência.",
+          "OBSTACULO": "O acesso ao local relacionado à saída bloqueada perto do palco não foi verificado por completo. Uma informação precisa ser confirmada antes de agir.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma saída bloqueada perto do palco e pode compartilhar a descoberta."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35106
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Meu universo: arquipélago orbital",
+      "tipo": "Cartografia",
+      "dificuldade": "Fácil",
+      "descricao": "Duas plataformas registraram trajetos diferentes para a mesma carga.",
+      "universo": "Estações flutuantes ligadas por elevadores de carga.",
+      "restricoes": "Não interromper o abastecimento.",
+      "seed": 35107
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Meu universo: arquipélago orbital\n[DIFICULDADE] Fácil\n[TIPO] Cartografia\n[TITULO] Explorar o local relacionado à mesma carga\n[CONTEXTO] Duas plataformas registraram trajetos diferentes para a mesma carga. Cenário informado: Estações flutuantes ligadas por elevadores de carga\n[OBJETIVO] Explorar o local relacionado à mesma carga, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado à mesma carga e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à mesma carga não foi verificado por completo. Restrições: Não interromper o abastecimento.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até a mesma carga e pode compartilhar a descoberta.\n[FIM]",
+      "fields": {
+        "TEMA": "Meu universo: arquipélago orbital",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Cartografia",
+        "TITULO": "Explorar o local relacionado à mesma carga",
+        "CONTEXTO": "Duas plataformas registraram trajetos diferentes para a mesma carga. Cenário informado: Estações flutuantes ligadas por elevadores de carga",
+        "OBJETIVO": "Explorar o local relacionado à mesma carga, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado à mesma carga e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à mesma carga não foi verificado por completo. Restrições: Não interromper o abastecimento.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até a mesma carga e pode compartilhar a descoberta."
+      },
+      "plan": {
+        "intent": "explorar",
+        "target": "o local relacionado a a mesma carga",
+        "setting": "Estações flutuantes ligadas por elevadores de carga.",
+        "conflict": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "obstacle": "O acesso ao local relacionado a a mesma carga não foi verificado por completo.",
+        "success": "a equipe tiver mapeado o local relacionado a a mesma carga e registrado os pontos de referência",
+        "reward": "a equipe recebe crédito pela rota documentada até a mesma carga e pode compartilhar a descoberta",
+        "difficulty": "Fácil",
+        "features": [],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:Duas plataformas registraram trajetos diferentes para a mesma carga",
+          "target:o local relacionado a a mesma carga"
+        ],
+        "trigger": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "affected_character": "o local relacionado a a mesma carga",
+        "requester": "grupo responsável pelo cenário",
+        "motivation": "resolver Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "central_problem": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:explorar:o local relacionado a a mesma carga",
+        "target": "o local relacionado a a mesma carga",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:o local relacionado a a mesma carga"
+            ],
+            "effects": [
+              "obstacle:overcome:O acesso ao local relacionado a a mesma carga não foi verificado por completo"
+            ],
+            "entity": "o local relacionado a a mesma carga"
+          },
+          {
+            "name": "executar_explorar",
+            "preconditions": [
+              "problem:Duas plataformas registraram trajetos diferentes para a mesma carga",
+              "target:o local relacionado a a mesma carga",
+              "obstacle:overcome:O acesso ao local relacionado a a mesma carga não foi verificado por completo"
+            ],
+            "effects": [
+              "goal:explorar:o local relacionado a a mesma carga"
+            ],
+            "entity": "o local relacionado a a mesma carga"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:explorar:o local relacionado a a mesma carga"
+            ],
+            "effects": [
+              "problem:resolved:Duas plataformas registraram trajetos diferentes para a mesma carga",
+              "success:verified:o local relacionado a a mesma carga"
+            ],
+            "entity": "o local relacionado a a mesma carga"
+          }
+        ],
+        "obstacles": [
+          "O acesso ao local relacionado a a mesma carga não foi verificado por completo"
+        ],
+        "success_conditions": [
+          "problem:resolved:Duas plataformas registraram trajetos diferentes para a mesma carga",
+          "success:verified:o local relacionado a a mesma carga"
+        ],
+        "desired_final_state": [
+          "problem:resolved:Duas plataformas registraram trajetos diferentes para a mesma carga",
+          "success:verified:o local relacionado a a mesma carga"
+        ],
+        "reward": "a equipe recebe crédito pela rota documentada até a mesma carga e pode compartilhar a descoberta",
+        "difficulty": "Fácil",
+        "entity_state": "problema ativo",
+        "event": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "explorar",
+        "action_target": "o local relacionado a a mesma carga",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:o local relacionado a a mesma carga"
+      },
+      "context": {
+        "theme": "Meu universo: arquipélago orbital",
+        "type": "Cartografia",
+        "features": [],
+        "domains": [],
+        "theme_domains": [],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [],
+        "description": "Duas plataformas registraram trajetos diferentes para a mesma carga.",
+        "universe": "Estações flutuantes ligadas por elevadores de carga.",
+        "constraints": "Não interromper o abastecimento.",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [
+          "tema: Meu universo: arquipélago orbital"
+        ],
+        "selected_domain": null,
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+          "subject": "",
+          "object": "a mesma carga",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": [
+            "a mesma carga"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "Duas plataformas registraram trajetos diferentes para a mesma carga. Cenário informado: Estações flutuantes ligadas por elevadores de carga",
+        "event": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "actor": "",
+        "entity": "a mesma carga",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: Duas plataformas registraram trajetos diferentes para a mesma carga",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Explorar o local relacionado a a mesma carga, mapear o percurso e registrar os pontos verificados.",
+        "success": "a equipe tiver mapeado o local relacionado a a mesma carga e registrado os pontos de referência",
+        "obstacle": "O acesso ao local relacionado a a mesma carga não foi verificado por completo.",
+        "reward": "a equipe recebe crédito pela rota documentada até a mesma carga e pode compartilhar a descoberta",
+        "title": "Explorar o local relacionado a a mesma carga",
+        "action_mode": "exploracao",
+        "frame_id": null,
+        "domain_id": null,
+        "anchors": [
+          "a mesma carga"
+        ],
+        "facts": {
+          "raw": "Duas plataformas registraram trajetos diferentes para a mesma carga",
+          "subject": "",
+          "object": "a mesma carga",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": [
+            "a mesma carga"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Meu universo: arquipélago orbital",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Cartografia",
+          "TITULO": "Explorar o local relacionado à mesma carga",
+          "CONTEXTO": "Duas plataformas registraram trajetos diferentes para a mesma carga. Cenário informado: Estações flutuantes ligadas por elevadores de carga",
+          "OBJETIVO": "Explorar o local relacionado à mesma carga, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado à mesma carga e registrado os pontos de referência.",
+          "OBSTACULO": "O acesso ao local relacionado à mesma carga não foi verificado por completo. Restrições: Não interromper o abastecimento.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até a mesma carga e pode compartilhar a descoberta."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35107
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Ateliê de restauração",
+      "tipo": "Investigação",
+      "dificuldade": "Média",
+      "descricao": "Uma gravura foi substituída antes da abertura da exposição.",
+      "universo": "Um ateliê comunitário restaura obras de diferentes bairros.",
+      "restricoes": "Preservar a obra original.",
+      "seed": 35108
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Ateliê de restauração\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo gravura\n[CONTEXTO] Uma gravura foi substituída antes da abertura da exposição. Cenário informado: Um ateliê comunitário restaura obras de diferentes bairros\n[OBJETIVO] Investigar origem do acontecimento envolvendo gravura e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo gravura forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir. Restrições: Preservar a obra original.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma gravura são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+      "fields": {
+        "TEMA": "Ateliê de restauração",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo gravura",
+        "CONTEXTO": "Uma gravura foi substituída antes da abertura da exposição. Cenário informado: Um ateliê comunitário restaura obras de diferentes bairros",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo gravura e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo gravura forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir. Restrições: Preservar a obra original.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma gravura são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan": {
+        "intent": "investigar",
+        "target": "origem do acontecimento envolvendo gravura",
+        "setting": "Um ateliê comunitário restaura obras de diferentes bairros.",
+        "conflict": "Uma gravura foi substituída antes da abertura da exposição",
+        "obstacle": "Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados.",
+        "success": "as evidências sobre origem do acontecimento envolvendo gravura forem registradas e a sequência do acontecimento puder ser verificada",
+        "reward": "as evidências verificadas sobre uma gravura são registradas e disponibilizadas às partes envolvidas",
+        "difficulty": "Média",
+        "features": [],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:Uma gravura foi substituída antes da abertura da exposição",
+          "target:origem do acontecimento envolvendo gravura"
+        ],
+        "trigger": "Uma gravura foi substituída antes da abertura da exposição",
+        "affected_character": "origem do acontecimento envolvendo gravura",
+        "requester": "Uma gravura",
+        "motivation": "resolver Uma gravura foi substituída antes da abertura da exposição",
+        "central_problem": "Uma gravura foi substituída antes da abertura da exposição",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:investigar:origem do acontecimento envolvendo gravura",
+        "target": "origem do acontecimento envolvendo gravura",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:origem do acontecimento envolvendo gravura"
+            ],
+            "effects": [
+              "obstacle:overcome:Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados"
+            ],
+            "entity": "origem do acontecimento envolvendo gravura"
+          },
+          {
+            "name": "executar_investigar",
+            "preconditions": [
+              "problem:Uma gravura foi substituída antes da abertura da exposição",
+              "target:origem do acontecimento envolvendo gravura",
+              "obstacle:overcome:Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados"
+            ],
+            "effects": [
+              "goal:investigar:origem do acontecimento envolvendo gravura"
+            ],
+            "entity": "origem do acontecimento envolvendo gravura"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:investigar:origem do acontecimento envolvendo gravura"
+            ],
+            "effects": [
+              "problem:resolved:Uma gravura foi substituída antes da abertura da exposição",
+              "success:verified:origem do acontecimento envolvendo gravura"
+            ],
+            "entity": "origem do acontecimento envolvendo gravura"
+          }
+        ],
+        "obstacles": [
+          "Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados"
+        ],
+        "success_conditions": [
+          "problem:resolved:Uma gravura foi substituída antes da abertura da exposição",
+          "success:verified:origem do acontecimento envolvendo gravura"
+        ],
+        "desired_final_state": [
+          "problem:resolved:Uma gravura foi substituída antes da abertura da exposição",
+          "success:verified:origem do acontecimento envolvendo gravura"
+        ],
+        "reward": "as evidências verificadas sobre uma gravura são registradas e disponibilizadas às partes envolvidas",
+        "difficulty": "Média",
+        "entity_state": "problema ativo",
+        "event": "Uma gravura foi substituída antes da abertura da exposição",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "investigar",
+        "action_target": "origem do acontecimento envolvendo gravura",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:origem do acontecimento envolvendo gravura"
+      },
+      "context": {
+        "theme": "Ateliê de restauração",
+        "type": "Investigação",
+        "features": [],
+        "domains": [],
+        "theme_domains": [],
+        "universe_domains": [],
+        "mentioned_domains": [
+          "music"
+        ],
+        "matched_concepts": [],
+        "description": "Uma gravura foi substituída antes da abertura da exposição.",
+        "universe": "Um ateliê comunitário restaura obras de diferentes bairros.",
+        "constraints": "Preservar a obra original.",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [
+          "tema: Ateliê de restauração"
+        ],
+        "selected_domain": null,
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "Uma gravura foi substituída antes da abertura da exposição",
+          "subject": "Uma gravura",
+          "object": "Uma gravura",
+          "verb": "substituida",
+          "event_kind": "alteration",
+          "place": "",
+          "anchors": [
+            "Uma gravura"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "Uma gravura foi substituída antes da abertura da exposição. Cenário informado: Um ateliê comunitário restaura obras de diferentes bairros",
+        "event": "Uma gravura foi substituída antes da abertura da exposição",
+        "actor": "Uma gravura",
+        "entity": "Uma gravura",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: Uma gravura foi substituída antes da abertura da exposição",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Investigar origem do acontecimento envolvendo gravura e registrar evidências que permitam verificar o que ocorreu.",
+        "success": "as evidências sobre origem do acontecimento envolvendo gravura forem registradas e a sequência do acontecimento puder ser verificada",
+        "obstacle": "Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados.",
+        "reward": "as evidências verificadas sobre uma gravura são registradas e disponibilizadas às partes envolvidas",
+        "title": "Investigar origem do acontecimento envolvendo gravura",
+        "action_mode": "investigacao",
+        "frame_id": null,
+        "domain_id": null,
+        "anchors": [
+          "Uma gravura"
+        ],
+        "facts": {
+          "raw": "Uma gravura foi substituída antes da abertura da exposição",
+          "subject": "Uma gravura",
+          "object": "Uma gravura",
+          "verb": "substituida",
+          "event_kind": "alteration",
+          "place": "",
+          "anchors": [
+            "Uma gravura"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.7512205839157104,
+        0.2487795054912567,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ateliê de restauração",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "Investigar origem do acontecimento envolvendo gravura",
+          "CONTEXTO": "Uma gravura foi substituída antes da abertura da exposição. Cenário informado: Um ateliê comunitário restaura obras de diferentes bairros",
+          "OBJETIVO": "Investigar origem do acontecimento envolvendo gravura e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo gravura forem registradas e a sequência do acontecimento puder ser verificada.",
+          "OBSTACULO": "Os registros sobre a gravura estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir. Restrições: Preservar a obra original.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma gravura são registradas e disponibilizadas às partes envolvidas."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35108
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Esportes de inverno",
+      "tipo": "Organização",
+      "dificuldade": "Difícil",
+      "descricao": "",
+      "universo": "",
+      "restricoes": "",
+      "seed": 35109
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Esportes de inverno\n[DIFICULDADE] Difícil\n[TIPO] Organização\n[TITULO] Organizar um plano para a manifestação da torcida\n[CONTEXTO] A diretoria anuncia uma mudança contestada. Torcedores organizam uma manifestação pacífica sobre a gestão do clube.\n[OBJETIVO] Organizar um plano para a manifestação da torcida em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano para a manifestação da torcida for aprovado pelos envolvidos e suas etapas puderem ser verificadas.\n[OBSTACULO] A diretoria e os torcedores recusam inicialmente o mesmo local de diálogo. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo.\n[FIM]",
+      "fields": {
+        "TEMA": "Esportes de inverno",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Organização",
+        "TITULO": "Organizar um plano para a manifestação da torcida",
+        "CONTEXTO": "A diretoria anuncia uma mudança contestada. Torcedores organizam uma manifestação pacífica sobre a gestão do clube.",
+        "OBJETIVO": "Organizar um plano para a manifestação da torcida em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano para a manifestação da torcida for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+        "OBSTACULO": "A diretoria e os torcedores recusam inicialmente o mesmo local de diálogo. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo."
+      },
+      "plan": {
+        "intent": "criar",
+        "target": "um plano para a manifestação da torcida",
+        "setting": "Esportes de inverno",
+        "conflict": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+        "obstacle": "a diretoria e os torcedores recusam inicialmente o mesmo local de diálogo",
+        "success": "um plano para a manifestação da torcida for aprovado pelos envolvidos e suas etapas puderem ser verificadas",
+        "reward": "as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo",
+        "difficulty": "Difícil",
+        "features": [],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+          "target:um plano para a manifestação da torcida"
+        ],
+        "trigger": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+        "affected_character": "um plano para a manifestação da torcida",
+        "requester": "representante da torcida",
+        "motivation": "resolver torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+        "central_problem": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:criar:um plano para a manifestação da torcida",
+        "target": "um plano para a manifestação da torcida",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:um plano para a manifestação da torcida"
+            ],
+            "effects": [
+              "obstacle:overcome:a diretoria e os torcedores recusam inicialmente o mesmo local de diálogo"
+            ],
+            "entity": "um plano para a manifestação da torcida"
+          },
+          {
+            "name": "executar_criar",
+            "preconditions": [
+              "problem:torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+              "target:um plano para a manifestação da torcida",
+              "obstacle:overcome:a diretoria e os torcedores recusam inicialmente o mesmo local de diálogo"
+            ],
+            "effects": [
+              "goal:criar:um plano para a manifestação da torcida"
+            ],
+            "entity": "um plano para a manifestação da torcida"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:criar:um plano para a manifestação da torcida"
+            ],
+            "effects": [
+              "problem:resolved:torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+              "success:verified:um plano para a manifestação da torcida"
+            ],
+            "entity": "um plano para a manifestação da torcida"
+          }
+        ],
+        "obstacles": [
+          "a diretoria e os torcedores recusam inicialmente o mesmo local de diálogo"
+        ],
+        "success_conditions": [
+          "problem:resolved:torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+          "success:verified:um plano para a manifestação da torcida"
+        ],
+        "desired_final_state": [
+          "problem:resolved:torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+          "success:verified:um plano para a manifestação da torcida"
+        ],
+        "reward": "as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo",
+        "difficulty": "Difícil",
+        "entity_state": "problema ativo",
+        "event": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+        "location": "praça diante do estádio",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "criar",
+        "action_target": "um plano para a manifestação da torcida",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:um plano para a manifestação da torcida"
+      },
+      "context": {
+        "theme": "Esportes de inverno",
+        "type": "Organização",
+        "features": [],
+        "domains": [
+          "sport"
+        ],
+        "theme_domains": [
+          "sport"
+        ],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [
+          "a equipe perdeu acesso ao equipamento",
+          "atleta",
+          "cerimônia de premiação",
+          "equipamento esportivo",
+          "estádio",
+          "final do campeonato",
+          "o placar parou de funcionar",
+          "o troféu desapareceu antes da final",
+          "organizadora do torneio",
+          "partida decisiva",
+          "pista de corrida",
+          "placar eletrônico",
+          "prova classificatória",
+          "quadra",
+          "treinador",
+          "troféu",
+          "uma falha ameaça interromper a partida",
+          "uniformes",
+          "vestiário",
+          "árbitra"
+        ],
+        "description": "",
+        "universe": "",
+        "constraints": "",
+        "understanding": "user_context_only",
+        "unknown_terms": [],
+        "selected_domain": "sport",
+        "selected_frame": "fan_protest",
+        "event_facts": {
+          "raw": "",
+          "subject": "",
+          "object": "",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": []
+        },
+        "contextual_policy": "tema"
+      },
+      "narrative_plan": {
+        "context": "A diretoria anuncia uma mudança contestada. Torcedores organizam uma manifestação pacífica sobre a gestão do clube.",
+        "event": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+        "actor": "representante da torcida",
+        "entity": "manifestação da torcida",
+        "location": "praça diante do estádio",
+        "motivation": "garantir que as reivindicações sejam ouvidas sem interromper o jogo",
+        "consequence": "a tensão pode crescer quando os grupos se encontrarem",
+        "objective": "Organizar um plano para a manifestação da torcida em etapas verificáveis e obter a aprovação dos envolvidos.",
+        "success": "um plano para a manifestação da torcida for aprovado pelos envolvidos e suas etapas puderem ser verificadas",
+        "obstacle": "a diretoria e os torcedores recusam inicialmente o mesmo local de diálogo",
+        "reward": "as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo",
+        "title": "Organizar um plano para a manifestação da torcida",
+        "action_mode": "organizacao",
+        "frame_id": "fan_protest",
+        "domain_id": "sport",
+        "anchors": [],
+        "facts": {
+          "raw": "",
+          "subject": "",
+          "object": "",
+          "verb": "",
+          "event_kind": "unspecified",
+          "place": "",
+          "anchors": []
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Esportes de inverno",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Organização",
+          "TITULO": "Organizar um plano para a manifestação da torcida",
+          "CONTEXTO": "A diretoria anuncia uma mudança contestada. Torcedores organizam uma manifestação pacífica sobre a gestão do clube.",
+          "OBJETIVO": "Organizar um plano para a manifestação da torcida em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano para a manifestação da torcida for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+          "OBSTACULO": "A diretoria e os torcedores recusam inicialmente o mesmo local de diálogo. O prazo exige concluir uma etapa intermediária antes da ação final.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35109
+    },
+    "error": null
+  },
+  {
+    "request": {
+      "tema": "Meu universo",
+      "tipo": "Tipo personalizado: mediação comunitária",
+      "dificuldade": "Média",
+      "descricao": "Três comunidades discordam sobre o calendário de acesso a uma fonte.",
+      "universo": "Uma cidade subterrânea organiza o acesso coletivo a fontes termais.",
+      "restricoes": "Garantir quotas iguais.",
+      "seed": 35110
+    },
+    "result": {
+      "strategy": "QuestForge neuro-simbólico",
+      "text": "[TEMA] Meu universo\n[DIFICULDADE] Média\n[TIPO] Tipo personalizado: mediação comunitária\n[TITULO] Negociar um acordo sobre o calendário de acesso a uma fonte\n[CONTEXTO] Três comunidades discordam sobre o calendário de acesso a uma fonte. Cenário informado: Uma cidade subterrânea organiza o acesso coletivo a fontes termais\n[OBJETIVO] Negociar um acordo sobre o calendário de acesso a uma fonte, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre o calendário de acesso a uma fonte.\n[OBSTACULO] As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir. Restrições: Garantir quotas iguais.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre o calendário de acesso a uma fonte e convidam o grupo a acompanhar sua execução.\n[FIM]",
+      "fields": {
+        "TEMA": "Meu universo",
+        "DIFICULDADE": "Média",
+        "TIPO": "Tipo personalizado: mediação comunitária",
+        "TITULO": "Negociar um acordo sobre o calendário de acesso a uma fonte",
+        "CONTEXTO": "Três comunidades discordam sobre o calendário de acesso a uma fonte. Cenário informado: Uma cidade subterrânea organiza o acesso coletivo a fontes termais",
+        "OBJETIVO": "Negociar um acordo sobre o calendário de acesso a uma fonte, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre o calendário de acesso a uma fonte.",
+        "OBSTACULO": "As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir. Restrições: Garantir quotas iguais.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre o calendário de acesso a uma fonte e convidam o grupo a acompanhar sua execução."
+      },
+      "plan": {
+        "intent": "negociar",
+        "target": "um acordo sobre o calendário de acesso a uma fonte",
+        "setting": "Uma cidade subterrânea organiza o acesso coletivo a fontes termais.",
+        "conflict": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "obstacle": "As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum.",
+        "success": "as partes aceitarem e registrarem um acordo sobre o calendário de acesso a uma fonte",
+        "reward": "as partes registram o acordo sobre o calendário de acesso a uma fonte e convidam o grupo a acompanhar sua execução",
+        "difficulty": "Média",
+        "features": [
+          "urbano"
+        ],
+        "secondary_intent": null,
+        "secondary_target": "",
+        "secondary_success": ""
+      },
+      "causal_plan": {
+        "initial_state": [
+          "mission:active",
+          "problem:Três comunidades discordam sobre o calendário de acesso a uma fonte",
+          "target:um acordo sobre o calendário de acesso a uma fonte"
+        ],
+        "trigger": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "affected_character": "um acordo sobre o calendário de acesso a uma fonte",
+        "requester": "Três comunidades",
+        "motivation": "resolver Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "central_problem": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "consequence": "A atividade relacionada permanece ameaçada",
+        "goal": "goal:negociar:um acordo sobre o calendário de acesso a uma fonte",
+        "target": "um acordo sobre o calendário de acesso a uma fonte",
+        "actions": [
+          {
+            "name": "superar_obstaculo",
+            "preconditions": [
+              "mission:active",
+              "target:um acordo sobre o calendário de acesso a uma fonte"
+            ],
+            "effects": [
+              "obstacle:overcome:As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum"
+            ],
+            "entity": "um acordo sobre o calendário de acesso a uma fonte"
+          },
+          {
+            "name": "executar_negociar",
+            "preconditions": [
+              "problem:Três comunidades discordam sobre o calendário de acesso a uma fonte",
+              "target:um acordo sobre o calendário de acesso a uma fonte",
+              "obstacle:overcome:As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum"
+            ],
+            "effects": [
+              "goal:negociar:um acordo sobre o calendário de acesso a uma fonte"
+            ],
+            "entity": "um acordo sobre o calendário de acesso a uma fonte"
+          },
+          {
+            "name": "verificar_resultado",
+            "preconditions": [
+              "goal:negociar:um acordo sobre o calendário de acesso a uma fonte"
+            ],
+            "effects": [
+              "problem:resolved:Três comunidades discordam sobre o calendário de acesso a uma fonte",
+              "success:verified:um acordo sobre o calendário de acesso a uma fonte"
+            ],
+            "entity": "um acordo sobre o calendário de acesso a uma fonte"
+          }
+        ],
+        "obstacles": [
+          "As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum"
+        ],
+        "success_conditions": [
+          "problem:resolved:Três comunidades discordam sobre o calendário de acesso a uma fonte",
+          "success:verified:um acordo sobre o calendário de acesso a uma fonte"
+        ],
+        "desired_final_state": [
+          "problem:resolved:Três comunidades discordam sobre o calendário de acesso a uma fonte",
+          "success:verified:um acordo sobre o calendário de acesso a uma fonte"
+        ],
+        "reward": "as partes registram o acordo sobre o calendário de acesso a uma fonte e convidam o grupo a acompanhar sua execução",
+        "difficulty": "Média",
+        "entity_state": "problema ativo",
+        "event": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "location": "",
+        "cause": "causa subjacente ainda não identificada",
+        "action": "negociar",
+        "action_target": "um acordo sobre o calendário de acesso a uma fonte",
+        "purpose": "solucionar o problema central",
+        "reward_unlock_condition": "success:verified:um acordo sobre o calendário de acesso a uma fonte"
+      },
+      "context": {
+        "theme": "Meu universo",
+        "type": "Tipo personalizado: mediação comunitária",
+        "features": [
+          "urbano"
+        ],
+        "domains": [],
+        "theme_domains": [],
+        "universe_domains": [],
+        "mentioned_domains": [],
+        "matched_concepts": [],
+        "description": "Três comunidades discordam sobre o calendário de acesso a uma fonte.",
+        "universe": "Uma cidade subterrânea organiza o acesso coletivo a fontes termais.",
+        "constraints": "Garantir quotas iguais.",
+        "understanding": "lexicon_partial",
+        "unknown_terms": [
+          "tema: Meu universo"
+        ],
+        "selected_domain": null,
+        "selected_frame": null,
+        "event_facts": {
+          "raw": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+          "subject": "Três comunidades",
+          "object": "o calendário de acesso a uma fonte",
+          "verb": "discordam sobre",
+          "event_kind": "dispute",
+          "place": "",
+          "anchors": [
+            "Três comunidades",
+            "o calendário de acesso a uma fonte"
+          ]
+        },
+        "contextual_policy": "descrição do usuário"
+      },
+      "narrative_plan": {
+        "context": "Três comunidades discordam sobre o calendário de acesso a uma fonte. Cenário informado: Uma cidade subterrânea organiza o acesso coletivo a fontes termais",
+        "event": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "actor": "Três comunidades",
+        "entity": "o calendário de acesso a uma fonte",
+        "location": "",
+        "motivation": "responder ao acontecimento descrito: Três comunidades discordam sobre o calendário de acesso a uma fonte",
+        "consequence": "a situação descrita permanecer sem uma resposta verificada",
+        "objective": "Negociar um acordo sobre o calendário de acesso a uma fonte, registrar os termos e obter a aceitação das partes.",
+        "success": "as partes aceitarem e registrarem um acordo sobre o calendário de acesso a uma fonte",
+        "obstacle": "As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum.",
+        "reward": "as partes registram o acordo sobre o calendário de acesso a uma fonte e convidam o grupo a acompanhar sua execução",
+        "title": "Negociar um acordo sobre o calendário de acesso a uma fonte",
+        "action_mode": "diplomacia",
+        "frame_id": null,
+        "domain_id": null,
+        "anchors": [
+          "Três comunidades",
+          "o calendário de acesso a uma fonte"
+        ],
+        "facts": {
+          "raw": "Três comunidades discordam sobre o calendário de acesso a uma fonte",
+          "subject": "Três comunidades",
+          "object": "o calendário de acesso a uma fonte",
+          "verb": "discordam sobre",
+          "event_kind": "dispute",
+          "place": "",
+          "anchors": [
+            "Três comunidades",
+            "o calendário de acesso a uma fonte"
+          ]
+        }
+      },
+      "neural_intent_probabilities": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5239242911338806,
+        0.0,
+        0.0,
+        0.47607579827308655
+      ],
+      "validation": {
+        "valid": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Meu universo",
+          "DIFICULDADE": "Média",
+          "TIPO": "Tipo personalizado: mediação comunitária",
+          "TITULO": "Negociar um acordo sobre o calendário de acesso a uma fonte",
+          "CONTEXTO": "Três comunidades discordam sobre o calendário de acesso a uma fonte. Cenário informado: Uma cidade subterrânea organiza o acesso coletivo a fontes termais",
+          "OBJETIVO": "Negociar um acordo sobre o calendário de acesso a uma fonte, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre o calendário de acesso a uma fonte.",
+          "OBSTACULO": "As partes envolvidas discordam sobre o calendário de acesso a uma fonte e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir. Restrições: Garantir quotas iguais.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre o calendário de acesso a uma fonte e convidam o grupo a acompanhar sua execução."
+        },
+        "plan_errors": []
+      },
+      "causal_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "semantic_validation": {
+        "valid": true,
+        "errors": []
+      },
+      "seed": 35110
+    },
+    "error": null
+  }
+]

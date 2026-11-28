@@ -73,6 +73,8 @@ KNOWN_TYPE_TERMS = {
     "sabotagem", "fuga", "negociação", "coleta", "infiltração", "defesa", "evacuação",
     "reconstrução", "salvamento", "contenção", "mediação", "rastreamento", "espionagem", "busca",
     "proteger", "investigar", "recuperar", "negociar", "reparar", "escoltar", "transportar",
+    "proteção", "protecao", "organização", "organizacao", "organizar", "mistério", "misterio",
+    "análise", "tática", "tatica", "análise tática", "analise tatica", "cartografia", "mapeamento",
     "sabotar", "infiltrar", "rastrear", "mediar", "escapar", "defender", "evacuar", "explorar", "composta",
 }
 

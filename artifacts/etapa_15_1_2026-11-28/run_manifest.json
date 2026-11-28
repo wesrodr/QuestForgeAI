@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-28",
+  "baseline_commit": "ecc467aaa8f88be1def0fef0ee48c435a588d9ac",
+  "baseline_checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "current_checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "current_source_sha256": {
+    "backend/hybrid/semantic_planner.py": "9ebf8acc73c0233a8d03e64ae673f493f6327661a82f884c0da6a8552f246be5",
+    "backend/hybrid/generator.py": "6214b69cddc27f7060ea75120480e7c9dccfcd1dd51764bc457f39c7f5ce7d63",
+    "backend/hybrid/context_interpreter.py": "375da21b8332e7c669607ee2e5d55b1fe7f455f24101d8925b0725bfdf01453b",
+    "backend/hybrid/world_knowledge.py": "f8ab900a1dfa6e582447837b5db9a31187aa80ef3816c6929a005710532d2082",
+    "backend/hybrid/world_knowledge.json": "31aa0824f324aa918b6ce634dadec7e11618564badeeda54352bae3000b0d3be",
+    "backend/hybrid/realization.py": "c922e68f3c536b2e73be4418da4e5c3bd8fc7435faff3b221de32b3c39d4b0c3",
+    "backend/hybrid/neural_model.py": "ac83cf137f4e3232498b5287959a9ddffcd7b45ae26e81637085cc8f055fb490",
+    "backend/api/service.py": "c27ec3c25c441bb5f02838e40602b20827880a6a353bde8f1997b1917d87139a",
+    "frontend/assets/app.js": "ba6f195746f82c401795214b8665d7bd7f4a0e2ee1bef2aa5d5227e382dea981",
+    "frontend/index.html": "acb700d1f7ee63ba06c526aae088fd70688de70682542fd350f40ca2d67775a3",
+    "Dockerfile": "b9c726e958e3cbd84760f75af0662433d5f559ba6d60b7b2ab2c0402bd521884",
+    "docker-compose.yml": "0b8ff0f17ae51daae706b669f774a7c0fab192bc45ddf036847684e820496373"
+  },
+  "paired_requests": {
+    "general": 100,
+    "football": 100,
+    "same_inputs_and_seeds": true,
+    "reserved_test_accessed": false
+  },
+  "docker": {
+    "image_id": "sha256:4f044bcc3b0b52e4a485a3d79095633892f3310e3f9f3d275b2efcd5ebb1e4e8",
+    "bytes": 315872386,
+    "api_healthy": true,
+    "gateway_healthy": true,
+    "api_tests_passed": 6,
+    "cli_exit_code": 0,
+    "network_connect_ex_external": 101
+  },
+  "tests": {
+    "suite_total": 107,
+    "passed": 106,
+    "skipped": 1
+  },
+  "host_container_parity": 5,
+  "generalization_probes": {
+    "n": 10,
+    "completed": 10,
+    "structural_valid": 10,
+    "causal_valid": 10,
+    "semantic_valid": 10,
+    "custom": 3
+  },
+  "metrics_file": "comparison_metrics.json",
+  "raw_baseline": "baseline_generations.jsonl",
+  "raw_post": "post_generations.jsonl"
+}

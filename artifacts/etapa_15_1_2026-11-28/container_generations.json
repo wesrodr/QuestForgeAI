@@ -1,0 +1,172 @@
+﻿[
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Futebol",
+                            "tipo":  "Sabotagem",
+                            "dificuldade":  "Difícil",
+                            "titulo":  "Sabotar a tentativa de pressionar a arbitragem",
+                            "contexto":  "Mensagens tentam pressionar a arbitragem antes da partida decisiva",
+                            "objetivo":  "Sabotar a tentativa de pressionar a arbitragem ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da tentativa de pressionar a arbitragem for comprometida e o efeito da sabotagem puder ser verificado.",
+                            "obstaculo":  "O plano adversário tem etapas redundantes e sua sequência ainda não foi confirmada. O prazo exige concluir uma etapa intermediária antes da ação final.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.",
+                            "seed":  15115,
+                            "estrategia":  "QuestForge neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "impedir",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "user_context_only",
+                                              "perfil_contextual":  "sport",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Festas",
+                            "tipo":  "Investigação",
+                            "dificuldade":  "Média",
+                            "titulo":  "Investigar circunstâncias da perda da lista de fornecedores",
+                            "contexto":  "A organização perdeu a lista de fornecedores horas antes da festa",
+                            "objetivo":  "Investigar circunstâncias da perda da lista de fornecedores e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da perda da lista de fornecedores forem registradas e a sequência do acontecimento puder ser verificada.",
+                            "obstaculo":  "Os registros sobre a lista de fornecedores estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, as evidências verificadas sobre a lista de fornecedores são registradas e disponibilizadas às partes envolvidas.",
+                            "seed":  15116,
+                            "estrategia":  "QuestForge neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "investigar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "user_context_only",
+                                              "perfil_contextual":  "celebration",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Música",
+                            "tipo":  "Resgate",
+                            "dificuldade":  "Difícil",
+                            "titulo":  "Resgatar a cantora",
+                            "contexto":  "A cantora não retornou ao camarim após o ensaio",
+                            "objetivo":  "Resgatar a cantora da situação de risco e registrar a entrega em segurança. A missão termina quando a retirada da cantora da situação de risco e a entrega em segurança forem confirmadas.",
+                            "obstaculo":  "O acesso ao camarim está restrito e a retirada precisa evitar danos. O prazo exige concluir uma etapa intermediária antes da ação final.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, a entrega segura da cantora é registrada e o grupo recebe apoio para a próxima etapa.",
+                            "seed":  15117,
+                            "estrategia":  "QuestForge neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "recuperar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "user_context_only",
+                                              "perfil_contextual":  "music",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Meu universo",
+                            "tipo":  "Exploração",
+                            "dificuldade":  "Fácil",
+                            "titulo":  "Explorar o local relacionado a uma câmara atrás do recife",
+                            "contexto":  "Uma equipe encontrou uma câmara atrás do recife. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia",
+                            "objetivo":  "Explorar o local relacionado a uma câmara atrás do recife, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma câmara atrás do recife e registrado os pontos de referência.",
+                            "obstaculo":  "O acesso ao local relacionado à câmara atrás do recife não foi verificado por completo.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma câmara atrás do recife e pode compartilhar a descoberta.",
+                            "seed":  15118,
+                            "estrategia":  "QuestForge neuro-simbólico",
+                            "avisos":  [
+                                           "Interpretação contextual parcial: tema: Meu universo"
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "explorar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "lexicon_partial",
+                                              "perfil_contextual":  "underwater",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Cyberpunk",
+                            "tipo":  "Diplomacia",
+                            "dificuldade":  "Média",
+                            "titulo":  "Negociar um acordo sobre a origem dos acessos inconsistentes",
+                            "contexto":  "A auditoria de acesso será fechada hoje. Duas credenciais foram associadas ao mesmo evento em horários distintos.",
+                            "objetivo":  "Negociar um acordo sobre a origem dos acessos inconsistentes, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a origem dos acessos inconsistentes.",
+                            "obstaculo":  "Parte dos registros usa um fuso horário diferente. Uma informação precisa ser confirmada antes de agir.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a origem dos acessos inconsistentes e convidam o grupo a acompanhar sua execução.",
+                            "seed":  15119,
+                            "estrategia":  "QuestForge neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "negociar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "lexicon_partial",
+                                              "perfil_contextual":  "technology",
+                                              "estrutura_contextual":  "access_audit"
+                                          }
+                        }
+                    ]
+    }
+]

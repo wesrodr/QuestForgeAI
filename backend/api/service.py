@@ -116,7 +116,8 @@ class QuestForgeService:
         for result in results:
             validation = result.get("validation") or {}
             causal_validation = result.get("causal_validation") or {}
-            if not validation.get("valid") or not causal_validation.get("valid"):
+            semantic_validation = result.get("semantic_validation") or {}
+            if not validation.get("valid") or not causal_validation.get("valid") or not semantic_validation.get("valid"):
                 raise GeneratedMissionRejectedError("O gerador rejeitou uma missão na validação final.")
             fields = result["fields"]
             unknown_terms = result.get("context", {}).get("unknown_terms", [])
@@ -139,7 +140,10 @@ class QuestForgeService:
                 "metadados": {
                     "intencao": result.get("plan", {}).get("intent"),
                     "causal_valid": bool(causal_validation.get("valid")),
+                    "semantic_valid": bool(semantic_validation.get("valid")),
                     "entendimento_contextual": result.get("context", {}).get("understanding"),
+                    "perfil_contextual": result.get("context", {}).get("selected_domain"),
+                    "estrutura_contextual": result.get("context", {}).get("selected_frame"),
                 },
             })
         return response

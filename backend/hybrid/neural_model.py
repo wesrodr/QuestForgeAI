@@ -57,12 +57,31 @@ class NarrativePlanner(nn.Module):
 
 
 def intent_groups_for_type(mission_type: str) -> list[list[str]]:
-    explicit = mission_type.casefold()
-    groups = {'investiga': ['investigar', 'localizar'], 'explora': ['explorar', 'localizar'], 'combate': ['impedir', 'proteger'], 'sobrevivência': ['proteger', 'transportar', 'recuperar'], 'diplomacia': ['negociar', 'criar'], 'resgate': ['localizar', 'recuperar', 'transportar'], 'escolta': ['transportar', 'proteger'], 'sabotar': ['impedir'], 'sabotagem': ['impedir'], 'negocia': ['negociar', 'criar'], 'fuga': ['transportar', 'proteger'], 'defesa': ['proteger', 'impedir'], 'defender': ['proteger', 'impedir'], 'coleta': ['recuperar', 'localizar'], 'reparo': ['reparar'], 'reparar': ['reparar'], 'criação': ['criar', 'negociar'], 'evacua': ['transportar', 'proteger'], 'escape': ['transportar', 'proteger'], 'infiltra': ['localizar', 'investigar'], 'rastrea': ['investigar', 'localizar'], 'conten': ['proteger', 'impedir'], 'media': ['negociar', 'criar'], 'busca': ['localizar', 'investigar'], 'salvamento': ['localizar', 'recuperar', 'transportar'], 'espionagem': ['investigar', 'localizar', 'impedir'], 'reconstru': ['reparar', 'investigar'], 'composta': ['investigar', 'recuperar', 'proteger', 'transportar', 'negociar', 'impedir'], 'prote': ['proteger', 'impedir']}
-    matched = [values for key, values in groups.items() if key in explicit]
-    if matched:
-        return matched
-    return [INTENT_LABELS]
+    import unicodedata
+    explicit = unicodedata.normalize("NFD", mission_type.casefold())
+    explicit = "".join(ch for ch in explicit if unicodedata.category(ch) != "Mn")
+    groups = (
+        ("investiga", ["investigar", "localizar"]), ("mister", ["investigar"]),
+        ("explora", ["explorar", "localizar"]), ("cartograf", ["explorar"]), ("mape", ["explorar"]),
+        ("combate", ["impedir", "proteger"]),
+        ("sobreviv", ["proteger", "transportar", "recuperar"]),
+        ("diplom", ["negociar", "criar"]), ("resgat", ["localizar", "recuperar", "transportar"]),
+        ("escolta", ["transportar", "proteger"]), ("sabot", ["impedir"]),
+        ("organiz", ["criar"]), ("analise tatica", ["investigar"]),
+        ("negocia", ["negociar", "criar"]), ("fuga", ["transportar", "proteger"]),
+        ("defesa", ["proteger", "impedir"]), ("defender", ["proteger", "impedir"]),
+        ("coleta", ["recuperar", "localizar"]), ("reparo", ["reparar"]),
+        ("reparar", ["reparar"]), ("criacao", ["criar", "negociar"]),
+        ("evacua", ["transportar", "proteger"]), ("escape", ["transportar", "proteger"]),
+        ("infiltra", ["localizar", "investigar"]), ("rastrea", ["investigar", "localizar"]),
+        ("conten", ["proteger", "impedir"]), ("media", ["negociar", "criar"]),
+        ("busca", ["localizar", "investigar"]), ("salvamento", ["localizar", "recuperar", "transportar"]),
+        ("espionagem", ["investigar", "localizar", "impedir"]), ("reconstr", ["reparar", "investigar"]),
+        ("composta", ["investigar", "recuperar", "proteger", "transportar", "negociar", "impedir"]),
+        ("prote", ["proteger", "impedir"]),
+    )
+    matched = [values for key, values in groups if key in explicit]
+    return matched or [INTENT_LABELS]
 
 
 def allowed_intents_for_type(mission_type: str) -> list[str]:

@@ -1,0 +1,90 @@
+﻿[
+    {
+        "id":  "api_vazia",
+        "response":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Corredor",
+                                             "tipo":  "Proteção",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Risco em curso",
+                                             "contexto":  "Ao correr, o corredor encontrou um corpo",
+                                             "objetivo":  "Impedir a ocorrência da interrupção do serviço de recurso mencionado na descrição. A missão termina após a equipe confirmar que a interrupção do serviço de recurso mencionado na descrição não ocorreu.",
+                                             "obstaculo":  "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.",
+                                             "recompensa":  "Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.",
+                                             "seed":  15015,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+                                                            "Interpretação contextual parcial: tema: Corredor, tipo: Proteção"
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "impedir",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     },
+        "payload":  {
+                        "restricoes":  "",
+                        "dificuldade":  "Média",
+                        "universo":  "",
+                        "descricao":  "Ao correr, o corredor encontrou um corpo",
+                        "tipo":  "Proteção",
+                        "seed":  15015,
+                        "quantidade":  1,
+                        "tema":  "Corredor"
+                    }
+    },
+    {
+        "id":  "api_com_campos_residuais_do_exemplo",
+        "response":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Corredor",
+                                             "tipo":  "Proteção",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Manter a equipe responsável a salvo",
+                                             "contexto":  "A navegadora subaquática relata o problema: ao correr, o corredor encontrou um corpo",
+                                             "objetivo":  "Manter a equipe responsável em segurança até o fim do risco imediato. A missão termina após a confirmação de que a equipe responsável está em segurança.",
+                                             "obstaculo":  "A rota está exposta e os recursos disponíveis precisam durar até a chegada. Uma informação precisa ser confirmada antes de agir. Restrições: O resgate deve preservar os cristais e evitar danos aos habitats.",
+                                             "recompensa":  "Após a conclusão da missão, as pessoas protegidas oferecem hospitalidade e apoio para a próxima etapa.",
+                                             "seed":  15015,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+                                                            "Interpretação contextual parcial: tema: Corredor, tipo: Proteção"
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "proteger",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     },
+        "payload":  {
+                        "restricoes":  "O resgate deve preservar os cristais e evitar danos aos habitats.",
+                        "dificuldade":  "Média",
+                        "universo":  "Uma civilização submarina que utiliza cristais como fonte de energia",
+                        "descricao":  "Ao correr, o corredor encontrou um corpo",
+                        "tipo":  "Proteção",
+                        "seed":  15015,
+                        "quantidade":  1,
+                        "tema":  "Corredor"
+                    }
+    }
+]

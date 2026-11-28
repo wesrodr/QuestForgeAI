@@ -19,7 +19,12 @@ def interpret(theme: str, mission_type: str, description: str = "", universe: st
     tokens = set(re.findall(r"[\wÀ-ÿ-]+", folded, flags=re.UNICODE))
     active_lexicon = feature_lexicon or FEATURE_LEXICON
     features = sorted(name for name, terms in active_lexicon.items() if tokens.intersection(terms))
-    domain_matches = match_domains(" ".join((theme, mission_type, description, universe, constraints)))
+    theme_matches = match_domains(theme)
+    universe_matches = match_domains(universe) if universe.strip() else []
+    mentioned_domains = match_domains(" ".join((description, constraints)))
+    # Setting selection must not be triggered by incidental words in a description
+    # or restriction. Explicit universe wins; otherwise use only the theme label.
+    domain_matches = universe_matches or theme_matches
     theme_tokens = set(re.findall(r"[\wÀ-ÿ-]+", unicodedata.normalize("NFC", theme).casefold(), flags=re.UNICODE))
     theme_terms = set().union(*FEATURE_LEXICON.values())
     known_themes = {"fantasia", "medieval", "futurista", "contemporâneo", "ficção científica"}
@@ -33,6 +38,9 @@ def interpret(theme: str, mission_type: str, description: str = "", universe: st
     # Texto informado pelo usuário permanece literal; ausência não é preenchida com tema arbitrário.
     return {"theme": normalize(theme), "type": normalize(mission_type), "features": features,
             "domains": [domain["id"] for domain in domain_matches],
+            "theme_domains": [domain["id"] for domain in theme_matches],
+            "universe_domains": [domain["id"] for domain in universe_matches],
+            "mentioned_domains": [domain["id"] for domain in mentioned_domains],
             "matched_concepts": sorted({concept for domain in domain_matches for key in ("roles", "places", "objects", "events", "risks") for concept in domain[key]}),
             "description": normalize(description), "universe": normalize(universe),
             "constraints": normalize(constraints), "understanding": "insufficient_context" if unknown and not (description.strip() or universe.strip()) else ("lexicon_partial" if unknown or features else "user_context_only"),

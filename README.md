@@ -1,4 +1,4 @@
-# QuestForge
+﻿# QuestForge
 
 ## Descrição
 
@@ -149,3 +149,7 @@ Para abrir o frontend local do QuestForgeAI, consulte [Etapa 15 — Frontend](do
 $docker = 'C:\Users\wesle\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'; & $docker compose up -d questforge-api questforge-local-gateway
 Start-Process http://localhost:8000
 ```
+
+## Etapa 15.1 — interpretação contextual, coerência e diversidade (28/11/2026)
+
+O planejador simbólico agora ancora objetivos nas entidades e acontecimentos descritos, trata tipos como Sabotagem e mediação de modo mais fiel, reduz seleção de eventos esportivos repetitivos e impede que campos avançados automáticos de exemplo contaminem pedidos posteriores. A versão atual foi reconstruída na imagem Docker questforgeai:etapa15; 106 testes passaram (1 ignorado), mais seis testes da API dentro do container. As baterias pareadas usaram o mesmo checkpoint/seeds em 100 pedidos gerais e 100 de Futebol antes/depois. Em Futebol, alvos de equipamento caíram de 91 para 3 e esqueletos repetidos de 82% para 20%. Na bateria geral, âncoras em objetivos passaram de 1/90 para 90/90, porém a repetição medida piorou de 52% para 86%; por isso a diversidade geral continua pendente. A interface serviu HTML e ativos HTTP 200, mas o teste visual no navegador não foi possível nesta sessão. Confira o parecer, métricas, limitações e comandos em [Etapa 15.1](docs/ETAPA_15_1_COERENCIA_E_DIVERSIDADE.md); saídas brutas estão em [artifacts/etapa_15_1_2026-11-28](artifacts/etapa_15_1_2026-11-28/).

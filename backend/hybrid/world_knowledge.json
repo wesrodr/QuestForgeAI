@@ -2,21 +2,1395 @@
   "schema": "questforge-world-knowledge-v1",
   "origin": "conceitos originais do QuestForgeAI; nenhum texto de dataset externo foi copiado",
   "domains": [
-    {"id":"celebration","label":"Festas e celebrações","aliases":["festa","festas","festival","celebração","casamento","aniversário","carnaval","formatura"],"roles":["anfitrião","organizadora","artista convidado","técnica de palco"],"places":["salão de eventos","praça central","palco principal","cozinha do evento"],"objects":["convites","instrumento musical","painel de iluminação","bolo cerimonial","figurino"],"events":["abertura da celebração","apresentação principal","concurso de fantasias","cerimônia de premiação"],"risks":["a atração principal não chegou","o sistema de iluminação falhou","os convites foram trocados","uma peça da decoração desapareceu"]},
-    {"id":"sport","label":"Esportes","aliases":["esporte","esportes","futebol","campeonato","torneio","corrida","partida"],"roles":["atleta","árbitra","treinador","organizadora do torneio"],"places":["estádio","quadra","pista de corrida","vestiário"],"objects":["troféu","uniformes","placar eletrônico","equipamento esportivo"],"events":["final do campeonato","cerimônia de premiação","partida decisiva","prova classificatória"],"risks":["o placar parou de funcionar","o troféu desapareceu antes da final","a equipe perdeu acesso ao equipamento","uma falha ameaça interromper a partida"]},
-    {"id":"education","label":"Educação","aliases":["escola","escolas","educação","universidade","faculdade","sala de aula"],"roles":["estudante","professora","bibliotecário","coordenadora"],"places":["biblioteca","laboratório escolar","auditório","pátio da escola"],"objects":["projeto científico","livro de registros","material da exposição","chave do laboratório"],"events":["feira de ciências","apresentação de projetos","matrícula","competição acadêmica"],"risks":["os projetos foram misturados","o laboratório ficará fechado durante a apresentação","um livro necessário foi devolvido no local errado","a equipe perdeu uma peça do experimento"]},
-    {"id":"music","label":"Música e arte","aliases":["música","show","concerto","banda","orquestra","arte","exposição","teatro"],"roles":["músico","curadora","produtor do espetáculo","técnica de som"],"places":["camarim","sala de ensaio","galeria","palco"],"objects":["partitura original","instrumento","microfone","obra em exposição"],"events":["estreia do concerto","abertura da exposição","apresentação ao vivo","ensaio geral"],"risks":["a partitura desapareceu antes da estreia","o microfone principal transmite uma interferência","uma obra foi entregue à galeria errada","o instrumento da solista foi danificado"]},
-    {"id":"cinema","label":"Cinema","aliases":["cinema","filme","filmagem","estúdio","gravação"],"roles":["diretora","roteirista","técnico de iluminação","produtora"],"places":["estúdio de gravação","sala de edição","locação externa","arquivo de produção"],"objects":["roteiro revisado","cartão de memória","figurino de cena","claquete"],"events":["último dia de filmagem","estreia do filme","gravação da cena final","sessão de pré-estreia"],"risks":["o cartão com as cenas foi perdido","a locação será interditada","duas versões do roteiro chegaram ao set","o figurino da cena final foi trocado"]},
-    {"id":"agriculture","label":"Agricultura e natureza","aliases":["agricultura","fazenda","plantação","colheita","floresta","natureza","lavoura"],"roles":["agricultora","veterinário","guarda-florestal","técnica agrícola"],"places":["estufa comunitária","armazém da fazenda","reserva florestal","canal de irrigação"],"objects":["sementes","ferramenta de irrigação","registro de plantio","caixa de colheita"],"events":["início da colheita","feira de produtores","plantio da estação","vistoria ambiental"],"risks":["a irrigação foi interrompida","as sementes entregues não correspondem ao pedido","um trecho da reserva está bloqueado","a colheita precisa ser protegida de uma praga"]},
-    {"id":"health","label":"Saúde e hospitais","aliases":["hospital","saúde","clínica","enfermaria","medicina"],"roles":["médica","enfermeiro","farmacêutica","coordenador de plantão"],"places":["farmácia hospitalar","sala de triagem","laboratório clínico","ala de emergência"],"objects":["lote de medicamentos","amostra identificada","equipamento de monitoramento","prontuário de transferência"],"events":["troca de plantão","entrega de medicamentos","simulado de emergência","abertura da nova ala"],"risks":["um lote foi enviado à ala errada","o equipamento de monitoramento parou","duas amostras receberam etiquetas trocadas","a rota de transferência está bloqueada"]},
-    {"id":"culinary","label":"Culinária e comércio","aliases":["culinária","cozinha","restaurante","mercado","comércio","feira"],"roles":["cozinheira","feirante","fornecedora","gerente do mercado"],"places":["cozinha comunitária","mercado municipal","depósito de ingredientes","banca da feira"],"objects":["receita de família","caixa de ingredientes","balança comercial","forno industrial"],"events":["festival gastronômico","abertura da feira","entrega de ingredientes","concurso culinário"],"risks":["um ingrediente essencial não chegou","a receita original foi trocada","o forno deixou de funcionar antes do evento","as caixas foram entregues às bancas erradas"]},
-    {"id":"piracy","label":"Pirataria e navegação","aliases":["pirataria","pirata","piratas","navio","navegação","marinheiros"],"roles":["capitã","cartógrafo","contramestre","mensageira do porto"],"places":["porto antigo","convés do navio","farol costeiro","enseada protegida"],"objects":["mapa náutico","carga resgatada","diário de bordo","bandeira de sinalização"],"events":["chegada da frota ao porto","travessia noturna","troca de prisioneiros","disputa pela carga"],"risks":["o mapa aponta para um recife não sinalizado","a carga foi transferida para outra embarcação","o farol deixou de responder","dois grupos reivindicam a mesma rota"]},
-    {"id":"mythology","label":"Mitologia","aliases":["mitologia","mitologia grega","deuses gregos","olímpo","herói grego"],"roles":["oráculo","mensageiro dos deuses","arqueóloga","guardião do templo"],"places":["templo no alto da colina","santuário costeiro","câmara de oferendas","trilha até o oráculo"],"objects":["oferenda ritual","fragmento de inscrição","taça cerimonial","estátua votiva"],"events":["festival em honra à divindade","consulta ao oráculo","procissão do templo","jogos comemorativos"],"risks":["a inscrição foi removida antes da consulta","as oferendas foram levadas ao santuário errado","a procissão perdeu seu estandarte","um presságio dividiu os organizadores"]},
-    {"id":"horror","label":"Mistério e terror","aliases":["terror","terror psicológico","mistério","sobrenatural","assombração"],"roles":["investigadora","zelador","moradora testemunha","restaurador"],"places":["arquivo do prédio","corredor interditado","casa abandonada","sala de controle"],"objects":["gravação incompleta","chave antiga","planta do edifício","diário de ocorrências"],"events":["apagão durante a vigília","desaparecimento de um registro","ruído repetido à meia-noite","inspeção do local"],"risks":["as gravações terminam antes do ruído","duas testemunhas descrevem o mesmo corredor de formas incompatíveis","a saída foi bloqueada durante o apagão","um registro recente contradiz o arquivo antigo"]},
-    {"id":"technology","label":"Tecnologia e cyberpunk","aliases":["tecnologia","cyberpunk","robótica","inteligência artificial","rede digital"],"roles":["engenheira de sistemas","analista de segurança","operador de rede","técnica de manutenção"],"places":["centro de dados","oficina de próteses","torre de comunicações","mercado de tecnologia"],"objects":["módulo de autenticação","núcleo de energia","registro de acesso","drone de inspeção"],"events":["atualização da rede","apagão no distrito","auditoria do sistema","falha na transmissão"],"risks":["o registro de acesso foi alterado","a rede isolou os próprios operadores","o núcleo reserva está superaquecendo","duas cópias do módulo apresentam assinaturas diferentes"]},
-    {"id":"space","label":"Exploração espacial","aliases":["espaço","exploração espacial","estação espacial","nave espacial","colônia lunar"],"roles":["pilota","astrogeóloga","controladora de missão","técnico de suporte vital"],"places":["módulo de pesquisa","doca orbital","estufa da estação","superfície lunar"],"objects":["sonda de levantamento","módulo de comunicação","amostra mineral","filtro de suporte vital"],"events":["janela de lançamento","retorno da equipe externa","manobra de acoplamento","coleta de amostras"],"risks":["a sonda perdeu contato após o pouso","o filtro reserva está fora de especificação","a doca não reconhece a identificação da nave","uma tempestade de partículas encurtou a janela de retorno"]},
-    {"id":"underwater","label":"Mundos submarinos","aliases":["submarino","submarina","mundo submarino","civilização submarina","oceano profundo"],"roles":["navegadora subaquática","engenheiro de habitats","mediadora dos distritos","bióloga marinha"],"places":["habitat pressurizado","estufa submarina","doca de pesquisa","cúpula de observação"],"objects":["cristal de energia","filtro de água","cápsula de reparo","mapa das correntes"],"events":["cerimônia de troca de turno","manutenção do reator de cristais","abertura de uma nova cúpula","expedição ao recife profundo"],"risks":["um cristal perdeu estabilidade","o filtro atende apenas metade dos habitats","a corrente deslocou as marcações da rota","uma fissura exige evacuação coordenada"]},
-    {"id":"travel","label":"Viagens e cotidiano","aliases":["viagem","turismo","hotel","estação de trem","vida cotidiana","bairro"],"roles":["guia local","viajante","recepcionista","agente de transporte"],"places":["terminal rodoviário","pousada","centro histórico","ponto de encontro"],"objects":["bagagem identificada","reserva de hospedagem","bilhete de embarque","mapa da cidade"],"events":["saída do último transporte","chegada de excursão","abertura de uma rota turística","mudança de hospedagem"],"risks":["as reservas foram associadas aos nomes errados","uma mala foi levada para outro terminal","a rota está fechada para manutenção","o grupo perdeu o contato com o guia"]}
+    {
+      "id": "celebration",
+      "label": "Festas e celebrações",
+      "aliases": [
+        "festa",
+        "festas",
+        "festival",
+        "celebração",
+        "casamento",
+        "aniversário",
+        "carnaval",
+        "formatura"
+      ],
+      "roles": [
+        "anfitrião",
+        "organizadora",
+        "artista convidado",
+        "técnica de palco"
+      ],
+      "places": [
+        "salão de eventos",
+        "praça central",
+        "palco principal",
+        "cozinha do evento"
+      ],
+      "objects": [
+        "convites",
+        "instrumento musical",
+        "painel de iluminação",
+        "bolo cerimonial",
+        "figurino"
+      ],
+      "events": [
+        "abertura da celebração",
+        "apresentação principal",
+        "concurso de fantasias",
+        "cerimônia de premiação"
+      ],
+      "risks": [
+        "a atração principal não chegou",
+        "o sistema de iluminação falhou",
+        "os convites foram trocados",
+        "uma peça da decoração desapareceu"
+      ],
+      "story_frames": [
+        {
+          "id": "schedule_conflict",
+          "role": "produtora do festival",
+          "place": "praça principal",
+          "event": "a abertura do festival será no sábado",
+          "conflict": "dois grupos disputam o mesmo horário do palco principal",
+          "entity": "programação do palco",
+          "motivation": "organizar apresentações sem excluir um dos grupos",
+          "consequence": "o público receberá o programa antes da última negociação",
+          "obstacle": "as equipes discordam sobre a duração das apresentações",
+          "reward": "os grupos aprovam uma programação publicada"
+        },
+        {
+          "id": "weather_contingency",
+          "role": "coordenador de segurança",
+          "place": "área externa do evento",
+          "event": "uma tempestade se aproxima durante a montagem",
+          "conflict": "a chuva ameaça interromper as atividades e dispersar o público",
+          "entity": "plano de continuidade do festival",
+          "motivation": "manter o público em segurança e decidir quais atividades podem continuar",
+          "consequence": "a previsão muda rapidamente",
+          "obstacle": "a equipe ainda não confirmou quais espaços cobertos estão disponíveis",
+          "reward": "o público é encaminhado e a programação é atualizada com segurança"
+        },
+        {
+          "id": "missing_performer",
+          "role": "agente de palco",
+          "place": "área de bastidores",
+          "event": "a apresentação de abertura está prestes a começar",
+          "conflict": "a atração principal não chegou ao ponto de encontro combinado",
+          "entity": "paradeiro da atração principal",
+          "motivation": "localizar a equipe e confirmar se a apresentação ainda ocorrerá",
+          "consequence": "a passagem de som termina em poucos minutos",
+          "obstacle": "as mensagens da produção indicam locais diferentes",
+          "reward": "a produção confirma a localização e publica uma decisão de programação"
+        },
+        {
+          "id": "budget_dispute",
+          "role": "tesoureira do evento",
+          "place": "escritório da produção",
+          "event": "a prestação de contas será apresentada ao conselho",
+          "conflict": "duas equipes registraram o mesmo patrocínio de formas diferentes",
+          "entity": "registro do patrocínio",
+          "motivation": "conciliar os valores antes de aprovar o orçamento",
+          "consequence": "o contrato do próximo ano depende do relatório",
+          "obstacle": "faltam comprovantes de uma das transferências",
+          "reward": "o conselho recebe uma prestação de contas conciliada"
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "label": "Esportes",
+      "aliases": [
+        "esporte",
+        "esportes",
+        "futebol",
+        "campeonato",
+        "torneio",
+        "corrida",
+        "partida"
+      ],
+      "roles": [
+        "atleta",
+        "árbitra",
+        "treinador",
+        "organizadora do torneio"
+      ],
+      "places": [
+        "estádio",
+        "quadra",
+        "pista de corrida",
+        "vestiário"
+      ],
+      "objects": [
+        "troféu",
+        "uniformes",
+        "placar eletrônico",
+        "equipamento esportivo"
+      ],
+      "events": [
+        "final do campeonato",
+        "cerimônia de premiação",
+        "partida decisiva",
+        "prova classificatória"
+      ],
+      "risks": [
+        "o placar parou de funcionar",
+        "o troféu desapareceu antes da final",
+        "a equipe perdeu acesso ao equipamento",
+        "uma falha ameaça interromper a partida"
+      ],
+      "story_frames": [
+        {
+          "id": "staffing_dispute",
+          "role": "treinadora",
+          "place": "estádio",
+          "event": "a final do campeonato se aproxima",
+          "conflict": "duas titulares contestam a mudança na escalação",
+          "entity": "mudança na escalação",
+          "motivation": "manter a confiança da equipe",
+          "consequence": "o conflito pode dividir o elenco antes da final",
+          "obstacle": "as atletas discordam sobre os critérios de seleção",
+          "reward": "a capitã aceita uma conversa mediada após a escalação ser revista",
+          "opponent_objective": "o plano de escalação da equipe rival"
+        },
+        {
+          "id": "contract_transfer",
+          "role": "dirigente",
+          "place": "sala de reuniões do clube",
+          "event": "a janela de transferências termina amanhã",
+          "conflict": "um contrato de transferência está sendo negociado por dois clubes rivais",
+          "entity": "contrato de transferência",
+          "motivation": "concluir uma transferência justa",
+          "consequence": "o atraso pode inviabilizar a inscrição da jogadora",
+          "obstacle": "uma cláusula financeira é interpretada de forma diferente por cada clube",
+          "reward": "os clubes aprovam os termos e registram a transferência",
+          "opponent_objective": "a negociação de transferência do clube rival"
+        },
+        {
+          "id": "referee_pressure",
+          "role": "árbitra",
+          "place": "túnel de acesso ao gramado",
+          "event": "a partida decisiva começa em poucas horas",
+          "conflict": "mensagens tentam pressionar a arbitragem",
+          "entity": "tentativa de pressão sobre a arbitragem",
+          "motivation": "preservar a imparcialidade da partida",
+          "consequence": "as mensagens podem influenciar decisões e comprometer a competição",
+          "obstacle": "os remetentes ocultaram a origem das mensagens",
+          "reward": "a arbitragem recebe as evidências e a partida segue sob regras claras",
+          "opponent_objective": "a tentativa de pressionar a arbitragem"
+        },
+        {
+          "id": "fan_protest",
+          "role": "representante da torcida",
+          "place": "praça diante do estádio",
+          "event": "a diretoria anuncia uma mudança contestada",
+          "conflict": "torcedores organizam uma manifestação pacífica sobre a gestão do clube",
+          "entity": "manifestação da torcida",
+          "motivation": "garantir que as reivindicações sejam ouvidas sem interromper o jogo",
+          "consequence": "a tensão pode crescer quando os grupos se encontrarem",
+          "obstacle": "a diretoria e os torcedores recusam inicialmente o mesmo local de diálogo",
+          "reward": "um canal de diálogo é acordado e as reivindicações são registradas",
+          "opponent_objective": "o plano de resposta da diretoria"
+        },
+        {
+          "id": "injury_recovery",
+          "role": "fisioterapeuta",
+          "place": "centro de treinamento",
+          "event": "a capitã se lesionou durante o último treino",
+          "conflict": "a equipe precisa decidir se ela pode voltar a jogar com segurança",
+          "entity": "recuperação da capitã",
+          "motivation": "evitar agravar a lesão e definir um plano de retorno",
+          "consequence": "a pressão pela final pode levar a uma decisão precipitada",
+          "obstacle": "os exames iniciais não esclarecem a gravidade da lesão",
+          "reward": "a equipe adota um plano de retorno baseado em avaliação médica",
+          "opponent_objective": "a estratégia da equipe rival para explorar a lesão"
+        },
+        {
+          "id": "tactical_leak",
+          "role": "analista tático",
+          "place": "sala de vídeo do clube",
+          "event": "o clássico será disputado no fim de semana",
+          "conflict": "uma estratégia confidencial foi compartilhada fora da comissão técnica",
+          "entity": "plano tático do clube",
+          "motivation": "identificar como a estratégia foi divulgada",
+          "consequence": "o rival pode adaptar suas jogadas antes que a equipe reaja",
+          "obstacle": "há cópias contraditórias do plano e o acesso aos registros é limitado",
+          "reward": "a origem do vazamento é esclarecida e a comissão aprova uma estratégia revisada",
+          "opponent_objective": "o plano tático do clube rival"
+        },
+        {
+          "id": "selection_criteria",
+          "role": "jogadora da base",
+          "place": "vestiário",
+          "event": "a lista de convocadas para o campeonato será publicada hoje",
+          "conflict": "atletas questionam critérios diferentes para escolhas equivalentes",
+          "entity": "critérios de convocação",
+          "motivation": "tornar a seleção transparente e aplicável a todas",
+          "consequence": "a lista será publicada antes que todas as atletas sejam ouvidas",
+          "obstacle": "os registros de avaliação estão incompletos",
+          "reward": "os critérios são publicados, justificados e aplicados de modo consistente",
+          "opponent_objective": "os critérios de convocação da equipe rival"
+        },
+        {
+          "id": "club_governance",
+          "role": "conselheira do clube",
+          "place": "sede da associação",
+          "event": "uma votação sobre o futuro do clube foi convocada",
+          "conflict": "dois grupos apresentam versões incompatíveis sobre o uso das receitas",
+          "entity": "proposta de gestão do clube",
+          "motivation": "esclarecer os dados antes da votação",
+          "consequence": "a votação ocorrerá antes da auditoria completa",
+          "obstacle": "parte das atas não foi distribuída aos associados",
+          "reward": "os associados recebem os dados e registram uma decisão informada",
+          "opponent_objective": "o plano de votação do grupo rival"
+        },
+        {
+          "id": "championship_schedule",
+          "role": "organizadora do torneio",
+          "place": "centro de competições",
+          "event": "o calendário do campeonato precisa ser confirmado",
+          "conflict": "dois clubes disputam a mesma data para uma partida decisiva",
+          "entity": "calendário do campeonato",
+          "motivation": "definir uma data viável sem favorecer um dos clubes",
+          "consequence": "a mudança pode afetar viagens e jogos seguintes",
+          "obstacle": "cada clube apresentou compromissos incompletos",
+          "reward": "os clubes aprovam um calendário revisado e recebem a confirmação oficial",
+          "opponent_objective": "o calendário competitivo do clube rival"
+        },
+        {
+          "id": "sportsmanship",
+          "role": "capitão do time",
+          "place": "gramado de treinamento",
+          "event": "a rivalidade entre as equipes aumentou após o último clássico",
+          "conflict": "provocações entre atletas ameaçam transformar a próxima partida em confronto pessoal",
+          "entity": "acordo de conduta entre as equipes",
+          "motivation": "manter a competição dentro das regras e proteger os atletas",
+          "consequence": "o clima de rivalidade pode se intensificar diante das torcidas",
+          "obstacle": "nenhum dos capitães quer ser o primeiro a ceder",
+          "reward": "os capitães aceitam um protocolo de conduta antes da partida",
+          "opponent_objective": "o plano rival para provocar os atletas"
+        },
+        {
+          "id": "prize_audit",
+          "role": "auditora da competição",
+          "place": "arquivo do estádio",
+          "event": "a cerimônia de premiação foi adiada",
+          "conflict": "o resultado registrado diverge das súmulas assinadas pelas equipes",
+          "entity": "resultado oficial do campeonato",
+          "motivation": "esclarecer qual resultado deve ser reconhecido",
+          "consequence": "a cerimônia está marcada antes da conclusão da revisão",
+          "obstacle": "duas súmulas apresentam anotações diferentes",
+          "reward": "o resultado é confirmado por registros assinados antes da premiação",
+          "opponent_objective": "o plano de divulgação do resultado"
+        },
+        {
+          "id": "club_finances",
+          "role": "tesoureiro do clube",
+          "place": "sede do clube",
+          "event": "a temporada entra em sua etapa decisiva",
+          "conflict": "uma despesa da equipe foi aprovada sem justificativa nos registros",
+          "entity": "aprovação da despesa",
+          "motivation": "verificar a decisão sem interromper as atividades do clube",
+          "consequence": "o orçamento seguinte depende da auditoria",
+          "obstacle": "o comprovante principal ainda não foi localizado",
+          "reward": "a auditoria documenta a decisão e define um processo de aprovação verificável",
+          "opponent_objective": "o plano orçamentário do clube rival"
+        },
+        {
+          "id": "scoreboard_dispute",
+          "role": "revisora da partida",
+          "place": "sala de controle do estádio",
+          "event": "o painel do estádio mostrou uma contagem diferente da súmula oficial",
+          "conflict": "as equipes não concordam sobre qual registro foi atualizado por último",
+          "entity": "resultado oficial da partida",
+          "motivation": "confirmar o resultado antes da cerimônia de encerramento",
+          "consequence": "um resultado incorreto pode afetar a classificação do campeonato",
+          "obstacle": "a súmula assinada e o registro eletrônico indicam horários diferentes",
+          "reward": "a comissão reconhece a verificação e publica o resultado confirmado",
+          "opponent_objective": "o plano de contestação do resultado da partida"
+        },
+        {
+          "id": "scoreboard_failure",
+          "role": "técnica de operação",
+          "place": "sala de controle do estádio",
+          "event": "o placar eletrônico parou durante a preparação para a partida",
+          "conflict": "a equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados",
+          "entity": "placar eletrônico",
+          "motivation": "restaurar uma informação correta antes da abertura dos portões",
+          "consequence": "um placar incorreto pode confundir atletas e público",
+          "obstacle": "o painel voltou a responder, mas os dados ainda divergem da súmula oficial",
+          "reward": "a comissão confirma a informação correta e autoriza a retomada da operação",
+          "opponent_objective": "a estratégia do clube rival para explorar a falha do placar"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Educação",
+      "aliases": [
+        "escola",
+        "escolas",
+        "educação",
+        "universidade",
+        "faculdade",
+        "sala de aula"
+      ],
+      "roles": [
+        "estudante",
+        "professora",
+        "bibliotecário",
+        "coordenadora"
+      ],
+      "places": [
+        "biblioteca",
+        "laboratório escolar",
+        "auditório",
+        "pátio da escola"
+      ],
+      "objects": [
+        "projeto científico",
+        "livro de registros",
+        "material da exposição",
+        "chave do laboratório"
+      ],
+      "events": [
+        "feira de ciências",
+        "apresentação de projetos",
+        "matrícula",
+        "competição acadêmica"
+      ],
+      "risks": [
+        "os projetos foram misturados",
+        "o laboratório ficará fechado durante a apresentação",
+        "um livro necessário foi devolvido no local errado",
+        "a equipe perdeu uma peça do experimento"
+      ],
+      "story_frames": [
+        {
+          "id": "hidden_message",
+          "role": "estudante representante",
+          "place": "biblioteca da escola",
+          "event": "uma obra de manutenção revelou uma inscrição antiga",
+          "conflict": "ninguém sabe quem escreveu a mensagem nem a quem ela se refere",
+          "entity": "origem da mensagem escondida",
+          "motivation": "identificar a origem sem danificar o material",
+          "consequence": "a reforma continuará no dia seguinte",
+          "obstacle": "os arquivos da escola foram catalogados por turmas diferentes",
+          "reward": "a inscrição é documentada e a manutenção pode prosseguir"
+        },
+        {
+          "id": "exam_leak",
+          "role": "professora",
+          "place": "sala dos professores",
+          "event": "a prova final será aplicada amanhã",
+          "conflict": "uma versão incompleta da prova circulou entre estudantes",
+          "entity": "origem do vazamento da prova",
+          "motivation": "esclarecer o vazamento e preservar a igualdade na avaliação",
+          "consequence": "a aplicação está marcada para a manhã seguinte",
+          "obstacle": "as cópias não têm identificação de origem",
+          "reward": "a escola define uma avaliação íntegra e registra a apuração"
+        },
+        {
+          "id": "club_election",
+          "role": "mediador estudantil",
+          "place": "auditório da escola",
+          "event": "a eleição do grêmio ocorre esta semana",
+          "conflict": "duas chapas contestam a divulgação dos mesmos dados de votação",
+          "entity": "regras de divulgação da eleição",
+          "motivation": "garantir que ambas as chapas tenham acesso igual às informações",
+          "consequence": "a votação começa antes da reunião de mediação",
+          "obstacle": "as atas de divulgação estão incompletas",
+          "reward": "as chapas aprovam um procedimento transparente"
+        },
+        {
+          "id": "student_absence",
+          "role": "orientadora",
+          "place": "pátio da escola",
+          "event": "uma apresentação coletiva começa em breve",
+          "conflict": "um estudante que preparou parte do trabalho não chegou ao ensaio",
+          "entity": "paradeiro do estudante",
+          "motivation": "encontrar o colega e ajustar a apresentação sem apagar sua contribuição",
+          "consequence": "o grupo precisa entrar no palco no horário",
+          "obstacle": "as mensagens de contato não foram respondidas",
+          "reward": "o grupo confirma o bem-estar do colega e combina uma participação adequada"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "label": "Música e arte",
+      "aliases": [
+        "música",
+        "show",
+        "concerto",
+        "banda",
+        "orquestra",
+        "arte",
+        "exposição",
+        "teatro"
+      ],
+      "roles": [
+        "músico",
+        "curadora",
+        "produtor do espetáculo",
+        "técnica de som"
+      ],
+      "places": [
+        "camarim",
+        "sala de ensaio",
+        "galeria",
+        "palco"
+      ],
+      "objects": [
+        "partitura original",
+        "instrumento",
+        "microfone",
+        "obra em exposição"
+      ],
+      "events": [
+        "estreia do concerto",
+        "abertura da exposição",
+        "apresentação ao vivo",
+        "ensaio geral"
+      ],
+      "risks": [
+        "a partitura desapareceu antes da estreia",
+        "o microfone principal transmite uma interferência",
+        "uma obra foi entregue à galeria errada",
+        "o instrumento da solista foi danificado"
+      ],
+      "story_frames": [
+        {
+          "id": "setlist_dispute",
+          "role": "diretora musical",
+          "place": "sala de ensaio",
+          "event": "a estreia da turnê será nesta noite",
+          "conflict": "integrantes discordam sobre a ordem das peças do repertório",
+          "entity": "ordem do repertório",
+          "motivation": "concluir uma sequência que preserve a duração e as transições",
+          "consequence": "a passagem de som começa em breve",
+          "obstacle": "as versões impressas do repertório estão desatualizadas",
+          "reward": "a banda aprova e distribui a sequência final"
+        },
+        {
+          "id": "score_discovery",
+          "role": "musicóloga",
+          "place": "arquivo do conservatório",
+          "event": "uma partitura foi descoberta durante a catalogação",
+          "conflict": "a autoria da composição é atribuída a duas pessoas diferentes",
+          "entity": "autoria da partitura",
+          "motivation": "comparar os registros e documentar uma atribuição fundamentada",
+          "consequence": "o catálogo será publicado amanhã",
+          "obstacle": "uma página essencial foi copiada de forma incompleta",
+          "reward": "a atribuição e as evidências ficam registradas no catálogo"
+        },
+        {
+          "id": "instrument_repair",
+          "role": "técnico de palco",
+          "place": "casa de espetáculos",
+          "event": "a apresentação começará após a passagem de som",
+          "conflict": "um instrumento apresenta uma falha intermitente",
+          "entity": "causa da falha no instrumento",
+          "motivation": "identificar a falha e confirmar que o instrumento pode ser usado com segurança",
+          "consequence": "a substituição disponível pertence a outro grupo",
+          "obstacle": "a falha só aparece durante uma sequência específica",
+          "reward": "o instrumento é testado e liberado ou substituído antes da apresentação"
+        }
+      ]
+    },
+    {
+      "id": "cinema",
+      "label": "Cinema",
+      "aliases": [
+        "cinema",
+        "filme",
+        "filmagem",
+        "estúdio",
+        "gravação"
+      ],
+      "roles": [
+        "diretora",
+        "roteirista",
+        "técnico de iluminação",
+        "produtora"
+      ],
+      "places": [
+        "estúdio de gravação",
+        "sala de edição",
+        "locação externa",
+        "arquivo de produção"
+      ],
+      "objects": [
+        "roteiro revisado",
+        "cartão de memória",
+        "figurino de cena",
+        "claquete"
+      ],
+      "events": [
+        "último dia de filmagem",
+        "estreia do filme",
+        "gravação da cena final",
+        "sessão de pré-estreia"
+      ],
+      "risks": [
+        "o cartão com as cenas foi perdido",
+        "a locação será interditada",
+        "duas versões do roteiro chegaram ao set",
+        "o figurino da cena final foi trocado"
+      ],
+      "story_frames": [
+        {
+          "id": "scene_order",
+          "role": "continuísta",
+          "place": "estúdio de filmagem",
+          "event": "a equipe prepara a última cena do dia",
+          "conflict": "duas versões da sequência de gravação estão circulando",
+          "entity": "ordem correta das cenas",
+          "motivation": "confirmar a sequência e evitar incompatibilidades de continuidade",
+          "consequence": "o estúdio encerra as atividades em poucas horas",
+          "obstacle": "as anotações de duas equipes divergem",
+          "reward": "a equipe registra uma sequência única para a próxima gravação"
+        },
+        {
+          "id": "costume_history",
+          "role": "figurinista",
+          "place": "depósito de figurinos",
+          "event": "uma cena histórica será filmada hoje",
+          "conflict": "uma peça de figurino foi etiquetada com a produção errada",
+          "entity": "procedência do figurino",
+          "motivation": "localizar o registro correto e liberar a peça para a produção responsável",
+          "consequence": "a cena depende da confirmação do período retratado",
+          "obstacle": "as etiquetas antigas estão parcialmente apagadas",
+          "reward": "a procedência é confirmada e o figurino segue para a equipe autorizada"
+        },
+        {
+          "id": "rights_dispute",
+          "role": "produtora",
+          "place": "sala de edição",
+          "event": "a versão final do filme precisa ser aprovada",
+          "conflict": "duas partes reivindicam direitos sobre a mesma gravação",
+          "entity": "direitos de uso da gravação",
+          "motivation": "esclarecer a autorização antes da publicação",
+          "consequence": "a estreia está marcada para a semana seguinte",
+          "obstacle": "os contratos citam versões diferentes da gravação",
+          "reward": "a autorização é documentada e as partes recebem o registro"
+        }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "label": "Agricultura e natureza",
+      "aliases": [
+        "agricultura",
+        "fazenda",
+        "plantação",
+        "colheita",
+        "floresta",
+        "natureza",
+        "lavoura"
+      ],
+      "roles": [
+        "agricultora",
+        "veterinário",
+        "guarda-florestal",
+        "técnica agrícola"
+      ],
+      "places": [
+        "estufa comunitária",
+        "armazém da fazenda",
+        "reserva florestal",
+        "canal de irrigação"
+      ],
+      "objects": [
+        "sementes",
+        "ferramenta de irrigação",
+        "registro de plantio",
+        "caixa de colheita"
+      ],
+      "events": [
+        "início da colheita",
+        "feira de produtores",
+        "plantio da estação",
+        "vistoria ambiental"
+      ],
+      "risks": [
+        "a irrigação foi interrompida",
+        "as sementes entregues não correspondem ao pedido",
+        "um trecho da reserva está bloqueado",
+        "a colheita precisa ser protegida de uma praga"
+      ],
+      "story_frames": [
+        {
+          "id": "water_sharing",
+          "role": "agricultora",
+          "place": "canal de irrigação",
+          "event": "o período seco começou antes do previsto",
+          "conflict": "duas comunidades disputam os horários de retirada de água",
+          "entity": "calendário de distribuição da água",
+          "motivation": "definir turnos que atendam às lavouras sem esgotar o canal",
+          "consequence": "a próxima semana será ainda mais seca",
+          "obstacle": "os medidores usam escalas diferentes",
+          "reward": "as comunidades registram um calendário de retirada verificável"
+        },
+        {
+          "id": "crop_disease",
+          "role": "agrônoma",
+          "place": "cooperativa rural",
+          "event": "manchas apareceram em uma parte da plantação",
+          "conflict": "cultivadores discordam sobre a origem do problema nas folhas",
+          "entity": "causa das manchas na plantação",
+          "motivation": "identificar a causa antes de escolher o tratamento",
+          "consequence": "a próxima irrigação pode espalhar o agente",
+          "obstacle": "as amostras foram coletadas em horários distintos",
+          "reward": "a causa é identificada e os produtores recebem orientações compatíveis"
+        },
+        {
+          "id": "harvest_route",
+          "role": "coordenador rural",
+          "place": "estrada entre as fazendas",
+          "event": "a colheita precisa chegar à cooperativa hoje",
+          "conflict": "uma ponte foi fechada após danos causados pela chuva",
+          "entity": "rota de transporte da colheita",
+          "motivation": "encontrar uma passagem segura e organizar a entrega",
+          "consequence": "os produtos são perecíveis",
+          "obstacle": "as condições das estradas secundárias ainda não foram verificadas",
+          "reward": "a colheita chega à cooperativa por uma rota confirmada"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Saúde e hospitais",
+      "aliases": [
+        "hospital",
+        "saúde",
+        "clínica",
+        "enfermaria",
+        "medicina"
+      ],
+      "roles": [
+        "médica",
+        "enfermeiro",
+        "farmacêutica",
+        "coordenador de plantão"
+      ],
+      "places": [
+        "farmácia hospitalar",
+        "sala de triagem",
+        "laboratório clínico",
+        "ala de emergência"
+      ],
+      "objects": [
+        "lote de medicamentos",
+        "amostra identificada",
+        "equipamento de monitoramento",
+        "prontuário de transferência"
+      ],
+      "events": [
+        "troca de plantão",
+        "entrega de medicamentos",
+        "simulado de emergência",
+        "abertura da nova ala"
+      ],
+      "risks": [
+        "um lote foi enviado à ala errada",
+        "o equipamento de monitoramento parou",
+        "duas amostras receberam etiquetas trocadas",
+        "a rota de transferência está bloqueada"
+      ],
+      "story_frames": [
+        {
+          "id": "power_failure",
+          "role": "engenheira clínica",
+          "place": "ala hospitalar",
+          "event": "uma falha elétrica interrompeu equipamentos essenciais",
+          "conflict": "a equipe precisa manter os cuidados enquanto identifica a origem da falha",
+          "entity": "continuidade dos cuidados aos pacientes",
+          "motivation": "manter os pacientes seguros e restaurar a operação dos equipamentos",
+          "consequence": "a reserva de energia tem autonomia limitada",
+          "obstacle": "o painel ainda não identifica qual circuito falhou",
+          "reward": "os equipamentos críticos voltam a operar e os pacientes permanecem assistidos"
+        },
+        {
+          "id": "medicine_inventory",
+          "role": "farmacêutica",
+          "place": "farmácia hospitalar",
+          "event": "a equipe prepara a distribuição dos medicamentos do turno",
+          "conflict": "a contagem física diverge do registro de estoque",
+          "entity": "origem da diferença no estoque",
+          "motivation": "conciliar o inventário antes da próxima distribuição",
+          "consequence": "o turno seguinte começará em breve",
+          "obstacle": "dois lotes foram registrados com nomes parecidos",
+          "reward": "o inventário é conciliado e a distribuição segue com rastreabilidade"
+        },
+        {
+          "id": "appointment_conflict",
+          "role": "coordenadora de atendimento",
+          "place": "recepção do hospital",
+          "event": "uma alteração de agenda foi publicada",
+          "conflict": "pacientes receberam horários diferentes para o mesmo atendimento",
+          "entity": "agenda correta do atendimento",
+          "motivation": "confirmar a agenda e avisar cada paciente afetado",
+          "consequence": "o transporte de alguns pacientes já foi agendado",
+          "obstacle": "a atualização não aparece em todas as cópias do sistema",
+          "reward": "a agenda é confirmada e as pessoas afetadas recebem informação correta"
+        },
+        {
+          "id": "missing_record",
+          "role": "arquivista clínica",
+          "place": "arquivo médico",
+          "event": "uma equipe precisa consultar um histórico antes de um procedimento",
+          "conflict": "o prontuário necessário não aparece no arquivo habitual",
+          "entity": "localização do prontuário",
+          "motivation": "localizar o registro e entregá-lo à equipe autorizada",
+          "consequence": "o procedimento foi agendado para hoje",
+          "obstacle": "o índice foi atualizado durante uma migração",
+          "reward": "o prontuário é localizado e entregue pelo fluxo autorizado"
+        }
+      ]
+    },
+    {
+      "id": "culinary",
+      "label": "Culinária e comércio",
+      "aliases": [
+        "culinária",
+        "cozinha",
+        "restaurante",
+        "mercado",
+        "comércio",
+        "feira"
+      ],
+      "roles": [
+        "cozinheira",
+        "feirante",
+        "fornecedora",
+        "gerente do mercado"
+      ],
+      "places": [
+        "cozinha comunitária",
+        "mercado municipal",
+        "depósito de ingredientes",
+        "banca da feira"
+      ],
+      "objects": [
+        "receita de família",
+        "caixa de ingredientes",
+        "balança comercial",
+        "forno industrial"
+      ],
+      "events": [
+        "festival gastronômico",
+        "abertura da feira",
+        "entrega de ingredientes",
+        "concurso culinário"
+      ],
+      "risks": [
+        "um ingrediente essencial não chegou",
+        "a receita original foi trocada",
+        "o forno deixou de funcionar antes do evento",
+        "as caixas foram entregues às bancas erradas"
+      ],
+      "story_frames": [
+        {
+          "id": "market_supply",
+          "role": "feirante",
+          "place": "mercado municipal",
+          "event": "a feira abre ao amanhecer",
+          "conflict": "dois grupos reservaram o mesmo espaço para seus produtos",
+          "entity": "distribuição dos espaços da feira",
+          "motivation": "organizar as bancas sem prejudicar nenhum grupo",
+          "consequence": "os fornecedores chegam antes da abertura",
+          "obstacle": "o mapa de reservas contém duas versões",
+          "reward": "os grupos aprovam um mapa único antes da abertura"
+        },
+        {
+          "id": "recipe_origin",
+          "role": "cozinheira",
+          "place": "cozinha comunitária",
+          "event": "uma receita antiga será apresentada no festival local",
+          "conflict": "duas famílias atribuem a receita a tradições diferentes",
+          "entity": "origem da receita",
+          "motivation": "registrar as versões e combinar a apresentação sem apagar as contribuições",
+          "consequence": "o material do festival será impresso hoje",
+          "obstacle": "as anotações foram transmitidas oralmente",
+          "reward": "as famílias aprovam um registro que identifica as duas tradições"
+        },
+        {
+          "id": "delivery_mixup",
+          "role": "gerente da cooperativa",
+          "place": "depósito de alimentos",
+          "event": "as entregas da semana estão sendo conferidas",
+          "conflict": "caixas foram encaminhadas a destinatários trocados",
+          "entity": "destino das caixas",
+          "motivation": "localizar os destinatários e redirecionar os alimentos",
+          "consequence": "alguns produtos precisam de refrigeração",
+          "obstacle": "as etiquetas se soltaram durante o transporte",
+          "reward": "cada caixa chega ao destinatário confirmado"
+        }
+      ]
+    },
+    {
+      "id": "piracy",
+      "label": "Pirataria e navegação",
+      "aliases": [
+        "pirataria",
+        "pirata",
+        "piratas",
+        "navio",
+        "navegação",
+        "marinheiros"
+      ],
+      "roles": [
+        "capitã",
+        "cartógrafo",
+        "contramestre",
+        "mensageira do porto"
+      ],
+      "places": [
+        "porto antigo",
+        "convés do navio",
+        "farol costeiro",
+        "enseada protegida"
+      ],
+      "objects": [
+        "mapa náutico",
+        "carga resgatada",
+        "diário de bordo",
+        "bandeira de sinalização"
+      ],
+      "events": [
+        "chegada da frota ao porto",
+        "travessia noturna",
+        "troca de prisioneiros",
+        "disputa pela carga"
+      ],
+      "risks": [
+        "o mapa aponta para um recife não sinalizado",
+        "a carga foi transferida para outra embarcação",
+        "o farol deixou de responder",
+        "dois grupos reivindicam a mesma rota"
+      ],
+      "story_frames": [
+        {
+          "id": "crew_mutiny",
+          "role": "capitã da embarcação",
+          "place": "convés principal",
+          "event": "a tripulação se prepara para atravessar um estreito",
+          "conflict": "grupos a bordo discordam sobre a rota e a divisão da carga",
+          "entity": "acordo de navegação e partilha",
+          "motivation": "evitar uma ruptura e aprovar um plano comum",
+          "consequence": "a maré favorável dura poucas horas",
+          "obstacle": "cada grupo recebeu uma cópia diferente do mapa",
+          "reward": "a tripulação registra uma rota e uma divisão aceitas por todos"
+        },
+        {
+          "id": "island_chart",
+          "role": "cartógrafa naval",
+          "place": "cabine de mapas",
+          "event": "uma ilha desconhecida apareceu após a tempestade",
+          "conflict": "dois mapas indicam pontos de desembarque diferentes",
+          "entity": "local seguro para desembarcar na ilha",
+          "motivation": "mapear a costa e escolher uma aproximação verificável",
+          "consequence": "o tempo pode fechar novamente",
+          "obstacle": "os instrumentos de navegação foram deslocados durante a tempestade",
+          "reward": "a costa é cartografada e a tripulação escolhe um ponto de desembarque seguro"
+        },
+        {
+          "id": "cargo_dispute",
+          "role": "contramestre",
+          "place": "porto de escala",
+          "event": "a embarcação atracará antes do anoitecer",
+          "conflict": "duas tripulações reivindicam a mesma parte da carga recuperada",
+          "entity": "propriedade da carga recuperada",
+          "motivation": "conferir os registros e negociar a divisão antes de partir",
+          "consequence": "a partida foi autorizada para o início da noite",
+          "obstacle": "o manifesto foi danificado pela água",
+          "reward": "as partes assinam a divisão da carga baseada no manifesto reconstruído"
+        }
+      ]
+    },
+    {
+      "id": "mythology",
+      "label": "Mitologia",
+      "aliases": [
+        "mitologia",
+        "mitologia grega",
+        "deuses gregos",
+        "olímpo",
+        "herói grego"
+      ],
+      "roles": [
+        "oráculo",
+        "mensageiro dos deuses",
+        "arqueóloga",
+        "guardião do templo"
+      ],
+      "places": [
+        "templo no alto da colina",
+        "santuário costeiro",
+        "câmara de oferendas",
+        "trilha até o oráculo"
+      ],
+      "objects": [
+        "oferenda ritual",
+        "fragmento de inscrição",
+        "taça cerimonial",
+        "estátua votiva"
+      ],
+      "events": [
+        "festival em honra à divindade",
+        "consulta ao oráculo",
+        "procissão do templo",
+        "jogos comemorativos"
+      ],
+      "risks": [
+        "a inscrição foi removida antes da consulta",
+        "as oferendas foram levadas ao santuário errado",
+        "a procissão perdeu seu estandarte",
+        "um presságio dividiu os organizadores"
+      ],
+      "story_frames": [
+        {
+          "id": "oracle_terms",
+          "role": "mensageira do templo",
+          "place": "templo antigo",
+          "event": "uma consulta ao oráculo foi anunciada",
+          "conflict": "dois santuários reivindicam o direito de interpretar a mesma profecia",
+          "entity": "termos para uma interpretação conjunta",
+          "motivation": "mediar uma leitura reconhecida por ambos os santuários",
+          "consequence": "a cerimônia começa ao pôr do sol",
+          "obstacle": "cada santuário conserva uma parte diferente do registro",
+          "reward": "os santuários registram uma interpretação conjunta e seus limites"
+        },
+        {
+          "id": "relic_provenance",
+          "role": "guardião do acervo",
+          "place": "santuário",
+          "event": "um objeto antigo foi encontrado durante uma restauração",
+          "conflict": "as inscrições não correspondem ao catálogo conhecido",
+          "entity": "procedência do objeto antigo",
+          "motivation": "comparar as inscrições e documentar uma origem sustentada",
+          "consequence": "a restauração da sala continuará amanhã",
+          "obstacle": "parte da inscrição está coberta por depósitos antigos",
+          "reward": "a procedência é registrada e o objeto recebe acondicionamento adequado"
+        },
+        {
+          "id": "seasonal_rite",
+          "role": "organizadora da celebração",
+          "place": "praça do templo",
+          "event": "uma celebração sazonal será realizada pela primeira vez em anos",
+          "conflict": "as comunidades discordam sobre a ordem dos ritos",
+          "entity": "programação da celebração",
+          "motivation": "criar uma sequência que respeite as tradições participantes",
+          "consequence": "a preparação começa ao amanhecer",
+          "obstacle": "as instruções foram preservadas em versões diferentes",
+          "reward": "as comunidades aprovam e registram a sequência conjunta"
+        }
+      ]
+    },
+    {
+      "id": "horror",
+      "label": "Mistério e terror",
+      "aliases": [
+        "terror",
+        "terror psicológico",
+        "mistério",
+        "sobrenatural",
+        "assombração"
+      ],
+      "roles": [
+        "investigadora",
+        "zelador",
+        "moradora testemunha",
+        "restaurador"
+      ],
+      "places": [
+        "arquivo do prédio",
+        "corredor interditado",
+        "casa abandonada",
+        "sala de controle"
+      ],
+      "objects": [
+        "gravação incompleta",
+        "chave antiga",
+        "planta do edifício",
+        "diário de ocorrências"
+      ],
+      "events": [
+        "apagão durante a vigília",
+        "desaparecimento de um registro",
+        "ruído repetido à meia-noite",
+        "inspeção do local"
+      ],
+      "risks": [
+        "as gravações terminam antes do ruído",
+        "duas testemunhas descrevem o mesmo corredor de formas incompatíveis",
+        "a saída foi bloqueada durante o apagão",
+        "um registro recente contradiz o arquivo antigo"
+      ],
+      "story_frames": [
+        {
+          "id": "contradictory_recordings",
+          "role": "investigadora",
+          "place": "ala desativada do sanatório",
+          "event": "gravações foram encontradas em salas diferentes",
+          "conflict": "todas indicam a mesma ala em horários incompatíveis",
+          "entity": "origem das gravações",
+          "motivation": "comparar os horários e localizar a fonte comum",
+          "consequence": "o prédio será lacrado ao anoitecer",
+          "obstacle": "os relógios da ala não concordam entre si",
+          "reward": "a origem é documentada antes do fechamento do prédio"
+        },
+        {
+          "id": "night_watch",
+          "role": "zelador",
+          "place": "estação ferroviária abandonada",
+          "event": "um turno noturno foi interrompido por ruídos sem origem conhecida",
+          "conflict": "os registros de ronda apresentam lacunas no mesmo trecho",
+          "entity": "origem dos ruídos no corredor",
+          "motivation": "reconstruir o percurso e verificar cada registro",
+          "consequence": "o acesso será fechado antes do amanhecer",
+          "obstacle": "duas testemunhas descrevem o som de maneiras diferentes",
+          "reward": "a equipe registra o trecho verificado e mantém o local fechado até nova vistoria"
+        },
+        {
+          "id": "missing_archive",
+          "role": "arquivista",
+          "place": "mansão isolada",
+          "event": "um inventário antigo menciona uma sala que não aparece na planta",
+          "conflict": "a página que indicava o acesso foi removida do livro",
+          "entity": "localização da sala ausente",
+          "motivation": "comparar as marcas no edifício e reconstruir o acesso",
+          "consequence": "a construção será inspecionada na manhã seguinte",
+          "obstacle": "as plantas sobreviventes têm escalas diferentes",
+          "reward": "a equipe documenta a área antes da inspeção"
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "label": "Tecnologia e cyberpunk",
+      "aliases": [
+        "tecnologia",
+        "cyberpunk",
+        "robótica",
+        "inteligência artificial",
+        "rede digital"
+      ],
+      "roles": [
+        "engenheira de sistemas",
+        "analista de segurança",
+        "operador de rede",
+        "técnica de manutenção"
+      ],
+      "places": [
+        "centro de dados",
+        "oficina de próteses",
+        "torre de comunicações",
+        "mercado de tecnologia"
+      ],
+      "objects": [
+        "módulo de autenticação",
+        "núcleo de energia",
+        "registro de acesso",
+        "drone de inspeção"
+      ],
+      "events": [
+        "atualização da rede",
+        "apagão no distrito",
+        "auditoria do sistema",
+        "falha na transmissão"
+      ],
+      "risks": [
+        "o registro de acesso foi alterado",
+        "a rede isolou os próprios operadores",
+        "o núcleo reserva está superaquecendo",
+        "duas cópias do módulo apresentam assinaturas diferentes"
+      ],
+      "story_frames": [
+        {
+          "id": "access_audit",
+          "role": "analista de redes",
+          "place": "centro de dados",
+          "event": "a auditoria de acesso será fechada hoje",
+          "conflict": "duas credenciais foram associadas ao mesmo evento em horários distintos",
+          "entity": "origem dos acessos inconsistentes",
+          "motivation": "reconstruir a sequência a partir dos registros",
+          "consequence": "o sistema renovará as chaves à meia-noite",
+          "obstacle": "parte dos registros usa um fuso horário diferente",
+          "reward": "a auditoria identifica os acessos e registra a sequência verificada"
+        },
+        {
+          "id": "prototype_dispute",
+          "role": "engenheira",
+          "place": "laboratório de protótipos",
+          "event": "um protótipo será apresentado a investidores",
+          "conflict": "duas equipes reivindicam autoria de componentes essenciais",
+          "entity": "histórico de contribuições do protótipo",
+          "motivation": "comparar versões e atribuir cada contribuição com transparência",
+          "consequence": "a apresentação está marcada para amanhã",
+          "obstacle": "o repositório local contém cópias divergentes",
+          "reward": "as equipes aprovam um histórico de contribuições documentado"
+        },
+        {
+          "id": "network_outage",
+          "role": "operadora de sistemas",
+          "place": "central urbana",
+          "event": "uma atualização interrompeu serviços em vários bairros",
+          "conflict": "a equipe não sabe se a falha veio da atualização ou de uma mudança anterior",
+          "entity": "causa da interrupção dos serviços",
+          "motivation": "identificar a alteração responsável e restaurar os serviços afetados",
+          "consequence": "a cópia de segurança será substituída em poucas horas",
+          "obstacle": "as mudanças foram aplicadas em etapas diferentes",
+          "reward": "os serviços são restaurados e a alteração causadora fica registrada"
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "label": "Exploração espacial",
+      "aliases": [
+        "espaço",
+        "exploração espacial",
+        "estação espacial",
+        "nave espacial",
+        "colônia lunar"
+      ],
+      "roles": [
+        "pilota",
+        "astrogeóloga",
+        "controladora de missão",
+        "técnico de suporte vital"
+      ],
+      "places": [
+        "módulo de pesquisa",
+        "doca orbital",
+        "estufa da estação",
+        "superfície lunar"
+      ],
+      "objects": [
+        "sonda de levantamento",
+        "módulo de comunicação",
+        "amostra mineral",
+        "filtro de suporte vital"
+      ],
+      "events": [
+        "janela de lançamento",
+        "retorno da equipe externa",
+        "manobra de acoplamento",
+        "coleta de amostras"
+      ],
+      "risks": [
+        "a sonda perdeu contato após o pouso",
+        "o filtro reserva está fora de especificação",
+        "a doca não reconhece a identificação da nave",
+        "uma tempestade de partículas encurtou a janela de retorno"
+      ],
+      "story_frames": [
+        {
+          "id": "airlock_routing",
+          "role": "pilota",
+          "place": "estação orbital",
+          "event": "uma janela de acoplamento foi antecipada",
+          "conflict": "duas equipes reivindicam a mesma rota de aproximação",
+          "entity": "sequência de acoplamento",
+          "motivation": "reorganizar a aproximação sem comprometer a segurança da estação",
+          "consequence": "a janela se fecha em vinte minutos",
+          "obstacle": "os dados de posição chegam com atrasos diferentes",
+          "reward": "as equipes confirmam uma sequência única antes da aproximação"
+        },
+        {
+          "id": "crew_rotation",
+          "role": "médica da colônia",
+          "place": "módulo residencial",
+          "event": "a rotação da equipe foi alterada",
+          "conflict": "uma tripulante não foi incluída na escala de retorno",
+          "entity": "escala de retorno da tripulação",
+          "motivation": "confirmar a lista e atualizar o plano de transporte",
+          "consequence": "a próxima janela de lançamento ocorre em dias",
+          "obstacle": "a cópia de bordo não contém a última revisão",
+          "reward": "a equipe confirma a escala e informa todas as pessoas afetadas"
+        },
+        {
+          "id": "signal_source",
+          "role": "astrônoma",
+          "place": "observatório orbital",
+          "event": "uma transmissão desconhecida se repetiu durante a noite",
+          "conflict": "as antenas registraram direções diferentes para o mesmo sinal",
+          "entity": "origem da transmissão",
+          "motivation": "triangular o sinal e registrar a região de origem",
+          "consequence": "a estação passará por uma zona de interferência",
+          "obstacle": "os relógios dos receptores não estão sincronizados",
+          "reward": "a equipe registra uma origem com margem de erro documentada"
+        }
+      ]
+    },
+    {
+      "id": "underwater",
+      "label": "Mundos submarinos",
+      "aliases": [
+        "submarino",
+        "submarina",
+        "mundo submarino",
+        "civilização submarina",
+        "oceano profundo"
+      ],
+      "roles": [
+        "navegadora subaquática",
+        "engenheiro de habitats",
+        "mediadora dos distritos",
+        "bióloga marinha"
+      ],
+      "places": [
+        "habitat pressurizado",
+        "estufa submarina",
+        "doca de pesquisa",
+        "cúpula de observação"
+      ],
+      "objects": [
+        "cristal de energia",
+        "filtro de água",
+        "cápsula de reparo",
+        "mapa das correntes"
+      ],
+      "events": [
+        "cerimônia de troca de turno",
+        "manutenção do reator de cristais",
+        "abertura de uma nova cúpula",
+        "expedição ao recife profundo"
+      ],
+      "risks": [
+        "um cristal perdeu estabilidade",
+        "o filtro atende apenas metade dos habitats",
+        "a corrente deslocou as marcações da rota",
+        "uma fissura exige evacuação coordenada"
+      ],
+      "story_frames": [
+        {
+          "id": "habitat_pressure",
+          "role": "engenheira de habitats",
+          "place": "cidade submersa",
+          "event": "um setor do habitat registrou variações de pressão",
+          "conflict": "duas válvulas indicam leituras incompatíveis",
+          "entity": "origem da variação de pressão",
+          "motivation": "isolar a causa e manter os moradores em segurança",
+          "consequence": "a reserva de oxigênio do setor é limitada",
+          "obstacle": "os sensores ainda não foram recalibrados",
+          "reward": "a pressão é estabilizada e os moradores recebem confirmação da segurança"
+        },
+        {
+          "id": "crystal_allocation",
+          "role": "representante comunitária",
+          "place": "câmara de distribuição",
+          "event": "o fornecimento de energia por cristais será revisto",
+          "conflict": "duas comunidades reivindicam os mesmos cristais de reserva",
+          "entity": "acordo de distribuição dos cristais",
+          "motivation": "negociar uma distribuição verificável que mantenha os habitats ativos",
+          "consequence": "a reserva comum está próxima do limite",
+          "obstacle": "cada comunidade mede o consumo com uma escala diferente",
+          "reward": "as comunidades registram uma divisão aceita e verificável"
+        },
+        {
+          "id": "diver_missing",
+          "role": "coordenador de busca",
+          "place": "doca submarina",
+          "event": "uma equipe retornou de uma inspeção sem uma de suas mergulhadoras",
+          "conflict": "o último sinal recebido aponta para duas galerias próximas",
+          "entity": "localização da mergulhadora desaparecida",
+          "motivation": "coordenar a busca e confirmar cada galeria antes de avançar",
+          "consequence": "a corrente muda ao final do turno",
+          "obstacle": "os marcadores de rota foram deslocados",
+          "reward": "a mergulhadora é localizada e conduzida de volta ao habitat"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "Viagens e cotidiano",
+      "aliases": [
+        "viagem",
+        "turismo",
+        "hotel",
+        "estação de trem",
+        "vida cotidiana",
+        "bairro"
+      ],
+      "roles": [
+        "guia local",
+        "viajante",
+        "recepcionista",
+        "agente de transporte"
+      ],
+      "places": [
+        "terminal rodoviário",
+        "pousada",
+        "centro histórico",
+        "ponto de encontro"
+      ],
+      "objects": [
+        "bagagem identificada",
+        "reserva de hospedagem",
+        "bilhete de embarque",
+        "mapa da cidade"
+      ],
+      "events": [
+        "saída do último transporte",
+        "chegada de excursão",
+        "abertura de uma rota turística",
+        "mudança de hospedagem"
+      ],
+      "risks": [
+        "as reservas foram associadas aos nomes errados",
+        "uma mala foi levada para outro terminal",
+        "a rota está fechada para manutenção",
+        "o grupo perdeu o contato com o guia"
+      ],
+      "story_frames": [
+        {
+          "id": "route_closure",
+          "role": "guia local",
+          "place": "terminal rodoviário",
+          "event": "uma estrada foi fechada após um deslizamento",
+          "conflict": "grupos de viajantes receberam instruções diferentes sobre a rota alternativa",
+          "entity": "rota segura até o destino",
+          "motivation": "confirmar uma rota acessível e atualizar todos os viajantes",
+          "consequence": "a última conexão parte antes do anoitecer",
+          "obstacle": "os mapas disponíveis não incluem o desvio recente",
+          "reward": "os viajantes recebem e confirmam a rota alternativa"
+        },
+        {
+          "id": "booking_dispute",
+          "role": "coordenadora de hospedagem",
+          "place": "pousada central",
+          "event": "um grupo chegou para uma reserva já confirmada",
+          "conflict": "o mesmo quarto foi atribuído a duas famílias",
+          "entity": "reserva correta do quarto",
+          "motivation": "encontrar uma acomodação aceita pelas famílias",
+          "consequence": "a cidade recebe outro evento nesta noite",
+          "obstacle": "o comprovante de uma reserva está sem horário",
+          "reward": "as famílias confirmam acomodações adequadas para a noite"
+        },
+        {
+          "id": "lost_luggage",
+          "role": "agente de estação",
+          "place": "terminal de bagagens",
+          "event": "uma conexão entre cidades foi alterada",
+          "conflict": "as malas de um grupo seguiram para destinos diferentes",
+          "entity": "localização das malas",
+          "motivation": "rastrear cada volume e coordenar a entrega",
+          "consequence": "o grupo parte novamente pela manhã",
+          "obstacle": "as etiquetas foram danificadas durante a transferência",
+          "reward": "cada mala é localizada e encaminhada ao destino confirmado"
+        }
+      ]
+    }
   ],
-  "relation_types": ["alias_of", "has_role", "occurs_at", "uses_object", "has_event", "threatened_by"]
+  "relation_types": [
+    "alias_of",
+    "has_role",
+    "occurs_at",
+    "uses_object",
+    "has_event",
+    "threatened_by"
+  ]
 }
