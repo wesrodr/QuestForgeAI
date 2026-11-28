@@ -1,0 +1,9 @@
+[TEMA] Fantasia
+[DIFICULDADE] Fácil
+[TIPO] Exploração
+[TITULO] Percurso seguro: o local do incidente
+[CONTEXTO] Uma rota até um ponto de referência continua desconhecida
+[OBJETIVO] Mapear uma rota segura até o local do incidente e confirmar que o caminho está livre. A missão termina após o mapeamento da rota até o local do incidente e a confirmação de que está liberada.
+[OBSTACULO] A rota não foi mapeada por completo e as condições podem mudar durante o percurso.
+[RECOMPENSA] Após a conclusão da missão, a organização reconhece a descoberta e concede ao grupo prioridade em futuras expedições.
+[FIM]

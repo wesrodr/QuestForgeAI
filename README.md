@@ -100,3 +100,16 @@ A comparação foi repetida com 100 solicitações e os mesmos prompts/seeds da 
 A avaliação humana de dez exemplos foi separada das contagens automatizadas. Os exemplos agora vinculam melhor a ação ao problema, mas ainda apresentam fórmulas reutilizadas para obstáculos e recompensas, e alguns objetivos de localização podem ser redundantes quando a entidade já é conhecida. Ver artifacts/etapa_12_3_2026-11-27/.
 
 A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
+# Etapa 13 — Docker para inferência
+
+O gerador neuro-simbólico pode ser executado em container Linux com PyTorch CPU, sem API externa, datasets ou portas abertas. A imagem incorpora somente o checkpoint oficial v2 (SHA-256 `a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8`); como ele não é versionado, obtenha-o do responsável pelo projeto e coloque-o em `checkpoints/hybrid/narrative_planner_best_v2.pt` antes de construir.
+
+```powershell
+docker compose build
+docker compose run --rm questforge-ai --tema "Fantasia" --tipo "Exploração" --dificuldade "Fácil" --seed 1301
+docker compose run --rm questforge-ai --tema "Futebol" --tipo "Investigação" --dificuldade "Média" --seed 1306 --quantidade 5
+docker compose logs -f questforge-ai
+docker compose down
+```
+
+O runtime está configurado sem rede. Em 28/11/2026, a imagem foi construída e cinco gerações passaram no container Linux/CPU; a inspeção confirmou PyTorch 2.14.1+cpu e NumPy 2.2.6. As saídas brutas e limitações narrativas estão em [`artifacts/etapa_13_1_2026-11-28/`](artifacts/etapa_13_1_2026-11-28/). Consulte [`docs/ETAPA_13_DOCKER.md`](docs/ETAPA_13_DOCKER.md) para o build, hash e comandos.

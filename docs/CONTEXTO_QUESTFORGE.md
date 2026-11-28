@@ -112,3 +112,7 @@ A avaliação humana de dez exemplos foi separada das contagens automatizadas. O
 A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
 
 Nota de comparabilidade da Etapa 12.3: o arquivo bruto da Etapa 12.2 registra prompts e seeds, mas nao identifica o checkpoint; a comparacao de diversidade manteve os inputs pareados, embora a identidade exata do modelo anterior nao possa ser confirmada.
+
+## Etapa 13 — Docker para inferência
+
+O primeiro build falhou por faltar a cadeia de imports transitiva `backend.generation` → gerador legado → `backend.training`, `backend.model`. O Dockerfile agora copia somente os módulos dessa cadeia e os arquivos híbridos. `requirements.txt` fixa PyTorch 2.14.1 CPU e NumPy 2.2.6 (para suprimir o aviso de Torch no startup); sem imports diretos de NumPy no gerador. Compose validado e imagem reconstruída em 28/11/2026 com Docker Engine 29.7.2/Compose 5.3.1. Dentro do container: Python 3.12.12, CPU, `eval()`, 3.850 parâmetros; cinco gerações com rede desligada tiveram exit 0, campos estruturais, `[FIM]` e acentos. O checkpoint oficial permaneceu intacto (SHA-256 `a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8`). ID e saídas em `artifacts/etapa_13_1_2026-11-28/`. Limitações qualitativas permanecem; detalhes e comandos em `docs/ETAPA_13_DOCKER.md`.

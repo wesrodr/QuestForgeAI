@@ -1,0 +1,25 @@
+FROM python:3.12.12-slim-bookworm
+
+ENV PYTHONUTF8=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+COPY requirements.txt ./requirements.txt
+RUN python -m pip install --no-cache-dir -r requirements.txt
+
+RUN groupadd --gid 10001 questforge \
+    && useradd --uid 10001 --gid questforge --no-create-home --shell /usr/sbin/nologin questforge
+
+COPY --chown=10001:10001 backend/__init__.py ./backend/__init__.py
+COPY --chown=10001:10001 backend/hybrid/ ./backend/hybrid/
+COPY --chown=10001:10001 backend/generation/__init__.py backend/generation/generator.py backend/generation/validation.py ./backend/generation/
+COPY --chown=10001:10001 backend/model/__init__.py backend/model/attention.py backend/model/embeddings.py backend/model/feedforward.py backend/model/minigpt.py backend/model/transformer_block.py ./backend/model/
+COPY --chown=10001:10001 backend/training/__init__.py backend/training/checkpoint.py backend/training/config.py backend/training/tokenizer.py ./backend/training/
+COPY --chown=10001:10001 checkpoints/hybrid/narrative_planner_best_v2.pt ./checkpoints/hybrid/narrative_planner_best_v2.pt
+
+USER 10001:10001
+ENTRYPOINT ["python", "-m", "backend.hybrid.cli"]
+CMD ["--interativo"]

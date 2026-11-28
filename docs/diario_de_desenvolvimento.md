@@ -500,3 +500,13 @@ A avaliação humana de dez exemplos foi separada das contagens automatizadas. O
 A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
 
 Nota de comparabilidade da Etapa 12.3: o arquivo bruto da Etapa 12.2 registra prompts e seeds, mas nao identifica o checkpoint; a comparacao de diversidade manteve os inputs pareados, embora a identidade exata do modelo anterior nao possa ser confirmada.
+
+## Etapa 13 — Docker para inferência
+
+## 28/11/2026 — Etapa 13.1: correção dos imports no container
+
+Diagnóstico: o container inicialmente não tinha `backend.generation.validation`, importado por `backend/hybrid/validation.py`. A importação do pacote executa `backend/generation/__init__.py` e importa `generation.generator`, que transitivamente carrega `backend/training/checkpoint.py`, config/tokenizer e o pacote `backend/model`. Incluídos no Dockerfile os módulos internos exatos dessa cadeia; datasets/corpus e scripts não relacionados não entram na imagem.
+
+O aviso de NumPy veio da wheel CPU do PyTorch sem NumPy instalado. Embora o gerador não use NumPy diretamente, foi fixado NumPy 2.2.6 com wheel compatível com CPython 3.12/Linux, além de `torch==2.14.1+cpu`. `docker compose config` validou rede `none`, filesystem somente leitura, ausência de portas e serviço interativo. Build sem cache concluído; imagem `questforgeai:etapa13`, ID `sha256:55d5cbd4199005608edfcaf98d937f3cc4aa43b07082dd10c93a725019a46d34`, 309.036.937 bytes.
+
+Teste dentro do Compose/rede isolada: Python 3.12.12, torch 2.14.1+cpu, NumPy 2.2.6, CUDA indisponível; checkpoint v2 carregado em CPU, `eval()` verdadeiro, 3.850 parâmetros e imports concluídos sem erros ou aviso de NumPy. Cinco gerações (Fantasia, Terror psicológico, Cyberpunk, Pirataria e universo submarino personalizado) encerraram com exit 0, estrutura, `[FIM]` e acentos. Saídas brutas e resumo em `artifacts/etapa_13_1_2026-11-28/`. A inspeção também confirmou problemas narrativos, sem corrigir as missões: redundância de título, conteúdo genérico, alvo desalinhado e erro de concordância. Não houve treino, alteração de checkpoint/dataset/arquitetura, instalação no Windows, commit ou push.

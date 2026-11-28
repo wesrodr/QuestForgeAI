@@ -1,0 +1,9 @@
+[TEMA] Cyberpunk
+[DIFICULDADE] Média
+[TIPO] Sabotagem
+[TITULO] Conter o risco: o agravamento da falha
+[CONTEXTO] O operador de rede relata o problema: o núcleo reserva está superaquecendo
+[OBJETIVO] Impedir a ocorrência do agravamento da falha. A missão termina após a equipe confirmar que o agravamento da falha não ocorreu.
+[OBSTACULO] A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.
+[RECOMPENSA] Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.
+[FIM]

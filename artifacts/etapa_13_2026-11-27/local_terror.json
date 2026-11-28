@@ -1,0 +1,173 @@
+[
+  {
+    "strategy": "QuestForge neuro-simbólico",
+    "text": "[TEMA] Terror psicológico\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] A causa da causa do problema\n[CONTEXTO] O restaurador relata o problema: um registro recente contradiz o arquivo antigo\n[OBJETIVO] Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.\n[OBSTACULO] Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.\n[FIM]",
+    "fields": {
+      "TEMA": "Terror psicológico",
+      "DIFICULDADE": "Difícil",
+      "TIPO": "Investigação",
+      "TITULO": "A causa da causa do problema",
+      "CONTEXTO": "O restaurador relata o problema: um registro recente contradiz o arquivo antigo",
+      "OBJETIVO": "Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.",
+      "OBSTACULO": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+      "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras."
+    },
+    "plan": {
+      "intent": "investigar",
+      "target": "causa do problema",
+      "setting": "Terror psicológico",
+      "conflict": "Um registro recente contradiz o arquivo antigo",
+      "obstacle": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis.",
+      "success": "a causa for identificada e uma evidência verificável for registrada",
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "features": [
+        "sobrenatural"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:Um registro recente contradiz o arquivo antigo",
+        "target:causa do problema"
+      ],
+      "trigger": "Um registro recente contradiz o arquivo antigo",
+      "affected_character": "causa do problema",
+      "requester": "restaurador",
+      "motivation": "resolver Um registro recente contradiz o arquivo antigo",
+      "central_problem": "Um registro recente contradiz o arquivo antigo",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:investigar:causa do problema",
+      "target": "causa do problema",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:causa do problema"
+          ],
+          "effects": [
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "entity": "causa do problema"
+        },
+        {
+          "name": "executar_investigar",
+          "preconditions": [
+            "problem:Um registro recente contradiz o arquivo antigo",
+            "target:causa do problema",
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "effects": [
+            "goal:investigar:causa do problema"
+          ],
+          "entity": "causa do problema"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:investigar:causa do problema"
+          ],
+          "effects": [
+            "problem:resolved:Um registro recente contradiz o arquivo antigo",
+            "success:verified:causa do problema"
+          ],
+          "entity": "causa do problema"
+        }
+      ],
+      "obstacles": [
+        "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+      ],
+      "success_conditions": [
+        "problem:resolved:Um registro recente contradiz o arquivo antigo",
+        "success:verified:causa do problema"
+      ],
+      "desired_final_state": [
+        "problem:resolved:Um registro recente contradiz o arquivo antigo",
+        "success:verified:causa do problema"
+      ],
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "entity_state": "problema ativo",
+      "event": "Um registro recente contradiz o arquivo antigo",
+      "location": "sala de controle",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "investigar",
+      "action_target": "causa do problema",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:causa do problema"
+    },
+    "context": {
+      "theme": "Terror psicológico",
+      "type": "Investigação",
+      "features": [
+        "sobrenatural"
+      ],
+      "domains": [
+        "horror"
+      ],
+      "matched_concepts": [
+        "a saída foi bloqueada durante o apagão",
+        "apagão durante a vigília",
+        "arquivo do prédio",
+        "as gravações terminam antes do ruído",
+        "casa abandonada",
+        "chave antiga",
+        "corredor interditado",
+        "desaparecimento de um registro",
+        "diário de ocorrências",
+        "duas testemunhas descrevem o mesmo corredor de formas incompatíveis",
+        "gravação incompleta",
+        "inspeção do local",
+        "investigadora",
+        "moradora testemunha",
+        "planta do edifício",
+        "restaurador",
+        "ruído repetido à meia-noite",
+        "sala de controle",
+        "um registro recente contradiz o arquivo antigo",
+        "zelador"
+      ],
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "understanding": "lexicon_partial",
+      "unknown_terms": []
+    },
+    "neural_intent_probabilities": [
+      0.8842920064926147,
+      0.11570804566144943,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Terror psicológico",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "A causa da causa do problema",
+        "CONTEXTO": "O restaurador relata o problema: um registro recente contradiz o arquivo antigo",
+        "OBJETIVO": "Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.",
+        "OBSTACULO": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras."
+      },
+      "plan_errors": []
+    },
+    "causal_validation": {
+      "valid": true,
+      "errors": []
+    },
+    "seed": 1302
+  }
+]

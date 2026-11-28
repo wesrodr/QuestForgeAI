@@ -1,0 +1,11 @@
+services:
+  questforge-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: questforgeai:etapa13
+    stdin_open: true
+    tty: true
+    network_mode: none
+    read_only: true
+    init: true

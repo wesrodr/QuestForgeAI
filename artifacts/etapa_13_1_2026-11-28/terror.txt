@@ -1,0 +1,9 @@
+[TEMA] Terror psicológico
+[DIFICULDADE] Difícil
+[TIPO] Investigação
+[TITULO] A causa da causa do problema
+[CONTEXTO] O restaurador relata o problema: um registro recente contradiz o arquivo antigo
+[OBJETIVO] Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.
+[OBSTACULO] Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.
+[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.
+[FIM]

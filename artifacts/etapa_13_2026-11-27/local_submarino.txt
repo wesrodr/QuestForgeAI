@@ -1,0 +1,9 @@
+[TEMA] Universo submarino
+[DIFICULDADE] Média
+[TIPO] Exploração
+[TITULO] Encontrar o cristal de energia
+[CONTEXTO] A bióloga marinha relata o problema: uma civilização submarina utiliza cristais como fonte de energia; uma falha interrompeu a iluminação do observatório
+[OBJETIVO] Localizar o cristal de energia e confirmar sua posição. A missão termina após a confirmação da localização do cristal de energia.
+[OBSTACULO] As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado. Uma informação precisa ser confirmada antes de agir.
+[RECOMPENSA] Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.
+[FIM]
