@@ -7,13 +7,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import ipaddress
 import json
 import logging
+import mimetypes
 import os
 import subprocess
 import sys
+from pathlib import Path
+from urllib.parse import urlsplit
 
 logger = logging.getLogger("questforge.local_gateway")
 MAX_REQUEST_BYTES = 16 * 1024
 HOP_BY_HOP_HEADERS = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization", "te", "trailers", "transfer-encoding", "upgrade", "host", "content-length", "server", "date"}
+STATIC_ROOT = Path(__file__).resolve().parents[2] / "frontend"
+STATIC_FILES = {
+    "/": STATIC_ROOT / "index.html",
+    "/index.html": STATIC_ROOT / "index.html",
+    "/assets/app.js": STATIC_ROOT / "assets" / "app.js",
+    "/assets/styles.css": STATIC_ROOT / "assets" / "styles.css",
+    "/assets/questforge-mark.svg": STATIC_ROOT / "assets" / "questforge-mark.svg",
+}
 
 
 def apply_egress_firewall(upstream_ip: str, upstream_port: int, internal_cidr: str) -> None:
@@ -38,13 +49,48 @@ class LocalApiGateway(BaseHTTPRequestHandler):
     upstream_port = 8000
 
     def do_GET(self):
-        self._forward()
+        path = urlsplit(self.path).path
+        if path in STATIC_FILES:
+            self._serve_static(STATIC_FILES[path])
+        else:
+            self._forward()
+
+    def do_HEAD(self):
+        path = urlsplit(self.path).path
+        if path in STATIC_FILES:
+            self._serve_static(STATIC_FILES[path], head_only=True)
+        else:
+            self._forward()
 
     def do_POST(self):
         self._forward()
 
     def do_OPTIONS(self):
         self._forward()
+
+    def _serve_static(self, path: Path, head_only: bool = False):
+        try:
+            payload = path.read_bytes()
+        except OSError:
+            self.send_error(404, "Arquivo da interface não encontrado")
+            return
+        content_type, _ = mimetypes.guess_type(path.name)
+        if content_type is None:
+            content_type = "application/octet-stream"
+        if content_type.startswith(("text/", "application/javascript", "image/svg+xml")):
+            content_type += "; charset=utf-8"
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(payload)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        if not head_only:
+            self.wfile.write(payload)
+        self.close_connection = True
 
     def _forward(self):
         try:

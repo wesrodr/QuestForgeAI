@@ -1,0 +1,17 @@
+{
+    "scenarios":  7,
+    "attended":  7,
+    "structural_valid":  7,
+    "causal_valid":  7,
+    "batch_count":  5,
+    "batch_seeds":  [
+                        2600,
+                        2601,
+                        2602,
+                        2603,
+                        2604
+                    ],
+    "reproducible_same_seed":  true,
+    "invalid_request_http":  422,
+    "utf8_preserved":  true
+}

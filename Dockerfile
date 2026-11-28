@@ -19,6 +19,7 @@ RUN groupadd --gid 10001 questforge \
 
 COPY --chown=10001:10001 backend/__init__.py ./backend/__init__.py
 COPY --chown=10001:10001 backend/api/ ./backend/api/
+COPY --chown=10001:10001 frontend/ ./frontend/
 COPY --chown=10001:10001 backend/hybrid/ ./backend/hybrid/
 COPY --chown=10001:10001 backend/generation/__init__.py backend/generation/generator.py backend/generation/validation.py ./backend/generation/
 COPY --chown=10001:10001 backend/model/__init__.py backend/model/attention.py backend/model/embeddings.py backend/model/feedforward.py backend/model/minigpt.py backend/model/transformer_block.py ./backend/model/

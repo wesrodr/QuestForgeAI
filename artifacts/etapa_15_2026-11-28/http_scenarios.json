@@ -1,0 +1,285 @@
+[
+    {
+        "solicitacao":  {
+                            "descricao":  "Uma fortaleza nas montanhas perdeu contato com a aldeia que protegia.",
+                            "tema":  "Fantasia medieval",
+                            "tipo":  "Exploração",
+                            "dificuldade":  "Fácil",
+                            "seed":  2501
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Fantasia medieval",
+                                             "tipo":  "Exploração",
+                                             "dificuldade":  "Fácil",
+                                             "titulo":  "Explorar o local de armazenamento do fortaleza nas montanhas",
+                                             "contexto":  "Uma fortaleza nas montanhas perdeu contato com a aldeia que protegia",
+                                             "objetivo":  "Mapear uma rota segura até o local de armazenamento do fortaleza nas montanhas e confirmar que o caminho está livre. A missão termina após o mapeamento da rota até o local de armazenamento do fortaleza nas montanhas e a confirmação de que está liberada.",
+                                             "obstaculo":  "A rota não foi mapeada por completo e as condições podem mudar durante o percurso.",
+                                             "recompensa":  "Após a conclusão da missão, a organização reconhece a descoberta e concede ao grupo prioridade em futuras expedições.",
+                                             "seed":  2501,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "explorar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "descricao":  "Um grupo desconhecido alterou os registros de acesso da rede municipal.",
+                            "tema":  "Cyberpunk",
+                            "tipo":  "Sabotagem",
+                            "dificuldade":  "Difícil",
+                            "seed":  2502
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Cyberpunk",
+                                             "tipo":  "Sabotagem",
+                                             "dificuldade":  "Difícil",
+                                             "titulo":  "Conter o risco: o agravamento do problema",
+                                             "contexto":  "O operador de rede relata o problema: um grupo desconhecido alterou os registros de acesso da rede municipal",
+                                             "objetivo":  "Impedir a ocorrência do agravamento do problema. A missão termina após a equipe confirmar que o agravamento do problema não ocorreu.",
+                                             "obstaculo":  "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. O prazo exige concluir uma etapa intermediária antes da ação final.",
+                                             "recompensa":  "Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.",
+                                             "seed":  2502,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "impedir",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "descricao":  "Em um sanatório abandonado, gravações contraditórias apontam para a mesma ala.",
+                            "tema":  "Terror psicológico",
+                            "tipo":  "Investigação",
+                            "dificuldade":  "Difícil",
+                            "seed":  2503
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Terror psicológico",
+                                             "tipo":  "Investigação",
+                                             "dificuldade":  "Difícil",
+                                             "titulo":  "A causa do componente danificado",
+                                             "contexto":  "O restaurador relata o problema: em um sanatório abandonado, gravações contraditórias apontam para a mesma ala",
+                                             "objetivo":  "Identificar o componente danificado e registrar uma evidência verificável. A missão termina após a identificação do componente danificado e o registro de uma evidência verificável.",
+                                             "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+                                             "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                                             "seed":  2503,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "investigar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "descricao":  "O painel eletrônico do estádio registrou um placar diferente do resultado oficial.",
+                            "tema":  "Futebol",
+                            "tipo":  "Investigação",
+                            "dificuldade":  "Média",
+                            "seed":  2504
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Futebol",
+                                             "tipo":  "Investigação",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Investigar a causa da perda de acesso ao equipamento",
+                                             "contexto":  "A árbitra relata o problema: o painel eletrônico do estádio registrou um placar diferente do resultado oficial",
+                                             "objetivo":  "Identificar a causa da perda de acesso ao equipamento e registrar uma evidência verificável. A missão termina após a identificação da causa da perda de acesso ao equipamento e o registro de uma evidência verificável.",
+                                             "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. Uma informação precisa ser confirmada antes de agir.",
+                                             "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                                             "seed":  2504,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "investigar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "user_context_only"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "descricao":  "Uma tempestade se aproxima do festival e várias equipes precisam coordenar a evacuação.",
+                            "tema":  "Organização de festivais",
+                            "tipo":  "Proteção",
+                            "dificuldade":  "Média",
+                            "seed":  2505
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Organização de festivais",
+                                             "tipo":  "Proteção",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Evitar novos danos",
+                                             "contexto":  "O anfitrião relata o problema: uma tempestade se aproxima do festival e várias equipes precisam coordenar a evacuação",
+                                             "objetivo":  "Impedir a ocorrência do atraso na distribuição. A missão termina após a equipe confirmar que o atraso na distribuição não ocorreu.",
+                                             "obstaculo":  "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.",
+                                             "recompensa":  "Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.",
+                                             "seed":  2505,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+                                                            "Interpretação contextual parcial: tema: Organização de festivais, tipo: Proteção"
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "impedir",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "tipo":  "Resgate",
+                            "seed":  2506,
+                            "descricao":  "Uma falha nos cristais de energia ameaça os habitats de uma cidade submersa.",
+                            "restricoes":  "Preservar os cristais e evitar danos aos habitats.",
+                            "tema":  "Civilização submarina",
+                            "dificuldade":  "Difícil",
+                            "universo":  "Uma civilização submarina que utiliza cristais como fonte de energia"
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Civilização submarina",
+                                             "tipo":  "Resgate",
+                                             "dificuldade":  "Difícil",
+                                             "titulo":  "Busca pelo cristal de energia",
+                                             "contexto":  "O engenheiro de habitats relata o problema: uma falha nos cristais de energia ameaça os habitats de uma cidade submersa",
+                                             "objetivo":  "Localizar o cristal de energia e confirmar sua posição. A missão termina após a confirmação da localização do cristal de energia.",
+                                             "obstaculo":  "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: Preservar os cristais e evitar danos aos habitats.",
+                                             "recompensa":  "Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.",
+                                             "seed":  2506,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "localizar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "tipo":  "Diplomacia",
+                            "descricao":  "Duas cidades suspensas disputam o acesso a uma rota de abastecimento.",
+                            "seed":  2507,
+                            "tema":  "Arquipélago das cidades suspensas",
+                            "dificuldade":  "Média",
+                            "universo":  "Um universo original de ilhas suspensas conectadas por elevadores atmosféricos."
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Arquipélago das cidades suspensas",
+                                             "tipo":  "Diplomacia",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Mediação pelo plano de distribuição relacionado a recurso...",
+                                             "contexto":  "Duas cidades suspensas disputam o acesso a uma rota de abastecimento",
+                                             "objetivo":  "Negociar uma solução para o plano de distribuição relacionado a recurso mencionado na descrição, aceita e registrada pelas partes. A missão termina após o registro de uma solução para o plano de distribuição relacionado a recurso mencionado na descrição aceita pelas partes.",
+                                             "obstaculo":  "As partes discordam sobre prioridades e nenhuma aceita um acordo que ignore seus limites. Uma informação precisa ser confirmada antes de agir.",
+                                             "recompensa":  "Após a conclusão da missão, as partes reconhecem a mediação e convidam o grupo para futuras negociações.",
+                                             "seed":  2507,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+                                                            "Interpretação contextual parcial: tema: Arquipélago das cidades suspensas"
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "negociar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    }
+]

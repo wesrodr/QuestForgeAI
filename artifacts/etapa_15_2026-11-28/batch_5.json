@@ -1,0 +1,135 @@
+{
+    "quantidade":  5,
+    "missoes":  [
+                    {
+                        "tema":  "Organização de festivais",
+                        "tipo":  "Organização",
+                        "dificuldade":  "Média",
+                        "titulo":  "Apurar a origem de um incidente recente",
+                        "contexto":  "Um fenômeno recente ainda não teve sua causa identificada",
+                        "objetivo":  "Identificar a origem de um incidente recente e registrar uma evidência verificável. A missão termina após a identificação da origem de um incidente recente e o registro de uma evidência verificável.",
+                        "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. Uma informação precisa ser confirmada antes de agir.",
+                        "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                        "seed":  2600,
+                        "estrategia":  "QuestForge neuro-simbólico",
+                        "avisos":  [
+                                       "Interpretação contextual parcial: tema: Organização de festivais, tipo: Organização"
+                                   ],
+                        "validacao":  {
+                                          "valid":  true,
+                                          "errors":  [
+
+                                                     ]
+                                      },
+                        "metadados":  {
+                                          "intencao":  "investigar",
+                                          "causal_valid":  true,
+                                          "entendimento_contextual":  "insufficient_context"
+                                      }
+                    },
+                    {
+                        "tema":  "Organização de festivais",
+                        "tipo":  "Organização",
+                        "dificuldade":  "Média",
+                        "titulo":  "Rota até o local do incidente",
+                        "contexto":  "Uma rota até um ponto de referência continua desconhecida",
+                        "objetivo":  "Mapear uma rota segura até o local do incidente e confirmar que o caminho está livre. A missão termina após o mapeamento da rota até o local do incidente e a confirmação de que está liberada.",
+                        "obstaculo":  "A rota não foi mapeada por completo e as condições podem mudar durante o percurso. Uma informação precisa ser confirmada antes de agir.",
+                        "recompensa":  "Após a conclusão da missão, a organização reconhece a descoberta e concede ao grupo prioridade em futuras expedições.",
+                        "seed":  2601,
+                        "estrategia":  "QuestForge neuro-simbólico",
+                        "avisos":  [
+                                       "Interpretação contextual parcial: tema: Organização de festivais, tipo: Organização"
+                                   ],
+                        "validacao":  {
+                                          "valid":  true,
+                                          "errors":  [
+
+                                                     ]
+                                      },
+                        "metadados":  {
+                                          "intencao":  "explorar",
+                                          "causal_valid":  true,
+                                          "entendimento_contextual":  "insufficient_context"
+                                      }
+                    },
+                    {
+                        "tema":  "Organização de festivais",
+                        "tipo":  "Organização",
+                        "dificuldade":  "Média",
+                        "titulo":  "Investigar a origem de um incidente recente",
+                        "contexto":  "Um fenômeno recente ainda não teve sua causa identificada",
+                        "objetivo":  "Identificar a origem de um incidente recente e registrar uma evidência verificável. A missão termina após a identificação da origem de um incidente recente e o registro de uma evidência verificável.",
+                        "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. Uma informação precisa ser confirmada antes de agir.",
+                        "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                        "seed":  2602,
+                        "estrategia":  "QuestForge neuro-simbólico",
+                        "avisos":  [
+                                       "Interpretação contextual parcial: tema: Organização de festivais, tipo: Organização"
+                                   ],
+                        "validacao":  {
+                                          "valid":  true,
+                                          "errors":  [
+
+                                                     ]
+                                      },
+                        "metadados":  {
+                                          "intencao":  "investigar",
+                                          "causal_valid":  true,
+                                          "entendimento_contextual":  "insufficient_context"
+                                      }
+                    },
+                    {
+                        "tema":  "Organização de festivais",
+                        "tipo":  "Organização",
+                        "dificuldade":  "Média",
+                        "titulo":  "Pistas sobre a origem de um incidente recente",
+                        "contexto":  "Um fenômeno recente ainda não teve sua causa identificada",
+                        "objetivo":  "Identificar a origem de um incidente recente e registrar uma evidência verificável. A missão termina após a identificação da origem de um incidente recente e o registro de uma evidência verificável.",
+                        "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. Uma informação precisa ser confirmada antes de agir.",
+                        "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                        "seed":  2603,
+                        "estrategia":  "QuestForge neuro-simbólico",
+                        "avisos":  [
+                                       "Interpretação contextual parcial: tema: Organização de festivais, tipo: Organização"
+                                   ],
+                        "validacao":  {
+                                          "valid":  true,
+                                          "errors":  [
+
+                                                     ]
+                                      },
+                        "metadados":  {
+                                          "intencao":  "investigar",
+                                          "causal_valid":  true,
+                                          "entendimento_contextual":  "insufficient_context"
+                                      }
+                    },
+                    {
+                        "tema":  "Organização de festivais",
+                        "tipo":  "Organização",
+                        "dificuldade":  "Média",
+                        "titulo":  "Acordo sobre o acordo para resolver o impasse",
+                        "contexto":  "Dois grupos precisam resolver um impasse",
+                        "objetivo":  "Negociar uma solução para o acordo para resolver o impasse, aceita e registrada pelas partes. A missão termina após o registro de uma solução para o acordo para resolver o impasse aceita pelas partes.",
+                        "obstaculo":  "As partes discordam sobre prioridades e nenhuma aceita um acordo que ignore seus limites. Uma informação precisa ser confirmada antes de agir.",
+                        "recompensa":  "Após a conclusão da missão, as partes reconhecem a mediação e convidam o grupo para futuras negociações.",
+                        "seed":  2604,
+                        "estrategia":  "QuestForge neuro-simbólico",
+                        "avisos":  [
+                                       "Interpretação contextual parcial: tema: Organização de festivais, tipo: Organização"
+                                   ],
+                        "validacao":  {
+                                          "valid":  true,
+                                          "errors":  [
+
+                                                     ]
+                                      },
+                        "metadados":  {
+                                          "intencao":  "negociar",
+                                          "causal_valid":  true,
+                                          "entendimento_contextual":  "insufficient_context"
+                                      }
+                    }
+                ]
+}

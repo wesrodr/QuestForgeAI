@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-28",
+  "checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "image": "questforgeai:etapa15 sha256:b2c3fb4a1d81d088dad4dd3bea7d63eed7e290e45e42b929935cdcd3338cde50; size 315788630 bytes",
+  "python": "3.12.12",
+  "torch": "2.14.1+cpu",
+  "fastapi": "0.165.0",
+  "pydantic": "2.14.4",
+  "uvicorn": "0.55.0",
+  "numpy": "2.2.6",
+  "neural_parameters": 3850,
+  "api_http_scenarios": 7,
+  "api_validations": 7,
+  "api_causal_flags": 7,
+  "api_batch_size": 5,
+  "batch_seeds": [
+    2600,
+    2601,
+    2602,
+    2603,
+    2604
+  ],
+  "same_seed_reproducible": true,
+  "invalid_request_http": 422,
+  "api_egress_probe": "network unreachable (connect_ex 101)",
+  "gateway_egress_probe": "timeout",
+  "cli_compatible": true,
+  "frontend_runtime_dependencies": 0
+}

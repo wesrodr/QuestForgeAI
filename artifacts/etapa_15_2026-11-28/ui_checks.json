@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-28",
+  "browser": "Google Chrome on Windows",
+  "url": "http://localhost:8000/",
+  "checks": {
+    "html_loaded": true,
+    "health_indicator_reflects_api": true,
+    "two_missions_generated_in_ui": true,
+    "local_history_saved": true,
+    "history_search_filtered": true,
+    "history_reopen_worked": true,
+    "model_info_3850_params_cpu": true,
+    "empty_form_validation_visible": true,
+    "exports_clicked": false,
+    "mobile_device_visual_check": false,
+    "console_dump": false,
+    "backend_unavailable_ui_check": false,
+    "screenshot_saved": false
+  },
+  "screenshot_note": "The observed Chrome form contained user-entered unsent text, so it was not saved into the artifacts directory.",
+  "export_note": "Export buttons use Blob downloads; browser download was not triggered because its configured destination is outside the workspace.",
+  "quality_note": "Observed missions passed formal API validation, but narrative quality remains experimental."
+}
