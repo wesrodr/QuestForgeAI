@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from backend.hybrid.constraints import NarrativePlan
 from backend.hybrid.knowledge_base import INTENTS
 
@@ -16,61 +18,85 @@ FEATURE_CONTEXT = {
 }
 
 
-def realize(request: dict, plan: NarrativePlan, variant: int = 0) -> dict:
-    theme = request["theme"]
-    difficulty = request["difficulty"]
-    mission_type = request["type"]
-    universe = request.get("universe", "")
-    description = request.get("description", "")
-    constraints = request.get("constraints", "")
-    setting = universe or theme
-    titles = {
-        "investigar": ["A origem do evento", "Pistas sob pressão", "O relato incompleto", "Evidências em conflito"],
-        "localizar": ["Em busca do alvo", "O último sinal", "Pistas até o destino", "Além do ponto de acesso"],
-        "recuperar": ["O recurso perdido", "Retirada em segurança", "Antes da próxima etapa", "O caminho de volta"],
-        "proteger": ["Até o destino seguro", "Uma rota protegida", "Manter a passagem", "Proteção sob pressão"],
-        "transportar": ["Travessia em segurança", "A rota de retirada", "Chegada antes do prazo", "O grupo precisa avançar"],
-        "reparar": ["Sistema em risco", "Restaurar o funcionamento", "A falha principal", "Reparo sob pressão"],
-        "negociar": ["Termos para um acordo", "Interesses em conflito", "Uma decisão compartilhada", "A mesa de negociação"],
-        "impedir": ["Antes que a ameaça avance", "Interromper a sequência", "O prazo da operação", "Evitar novos danos"],
-        "explorar": ["Rota não mapeada", "O ponto de referência", "Além da passagem", "Mapear o percurso"],
-        "criar": ["Um plano em comum", "Etapas para avançar", "O acordo de execução", "Decisão entre as partes"],
-    }
-    variants = titles[plan.intent]
-    title = f"{variants[variant % len(variants)]} — {theme}"
-    context_parts = [f"No universo de {setting}, {plan.conflict[0].lower() + plan.conflict[1:]}"]
-    if description:
-        context_parts = [description.rstrip("."), f"Nesse cenário, {plan.conflict[0].lower() + plan.conflict[1:]}"]
-    feature_phrases = [FEATURE_CONTEXT[name] for name in plan.features if name in FEATURE_CONTEXT][:2]
-    if feature_phrases:
-        context_parts.append("A ambientação envolve " + " e ".join(feature_phrases))
-    context = ". ".join(part.rstrip(".") for part in context_parts) + "."
+def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=None) -> dict:
+    """Render approved plan facts with intent-specific, grammatical clauses."""
+    theme=request["theme"]; difficulty=request["difficulty"]; mission_type=request["type"]
+    description=request.get("description", "").strip(); constraints=request.get("constraints", "").strip()
+    cp=causal_plan.to_dict() if hasattr(causal_plan, "to_dict") else (causal_plan or {})
+    event=cp.get("trigger",plan.conflict).strip().rstrip(".").removeprefix("Durante ")
+    raw_target=cp.get("target",plan.target).strip()
+    def phrase(value):
+        value=value.strip()
+        if value[:2].casefold() in ("o ","a ") or value[:3].casefold() in ("os ","as ","um ","uma "): return value
+        first=value.split()[0].casefold() if value.split() else ""
+        feminine_nouns={"equipe","pessoa","comunidade","atividade","evidencia","organização"}
+        masculine={"mapa","sistema","problema","tema","clima","drama","programa"}
+        feminine=first in feminine_nouns or (first not in masculine and first.endswith(("a","ção","são","gem","ência","ura","dade","agem")))
+        return f"{'a' if feminine else 'o'} {value}"
+    target=phrase(raw_target)
+    titles={"investigar":[f"Investigar {target}",f"A causa de {target}",f"Pistas sobre {target}",f"Apurar {target}"],
+        "localizar":[f"Busca por {target}",f"Em busca de {target}",f"Localiza\u00e7\u00e3o de {target}",f"Encontrar {target}"],
+        "recuperar":[f"Recuperar {target}",f"Resgate de {target}",f"De volta: {target}",f"Retomar {target}"],
+        "reparar":[f"Reparo de {target}",f"Restaurar {target}",f"Consertar {target}",f"Restabelecer {target}"],
+        "explorar":[f"Rota at\u00e9 {target}",f"Caminho at\u00e9 {target}",f"Explorar {target}",f"Percurso seguro: {target}"],
+        "proteger":[f"Proteger {target}",f"Em seguran\u00e7a: {target}",f"Defesa de {target}",f"Manter {target} a salvo"],
+        "transportar":[f"Levar {target} em seguran\u00e7a",f"Trajeto seguro para {target}",f"Rumo ao destino com {target}",f"Conduzir {target}"],
+        "negociar":[f"Acordo sobre {target}",f"Negociar {target}",f"Uma solu\u00e7\u00e3o para {target}",f"Media\u00e7\u00e3o por {target}"],
+        "impedir":[f"Conter o risco: {target}",f"Evitar novos danos",f"Risco em curso",f"Conter a ameaça"],
+        "criar":[f"Plano para {target}",f"Preparar {target}",f"Organizar {target}",f"Etapas para {target}"]}
+    title=titles[plan.intent][variant%len(titles[plan.intent])]
+    if len(title)>72: title=title[:69].rsplit(" ",1)[0]+"..."
+    if description: context=description.rstrip(".")
+    elif ", " in event:
+        event_name,consequence=event.split(", ",1)
+        context=f"Durante {event_name}, {consequence[0].lower()+consequence[1:]}"
+    else: context=event[0].upper()+event[1:]
+    requester=cp.get("requester","").strip()
+    if requester and requester!="respons\u00e1vel pelo cen\u00e1rio":
+        actor=phrase(requester)
+        context=f"{actor[0].upper()+actor[1:]} relata o problema: {context[0].lower()+context[1:]}"
+    actions={"investigar":f"Identificar {target} e registrar uma evid\u00eancia verific\u00e1vel",
+        "localizar":f"Localizar {target} e confirmar sua posi\u00e7\u00e3o","recuperar":f"Recuperar {target} e registrar sua entrega em seguran\u00e7a",
+        "reparar":f"Reparar {target} e verificar a estabilidade",
+        "explorar":f"Mapear uma rota segura at\u00e9 {target} e confirmar que o caminho est\u00e1 livre",
+        "proteger":f"Manter {target} em seguran\u00e7a at\u00e9 o fim do risco imediato",
+        "transportar":f"Levar {target} à equipe responsável pela operação","negociar":f"Negociar uma solu\u00e7\u00e3o para {target}, aceita e registrada pelas partes",
+        "impedir":f"Impedir a ocorr\u00eancia de {target}","criar":f"Preparar {target} com etapas verific\u00e1veis e aceitas pelos envolvidos"}
+    objective=actions[plan.intent]+"."
+    success={"investigar":f"a identifica\u00e7\u00e3o de {target} e o registro de uma evid\u00eancia verific\u00e1vel",
+        "localizar":f"a confirma\u00e7\u00e3o da localiza\u00e7\u00e3o de {target}",
+        "recuperar":f"a recupera\u00e7\u00e3o de {target} e o registro da entrega em seguran\u00e7a",
+        "reparar":f"a conclus\u00e3o do reparo de {target} e a confirma\u00e7\u00e3o de sua estabilidade",
+        "explorar":f"o mapeamento da rota at\u00e9 {target} e a confirma\u00e7\u00e3o de que est\u00e1 liberada",
+        "proteger":f"a confirma\u00e7\u00e3o de que {target} est\u00e1 em seguran\u00e7a",
+        "transportar":f"a entrega de {target} à equipe responsável pela operação seja confirmada",
+        "negociar":f"o registro de uma solu\u00e7\u00e3o para {target} aceita pelas partes",
+        "impedir":f"a equipe confirmar que {target} n\u00e3o ocorreu",
+        "criar":f"a aprova\u00e7\u00e3o de {target}, com etapas verific\u00e1veis"}
     if plan.secondary_intent:
-        objective = (f"{INTENTS[plan.intent]['verb'].capitalize()} {plan.target}; depois, "
-                     f"{INTENTS[plan.secondary_intent]['verb']} {plan.secondary_target}. "
-                     f"A missão estará concluída quando {plan.success} e {plan.secondary_success}"
-                     + (", após o grupo cumprir uma etapa intermediária antes do prazo." if difficulty.casefold() == "difícil" else "."))
+        secondary_target=phrase(plan.secondary_target)
+        secondary_action=f"{INTENTS[plan.secondary_intent]['verb']} {secondary_target}"
+        objective=f"{objective[:-1]}; depois, {secondary_action}."
+        secondary_success=plan.secondary_success.replace("o alvo",secondary_target)
+        objective+=f" A primeira etapa termina ap\u00f3s {success[plan.intent]}. A segunda termina quando {secondary_success}."
     else:
-        objective = (f"{INTENTS[plan.intent]['verb'].capitalize()} {plan.target}; a tarefa estará concluída quando {plan.success}"
-                     + (", após o grupo cumprir uma etapa intermediária antes do prazo." if difficulty.casefold() == "difícil" else "."))
-    obstacle = plan.obstacle
-    if difficulty.casefold() == "média":
-        obstacle += " Além disso, uma informação importante só pode ser confirmada por uma segunda fonte."
-    elif difficulty.casefold() == "difícil":
-        obstacle += " O grupo também precisa cumprir uma etapa intermediária antes do prazo, sem comprometer a segurança dos envolvidos."
-    if constraints:
-        obstacle += f" Restrições da missão: {constraints.rstrip('.')}."
-    reward = plan.reward
-    fields = {
-        "TEMA": theme,
-        "DIFICULDADE": difficulty,
-        "TIPO": mission_type,
-        "TITULO": title,
-        "CONTEXTO": context,
-        "OBJETIVO": objective,
-        "OBSTACULO": obstacle,
-        "RECOMPENSA": reward,
-    }
+        objective+=f" A miss\u00e3o termina ap\u00f3s {success[plan.intent]}."
+    obstacles=cp.get("obstacles",[plan.obstacle]); obstacle=(obstacles[0] if obstacles else plan.obstacle).strip().rstrip(".")
+    obstacle += "."
+    if difficulty.casefold()=="dif\u00edcil": obstacle+=" O prazo exige concluir uma etapa intermedi\u00e1ria antes da a\u00e7\u00e3o final."
+    elif difficulty.casefold()=="m\u00e9dia": obstacle+=" Uma informa\u00e7\u00e3o precisa ser confirmada antes de agir."
+    if constraints: obstacle+=f" Restri\u00e7\u00f5es: {constraints.rstrip('.')} .".replace(" .",".")
+    reward=cp.get("reward",plan.reward).strip().rstrip(".").replace("o alvo",raw_target)
+    reward_text=f"Ap\u00f3s a conclus\u00e3o da miss\u00e3o, {reward[0].lower()+reward[1:]}"
+    fields={"TEMA":theme,"DIFICULDADE":difficulty,"TIPO":mission_type,"TITULO":title,"CONTEXTO":context,"OBJETIVO":objective,"OBSTACULO":obstacle,"RECOMPENSA":reward_text+"."}
+    # Apply Portuguese contractions only to generated prose, never to user labels.
+    for key in ("TITULO","CONTEXTO","OBJETIVO","OBSTACULO","RECOMPENSA"):
+        value=fields[key]
+        for pattern,replacement in ((r"\bde o\b","do"),(r"\bde a\b","da"),(r"\bde os\b","dos"),(r"\bde as\b","das"),
+                                    (r"\ba o\b","ao"),(r"\ba a\b","\u00e0"),(r"\bpor o\b","pelo"),(r"\bpor a\b","pela")):
+            value=re.sub(pattern,replacement,value)
+        fields[key]=value
+    fields["OBSTACULO"]=fields["OBSTACULO"].rstrip(" .")+"."
     return fields
 
 

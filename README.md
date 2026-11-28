@@ -82,3 +82,21 @@ python -m backend.hybrid.cli --tema "Terror psicológico" --tipo "Investigação
 ```
 
 O checkpoint ativo `checkpoints/hybrid/narrative_planner_best_v2.pt` é ignorado pelo Git, como os demais pesos. Outra cópia do repositório precisa receber esse arquivo.
+# Knowledge expansion (Etapa 12.1)
+
+The offline hybrid generator loads `backend/hybrid/world_knowledge.json` automatically alongside the v2 planner. Profiles are data-driven and may be extended without adding theme-specific generator functions. Run interactively with `python -m backend.hybrid.cli --interativo`; it asks for theme and difficulty. The 200-request paired evaluation is in `artifacts/etapa_12_1_2026-11-27/`.
+
+
+## Etapa 12.2
+
+O realizador usa evento e alvo do plano causal aprovado. Avaliacao de 100 pedidos e amostras UTF-8: `artifacts/etapa_12_2_2026-11-27/`. Comando: `python -m backend.hybrid.cli --tema "Festas" --tipo "Exploracao" --dificuldade "Media" --seed 99100 --quantidade 5`.
+
+## Etapa 12.3 - representação semântica e realização textual
+
+A realização passou a construir alvos nominais concretos, objetivos e condições de sucesso por intenção, títulos curtos e recompensas concedidas somente após a conclusão. O plano causal agora registra estado da entidade, evento, local, causa, ação, alvo da ação, finalidade e condição que libera a recompensa. A seleção de intenção tem alternativas compatíveis para os tipos Proteção e Reparo; descrições personalizadas podem fornecer a entidade-alvo quando ela é identificável.
+
+A comparação foi repetida com 100 solicitações e os mesmos prompts/seeds da Etapa 12.2, usando checkpoints/hybrid/narrative_planner_best_v2.pt. Resultado: 100 atendidas, 0 rejeitadas; 100/100 estruturalmente completas com [FIM]; 100/100 aceitas pelo validador causal; 74 missões distintas e 52 títulos distintos, acima das 51 e 44 anteriores. A heurística de frases regressivas sinalizou 0 saídas e os 100 textos preservaram caracteres acentuados.
+
+A avaliação humana de dez exemplos foi separada das contagens automatizadas. Os exemplos agora vinculam melhor a ação ao problema, mas ainda apresentam fórmulas reutilizadas para obstáculos e recompensas, e alguns objetivos de localização podem ser redundantes quando a entidade já é conhecida. Ver artifacts/etapa_12_3_2026-11-27/.
+
+A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.

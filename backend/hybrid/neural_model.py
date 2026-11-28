@@ -58,26 +58,7 @@ class NarrativePlanner(nn.Module):
 
 def intent_groups_for_type(mission_type: str) -> list[list[str]]:
     explicit = mission_type.casefold()
-    groups = {
-        "investiga": ["investigar", "localizar"],
-        "explora": ["explorar", "localizar"],
-        "combate": ["impedir", "proteger"],
-        "sobrevivência": ["proteger", "transportar", "recuperar"],
-        "diplomacia": ["negociar", "criar"],
-        "resgate": ["localizar", "recuperar", "transportar"],
-        "escolta": ["transportar", "proteger"],
-        "sabotar": ["impedir"], "sabotagem": ["impedir"],
-        "negocia": ["negociar", "criar"], "fuga": ["transportar", "proteger"],
-        "defesa": ["proteger", "impedir"], "defender": ["proteger", "impedir"],
-        "coleta": ["recuperar", "localizar"], "reparo": ["reparar", "recuperar"],
-        "reparar": ["reparar", "recuperar"], "criação": ["criar", "negociar"],
-        "evacua": ["transportar", "proteger"], "escape": ["transportar", "proteger"],
-        "infiltra": ["localizar", "investigar"], "rastrea": ["investigar", "localizar"],
-        "conten": ["proteger", "impedir"], "media": ["negociar", "criar"],
-        "busca": ["localizar", "investigar"], "salvamento": ["localizar", "recuperar", "transportar"],
-        "espionagem": ["investigar", "localizar", "impedir"], "reconstru": ["reparar", "investigar"],
-        "composta": ["investigar", "recuperar", "proteger", "transportar", "negociar", "impedir"],
-    }
+    groups = {'investiga': ['investigar', 'localizar'], 'explora': ['explorar', 'localizar'], 'combate': ['impedir', 'proteger'], 'sobrevivência': ['proteger', 'transportar', 'recuperar'], 'diplomacia': ['negociar', 'criar'], 'resgate': ['localizar', 'recuperar', 'transportar'], 'escolta': ['transportar', 'proteger'], 'sabotar': ['impedir'], 'sabotagem': ['impedir'], 'negocia': ['negociar', 'criar'], 'fuga': ['transportar', 'proteger'], 'defesa': ['proteger', 'impedir'], 'defender': ['proteger', 'impedir'], 'coleta': ['recuperar', 'localizar'], 'reparo': ['reparar'], 'reparar': ['reparar'], 'criação': ['criar', 'negociar'], 'evacua': ['transportar', 'proteger'], 'escape': ['transportar', 'proteger'], 'infiltra': ['localizar', 'investigar'], 'rastrea': ['investigar', 'localizar'], 'conten': ['proteger', 'impedir'], 'media': ['negociar', 'criar'], 'busca': ['localizar', 'investigar'], 'salvamento': ['localizar', 'recuperar', 'transportar'], 'espionagem': ['investigar', 'localizar', 'impedir'], 'reconstru': ['reparar', 'investigar'], 'composta': ['investigar', 'recuperar', 'proteger', 'transportar', 'negociar', 'impedir'], 'prote': ['proteger', 'impedir']}
     matched = [values for key, values in groups.items() if key in explicit]
     if matched:
         return matched

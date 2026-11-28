@@ -474,3 +474,29 @@ Este documento acompanhará o projeto. Preencher cada seção somente quando hou
 - Avaliação pareada de 300 solicitações por método (900 saídas): estrutura e preservação de entrada em 100%; 248/300 missões únicas e 52 duplicações exatas no neural. Verificabilidade é heurística, não avaliação semântica independente. Amostras inadequadas anteriores e as 30 de revisão preservadas.
 - CLI validada no PowerShell; suíte completa: 79 testes. Duração de 2,668 s e pico CUDA de 17.457.664 bytes recuperados dos artefatos. Sem dependências, commit ou push.
 - Parecer: funcional para demonstração e integração experimental opt-in; não recomendado como gerador padrão sem revisão humana por repetição e fórmulas genéricas.
+
+## 27/11/2026 — Etapa 12.1: conhecimento contextual extensível
+
+- Diagnóstico: o interpretador anterior reconhecia poucos termos e sete eixos genéricos; a realização usava alvos, conflitos, obstáculos e recompensas abstraídos por intenção. O corpus `dataset/external/brazilian_literature` não era consumido pela geração; a Etapa 12 usou o corpus de missões `dataset/quests.txt` para supervisionar intenções.
+- Criada base JSON extensível `backend/hybrid/world_knowledge.json`, de autoria QuestForge, com 15 perfis exemplares, 316 conceitos e 301 relações tipadas em seis famílias. Perfis cobrem celebrações, esporte, educação, música/arte, cinema, agricultura/natureza, saúde, culinária/comércio, navegação, mitologia, terror/mistério, tecnologia, espaço, mundos submarinos e viagens/cotidiano. Não constituem lista fechada.
+- Interpretador agora faz correspondência normalizada, ignora acentos, combina perfis e associa papéis, lugares, objetos, eventos e riscos. O gerador usa essas entidades para contextualizar alvo/conflito; o planejador v2 segue escolhendo a intenção e o checkpoint permaneceu intacto. Universos sem correspondência mantêm o fallback e não são declarados compreendidos.
+- Pesquisa externa: nenhum texto de jogos foi incorporado por direitos não confirmados/copyright; Wikidata estruturado tem CC0, mas nenhum dump/subconjunto foi baixado nesta implementação. Literatura Kaggle existente permaneceu inalterada. Fontes e decisão constam no relatório da Etapa 12.1.
+- Comparação offline pareada: 200 prompts × 2 versões, mesmas seeds; 100% de validação estrutural em ambas. Ativação de perfil: 0/200 antes e 190/200 depois. Missões únicas 200/200 em ambas; títulos distintos: 174 antes, 166 depois; média 0,74 ms vs 2,93 ms. A métrica de ativação não mede coerência semântica; diversidade de títulos caiu e requer trabalho.
+- Testes unitários direcionados: 3 aprovados, sem treinamento/backward. Checkpoint v2, dataset principal, manifesto, teste reservado e corpus literário preservados.
+
+
+## Etapa 12.2 ? refinamento causal
+
+O alvo agora e derivado do risco pareado, sem sorteio independente. O realizador le trigger, target, obstacle e reward do plano causal; titulos derivam de evento/alvo e recompensas sao apresentadas apos a condicao de sucesso. Su?te completa: 86 testes aprovados. Avaliacao local: 100/100 atendidos e estrutural/causal formalmente validos; 51 missoes e 44 titulos distintos, portanto repeticao continua alta. Nenhum treino/checkpoint/dataset foi alterado. Artefatos em `artifacts/etapa_12_2_2026-11-27/`.
+
+## Etapa 12.3 - representação semântica e realização textual
+
+A realização passou a construir alvos nominais concretos, objetivos e condições de sucesso por intenção, títulos curtos e recompensas concedidas somente após a conclusão. O plano causal agora registra estado da entidade, evento, local, causa, ação, alvo da ação, finalidade e condição que libera a recompensa. A seleção de intenção tem alternativas compatíveis para os tipos Proteção e Reparo; descrições personalizadas podem fornecer a entidade-alvo quando ela é identificável.
+
+A comparação foi repetida com 100 solicitações e os mesmos prompts/seeds da Etapa 12.2, usando checkpoints/hybrid/narrative_planner_best_v2.pt. Resultado: 100 atendidas, 0 rejeitadas; 100/100 estruturalmente completas com [FIM]; 100/100 aceitas pelo validador causal; 74 missões distintas e 52 títulos distintos, acima das 51 e 44 anteriores. A heurística de frases regressivas sinalizou 0 saídas e os 100 textos preservaram caracteres acentuados.
+
+A avaliação humana de dez exemplos foi separada das contagens automatizadas. Os exemplos agora vinculam melhor a ação ao problema, mas ainda apresentam fórmulas reutilizadas para obstáculos e recompensas, e alguns objetivos de localização podem ser redundantes quando a entidade já é conhecida. Ver artifacts/etapa_12_3_2026-11-27/.
+
+A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
+
+Nota de comparabilidade da Etapa 12.3: o arquivo bruto da Etapa 12.2 registra prompts e seeds, mas nao identifica o checkpoint; a comparacao de diversidade manteve os inputs pareados, embora a identidade exata do modelo anterior nao possa ser confirmada.

@@ -1,0 +1,55 @@
+{
+  "run": "etapa_12_1_2026-11-27",
+  "checkpoint": "checkpoints/hybrid/narrative_planner_best_v2.pt",
+  "checkpoint_retrained": false,
+  "dataset_test_used": false,
+  "paired_prompts_and_seeds": true,
+  "requests_per_version": 200,
+  "total_generations": 400,
+  "themes": [
+    "Festas e celebrações",
+    "Esportes",
+    "Educação",
+    "Música e arte",
+    "Cinema",
+    "Agricultura e natureza",
+    "Saúde e hospitais",
+    "Culinária e comércio",
+    "Pirataria e navegação",
+    "Mitologia",
+    "Mistério e terror",
+    "Tecnologia e cyberpunk",
+    "Exploração espacial",
+    "Mundos submarinos",
+    "Viagens e cotidiano",
+    "Festival medieval",
+    "Futebol futurista",
+    "Hospital submarino",
+    "Mitologia cyberpunk",
+    "Meu universo: esta??o orbital agr?cola"
+  ],
+  "knowledge_domain_profiles": 15,
+  "concept_count": 316,
+  "relation_count": 301,
+  "relation_types": 6,
+  "metrics": {
+    "step12_baseline": {
+      "count": 200,
+      "valid": 200,
+      "unique_missions": 200,
+      "unique_titles": 174,
+      "avg_seconds": 0.0007360765000885294,
+      "matched_domain_outputs": 0
+    },
+    "step12_1": {
+      "count": 200,
+      "valid": 200,
+      "unique_missions": 200,
+      "unique_titles": 166,
+      "avg_seconds": 0.0029293665000204782,
+      "matched_domain_outputs": 190
+    }
+  },
+  "total_generation_seconds": 0.7605714000001171,
+  "raw_output": "artifacts\\etapa_12_1_2026-11-27\\paired_generations_200.jsonl"
+}

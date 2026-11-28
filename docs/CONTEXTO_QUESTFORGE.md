@@ -88,8 +88,27 @@ Resultados, cobertura, comparações, saídas brutas, CSV e gráficos estão em 
 
 Nova estratégia offline em `backend/hybrid/`: interpretador lexical extensível, base simbólica modular, MLP autoral de 3.850 parâmetros para intenção, máscaras de compatibilidade, plano narrativo compartilhado, realização procedural em português, validador, JSON e CLI. Não substitui os MiniGPT anteriores nem usa serviços, pesos, corpus externo ou o split test. A primeira versão vazava a classe ao incluir objetivo/obstáculo nas entradas; foi preservada como descartada. O v2 exclui esses campos e tem teste contra regressão.
 
+Etapa 12.1 acrescenta `backend/hybrid/world_knowledge.json` e `world_knowledge.py`: 15 perfis relacionais autorais, 316 conceitos e 301 arestas em seis famílias. O interpretador encontra sinônimos sem bloquear temas livres; o planejador v2 continua selecionando a intenção e o grafo oferece entidades contextuais. Dados externos não entram na inferência. O relatório pareado de 200 solicitações fica em `artifacts/etapa_12_1_2026-11-27/`; a taxa estrutural foi 100% antes/depois, mas títulos distintos caíram de 174 para 166. Trata-se de melhoria de especificidade em domínios cobertos, não compreensão geral validada.
+
 O planejador v2 foi treinado por 240 épocas, seed 20261128, CUDA, com 400 missões; 50 de validação selecionaram a época 8; 50 de teste ficaram reservadas. Loss train 2,2226→0,6108; melhor val 1,2507; val final 2,6423. Acurácia do rótulo fraco de intenção: 62%, contra 48% da classe majoritária e 0% de pesos aleatórios. Treino 2,668 s, pico CUDA 17.457.664 bytes. Checkpoint local: `checkpoints/hybrid/narrative_planner_best_v2.pt`; hash, configuração e métricas em `artifacts/etapa_12_2026-11-27/`.
 
 Avaliação pareada: 300 pedidos por método (A=225, B=45, C=30), mesmos prompts/seeds para neural, pesos aleatórios e seleção uniforme: 900 gerações. Modo neural: 100% estrutura/restrições formais, 100% preservação dos parâmetros, 248 missões únicas/300, 52 duplicações exatas; sem correspondência literal com treino. Isso não mede coerência independente. O neural não superou baselines em diversidade; saídas seguem formulaicas e precisam de revisão humana antes do uso padrão. Trinta amostras estratificadas foram preservadas.
 
 Duração e pico VRAM do treino não foram persistidos e não são recuperáveis sem repetir o treino, portanto não se inventaram valores. O teste reservado continua fechado. Nenhuma dependência foi instalada; sem commit/push. Suíte completa: 78 testes aprovados. Relatório: `docs/etapa_12_resultados.md`.
+
+
+## Etapa 12.2
+
+O contexto/realizador usam o plano causal validado; alvos contextuais derivam de pares evento-risco. A avaliacao de 100 pedidos cobriu festas, futebol, musica e um universo personalizado: 100 atendidos, 0 rejeitados, 100 validacoes estruturais e causais formais; 51 textos distintos, 44 titulos distintos. Esses validadores formais nao provam coerencia semantica universal. Checkpoint v2 preservado. Saidas brutas: `artifacts/etapa_12_2_2026-11-27/`.
+
+## Etapa 12.3 - representação semântica e realização textual
+
+A realização passou a construir alvos nominais concretos, objetivos e condições de sucesso por intenção, títulos curtos e recompensas concedidas somente após a conclusão. O plano causal agora registra estado da entidade, evento, local, causa, ação, alvo da ação, finalidade e condição que libera a recompensa. A seleção de intenção tem alternativas compatíveis para os tipos Proteção e Reparo; descrições personalizadas podem fornecer a entidade-alvo quando ela é identificável.
+
+A comparação foi repetida com 100 solicitações e os mesmos prompts/seeds da Etapa 12.2, usando checkpoints/hybrid/narrative_planner_best_v2.pt. Resultado: 100 atendidas, 0 rejeitadas; 100/100 estruturalmente completas com [FIM]; 100/100 aceitas pelo validador causal; 74 missões distintas e 52 títulos distintos, acima das 51 e 44 anteriores. A heurística de frases regressivas sinalizou 0 saídas e os 100 textos preservaram caracteres acentuados.
+
+A avaliação humana de dez exemplos foi separada das contagens automatizadas. Os exemplos agora vinculam melhor a ação ao problema, mas ainda apresentam fórmulas reutilizadas para obstáculos e recompensas, e alguns objetivos de localização podem ser redundantes quando a entidade já é conhecida. Ver artifacts/etapa_12_3_2026-11-27/.
+
+A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
+
+Nota de comparabilidade da Etapa 12.3: o arquivo bruto da Etapa 12.2 registra prompts e seeds, mas nao identifica o checkpoint; a comparacao de diversidade manteve os inputs pareados, embora a identidade exata do modelo anterior nao possa ser confirmada.

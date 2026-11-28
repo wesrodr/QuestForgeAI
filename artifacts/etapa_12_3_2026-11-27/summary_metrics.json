@@ -1,0 +1,23 @@
+{
+  "checkpoint": "checkpoints\\hybrid\\narrative_planner_best_v2.pt",
+  "requests": 100,
+  "served": 100,
+  "rejected": 0,
+  "structural_valid": 100,
+  "causal_valid": 100,
+  "complete_with_fim": 100,
+  "unique_missions": 74,
+  "unique_titles": 52,
+  "unique_causal_plans": 67,
+  "duplicate_missions": 26,
+  "duplicate_titles": 48,
+  "accented_utf8_outputs": 100,
+  "known_bad_phrase_outputs": 0,
+  "generation_seconds": 0.3831,
+  "same_prompts_and_seeds_as": "artifacts/etapa_12_2_2026-11-27/generation_100_raw.jsonl",
+  "previous_unique_missions": 51,
+  "previous_unique_titles": 44,
+  "raw": "artifacts\\etapa_12_3_2026-11-27\\generation_100_raw.jsonl",
+  "baseline_checkpoint_identifier_recorded": false,
+  "comparison_scope": "same 100 prompts and seeds; exact checkpoint identity in the Etapa 12.2 raw data is unavailable"
+}

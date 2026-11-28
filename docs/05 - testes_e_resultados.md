@@ -214,3 +214,25 @@ Recomendação: 4 camadas, dimensão128, 4 cabeças, contexto384, batch4, FP32, 
 - Os 100% são verificações programáticas, não prova de coerência geral. Neural não superou as baselines em diversidade. Spot-check do agente; sem avaliador humano externo.
 - Artefatos: `artifacts/etapa_12_2026-11-27/`. Teste reservado preservado. Duração e pico CUDA foram recuperados do processo/artefatos originais: 2,668 s e 17.457.664 bytes; não houve necessidade de repetir o treinamento.
 - Suíte completa `python -m unittest discover -s backend/tests -v`: 79 testes aprovados. CLI executada no PowerShell com tema/tipo livres e descrição.
+## Etapa 12.1 — expansão do conhecimento (27/11/2026)
+
+- Base autoral data-driven: 15 perfis, 316 conceitos, 301 arestas, seis tipos relacionais. O Kaggle literário local foi inspecionado e não incorporado na inferência. Repositórios com texto de jogos comerciais foram excluídos por licença/direitos não verificados. Nenhum dump Wikidata baixado.
+- Avaliação pareada offline, mesmos 200 prompts/seeds, checkpoint v2 e fallback sem grafo vs grafo contextual: validação estrutural 200/200 em cada; missões distintas 200/200; títulos únicos 174 vs 166; perfil detectado 0 vs 190; tempo médio 0,74 vs 2,93 ms. Perfil detectado não é métrica de coerência. Split test fechado.
+- `python -m unittest backend.tests.test_world_knowledge -v`: 3 aprovados. Nenhum treinamento/backward, dependência instalada, checkpoint/dataset alterado ou commit/push. Saídas brutas e resumo em `artifacts/etapa_12_1_2026-11-27/`.
+
+
+## Etapa 12.2
+
+Su?te completa: 86 testes aprovados. Avaliacao offline 100 pedidos, mesmo checkpoint v2, sem treino/test split: 100 atendidos, 0 rejeitados; validade estrutural 100/100, causal formal 100/100; 51 missoes distintas, 44 titulos distintos, 49 repeticoes exatas de missao e 56 titulos repetidos. Temas: 25 por grupo Festas, Futebol, Musica e mundo personalizado. Duracao total 0,3734 s. A validade causal e formal e nao substitui avaliacao humana. Dados brutos e cinco amostras em `artifacts/etapa_12_2_2026-11-27/`.
+
+## Etapa 12.3 - representação semântica e realização textual
+
+A realização passou a construir alvos nominais concretos, objetivos e condições de sucesso por intenção, títulos curtos e recompensas concedidas somente após a conclusão. O plano causal agora registra estado da entidade, evento, local, causa, ação, alvo da ação, finalidade e condição que libera a recompensa. A seleção de intenção tem alternativas compatíveis para os tipos Proteção e Reparo; descrições personalizadas podem fornecer a entidade-alvo quando ela é identificável.
+
+A comparação foi repetida com 100 solicitações e os mesmos prompts/seeds da Etapa 12.2, usando checkpoints/hybrid/narrative_planner_best_v2.pt. Resultado: 100 atendidas, 0 rejeitadas; 100/100 estruturalmente completas com [FIM]; 100/100 aceitas pelo validador causal; 74 missões distintas e 52 títulos distintos, acima das 51 e 44 anteriores. A heurística de frases regressivas sinalizou 0 saídas e os 100 textos preservaram caracteres acentuados.
+
+A avaliação humana de dez exemplos foi separada das contagens automatizadas. Os exemplos agora vinculam melhor a ação ao problema, mas ainda apresentam fórmulas reutilizadas para obstáculos e recompensas, e alguns objetivos de localização podem ser redundantes quando a entidade já é conhecida. Ver artifacts/etapa_12_3_2026-11-27/.
+
+A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
+
+Nota de comparabilidade da Etapa 12.3: o arquivo bruto da Etapa 12.2 registra prompts e seeds, mas nao identifica o checkpoint; a comparacao de diversidade manteve os inputs pareados, embora a identidade exata do modelo anterior nao possa ser confirmada.

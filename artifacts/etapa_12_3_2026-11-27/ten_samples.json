@@ -1,0 +1,1125 @@
+[
+  {
+    "request": {
+      "theme": "Fantasia",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "",
+      "seed": 13001
+    },
+    "text": "[TEMA] Fantasia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] Encontrar a pessoa desaparecida\n[CONTEXTO] Uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la\n[OBJETIVO] Localizar a pessoa desaparecida e confirmar sua posição. A missão termina após a confirmação da localização da pessoa desaparecida.\n[OBSTACULO] As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.\n[RECOMPENSA] Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.\n[FIM]",
+    "plan": {
+      "intent": "localizar",
+      "target": "pessoa desaparecida",
+      "setting": "Fantasia",
+      "conflict": "uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+      "obstacle": "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.",
+      "success": "o alvo for encontrado e sua posição for confirmada",
+      "reward": "A organização agradece a busca e registra o feito em favor do grupo.",
+      "difficulty": "Fácil",
+      "features": [
+        "sobrenatural"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+        "target:pessoa desaparecida"
+      ],
+      "trigger": "uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+      "affected_character": "pessoa desaparecida",
+      "requester": "responsável pelo cenário",
+      "motivation": "resolver uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+      "central_problem": "uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:localizar:pessoa desaparecida",
+      "target": "pessoa desaparecida",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:pessoa desaparecida"
+          ],
+          "effects": [
+            "obstacle:overcome:As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+          ],
+          "entity": "pessoa desaparecida"
+        },
+        {
+          "name": "executar_localizar",
+          "preconditions": [
+            "problem:uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+            "target:pessoa desaparecida",
+            "obstacle:overcome:As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+          ],
+          "effects": [
+            "goal:localizar:pessoa desaparecida"
+          ],
+          "entity": "pessoa desaparecida"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:localizar:pessoa desaparecida"
+          ],
+          "effects": [
+            "problem:resolved:uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+            "success:verified:pessoa desaparecida"
+          ],
+          "entity": "pessoa desaparecida"
+        }
+      ],
+      "obstacles": [
+        "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+      ],
+      "success_conditions": [
+        "problem:resolved:uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+        "success:verified:pessoa desaparecida"
+      ],
+      "desired_final_state": [
+        "problem:resolved:uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+        "success:verified:pessoa desaparecida"
+      ],
+      "reward": "A organização agradece a busca e registra o feito em favor do grupo.",
+      "difficulty": "Fácil",
+      "entity_state": "desapareceu",
+      "event": "uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+      "location": "",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "localizar",
+      "action_target": "pessoa desaparecida",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:pessoa desaparecida"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Fantasia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Encontrar a pessoa desaparecida",
+        "CONTEXTO": "Uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+        "OBJETIVO": "Localizar a pessoa desaparecida e confirmar sua posição. A missão termina após a confirmação da localização da pessoa desaparecida.",
+        "OBSTACULO": "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.",
+        "RECOMPENSA": "Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Terror psicológico",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "",
+      "seed": 13002
+    },
+    "text": "[TEMA] Terror psicológico\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Apurar a causa do problema\n[CONTEXTO] O restaurador relata o problema: um registro recente contradiz o arquivo antigo\n[OBJETIVO] Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.\n[OBSTACULO] Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.\n[FIM]",
+    "plan": {
+      "intent": "investigar",
+      "target": "causa do problema",
+      "setting": "Terror psicológico",
+      "conflict": "Um registro recente contradiz o arquivo antigo",
+      "obstacle": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis.",
+      "success": "a causa for identificada e uma evidência verificável for registrada",
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "features": [
+        "sobrenatural"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:Um registro recente contradiz o arquivo antigo",
+        "target:causa do problema"
+      ],
+      "trigger": "Um registro recente contradiz o arquivo antigo",
+      "affected_character": "causa do problema",
+      "requester": "restaurador",
+      "motivation": "resolver Um registro recente contradiz o arquivo antigo",
+      "central_problem": "Um registro recente contradiz o arquivo antigo",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:investigar:causa do problema",
+      "target": "causa do problema",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:causa do problema"
+          ],
+          "effects": [
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "entity": "causa do problema"
+        },
+        {
+          "name": "executar_investigar",
+          "preconditions": [
+            "problem:Um registro recente contradiz o arquivo antigo",
+            "target:causa do problema",
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "effects": [
+            "goal:investigar:causa do problema"
+          ],
+          "entity": "causa do problema"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:investigar:causa do problema"
+          ],
+          "effects": [
+            "problem:resolved:Um registro recente contradiz o arquivo antigo",
+            "success:verified:causa do problema"
+          ],
+          "entity": "causa do problema"
+        }
+      ],
+      "obstacles": [
+        "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+      ],
+      "success_conditions": [
+        "problem:resolved:Um registro recente contradiz o arquivo antigo",
+        "success:verified:causa do problema"
+      ],
+      "desired_final_state": [
+        "problem:resolved:Um registro recente contradiz o arquivo antigo",
+        "success:verified:causa do problema"
+      ],
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "entity_state": "problema ativo",
+      "event": "Um registro recente contradiz o arquivo antigo",
+      "location": "arquivo do prédio",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "investigar",
+      "action_target": "causa do problema",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:causa do problema"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Terror psicológico",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Apurar a causa do problema",
+        "CONTEXTO": "O restaurador relata o problema: um registro recente contradiz o arquivo antigo",
+        "OBJETIVO": "Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.",
+        "OBSTACULO": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Cyberpunk",
+      "type": "Sabotagem",
+      "difficulty": "Média",
+      "description": "",
+      "seed": 13003
+    },
+    "text": "[TEMA] Cyberpunk\n[DIFICULDADE] Média\n[TIPO] Sabotagem\n[TITULO] Risco em curso\n[CONTEXTO] A analista de segurança relata o problema: o núcleo reserva está superaquecendo\n[OBJETIVO] Impedir a ocorrência da interrupção da atividade. A missão termina após a equipe confirmar que a interrupção da atividade não ocorreu.\n[OBSTACULO] A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.\n[FIM]",
+    "plan": {
+      "intent": "impedir",
+      "target": "interrupção da atividade",
+      "setting": "Cyberpunk",
+      "conflict": "O núcleo reserva está superaquecendo",
+      "obstacle": "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos.",
+      "success": "a ameaça for interrompida antes que a consequência prevista ocorra",
+      "reward": "A região reconhece o grupo por evitar os danos previstos.",
+      "difficulty": "Média",
+      "features": [
+        "tecnologia"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:O núcleo reserva está superaquecendo",
+        "target:interrupção da atividade"
+      ],
+      "trigger": "O núcleo reserva está superaquecendo",
+      "affected_character": "interrupção da atividade",
+      "requester": "analista de segurança",
+      "motivation": "resolver O núcleo reserva está superaquecendo",
+      "central_problem": "O núcleo reserva está superaquecendo",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:impedir:interrupção da atividade",
+      "target": "interrupção da atividade",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:interrupção da atividade"
+          ],
+          "effects": [
+            "obstacle:overcome:A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos"
+          ],
+          "entity": "interrupção da atividade"
+        },
+        {
+          "name": "executar_impedir",
+          "preconditions": [
+            "problem:O núcleo reserva está superaquecendo",
+            "target:interrupção da atividade",
+            "obstacle:overcome:A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos"
+          ],
+          "effects": [
+            "goal:impedir:interrupção da atividade"
+          ],
+          "entity": "interrupção da atividade"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:impedir:interrupção da atividade"
+          ],
+          "effects": [
+            "problem:resolved:O núcleo reserva está superaquecendo",
+            "success:verified:interrupção da atividade"
+          ],
+          "entity": "interrupção da atividade"
+        }
+      ],
+      "obstacles": [
+        "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos"
+      ],
+      "success_conditions": [
+        "problem:resolved:O núcleo reserva está superaquecendo",
+        "success:verified:interrupção da atividade"
+      ],
+      "desired_final_state": [
+        "problem:resolved:O núcleo reserva está superaquecendo",
+        "success:verified:interrupção da atividade"
+      ],
+      "reward": "A região reconhece o grupo por evitar os danos previstos.",
+      "difficulty": "Média",
+      "entity_state": "problema ativo",
+      "event": "O núcleo reserva está superaquecendo",
+      "location": "centro de dados",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "impedir",
+      "action_target": "interrupção da atividade",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:interrupção da atividade"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Cyberpunk",
+        "DIFICULDADE": "Média",
+        "TIPO": "Sabotagem",
+        "TITULO": "Risco em curso",
+        "CONTEXTO": "A analista de segurança relata o problema: o núcleo reserva está superaquecendo",
+        "OBJETIVO": "Impedir a ocorrência da interrupção da atividade. A missão termina após a equipe confirmar que a interrupção da atividade não ocorreu.",
+        "OBSTACULO": "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Pirataria",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "",
+      "seed": 13100
+    },
+    "text": "[TEMA] Pirataria\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Pistas sobre a causa do problema\n[CONTEXTO] O cartógrafo relata o problema: a carga foi transferida para outra embarcação\n[OBJETIVO] Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.\n[OBSTACULO] Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.\n[FIM]",
+    "plan": {
+      "intent": "investigar",
+      "target": "causa do problema",
+      "setting": "Pirataria",
+      "conflict": "A carga foi transferida para outra embarcação",
+      "obstacle": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis.",
+      "success": "a causa for identificada e uma evidência verificável for registrada",
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "features": [
+        "historico"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:A carga foi transferida para outra embarcação",
+        "target:causa do problema"
+      ],
+      "trigger": "A carga foi transferida para outra embarcação",
+      "affected_character": "causa do problema",
+      "requester": "cartógrafo",
+      "motivation": "resolver A carga foi transferida para outra embarcação",
+      "central_problem": "A carga foi transferida para outra embarcação",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:investigar:causa do problema",
+      "target": "causa do problema",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:causa do problema"
+          ],
+          "effects": [
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "entity": "causa do problema"
+        },
+        {
+          "name": "executar_investigar",
+          "preconditions": [
+            "problem:A carga foi transferida para outra embarcação",
+            "target:causa do problema",
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "effects": [
+            "goal:investigar:causa do problema"
+          ],
+          "entity": "causa do problema"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:investigar:causa do problema"
+          ],
+          "effects": [
+            "problem:resolved:A carga foi transferida para outra embarcação",
+            "success:verified:causa do problema"
+          ],
+          "entity": "causa do problema"
+        }
+      ],
+      "obstacles": [
+        "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+      ],
+      "success_conditions": [
+        "problem:resolved:A carga foi transferida para outra embarcação",
+        "success:verified:causa do problema"
+      ],
+      "desired_final_state": [
+        "problem:resolved:A carga foi transferida para outra embarcação",
+        "success:verified:causa do problema"
+      ],
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "entity_state": "problema ativo",
+      "event": "A carga foi transferida para outra embarcação",
+      "location": "convés do navio",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "investigar",
+      "action_target": "causa do problema",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:causa do problema"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Pirataria",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Pistas sobre a causa do problema",
+        "CONTEXTO": "O cartógrafo relata o problema: a carga foi transferida para outra embarcação",
+        "OBJETIVO": "Identificar a causa do problema e registrar uma evidência verificável. A missão termina após a identificação da causa do problema e o registro de uma evidência verificável.",
+        "OBSTACULO": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Festas",
+      "type": "Exploração",
+      "difficulty": "Média",
+      "description": "",
+      "seed": 13005
+    },
+    "text": "[TEMA] Festas\n[DIFICULDADE] Média\n[TIPO] Exploração\n[TITULO] Em busca do equipamento de iluminação reserva\n[CONTEXTO] A organizadora relata o problema: durante apresentação principal, o sistema de iluminação falhou\n[OBJETIVO] Localizar o equipamento de iluminação reserva e confirmar sua posição. A missão termina após a confirmação da localização do equipamento de iluminação reserva.\n[OBSTACULO] As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.\n[FIM]",
+    "plan": {
+      "intent": "localizar",
+      "target": "equipamento de iluminação reserva",
+      "setting": "Festas",
+      "conflict": "Durante apresentação principal, o sistema de iluminação falhou.",
+      "obstacle": "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.",
+      "success": "o alvo for encontrado e sua posição for confirmada",
+      "reward": "A organização agradece a busca e registra o feito em favor do grupo.",
+      "difficulty": "Média",
+      "features": [],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:Durante apresentação principal, o sistema de iluminação falhou",
+        "target:equipamento de iluminação reserva"
+      ],
+      "trigger": "Durante apresentação principal, o sistema de iluminação falhou",
+      "affected_character": "equipamento de iluminação reserva",
+      "requester": "organizadora",
+      "motivation": "resolver Durante apresentação principal, o sistema de iluminação falhou",
+      "central_problem": "Durante apresentação principal, o sistema de iluminação falhou",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:localizar:equipamento de iluminação reserva",
+      "target": "equipamento de iluminação reserva",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:equipamento de iluminação reserva"
+          ],
+          "effects": [
+            "obstacle:overcome:As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+          ],
+          "entity": "equipamento de iluminação reserva"
+        },
+        {
+          "name": "executar_localizar",
+          "preconditions": [
+            "problem:Durante apresentação principal, o sistema de iluminação falhou",
+            "target:equipamento de iluminação reserva",
+            "obstacle:overcome:As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+          ],
+          "effects": [
+            "goal:localizar:equipamento de iluminação reserva"
+          ],
+          "entity": "equipamento de iluminação reserva"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:localizar:equipamento de iluminação reserva"
+          ],
+          "effects": [
+            "problem:resolved:Durante apresentação principal, o sistema de iluminação falhou",
+            "success:verified:equipamento de iluminação reserva"
+          ],
+          "entity": "equipamento de iluminação reserva"
+        }
+      ],
+      "obstacles": [
+        "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+      ],
+      "success_conditions": [
+        "problem:resolved:Durante apresentação principal, o sistema de iluminação falhou",
+        "success:verified:equipamento de iluminação reserva"
+      ],
+      "desired_final_state": [
+        "problem:resolved:Durante apresentação principal, o sistema de iluminação falhou",
+        "success:verified:equipamento de iluminação reserva"
+      ],
+      "reward": "A organização agradece a busca e registra o feito em favor do grupo.",
+      "difficulty": "Média",
+      "entity_state": "falhou",
+      "event": "Durante apresentação principal, o sistema de iluminação falhou",
+      "location": "cozinha do evento",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "localizar",
+      "action_target": "equipamento de iluminação reserva",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:equipamento de iluminação reserva"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Festas",
+        "DIFICULDADE": "Média",
+        "TIPO": "Exploração",
+        "TITULO": "Em busca do equipamento de iluminação reserva",
+        "CONTEXTO": "A organizadora relata o problema: durante apresentação principal, o sistema de iluminação falhou",
+        "OBJETIVO": "Localizar o equipamento de iluminação reserva e confirmar sua posição. A missão termina após a confirmação da localização do equipamento de iluminação reserva.",
+        "OBSTACULO": "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Futebol",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "",
+      "seed": 13006
+    },
+    "text": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Investigar a causa da perda de acesso ao equipamento\n[CONTEXTO] A atleta relata o problema: durante partida decisiva, a equipe perdeu acesso ao equipamento\n[OBJETIVO] Identificar a causa da perda de acesso ao equipamento e registrar uma evidência verificável. A missão termina após a identificação da causa da perda de acesso ao equipamento e o registro de uma evidência verificável.\n[OBSTACULO] Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.\n[FIM]",
+    "plan": {
+      "intent": "investigar",
+      "target": "causa da perda de acesso ao equipamento",
+      "setting": "Futebol",
+      "conflict": "Durante partida decisiva, a equipe perdeu acesso ao equipamento.",
+      "obstacle": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis.",
+      "success": "a causa for identificada e uma evidência verificável for registrada",
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "features": [],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+        "target:causa da perda de acesso ao equipamento"
+      ],
+      "trigger": "Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+      "affected_character": "causa da perda de acesso ao equipamento",
+      "requester": "atleta",
+      "motivation": "resolver Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+      "central_problem": "Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:investigar:causa da perda de acesso ao equipamento",
+      "target": "causa da perda de acesso ao equipamento",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:causa da perda de acesso ao equipamento"
+          ],
+          "effects": [
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "entity": "causa da perda de acesso ao equipamento"
+        },
+        {
+          "name": "executar_investigar",
+          "preconditions": [
+            "problem:Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+            "target:causa da perda de acesso ao equipamento",
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "effects": [
+            "goal:investigar:causa da perda de acesso ao equipamento"
+          ],
+          "entity": "causa da perda de acesso ao equipamento"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:investigar:causa da perda de acesso ao equipamento"
+          ],
+          "effects": [
+            "problem:resolved:Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+            "success:verified:causa da perda de acesso ao equipamento"
+          ],
+          "entity": "causa da perda de acesso ao equipamento"
+        }
+      ],
+      "obstacles": [
+        "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+      ],
+      "success_conditions": [
+        "problem:resolved:Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+        "success:verified:causa da perda de acesso ao equipamento"
+      ],
+      "desired_final_state": [
+        "problem:resolved:Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+        "success:verified:causa da perda de acesso ao equipamento"
+      ],
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "entity_state": "perdeu acesso",
+      "event": "Durante partida decisiva, a equipe perdeu acesso ao equipamento",
+      "location": "pista de corrida",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "investigar",
+      "action_target": "causa da perda de acesso ao equipamento",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:causa da perda de acesso ao equipamento"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar a causa da perda de acesso ao equipamento",
+        "CONTEXTO": "A atleta relata o problema: durante partida decisiva, a equipe perdeu acesso ao equipamento",
+        "OBJETIVO": "Identificar a causa da perda de acesso ao equipamento e registrar uma evidência verificável. A missão termina após a identificação da causa da perda de acesso ao equipamento e o registro de uma evidência verificável.",
+        "OBSTACULO": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Música",
+      "type": "Resgate",
+      "difficulty": "Fácil",
+      "description": "",
+      "seed": 13007
+    },
+    "text": "[TEMA] Música\n[DIFICULDADE] Fácil\n[TIPO] Resgate\n[TITULO] Em busca da partitura\n[CONTEXTO] A técnica de som relata o problema: a partitura desapareceu antes da estreia\n[OBJETIVO] Localizar a partitura e confirmar sua posição. A missão termina após a confirmação da localização da partitura.\n[OBSTACULO] As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.\n[RECOMPENSA] Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.\n[FIM]",
+    "plan": {
+      "intent": "localizar",
+      "target": "partitura",
+      "setting": "Música",
+      "conflict": "A partitura desapareceu antes da estreia",
+      "obstacle": "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.",
+      "success": "o alvo for encontrado e sua posição for confirmada",
+      "reward": "A organização agradece a busca e registra o feito em favor do grupo.",
+      "difficulty": "Fácil",
+      "features": [],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:A partitura desapareceu antes da estreia",
+        "target:partitura"
+      ],
+      "trigger": "A partitura desapareceu antes da estreia",
+      "affected_character": "partitura",
+      "requester": "técnica de som",
+      "motivation": "resolver A partitura desapareceu antes da estreia",
+      "central_problem": "A partitura desapareceu antes da estreia",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:localizar:partitura",
+      "target": "partitura",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:partitura"
+          ],
+          "effects": [
+            "obstacle:overcome:As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+          ],
+          "entity": "partitura"
+        },
+        {
+          "name": "executar_localizar",
+          "preconditions": [
+            "problem:A partitura desapareceu antes da estreia",
+            "target:partitura",
+            "obstacle:overcome:As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+          ],
+          "effects": [
+            "goal:localizar:partitura"
+          ],
+          "entity": "partitura"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:localizar:partitura"
+          ],
+          "effects": [
+            "problem:resolved:A partitura desapareceu antes da estreia",
+            "success:verified:partitura"
+          ],
+          "entity": "partitura"
+        }
+      ],
+      "obstacles": [
+        "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado"
+      ],
+      "success_conditions": [
+        "problem:resolved:A partitura desapareceu antes da estreia",
+        "success:verified:partitura"
+      ],
+      "desired_final_state": [
+        "problem:resolved:A partitura desapareceu antes da estreia",
+        "success:verified:partitura"
+      ],
+      "reward": "A organização agradece a busca e registra o feito em favor do grupo.",
+      "difficulty": "Fácil",
+      "entity_state": "desapareceu",
+      "event": "A partitura desapareceu antes da estreia",
+      "location": "galeria",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "localizar",
+      "action_target": "partitura",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:partitura"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Resgate",
+        "TITULO": "Em busca da partitura",
+        "CONTEXTO": "A técnica de som relata o problema: a partitura desapareceu antes da estreia",
+        "OBJETIVO": "Localizar a partitura e confirmar sua posição. A missão termina após a confirmação da localização da partitura.",
+        "OBSTACULO": "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.",
+        "RECOMPENSA": "Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Culinária",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "",
+      "seed": 13008
+    },
+    "text": "[TEMA] Culinária\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Evitar novos danos\n[CONTEXTO] A cozinheira relata o problema: as caixas foram entregues às bancas erradas\n[OBJETIVO] Impedir a ocorrência do atraso na distribuição. A missão termina após a equipe confirmar que o atraso na distribuição não ocorreu.\n[OBSTACULO] A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.\n[FIM]",
+    "plan": {
+      "intent": "impedir",
+      "target": "atraso na distribuição",
+      "setting": "Culinária",
+      "conflict": "As caixas foram entregues às bancas erradas",
+      "obstacle": "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos.",
+      "success": "a ameaça for interrompida antes que a consequência prevista ocorra",
+      "reward": "A região reconhece o grupo por evitar os danos previstos.",
+      "difficulty": "Média",
+      "features": [],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:As caixas foram entregues às bancas erradas",
+        "target:atraso na distribuição"
+      ],
+      "trigger": "As caixas foram entregues às bancas erradas",
+      "affected_character": "atraso na distribuição",
+      "requester": "cozinheira",
+      "motivation": "resolver As caixas foram entregues às bancas erradas",
+      "central_problem": "As caixas foram entregues às bancas erradas",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:impedir:atraso na distribuição",
+      "target": "atraso na distribuição",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:atraso na distribuição"
+          ],
+          "effects": [
+            "obstacle:overcome:A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos"
+          ],
+          "entity": "atraso na distribuição"
+        },
+        {
+          "name": "executar_impedir",
+          "preconditions": [
+            "problem:As caixas foram entregues às bancas erradas",
+            "target:atraso na distribuição",
+            "obstacle:overcome:A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos"
+          ],
+          "effects": [
+            "goal:impedir:atraso na distribuição"
+          ],
+          "entity": "atraso na distribuição"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:impedir:atraso na distribuição"
+          ],
+          "effects": [
+            "problem:resolved:As caixas foram entregues às bancas erradas",
+            "success:verified:atraso na distribuição"
+          ],
+          "entity": "atraso na distribuição"
+        }
+      ],
+      "obstacles": [
+        "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos"
+      ],
+      "success_conditions": [
+        "problem:resolved:As caixas foram entregues às bancas erradas",
+        "success:verified:atraso na distribuição"
+      ],
+      "desired_final_state": [
+        "problem:resolved:As caixas foram entregues às bancas erradas",
+        "success:verified:atraso na distribuição"
+      ],
+      "reward": "A região reconhece o grupo por evitar os danos previstos.",
+      "difficulty": "Média",
+      "entity_state": "problema ativo",
+      "event": "As caixas foram entregues às bancas erradas",
+      "location": "cozinha comunitária",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "impedir",
+      "action_target": "atraso na distribuição",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:atraso na distribuição"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Evitar novos danos",
+        "CONTEXTO": "A cozinheira relata o problema: as caixas foram entregues às bancas erradas",
+        "OBJETIVO": "Impedir a ocorrência do atraso na distribuição. A missão termina após a equipe confirmar que o atraso na distribuição não ocorreu.",
+        "OBSTACULO": "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Exploração espacial",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "",
+      "seed": 13009
+    },
+    "text": "[TEMA] Exploração espacial\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Pistas sobre a origem da alteração\n[CONTEXTO] O técnico de suporte vital relata o problema: o filtro reserva está fora de especificação\n[OBJETIVO] Identificar a origem da alteração e registrar uma evidência verificável. A missão termina após a identificação da origem da alteração e o registro de uma evidência verificável.\n[OBSTACULO] Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.\n[FIM]",
+    "plan": {
+      "intent": "investigar",
+      "target": "origem da alteração",
+      "setting": "Exploração espacial",
+      "conflict": "O filtro reserva está fora de especificação",
+      "obstacle": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis.",
+      "success": "a causa for identificada e uma evidência verificável for registrada",
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "features": [
+        "tecnologia"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:O filtro reserva está fora de especificação",
+        "target:origem da alteração"
+      ],
+      "trigger": "O filtro reserva está fora de especificação",
+      "affected_character": "origem da alteração",
+      "requester": "técnico de suporte vital",
+      "motivation": "resolver O filtro reserva está fora de especificação",
+      "central_problem": "O filtro reserva está fora de especificação",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:investigar:origem da alteração",
+      "target": "origem da alteração",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:origem da alteração"
+          ],
+          "effects": [
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "entity": "origem da alteração"
+        },
+        {
+          "name": "executar_investigar",
+          "preconditions": [
+            "problem:O filtro reserva está fora de especificação",
+            "target:origem da alteração",
+            "obstacle:overcome:Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+          ],
+          "effects": [
+            "goal:investigar:origem da alteração"
+          ],
+          "entity": "origem da alteração"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:investigar:origem da alteração"
+          ],
+          "effects": [
+            "problem:resolved:O filtro reserva está fora de especificação",
+            "success:verified:origem da alteração"
+          ],
+          "entity": "origem da alteração"
+        }
+      ],
+      "obstacles": [
+        "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis"
+      ],
+      "success_conditions": [
+        "problem:resolved:O filtro reserva está fora de especificação",
+        "success:verified:origem da alteração"
+      ],
+      "desired_final_state": [
+        "problem:resolved:O filtro reserva está fora de especificação",
+        "success:verified:origem da alteração"
+      ],
+      "reward": "A comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+      "difficulty": "Difícil",
+      "entity_state": "problema ativo",
+      "event": "O filtro reserva está fora de especificação",
+      "location": "módulo de pesquisa",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "investigar",
+      "action_target": "origem da alteração",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:origem da alteração"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Exploração espacial",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Pistas sobre a origem da alteração",
+        "CONTEXTO": "O técnico de suporte vital relata o problema: o filtro reserva está fora de especificação",
+        "OBJETIVO": "Identificar a origem da alteração e registrar uma evidência verificável. A missão termina após a identificação da origem da alteração e o registro de uma evidência verificável.",
+        "OBSTACULO": "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request": {
+      "theme": "Civilização submarina",
+      "type": "Reparo",
+      "difficulty": "Difícil",
+      "description": "Uma civilização submarina usa cristais como fonte de energia; um cristal perdeu estabilidade.",
+      "seed": 13010
+    },
+    "text": "[TEMA] Civilização submarina\n[DIFICULDADE] Difícil\n[TIPO] Reparo\n[TITULO] Reparo do cristal de energia\n[CONTEXTO] O engenheiro de habitats relata o problema: uma civilização submarina usa cristais como fonte de energia; um cristal perdeu estabilidade\n[OBJETIVO] Reparar o cristal de energia e verificar a estabilidade. A missão termina após a conclusão do reparo do cristal de energia e a confirmação de sua estabilidade.\n[OBSTACULO] A falha tem mais de uma causa possível e uma interrupção pode comprometer o sistema. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a conclusão da missão, a comunidade reconhece o serviço e registra o grupo como responsável pela restauração.\n[FIM]",
+    "plan": {
+      "intent": "reparar",
+      "target": "cristal de energia",
+      "setting": "Civilização submarina",
+      "conflict": "O filtro atende apenas metade dos habitats",
+      "obstacle": "A falha tem mais de uma causa possível e uma interrupção pode comprometer o sistema.",
+      "success": "o sistema voltar a funcionar e sua estabilidade for confirmada",
+      "reward": "A comunidade reconhece o serviço e registra o grupo como responsável pela restauração.",
+      "difficulty": "Difícil",
+      "features": [
+        "isolamento",
+        "risco_ambiental"
+      ],
+      "secondary_intent": null,
+      "secondary_target": "",
+      "secondary_success": ""
+    },
+    "causal_plan": {
+      "initial_state": [
+        "mission:active",
+        "problem:O filtro atende apenas metade dos habitats",
+        "target:cristal de energia"
+      ],
+      "trigger": "O filtro atende apenas metade dos habitats",
+      "affected_character": "cristal de energia",
+      "requester": "engenheiro de habitats",
+      "motivation": "resolver O filtro atende apenas metade dos habitats",
+      "central_problem": "O filtro atende apenas metade dos habitats",
+      "consequence": "A atividade relacionada permanece ameaçada",
+      "goal": "goal:reparar:cristal de energia",
+      "target": "cristal de energia",
+      "actions": [
+        {
+          "name": "superar_obstaculo",
+          "preconditions": [
+            "mission:active",
+            "target:cristal de energia"
+          ],
+          "effects": [
+            "obstacle:overcome:A falha tem mais de uma causa possível e uma interrupção pode comprometer o sistema"
+          ],
+          "entity": "cristal de energia"
+        },
+        {
+          "name": "executar_reparar",
+          "preconditions": [
+            "problem:O filtro atende apenas metade dos habitats",
+            "target:cristal de energia",
+            "obstacle:overcome:A falha tem mais de uma causa possível e uma interrupção pode comprometer o sistema"
+          ],
+          "effects": [
+            "goal:reparar:cristal de energia"
+          ],
+          "entity": "cristal de energia"
+        },
+        {
+          "name": "verificar_resultado",
+          "preconditions": [
+            "goal:reparar:cristal de energia"
+          ],
+          "effects": [
+            "problem:resolved:O filtro atende apenas metade dos habitats",
+            "success:verified:cristal de energia"
+          ],
+          "entity": "cristal de energia"
+        }
+      ],
+      "obstacles": [
+        "A falha tem mais de uma causa possível e uma interrupção pode comprometer o sistema"
+      ],
+      "success_conditions": [
+        "problem:resolved:O filtro atende apenas metade dos habitats",
+        "success:verified:cristal de energia"
+      ],
+      "desired_final_state": [
+        "problem:resolved:O filtro atende apenas metade dos habitats",
+        "success:verified:cristal de energia"
+      ],
+      "reward": "A comunidade reconhece o serviço e registra o grupo como responsável pela restauração.",
+      "difficulty": "Difícil",
+      "entity_state": "problema ativo",
+      "event": "O filtro atende apenas metade dos habitats",
+      "location": "estufa submarina",
+      "cause": "causa subjacente ainda não identificada",
+      "action": "reparar",
+      "action_target": "cristal de energia",
+      "purpose": "solucionar o problema central",
+      "reward_unlock_condition": "success:verified:cristal de energia"
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Reparo",
+        "TITULO": "Reparo do cristal de energia",
+        "CONTEXTO": "O engenheiro de habitats relata o problema: uma civilização submarina usa cristais como fonte de energia; um cristal perdeu estabilidade",
+        "OBJETIVO": "Reparar o cristal de energia e verificar a estabilidade. A missão termina após a conclusão do reparo do cristal de energia e a confirmação de sua estabilidade.",
+        "OBSTACULO": "A falha tem mais de uma causa possível e uma interrupção pode comprometer o sistema. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a conclusão da missão, a comunidade reconhece o serviço e registra o grupo como responsável pela restauração."
+      },
+      "plan_errors": []
+    }
+  }
+]

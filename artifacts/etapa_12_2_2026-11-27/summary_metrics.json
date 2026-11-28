@@ -1,0 +1,14 @@
+{
+  "requests": 100,
+  "served": 100,
+  "rejected": 0,
+  "structural_valid": 100,
+  "causal_valid": 100,
+  "unique_missions": 51,
+  "unique_titles": 44,
+  "duplicate_missions": 49,
+  "duplicate_titles": 56,
+  "generation_seconds": 0.3734,
+  "accented_utf8_outputs": 100,
+  "raw": "artifacts\\etapa_12_2_2026-11-27\\generation_100_raw.jsonl"
+}

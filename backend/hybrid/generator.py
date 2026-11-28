@@ -13,6 +13,8 @@ from backend.hybrid.knowledge_base import INTENTS, OBSTACLES, REWARDS
 from backend.hybrid.neural_model import INTENT_LABELS, NarrativePlanner, allowed_intents_for_type, infer_intent, intent_groups_for_type
 from backend.hybrid.realization import realize, serialize_text
 from backend.hybrid.validation import validate_mission
+from backend.hybrid.world_knowledge import contextual_plan_values, custom_contextual_plan_values, load_knowledge
+from backend.hybrid.causal_planner import build_causal_plan, validate_causal_plan
 
 
 @dataclass
@@ -54,16 +56,16 @@ class QuestForgeHybrid:
             use_neural = mode == "neural"
         intent, probabilities = infer_intent(active_model, request.theme, request.mission_type, request.difficulty, request.description, request.universe, request.constraints, torch_gen, use_neural)
         target_by_intent = {
-            "investigar": "a causa do evento e uma evidência que a confirme",
-            "localizar": "a pessoa ou o objeto mencionado no relato",
-            "recuperar": "o recurso necessário para resolver a crise",
-            "proteger": "as pessoas ameaçadas durante a operação",
-            "transportar": "o grupo até o destino seguro indicado",
-            "reparar": "o sistema que mantém o local em funcionamento",
-            "negociar": "um acordo que respeite os limites das partes",
-            "impedir": "a ameaça descrita antes que cause novos danos",
-            "explorar": "uma rota segura até o ponto de referência",
-            "criar": "um plano executável aceito pelos envolvidos",
+            "investigar": "origem de um incidente recente",
+            "localizar": "pessoa desaparecida",
+            "recuperar": "recurso perdido",
+            "proteger": "grupo exposto ao risco",
+            "transportar": "grupo afetado",
+            "reparar": "sistema essencial afetado",
+            "negociar": "acordo para resolver o impasse",
+            "impedir": "amea\u00e7a em curso",
+            "explorar": "local do incidente",
+            "criar": "plano de resposta ao incidente",
         }
         if request.description.strip():
             contextual_targets = {
@@ -80,7 +82,22 @@ class QuestForgeHybrid:
             }
             target_by_intent = contextual_targets
         target = target_by_intent[intent]
+        matched_domains = [domain for domain in load_knowledge()["domains"] if domain["id"] in context["domains"]]
+        if matched_domains:
+            selected_domain = matched_domains[0]
+            target, contextual_conflict = contextual_plan_values(selected_domain, intent, rng)
+        else:
+            selected_domain = None
+            contextual_conflict = ""
+        if request.description.strip() and not matched_domains:
+            target, contextual_conflict = custom_contextual_plan_values(request.description, intent, rng)
         request_intents = allowed_intents_for_type(request.mission_type)
+        if selected_domain and intent=="proteger" and "impedir" in request_intents:
+            physical_failure=any(token in contextual_conflict.casefold() for token in ("falhou","parou","danificado","superaquecendo","perdeu estabilidade","deixou de funcionar"))
+            explicit_personal_danger=any(token in contextual_conflict.casefold() for token in ("amea\u00e7a \u00e0s pessoas","pessoas expostas","evacua\u00e7\u00e3o","risco de vida","feridos"))
+            if physical_failure and not explicit_personal_danger:
+                intent="impedir"
+                target,contextual_conflict=contextual_plan_values(selected_domain,intent,rng)
         is_compound = any(marker in request.mission_type.casefold() for marker in (" e ", "+", "composta"))
         secondary_intent = None
         secondary_target = ""
@@ -116,11 +133,11 @@ class QuestForgeHybrid:
                 "explorar": "ainda não existe uma rota segura pelo local",
                 "criar": "as equipes envolvidas ainda não concordaram sobre as próximas etapas",
             }
-            conflict = conflict_by_intent[intent]
+            conflict = contextual_conflict or conflict_by_intent[intent]
         else:
             conflict_by_intent = {
                 "investigar": "um fenômeno recente ainda não teve sua causa identificada",
-                "localizar": "uma pessoa ou um recurso desapareceu sem deixar uma rota clara",
+                "localizar": "uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
                 "recuperar": "um recurso necessário foi perdido durante uma operação",
                 "proteger": "uma comunidade está exposta a uma ameaça crescente",
                 "transportar": "um grupo precisa deixar uma área de risco",
@@ -130,20 +147,23 @@ class QuestForgeHybrid:
                 "explorar": "uma rota até um ponto de referência continua desconhecida",
                 "criar": "as partes envolvidas ainda não definiram um plano comum",
             }
-            conflict = conflict_by_intent[intent]
+            conflict = contextual_conflict or conflict_by_intent[intent]
         setting = request.universe or request.theme
         success = INTENTS[intent]["success"]
         plan = NarrativePlan(intent, target, setting, conflict, OBSTACLES[intent], success, REWARDS[intent], request.difficulty, tuple(context["features"]), secondary_intent, secondary_target, secondary_success)
         plan_errors = validate_plan(plan)
         if plan_errors:
             raise RuntimeError(f"Não foi possível construir plano consistente: {plan_errors}")
-        fields = realize({"theme": request.theme, "type": request.mission_type, "difficulty": request.difficulty,
-                          "description": request.description, "universe": request.universe, "constraints": request.constraints}, plan, rng.randrange(4))
+        causal_plan = build_causal_plan(intent, target, conflict, plan.obstacle, plan.reward, request.difficulty, requester=rng.choice(selected_domain['roles']) if selected_domain else 'responsável pelo cenário', location=rng.choice(selected_domain['places']) if selected_domain else '')
+        causal_errors = validate_causal_plan(causal_plan)
+        if causal_errors:
+            raise RuntimeError(f"Plano causal rejeitado: {causal_errors}")
+        fields = realize({"theme": request.theme, "type": request.mission_type, "difficulty": request.difficulty, "description": request.description, "universe": request.universe, "constraints": request.constraints}, plan, rng.randrange(4), causal_plan=causal_plan)
         text = serialize_text(fields)
         validation = validate_mission(text, request.theme, request.mission_type, plan)
         if not validation["valid"]:
             raise RuntimeError(f"Missão rejeitada pelas restrições: {validation['errors']}")
-        return {"strategy": "QuestForge neuro-simbólico", "text": text, "fields": fields, "plan": plan.to_dict(), "context": context, "neural_intent_probabilities": probabilities, "validation": validation, "seed": request.seed}
+        return {"strategy": "QuestForge neuro-simbólico", "text": text, "fields": fields, "plan": plan.to_dict(), "causal_plan": causal_plan.to_dict(), "context": context, "neural_intent_probabilities": probabilities, "validation": validation, "causal_validation": {"valid": True, "errors": []}, "seed": request.seed}
 
     def generate(self, request: MissionRequest, count: int = 1) -> list[dict]:
         if isinstance(count, bool) or not isinstance(count, int) or count < 1 or count > 100:

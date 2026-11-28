@@ -35,18 +35,17 @@ OBSTACLES = {
 }
 
 REWARDS = {
-    "investigar": "A comunidade recebe um relatório verificável e acesso às evidências reunidas.",
-    "localizar": "O grupo recebe os recursos necessários para retirar o alvo com segurança.",
-    "recuperar": "O grupo recebe uma parte do recurso recuperado e reconhecimento pelo serviço.",
-    "proteger": "Os protegidos oferecem apoio e abrigo durante a próxima etapa da jornada.",
-    "transportar": "O grupo recebe suprimentos para continuar a viagem e gratidão dos viajantes.",
-    "reparar": "O acesso ao sistema restaurado é concedido junto com recursos de manutenção.",
-    "negociar": "As partes formalizam o acordo e concedem ao grupo acesso aos recursos combinados.",
-    "impedir": "A região fica protegida da consequência imediata e o grupo recebe reconhecimento público.",
-    "explorar": "O mapa produzido é compartilhado com o grupo junto com equipamento de viagem.",
-    "criar": "As partes disponibilizam os meios acordados para executar e acompanhar o plano.",
+    "investigar": "A comunidade reconhece o trabalho e preserva o relat\u00f3rio para consultas futuras.",
+    "localizar": "A organiza\u00e7\u00e3o agradece a busca e registra o feito em favor do grupo.",
+    "recuperar": "A comunidade concede ao grupo uma recompensa pelo recurso recuperado.",
+    "proteger": "As pessoas protegidas oferecem hospitalidade e apoio para a pr\u00f3xima etapa.",
+    "transportar": "Os viajantes expressam sua gratid\u00e3o e oferecem hospedagem ao grupo.",
+    "reparar": "A comunidade reconhece o servi\u00e7o e registra o grupo como respons\u00e1vel pela restaura\u00e7\u00e3o.",
+    "negociar": "As partes reconhecem a media\u00e7\u00e3o e convidam o grupo para futuras negocia\u00e7\u00f5es.",
+    "impedir": "A regi\u00e3o reconhece o grupo por evitar os danos previstos.",
+    "explorar": "A organiza\u00e7\u00e3o reconhece a descoberta e concede ao grupo prioridade em futuras expedi\u00e7\u00f5es.",
+    "criar": "As partes reconhecem o plano e convidam o grupo a acompanhar sua execu\u00e7\u00e3o.",
 }
-
 FEATURE_LEXICON = {
     "tecnologia": {"tecnologia", "digital", "rede", "sistema", "robô", "androide", "nave", "reator", "máquina", "cyberpunk", "espacial", "alienígena", "vapor", "steampunk", "futurista", "ficção", "científica"},
     "urbano": {"cidade", "urbano", "rua", "bairro", "metrópole", "corporação", "hospital", "estação", "contemporâneo"},

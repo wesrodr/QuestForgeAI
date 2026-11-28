@@ -13,15 +13,30 @@ if str(ROOT) not in sys.path:
 
 from backend.hybrid.generator import MissionRequest, QuestForgeHybrid
 from backend.hybrid.neural_model import load_planner
+from backend.hybrid.realization import serialize_text
+from backend.hybrid.validation import validate_mission
 
 DEFAULT_CHECKPOINT = ROOT / "checkpoints" / "hybrid" / "narrative_planner_best_v2.pt"
+GENERATED_TYPE_BY_INTENT = {
+    "investigar": "Investigação",
+    "localizar": "Busca",
+    "recuperar": "Resgate",
+    "proteger": "Proteção",
+    "transportar": "Escolta",
+    "reparar": "Reparo",
+    "negociar": "Diplomacia",
+    "impedir": "Contenção",
+    "explorar": "Exploração",
+    "criar": "Construção",
+}
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Gera missões offline com planejamento neural e realização simbólica.")
-    parser.add_argument("--tema", required=True)
-    parser.add_argument("--tipo", required=True)
-    parser.add_argument("--dificuldade", default="Média")
+    parser.add_argument("--interativo", action="store_true", help="pergunta os dados da missão no terminal")
+    parser.add_argument("--tema")
+    parser.add_argument("--tipo")
+    parser.add_argument("--dificuldade")
     parser.add_argument("--descricao", default="")
     parser.add_argument("--universo", default="")
     parser.add_argument("--restricoes", default="")
@@ -31,6 +46,8 @@ def main(argv=None) -> int:
     parser.add_argument("--salvar", type=Path)
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
     args = parser.parse_args(argv)
+    if not args.interativo and (not args.tema or not args.tipo):
+        parser.error("--tema e --tipo são obrigatórios, exceto no modo --interativo")
     if not 1 <= args.quantidade <= 100:
         parser.error("--quantidade deve estar entre 1 e 100")
     if args.checkpoint.exists():
@@ -38,8 +55,25 @@ def main(argv=None) -> int:
     else:
         parser.error(f"Checkpoint do planejador não encontrado: {args.checkpoint}. Execute backend.hybrid.run_experiment primeiro.")
     engine = QuestForgeHybrid(planner)
-    request = MissionRequest(args.tema, args.tipo, args.dificuldade, args.descricao, args.universo, args.restricoes, args.seed)
+    if args.interativo:
+        print("QuestForgeAI — gerador neuro-simbólico (checkpoint v2)")
+        theme = args.tema or input("Tema: ").strip()
+        while not theme:
+            theme = input("Tema não pode ficar vazio. Tema: ").strip()
+        difficulty = args.dificuldade or input("Dificuldade [Fácil/Média/Difícil; padrão Média]: ").strip() or "Média"
+        # A categoria ampla libera o planejador para escolher a intenção; o rótulo
+        # final do tipo é derivado da intenção escolhida para cada missão.
+        request = MissionRequest(theme, "Investigação, exploração, combate, sobrevivência, diplomacia, resgate, reparo, sabotagem, construção", difficulty, args.descricao, args.universo, args.restricoes, args.seed)
+    else:
+        request = MissionRequest(args.tema, args.tipo, args.dificuldade or "Média", args.descricao, args.universo, args.restricoes, args.seed)
     results = engine.generate(request, args.quantidade)
+    if args.interativo:
+        for result in results:
+            result["fields"]["TIPO"] = GENERATED_TYPE_BY_INTENT[result["plan"]["intent"]]
+            result["text"] = serialize_text(result["fields"])
+            result["validation"] = validate_mission(result["text"], requested_theme=request.theme)
+            if not result["validation"]["valid"]:
+                raise RuntimeError(f"Missão gerada reprovada na validação: {result['validation']['errors']}")
     for result in results:
         if result["context"]["unknown_terms"]:
             print("Aviso: interpretação semântica parcial para " + ", ".join(result["context"]["unknown_terms"]) + "; os rótulos foram preservados e os demais dados fornecidos orientaram a missão.", file=sys.stderr)

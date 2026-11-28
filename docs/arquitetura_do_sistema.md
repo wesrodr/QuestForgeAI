@@ -93,3 +93,19 @@ O MiniGPT BPE usa 6 camadas, dimensão256, 8 cabeças, contexto256, vocabulário
 `backend/hybrid/` é uma rota paralela aos dois MiniGPTs. O interpretador identifica eixos lexicais (tecnologia, urbano, histórico, sobrenatural, isolamento, conflito social e risco ambiental), preserva rótulos livres e sinaliza vocabulário desconhecido. Um MLP autoral classifica intenção entre dez famílias; máscaras pelo tipo restringem candidatos e tipos compostos recebem duas ações. Regras simbólicas vinculam intenção, obstáculo, condição de sucesso e recompensa; um realizador parametrizado em português usa o mesmo plano.
 
 A rede escolhe intenção condicionada. Quadros linguísticos, máscaras, compatibilidade formal e estrutura vêm das regras. Não há geração neural de prosa. A base declara sua versão e origem em `backend/hybrid/knowledge_base.py` e é exportada nos artifacts. Inferência offline sem carregar dataset/corpus. Limites e prontidão estão em `docs/etapa_12_resultados.md`.
+# Conhecimento relacional da Etapa 12.1
+
+`backend/hybrid/world_knowledge.json` é uma fonte de dados local separada do código. Cada perfil agrega aliases a entidades por papel (personagens), lugar, objeto, evento e risco. `world_knowledge.py` normaliza texto, combina perfis e expõe candidatos contextuais; `context_interpreter.py` acrescenta domínios/conceitos detectados; `generator.py` usa entidades relacionadas para determinar alvo e conflito. O checkpoint v2 seleciona intenção como antes. Adicionar um perfil não requer mudar o fluxo principal. Perfis e conceitos são autorais; fontes externas não estão misturadas com eles.
+
+
+Etapa 12.2: `world_knowledge.contextual_plan_values` seleciona uma linha evento-risco e deriva o alvo do risco. `generator` cria e valida `CausalPlan`; `realization.realize` recebe esse plano e nao escolhe novos fatos. Validacao semantica permanece formal/parcial; a taxa de duplicacao observada requer trabalho.
+
+## Etapa 12.3 - representação semântica e realização textual
+
+A realização passou a construir alvos nominais concretos, objetivos e condições de sucesso por intenção, títulos curtos e recompensas concedidas somente após a conclusão. O plano causal agora registra estado da entidade, evento, local, causa, ação, alvo da ação, finalidade e condição que libera a recompensa. A seleção de intenção tem alternativas compatíveis para os tipos Proteção e Reparo; descrições personalizadas podem fornecer a entidade-alvo quando ela é identificável.
+
+A comparação foi repetida com 100 solicitações e os mesmos prompts/seeds da Etapa 12.2, usando checkpoints/hybrid/narrative_planner_best_v2.pt. Resultado: 100 atendidas, 0 rejeitadas; 100/100 estruturalmente completas com [FIM]; 100/100 aceitas pelo validador causal; 74 missões distintas e 52 títulos distintos, acima das 51 e 44 anteriores. A heurística de frases regressivas sinalizou 0 saídas e os 100 textos preservaram caracteres acentuados.
+
+A avaliação humana de dez exemplos foi separada das contagens automatizadas. Os exemplos agora vinculam melhor a ação ao problema, mas ainda apresentam fórmulas reutilizadas para obstáculos e recompensas, e alguns objetivos de localização podem ser redundantes quando a entidade já é conhecida. Ver artifacts/etapa_12_3_2026-11-27/.
+
+A suíte completa passou: 91 testes. Os testes da suíte incluem rotinas pequenas de treino sintético em diretórios temporários; nenhum treinamento definitivo foi executado e nenhum checkpoint ou dataset original foi alterado. O conjunto de teste reservado não foi utilizado.
