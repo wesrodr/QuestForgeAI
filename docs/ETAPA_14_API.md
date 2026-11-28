@@ -1,0 +1,46 @@
+# Etapa 14 — API local do QuestForgeAI
+
+Data: 28/11/2026. Execução em Docker Desktop/WSL e CPU. O endpoint retornou cinco respostas reais. Os dados brutos (solicitação e resposta em UTF-8 sem BOM) estão em `../artifacts/etapa_14_2026-11-28/http_requests.json`.
+
+## Serviço e runtime
+
+- Endpoints: `GET /health`, `GET /api/v1/model/info`, `POST /api/v1/missions/generate`, `GET /openapi.json`.
+- Checkpoint: v2 oficial, SHA-256 `a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8`.
+- CPU; Python 3.12.12; PyTorch 2.14.1+cpu; NumPy 2.2.6; FastAPI 0.165.0; Pydantic 2.14.4; Uvicorn 0.55.0.
+- Imagem `questforgeai:etapa13`, ID `sha256:70a78b820eba7b5d47134c8fbf8424da6b7aadd2e73534a8c6c2b444f5e5229b`, tamanho 315.772.070 bytes.
+- Planejador: 3.850 parâmetros; em `eval()` e sob `torch.inference_mode()`.
+- O serviço `questforge-api` não publica porta e vive em rede Docker interna. O gateway expõe apenas `127.0.0.1:8000`, encaminha para o IP/porta internos fixos, filtra tráfego de saída e reduz privilégios para UID 10001. CLI continua no perfil `cli`, sem rede.
+
+## Validação executada
+
+- `docker compose config`: válido. Build concluído; API e gateway saudáveis.
+- HTTP: cinco solicitações atendidas (Fantasia, Festas, Terror psicológico, Cyberpunk e civilização submarina personalizada); cinco respostas retornaram os oito campos e foram aceitas pela validação estrutural/causal implementada.
+- UTF-8: acentos conferidos no artefato bruto. O gateway acrescenta `charset=utf-8` às respostas JSON para compatibilidade com clientes PowerShell.
+- Rede: conexão externa negada no backend e expirada no gateway; a geração usa recursos locais.
+- Suíte no host: 92 testes executados, 91 passaram e um teste da API foi ignorado por ausência das dependências FastAPI no Python local. Os seis testes específicos da API passaram dentro da imagem.
+- `GET /docs` retorna 404 intencionalmente para não servir Swagger UI com JavaScript de CDN. `GET /openapi.json` fornece o contrato local.
+- Nenhum treinamento definitivo ou atualização de pesos/checkpoint ocorreu. A suíte existente contém testes sintéticos pequenos de treino em diretórios temporários.
+
+## Saídas e limitações
+
+As cinco respostas integrais e sem edição estão em `../artifacts/etapa_14_2026-11-28/http_requests.json`; o resumo automatizado está em `../artifacts/etapa_14_2026-11-28/summary.json`. Os cinco pedidos foram distintos e todos retornaram status de validação verdadeiro. Isso não equivale a uma nota de qualidade semântica. A inspeção mostrou fórmulas repetidas, gramática ocasionalmente inadequada e ocorrências em que o contexto ou objetivo não aproveitam o tema/universo informado. A API expõe fielmente o comportamento atual; não corrige essas saídas. Recomenda-se revisão humana antes de integrar como conteúdo final.
+
+## Comandos PowerShell
+
+```powershell
+$docker = 'C:\Users\wesle\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'; & $docker compose build
+$docker = 'C:\Users\wesle\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'; & $docker compose up -d questforge-api questforge-local-gateway
+$docker = 'C:\Users\wesle\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'; & $docker compose ps
+Invoke-RestMethod http://localhost:8000/health | ConvertTo-Json -Depth 5
+Invoke-RestMethod http://localhost:8000/api/v1/model/info | ConvertTo-Json -Depth 5
+$body = @{ tema = 'Fantasia'; tipo = 'Exploração'; dificuldade = 'Fácil'; seed = 1401 } | ConvertTo-Json -Depth 8; Invoke-RestMethod http://localhost:8000/api/v1/missions/generate -Method Post -ContentType 'application/json; charset=utf-8' -Body $body | ConvertTo-Json -Depth 12
+$body = @{ tema = 'Festas'; tipo = 'Organização'; dificuldade = 'Média'; quantidade = 5; seed = 1402 } | ConvertTo-Json -Depth 8; Invoke-RestMethod http://localhost:8000/api/v1/missions/generate -Method Post -ContentType 'application/json; charset=utf-8' -Body $body | ConvertTo-Json -Depth 12
+$docker = 'C:\Users\wesle\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'; & $docker compose logs -f questforge-api questforge-local-gateway
+$docker = 'C:\Users\wesle\AppData\Local\Programs\DockerDesktop\resources\bin\docker.exe'; & $docker compose down
+```
+
+OpenAPI JSON: `http://localhost:8000/openapi.json`. A CLI original pode ser chamada com `docker compose --profile cli run --rm questforge-ai --tema "Futebol" --tipo "Investigação" --dificuldade "Média" --seed 1401`.
+
+## Limitações
+
+A implantação foi verificada em Docker Desktop/WSL, ainda não em outro host Linux. A porta é limitada ao loopback da máquina; não há autenticação, CORS ou interface web nesta etapa. A geração usa uma instância compartilhada e serializa chamadas concorrentes. A adequação narrativa permanece experimental; respostas HTTP e validadores formais não garantem coerência qualitativa.

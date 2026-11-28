@@ -113,3 +113,22 @@ docker compose down
 ```
 
 O runtime está configurado sem rede. Em 28/11/2026, a imagem foi construída e cinco gerações passaram no container Linux/CPU; a inspeção confirmou PyTorch 2.14.1+cpu e NumPy 2.2.6. As saídas brutas e limitações narrativas estão em [`artifacts/etapa_13_1_2026-11-28/`](artifacts/etapa_13_1_2026-11-28/). Consulte [`docs/ETAPA_13_DOCKER.md`](docs/ETAPA_13_DOCKER.md) para o build, hash e comandos.
+
+## Etapa 14 — API local do QuestForgeAI (28/11/2026)
+
+Foi criada uma API HTTP local em `backend/api/`, reutilizando o gerador híbrido v2 e o checkpoint oficial já empacotado. A aplicação carrega o checkpoint e a base simbólica no início do processo, usa CPU, mantém o planejador em `eval()` e executa inferência sob `torch.inference_mode()` com sincronização para chamadas concorrentes. Endpoints: `GET /health`, `GET /api/v1/model/info`, `POST /api/v1/missions/generate` e `GET /openapi.json`. O Swagger UI foi desativado para evitar dependência de CDN; o contrato OpenAPI permanece local.
+
+O Compose mantém o serviço CLI no perfil `cli` com rede `none`, acrescenta `questforge-api` apenas na rede Docker interna e publica o gateway em `127.0.0.1:8000`. O gateway só pode abrir conexões de saída para o backend interno e roda como UID 10001 depois de configurar o firewall. Testes de conexão externa foram bloqueados no backend e no gateway. O JSON do gateway declara UTF-8 para evitar que clientes PowerShell legados interpretem acentos pela página de código do Windows.
+
+Validação em Docker Desktop/WSL: imagem `questforgeai:etapa13`, ID `sha256:70a78b820eba7b5d47134c8fbf8424da6b7aadd2e73534a8c6c2b444f5e5229b`, 315.772.070 bytes. Runtime: Python 3.12.12, PyTorch 2.14.1+cpu, NumPy 2.2.6, FastAPI 0.165.0, Pydantic 2.14.4, Uvicorn 0.55.0; 3.850 parâmetros, checkpoint v2 em CPU. Foram atendidos cinco pedidos HTTP (Fantasia, Festas, Terror psicológico, Cyberpunk e universo submarino personalizado); todos retornaram oito campos e passaram a validação estrutural/causal declarada pela API. Suíte local: 92 testes executados, 91 passaram e um teste da API foi ignorado por depender das bibliotecas disponíveis somente na imagem. Dentro da imagem, os seis testes da API passaram. As cinco respostas HTTP brutas estão em `artifacts/etapa_14_2026-11-28/http_requests.json`.
+
+Os testes confirmam integração, serialização e isolamento, mas não certificam qualidade semântica. A inspeção dos exemplos ainda mostra fórmulas repetidas e casos em que o tema pedido não se reflete claramente no evento ou alvo. A API é uma interface local experimental, e as missões precisam de revisão antes de uso como conteúdo final. Nenhum treinamento definitivo foi executado, e nenhum checkpoint/dataset foi alterado. A suíte geral inclui pequenos testes sintéticos de treino em diretórios temporários; não foram usados para atualizar pesos do modelo do projeto. Nenhum commit ou push foi realizado.
+
+Consulte [Etapa 14 — API local](docs/ETAPA_14_API.md) para endpoints, contrato e detalhes de isolamento. Para iniciar e consultar a API pelo PowerShell:
+
+```powershell
+docker compose up -d questforge-api questforge-local-gateway
+$body = @{ tema = 'Fantasia'; tipo = 'Exploração'; dificuldade = 'Fácil'; seed = 1401 } | ConvertTo-Json -Depth 8; Invoke-RestMethod http://localhost:8000/api/v1/missions/generate -Method Post -ContentType 'application/json; charset=utf-8' -Body $body | ConvertTo-Json -Depth 12
+docker compose logs -f questforge-api questforge-local-gateway
+docker compose down
+```

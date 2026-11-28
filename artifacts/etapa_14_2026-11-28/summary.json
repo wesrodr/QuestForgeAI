@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-28",
+  "requests": 5,
+  "attended": 5,
+  "rejected": 0,
+  "structurally_valid": 5,
+  "causally_valid": 5,
+  "distinct_texts": 5,
+  "distinct_titles": 5,
+  "accent_utf8_intact": true,
+  "themes": [
+    "Fantasia",
+    "Festas",
+    "Terror psicológico",
+    "Cyberpunk",
+    "Civilização submarina"
+  ],
+  "artifact": "http_requests.json",
+  "note": "Formal validity is not a human semantic quality score."
+}

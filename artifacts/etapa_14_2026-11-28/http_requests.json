@@ -1,0 +1,198 @@
+[
+    {
+        "solicitacao":  {
+                            "tema":  "Fantasia",
+                            "tipo":  "Exploração",
+                            "dificuldade":  "Fácil",
+                            "seed":  1401
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Fantasia",
+                                             "tipo":  "Exploração",
+                                             "dificuldade":  "Fácil",
+                                             "titulo":  "Encontrar a pessoa desaparecida",
+                                             "contexto":  "Uma pessoa desapareceu sem deixar pistas suficientes para encontrá-la",
+                                             "objetivo":  "Localizar a pessoa desaparecida e confirmar sua posição. A missão termina após a confirmação da localização da pessoa desaparecida.",
+                                             "obstaculo":  "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado.",
+                                             "recompensa":  "Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.",
+                                             "seed":  1401,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "localizar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "tema":  "Festas",
+                            "tipo":  "Organização",
+                            "dificuldade":  "Média",
+                            "seed":  1402
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Festas",
+                                             "tipo":  "Organização",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Investigar o componente danificado",
+                                             "contexto":  "O anfitrião relata o problema: durante apresentação principal, o sistema de iluminação falhou",
+                                             "objetivo":  "Identificar o componente danificado e registrar uma evidência verificável. A missão termina após a identificação do componente danificado e o registro de uma evidência verificável.",
+                                             "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. Uma informação precisa ser confirmada antes de agir.",
+                                             "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                                             "seed":  1402,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+                                                            "Interpretação contextual parcial: tipo: Organização"
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "investigar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "insufficient_context"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "tema":  "Terror psicológico",
+                            "tipo":  "Investigação",
+                            "dificuldade":  "Difícil",
+                            "seed":  1403
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Terror psicológico",
+                                             "tipo":  "Investigação",
+                                             "dificuldade":  "Difícil",
+                                             "titulo":  "Apurar a causa da interrupção",
+                                             "contexto":  "O zelador relata o problema: a saída foi bloqueada durante o apagão",
+                                             "objetivo":  "Identificar a causa da interrupção e registrar uma evidência verificável. A missão termina após a identificação da causa da interrupção e o registro de uma evidência verificável.",
+                                             "obstaculo":  "Os registros são incompletos e duas testemunhas apresentam versões incompatíveis. O prazo exige concluir uma etapa intermediária antes da ação final.",
+                                             "recompensa":  "Após a conclusão da missão, a comunidade reconhece o trabalho e preserva o relatório para consultas futuras.",
+                                             "seed":  1403,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "investigar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "tema":  "Cyberpunk",
+                            "tipo":  "Sabotagem",
+                            "dificuldade":  "Média",
+                            "seed":  1404
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Cyberpunk",
+                                             "tipo":  "Sabotagem",
+                                             "dificuldade":  "Média",
+                                             "titulo":  "Conter a ameaça",
+                                             "contexto":  "A engenheira de sistemas relata o problema: o registro de acesso foi alterado",
+                                             "objetivo":  "Impedir a ocorrência do novo desaparecimento de recursos. A missão termina após a equipe confirmar que o novo desaparecimento de recursos não ocorreu.",
+                                             "obstaculo":  "A ameaça já está em curso e as informações disponíveis não revelam todos os seus efeitos. Uma informação precisa ser confirmada antes de agir.",
+                                             "recompensa":  "Após a conclusão da missão, a região reconhece o grupo por evitar os danos previstos.",
+                                             "seed":  1404,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "impedir",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    },
+    {
+        "solicitacao":  {
+                            "tema":  "Civilização submarina",
+                            "tipo":  "Resgate",
+                            "dificuldade":  "Difícil",
+                            "seed":  1405,
+                            "universo":  "Uma civilização submarina que utiliza cristais como fonte de energia"
+                        },
+        "resposta":  {
+                         "quantidade":  1,
+                         "missoes":  [
+                                         {
+                                             "tema":  "Civilização submarina",
+                                             "tipo":  "Resgate",
+                                             "dificuldade":  "Difícil",
+                                             "titulo":  "Em busca do cristal de energia",
+                                             "contexto":  "O engenheiro de habitats relata o problema: uma fissura exige evacuação coordenada",
+                                             "objetivo":  "Localizar o cristal de energia e confirmar sua posição. A missão termina após a confirmação da localização do cristal de energia.",
+                                             "obstaculo":  "As pistas terminam em uma área de acesso restrito e o tempo para agir é limitado. O prazo exige concluir uma etapa intermediária antes da ação final.",
+                                             "recompensa":  "Após a conclusão da missão, a organização agradece a busca e registra o feito em favor do grupo.",
+                                             "seed":  1405,
+                                             "estrategia":  "QuestForge neuro-simbólico",
+                                             "avisos":  [
+
+                                                        ],
+                                             "validacao":  {
+                                                               "valid":  true,
+                                                               "errors":  [
+
+                                                                          ]
+                                                           },
+                                             "metadados":  {
+                                                               "intencao":  "localizar",
+                                                               "causal_valid":  true,
+                                                               "entendimento_contextual":  "lexicon_partial"
+                                                           }
+                                         }
+                                     ]
+                     }
+    }
+]

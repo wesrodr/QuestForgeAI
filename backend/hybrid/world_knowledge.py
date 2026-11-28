@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from functools import lru_cache
 from pathlib import Path
 
 DATA_PATH = Path(__file__).with_name("world_knowledge.json")
@@ -16,6 +17,7 @@ def _normalize(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value))
 
 
+@lru_cache(maxsize=8)
 def load_knowledge(path: Path = DATA_PATH) -> dict:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if data.get("schema") != "questforge-world-knowledge-v1":
