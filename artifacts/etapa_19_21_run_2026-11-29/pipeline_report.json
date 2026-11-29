@@ -1,0 +1,126 @@
+{
+  "status": "stopped_checkpoint_not_approved",
+  "completed_phases": [
+    {
+      "phase": "19_pretraining",
+      "baseline_validation": {
+        "global_loss": 8.39193260695518,
+        "groups": {
+          "brazilian_literature": {
+            "loss": 8.393077394966976,
+            "tokens": 40880
+          },
+          "wikipedia_pt": {
+            "loss": 8.391026053362026,
+            "tokens": 36072
+          },
+          "historinhas": {
+            "loss": 8.391312776532608,
+            "tokens": 25822
+          }
+        }
+      },
+      "training_pools": {
+        "brazilian_literature": 11746,
+        "wikipedia_pt": 9477,
+        "historinhas": 12854
+      },
+      "validation_pools": {
+        "brazilian_literature": 1537,
+        "wikipedia_pt": 1180,
+        "historinhas": 1548
+      },
+      "replay_probability": 0.0,
+      "max_tokens": 20000000,
+      "max_updates": 9766,
+      "updates": 9766,
+      "tokens_seen": 17550743,
+      "best_validation_loss": 3.908623090981433,
+      "best_step": 9766,
+      "checkpoint_paths": [
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009766.pt"
+      ],
+      "status": "not_approved",
+      "best_checkpoint": "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00009766.pt",
+      "final_validation": {
+        "global_loss": 3.874455206927189,
+        "groups": {
+          "brazilian_literature": {
+            "loss": 4.4948202892859355,
+            "tokens": 40385
+          },
+          "wikipedia_pt": {
+            "loss": 3.87035857282273,
+            "tokens": 37481
+          },
+          "historinhas": {
+            "loss": 3.0513983978866537,
+            "tokens": 28720
+          }
+        }
+      },
+      "elapsed_seconds": 3095.4490298000164,
+      "peak_cuda_memory_bytes": 1386827776,
+      "token_budget_complete": false,
+      "stop_reason": "max_updates_per_phase"
+    }
+  ]
+}

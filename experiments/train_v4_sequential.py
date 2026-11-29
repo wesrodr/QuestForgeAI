@@ -341,6 +341,26 @@ def _scheduled_lr(step: int, total_updates: int, base_lr: float, warmup_fraction
     return base_lr * (0.1 + 0.9 * 0.5 * (1.0 + math.cos(math.pi * progress)))
 
 
+def _continued_lr(step: int, start_step: int, total_updates: int, start_lr: float, end_lr: float) -> float:
+    """Cosine continuation from the restored LR; this path never repeats warmup."""
+    span = max(1, total_updates - start_step)
+    progress = min(1.0, max(0.0, (step - start_step) / span))
+    return end_lr + 0.5 * (start_lr - end_lr) * (1.0 + math.cos(math.pi * progress))
+
+
+def _update_limit(token_budget: int, tokens_seen: int, expected_tokens_per_update: float,
+                  safety_factor: float, hard_update_cap: int, requested_limit: int = 0,
+                  current_step: int = 0) -> int:
+    """A generous independent update ceiling; target-token count remains the stop condition."""
+    if requested_limit > 0:
+        return min(int(requested_limit), int(hard_update_cap))
+    remaining = max(0, int(token_budget) - int(tokens_seen))
+    if remaining == 0:
+        return int(current_step)
+    updates_needed = math.ceil(remaining / max(1.0, expected_tokens_per_update) * safety_factor)
+    return min(int(hard_update_cap), int(current_step) + max(1, updates_needed))
+
+
 def _rng_state(sampler_rng: random.Random) -> dict:
     return {"python": random.getstate(), "sampler": sampler_rng.getstate(), "torch_cpu": torch.get_rng_state(),
             "torch_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []}
@@ -377,7 +397,8 @@ def _save_checkpoint(path: Path, state: dict) -> None:
 
 
 def _checkpoint_state(model, optimizer, scheduler, phase, step, tokens_seen, best_loss, best_step,
-                      sampler_rng, config, parent_checkpoint, dataset_fingerprint, no_improve_evals):
+                      sampler_rng, config, parent_checkpoint, dataset_fingerprint, no_improve_evals,
+                      schedule_metadata=None):
     return {
         "format": "questforge_v4_sequential_checkpoint",
         "format_version": 1,
@@ -394,6 +415,7 @@ def _checkpoint_state(model, optimizer, scheduler, phase, step, tokens_seen, bes
         "model_state_dict": model.state_dict(),
         "optimizer_state_dict": optimizer.state_dict(),
         "scheduler_state_dict": scheduler.state_dict(),
+        "schedule_metadata": schedule_metadata or {},
         "rng_state": _rng_state(sampler_rng),
         "config": config,
         "parent_checkpoint": str(parent_checkpoint) if parent_checkpoint else None,
@@ -417,6 +439,25 @@ def _load_parent(path: Path, model, tok, dataset_fingerprint: str) -> None:
 def _latest_checkpoint(stage_dir: Path, stage: str) -> Path | None:
     files = list((stage_dir / "checkpoints").glob(f"{stage}_step_*.pt"))
     return max(files, key=lambda p: int(re.search(r"_(\d+)\.pt$", p.name).group(1))) if files else None
+
+
+def _apply_checkpoint_retention(stage_dir: Path, phase: str, protected_paths: set[Path], keep_last: int) -> list[str]:
+    """Prune only checkpoints created in this process; pre-existing files are immutable."""
+    if keep_last <= 0:
+        return []
+    removed = []
+    folder = stage_dir / "checkpoints"
+    for kind in ("step", "best"):
+        candidates = [p for p in folder.glob(f"{phase}_{kind}_*.pt") if p.resolve() not in protected_paths]
+        candidates.sort(key=lambda p: int(re.search(r"_(\d+)\.pt$", p.name).group(1)), reverse=True)
+        for path in candidates[keep_last:]:
+            path.unlink()
+            try:
+                label = str(path.relative_to(ROOT)).replace("\\", "/")
+            except ValueError:
+                label = str(path)
+            removed.append(label)
+    return removed
 
 
 def _read_jsonl(path: Path, limit: int | None = None) -> list[dict]:
@@ -539,6 +580,7 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
               smoke: bool = False):
     phase_dir = run_dir / f"{phase}"
     phase_dir.mkdir(parents=True, exist_ok=True)
+    protected_checkpoint_paths = {p.resolve() for p in (phase_dir / "checkpoints").glob("*.pt")}
     model = V4_A.build().to(device)
     if parent_checkpoint:
         _load_parent(parent_checkpoint, model, tok, dataset_fingerprint)
@@ -549,11 +591,6 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
         estimated_tokens_per_update = _expected_target_tokens_per_update(
             train_pools, args.batch_size, args.accumulation_steps, replay_pool, replay_probability
         )
-    total_updates = args.max_updates_per_phase or max(1, math.ceil(args.token_budget / estimated_tokens_per_update))
-    scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer,
-        lr_lambda=lambda step: _scheduled_lr(step, total_updates, args.learning_rate, args.warmup_fraction) / args.learning_rate,
-    )
     sampler_rng = random.Random(args.seed + sum(ord(ch) for ch in phase))
     step = tokens_seen = 0
     best_loss = float("inf")
@@ -561,28 +598,65 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
     no_improve = 0
     baseline_eval = None
     latest = _latest_checkpoint(phase_dir, phase)
+    resume_state = None
+    restored_lrs = None
     if latest:
         if not args.resume:
-            raise FileExistsError(f"Já há checkpoints para {phase}; use --resume ou outro --run-dir")
-        state = torch.load(latest, map_location=device, weights_only=False)
-        if state.get("tokenizer_sha256") != TOKENIZER_SHA256 or state.get("architecture") != V4_A.to_dict():
-            raise ValueError("Checkpoint de retomada incompatível com arquitetura/tokenizador")
-        if state.get("dataset_fingerprint") != dataset_fingerprint:
-            raise ValueError("O corpus train/validation mudou desde o checkpoint; recusando retomada")
+            raise FileExistsError(f"Existing checkpoints for {phase}; use --resume or another --run-dir")
+        # Keep CPU/CUDA RNG tensors on CPU; optimizer/model load_state_dict moves
+        # their tensors to the active device without corrupting CPU RNG restore.
+        resume_state = torch.load(latest, map_location="cpu", weights_only=False)
+        if resume_state.get("tokenizer_sha256") != TOKENIZER_SHA256 or resume_state.get("architecture") != V4_A.to_dict():
+            raise ValueError("Resume checkpoint architecture/tokenizer mismatch")
+        if resume_state.get("dataset_fingerprint") != dataset_fingerprint:
+            raise ValueError("Train/validation corpus changed since checkpoint; refusing resume")
         for field in ("learning_rate", "batch_size", "block_size", "accumulation_steps", "weight_decay", "grad_clip", "warmup_fraction", "seed"):
-            if state.get("config", {}).get(field) != vars(args).get(field):
-                raise ValueError(f"Configuração de retomada mudou em {field}; use outro run-dir")
-        model.load_state_dict(state["model_state_dict"], strict=True)
-        optimizer.load_state_dict(state["optimizer_state_dict"])
-        scheduler.load_state_dict(state["scheduler_state_dict"])
-        step = int(state["step"])
-        tokens_seen = int(state["tokens_seen"])
-        best_loss = float(state["best_validation_loss"])
-        best_step = int(state["best_step"])
-        no_improve = int(state.get("no_improve_evals", 0))
-        _restore_rng(state["rng_state"], sampler_rng)
-        parent_checkpoint = Path(state["parent_checkpoint"]) if state.get("parent_checkpoint") else parent_checkpoint
-        print(f"[{phase}] retomar={latest} passo={step} tokens={tokens_seen:,}", flush=True)
+            if resume_state.get("config", {}).get(field) != vars(args).get(field):
+                raise ValueError(f"Resume configuration changed for {field}; use another run-dir")
+        model.load_state_dict(resume_state["model_state_dict"], strict=True)
+        optimizer.load_state_dict(resume_state["optimizer_state_dict"])
+        step = int(resume_state["step"])
+        tokens_seen = int(resume_state["tokens_seen"])
+        best_loss = float(resume_state["best_validation_loss"])
+        best_step = int(resume_state["best_step"])
+        no_improve = int(resume_state.get("no_improve_evals", 0))
+        restored_lrs = [float(group["lr"]) for group in optimizer.param_groups]
+        _restore_rng(resume_state["rng_state"], sampler_rng)
+        parent_checkpoint = Path(resume_state["parent_checkpoint"]) if resume_state.get("parent_checkpoint") else parent_checkpoint
+
+    total_updates = _update_limit(args.token_budget, tokens_seen, estimated_tokens_per_update,
+                                  args.update_safety_factor, args.hard_update_cap,
+                                  args.max_updates_per_phase, step)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(
+        optimizer,
+        lr_lambda=lambda scheduler_step: _scheduled_lr(scheduler_step, total_updates, args.learning_rate, args.warmup_fraction) / args.learning_rate,
+    )
+    schedule_metadata = {"mode": "warmup_cosine", "total_updates": total_updates,
+                         "warmup_fraction": args.warmup_fraction,
+                         "update_safety_factor": args.update_safety_factor,
+                         "hard_update_cap": args.hard_update_cap}
+    if resume_state:
+        scheduler.load_state_dict(resume_state["scheduler_state_dict"])
+        if int(scheduler.last_epoch) != step:
+            raise ValueError(f"Scheduler/update counter mismatch: {scheduler.last_epoch} != {step}")
+        for group, lr in zip(optimizer.param_groups, restored_lrs):
+            group["lr"] = lr
+        scheduler._last_lr = list(restored_lrs)
+        restored_lr = restored_lrs[0]
+        scheduler_start_step = int(scheduler.last_epoch)
+        scheduler_end_lr = min(restored_lr, args.learning_rate * 0.01)
+        scheduler.lr_lambdas = [
+            lambda current_step, start=scheduler_start_step, end_step=total_updates,
+                   start_lr=restored_lr, end_lr=scheduler_end_lr, base=args.learning_rate:
+                   _continued_lr(current_step, start, end_step, start_lr, end_lr) / base
+            for _ in optimizer.param_groups
+        ]
+        schedule_metadata = {"mode": "resume_cosine_continuation", "start_step": scheduler_start_step,
+                             "total_updates": total_updates, "start_lr": restored_lr,
+                             "end_lr": scheduler_end_lr, "warmup_repeated": False,
+                             "update_safety_factor": args.update_safety_factor,
+                             "hard_update_cap": args.hard_update_cap}
+        print(f"[{phase}] resume={latest} step={step} tokens={tokens_seen:,} lr={restored_lr:.8g} update_cap={total_updates}", flush=True)
 
     eval_batches = args.smoke_eval_batches if smoke else args.eval_batches
     baseline_eval = _evaluate(model, val_pools, device, args.batch_size, eval_batches,
@@ -597,7 +671,8 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
                "replay_probability": replay_probability, "max_tokens": args.token_budget,
                "max_updates": total_updates, "updates": step, "tokens_seen": tokens_seen,
                "best_validation_loss": best_loss, "best_step": best_step,
-               "checkpoint_paths": [], "status": "running"}
+               "checkpoint_paths": [], "status": "running", "update_safety_factor": args.update_safety_factor,
+               "hard_update_cap": args.hard_update_cap, "schedule": schedule_metadata}
     (phase_dir / "progress.jsonl").parent.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
     stop_reason = ""
@@ -659,14 +734,20 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
         if step % args.checkpoint_every == 0 or should_eval and validation and validation["global_loss"] < best_loss + args.minimum_val_improvement:
             save_path = _checkpoint_path(phase_dir, phase, step)
             _save_checkpoint(save_path, _checkpoint_state(model, optimizer, scheduler, phase, step,
-                tokens_seen, best_loss, best_step, sampler_rng, vars(args), parent_checkpoint, dataset_fingerprint, no_improve))
+                tokens_seen, best_loss, best_step, sampler_rng, vars(args), parent_checkpoint, dataset_fingerprint,
+                no_improve, schedule_metadata))
             metrics["checkpoint_paths"].append(str(save_path.relative_to(ROOT)).replace("\\", "/"))
+            metrics.setdefault("retention_removed", []).extend(
+                _apply_checkpoint_retention(phase_dir, phase, protected_checkpoint_paths, args.keep_last_checkpoints))
         if should_eval and validation and best_step == step and validation["global_loss"] <= best_loss + args.minimum_val_improvement:
             best_path = _checkpoint_path(phase_dir, phase, step, best=True)
             if not best_path.exists():
                 _save_checkpoint(best_path, _checkpoint_state(model, optimizer, scheduler, phase, step,
-                    tokens_seen, best_loss, best_step, sampler_rng, vars(args), parent_checkpoint, dataset_fingerprint, no_improve))
+                    tokens_seen, best_loss, best_step, sampler_rng, vars(args), parent_checkpoint, dataset_fingerprint,
+                    no_improve, schedule_metadata))
                 metrics["best_checkpoint"] = str(best_path.relative_to(ROOT)).replace("\\", "/")
+                metrics.setdefault("retention_removed", []).extend(
+                    _apply_checkpoint_retention(phase_dir, phase, protected_checkpoint_paths, args.keep_last_checkpoints))
         row = _progress_row(phase, step, tokens_seen, time.monotonic() - start,
                             sum(last_losses) / max(1, len(last_losses)), lr, vram,
                             str(save_path.relative_to(ROOT)) if save_path else None,
@@ -684,8 +765,11 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
     final_step_path = _checkpoint_path(phase_dir, phase, step)
     if step and not final_step_path.exists():
         _save_checkpoint(final_step_path, _checkpoint_state(model, optimizer, scheduler, phase, step,
-            tokens_seen, best_loss, best_step, sampler_rng, vars(args), parent_checkpoint, dataset_fingerprint, no_improve))
+            tokens_seen, best_loss, best_step, sampler_rng, vars(args), parent_checkpoint, dataset_fingerprint,
+            no_improve, schedule_metadata))
         metrics["checkpoint_paths"].append(str(final_step_path.relative_to(ROOT)).replace("\\", "/"))
+        metrics.setdefault("retention_removed", []).extend(
+            _apply_checkpoint_retention(phase_dir, phase, protected_checkpoint_paths, args.keep_last_checkpoints))
     best_candidates = sorted((phase_dir / "checkpoints").glob(f"{phase}_best_*.pt"))
     best_checkpoint = max(best_candidates, key=lambda p: int(re.search(r"_(\d+)\.pt$", p.name).group(1))) if best_candidates else None
     budget_complete = tokens_seen >= args.token_budget
@@ -694,7 +778,9 @@ def run_stage(*, phase: str, run_dir: Path, tok, device: torch.device, train_poo
                     args.batch_size, eval_batches, args.seed + 99999, pool_kind == "pretraining"),
                     "elapsed_seconds": time.monotonic() - start, "peak_cuda_memory_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else 0,
                     "token_budget_complete": budget_complete,
-                    "stop_reason": stop_reason or ("token_budget_complete" if budget_complete else "max_updates_per_phase"),
+                    "stop_reason": stop_reason or ("token_budget_complete" if budget_complete else
+                        "max_updates_per_phase" if args.max_updates_per_phase and step >= args.max_updates_per_phase else
+                        "hard_update_cap" if step >= args.hard_update_cap else "safety_update_estimate"),
                     "best_checkpoint": str(best_checkpoint.relative_to(ROOT)).replace("\\", "/") if best_checkpoint else None,
                     "status": "approved" if budget_complete and best_checkpoint and math.isfinite(best_loss) else "not_approved"})
     if smoke:
@@ -730,6 +816,12 @@ def main() -> int:
     parser.add_argument("--instruction-tokens", type=int, default=2_000_000)
     parser.add_argument("--mission-tokens", type=int, default=600_000)
     parser.add_argument("--max-updates-per-phase", type=int, default=0)
+    parser.add_argument("--update-safety-factor", type=float, default=2.0,
+                        help="Folga sobre updates estimados por tokens-alvo para acomodar padding/masking")
+    parser.add_argument("--hard-update-cap", type=int, default=50000,
+                        help="Teto independente de seguranca em updates acumulados por fase")
+    parser.add_argument("--keep-last-checkpoints", type=int, default=0,
+                        help="Retem N checkpoints desta invocacao; 0 preserva todos; checkpoints preexistentes nunca sao removidos")
     parser.add_argument("--max-seconds-per-phase", type=float, default=0.0)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--block-size", type=int, default=512)
@@ -763,6 +855,10 @@ def main() -> int:
         parser.error("CUDA indisponível; use --device cpu para execução lenta de depuração")
     if args.batch_size <= 0 or args.accumulation_steps <= 0:
         parser.error("batch-size e accumulation-steps devem ser positivos")
+    if args.update_safety_factor < 1.0:
+        parser.error("update-safety-factor must be >= 1.0")
+    if args.hard_update_cap <= 0 or args.keep_last_checkpoints < 0 or args.max_updates_per_phase < 0:
+        parser.error("update and retention limits must be non-negative; hard-update-cap must be positive")
     if args.max_seconds_per_phase < 0:
         parser.error("max-seconds-per-phase não pode ser negativo")
     if not 0.0 <= args.instruction_replay < 1 or not 0.0 <= args.mission_replay < 1:
@@ -784,6 +880,8 @@ def main() -> int:
               "device": str(device), "batch_size": args.batch_size,
               "effective_batch_size": args.batch_size * args.accumulation_steps,
               "block_size": args.block_size, "source_weights": SOURCE_WEIGHTS,
+              "update_safety_factor": args.update_safety_factor, "hard_update_cap": args.hard_update_cap,
+              "keep_last_checkpoints": args.keep_last_checkpoints,
               "pretrain_tokens": args.pretrain_tokens, "instruction_tokens": args.instruction_tokens,
               "mission_tokens": args.mission_tokens, "no_test_data": True,
               "classicc_excluded": True, "training_is_neural_not_symbolic_copy": True}
@@ -798,7 +896,8 @@ def main() -> int:
             train = load_pretraining_pool(tok, "train", args.block_size, max_docs)
             valid = load_pretraining_pool(tok, "validation", args.block_size, max_docs)
             phase_args = argparse.Namespace(**{**vars(args), "learning_rate": args.learning_rate,
-                "token_budget": (args.smoke_updates * args.batch_size * args.block_size * args.accumulation_steps) if args.smoke_only else args.pretrain_tokens})
+                "token_budget": (args.smoke_updates * args.batch_size * args.block_size * args.accumulation_steps) if args.smoke_only else args.pretrain_tokens,
+                "max_updates_per_phase": args.smoke_updates if args.smoke_only else args.max_updates_per_phase})
             result, checkpoint, _ = run_stage(phase=phase, run_dir=run_dir, tok=tok, device=device,
                 train_pools=train.windows_by_group, val_pools=valid.windows_by_group, pool_kind="pretraining",
                 args=phase_args, parent_checkpoint=None, dataset_fingerprint=data_fingerprint, smoke=args.smoke_only)

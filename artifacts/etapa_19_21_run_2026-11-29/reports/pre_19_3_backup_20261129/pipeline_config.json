@@ -1,0 +1,31 @@
+{
+  "architecture": {
+    "name": "v4_a",
+    "n_layer": 8,
+    "n_embd": 384,
+    "n_head": 8,
+    "block_size": 512,
+    "vocab_size": 4096,
+    "dropout": 0.1,
+    "tie_embeddings": true,
+    "feedforward_multiplier": 4,
+    "expected_parameters": 15970048
+  },
+  "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+  "train_validation_data_fingerprint": "d96fed4de756b762622fe1be05622c547420e864c5985edff43bbf55e310034d",
+  "device": "cuda",
+  "batch_size": 4,
+  "effective_batch_size": 4,
+  "block_size": 512,
+  "source_weights": {
+    "brazilian_literature": 0.4,
+    "wikipedia_pt": 0.3,
+    "historinhas": 0.3
+  },
+  "pretrain_tokens": 20000000,
+  "instruction_tokens": 2000000,
+  "mission_tokens": 600000,
+  "no_test_data": true,
+  "classicc_excluded": true,
+  "training_is_neural_not_symbolic_copy": true
+}

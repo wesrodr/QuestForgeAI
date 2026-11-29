@@ -1,0 +1,53 @@
+{
+  "phase": "20_instruction",
+  "baseline_validation": {
+    "global_loss": 5.580467224121094,
+    "groups": {
+      "general_instruction": {
+        "loss": 5.580467224121094,
+        "tokens": 24
+      }
+    }
+  },
+  "training_pools": {
+    "general_instruction": 1
+  },
+  "validation_pools": {
+    "general_instruction": 1
+  },
+  "replay_probability": 0.0,
+  "max_tokens": 1,
+  "max_updates": 1,
+  "updates": 1,
+  "tokens_seen": 24,
+  "best_validation_loss": 3.0450223286946616,
+  "best_step": 1,
+  "checkpoint_paths": [
+    "artifacts/etapa_19_3_resume_smoke_2026-11-29_retry1/20_instruction/checkpoints/20_instruction_step_00000001.pt"
+  ],
+  "status": "approved",
+  "update_safety_factor": 2.0,
+  "hard_update_cap": 50000,
+  "schedule": {
+    "mode": "warmup_cosine",
+    "total_updates": 1,
+    "warmup_fraction": 0.03,
+    "update_safety_factor": 2.0,
+    "hard_update_cap": 50000
+  },
+  "retention_removed": [],
+  "best_checkpoint": "artifacts/etapa_19_3_resume_smoke_2026-11-29_retry1/20_instruction/checkpoints/20_instruction_best_00000001.pt",
+  "final_validation": {
+    "global_loss": 3.0450223286946616,
+    "groups": {
+      "general_instruction": {
+        "loss": 3.0450223286946616,
+        "tokens": 24
+      }
+    }
+  },
+  "elapsed_seconds": 1.587243000016315,
+  "peak_cuda_memory_bytes": 487076864,
+  "token_budget_complete": true,
+  "stop_reason": "token_budget_complete"
+}

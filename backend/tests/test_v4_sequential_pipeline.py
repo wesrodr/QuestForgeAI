@@ -11,6 +11,9 @@ from experiments.train_v4_sequential import (
     _response_units,
     _save_checkpoint,
     _window_tokens,
+    _continued_lr,
+    _update_limit,
+    _apply_checkpoint_retention,
     build_pretraining_batch,
     encode_supervised_record,
 )
@@ -72,6 +75,36 @@ class TestV4SequentialPipeline(unittest.TestCase):
             _save_checkpoint(path, {"weight": 1})
             with self.assertRaises(FileExistsError):
                 _save_checkpoint(path, {"weight": 2})
+
+    def test_update_budget_uses_actual_remaining_targets_with_independent_cap(self):
+        limit = _update_limit(20_000_000, 17_550_743, 2048, 2.0, 50_000, current_step=9766)
+        self.assertEqual(limit, 12158)
+        self.assertEqual(_update_limit(1000, 0, 10, 2.0, 25, current_step=0), 25)
+
+    def test_resume_schedule_continues_current_lr_without_warmup_jump(self):
+        start = _continued_lr(9766, 9766, 12160, 3e-5, 3e-6)
+        next_update = _continued_lr(9767, 9766, 12160, 3e-5, 3e-6)
+        end = _continued_lr(12160, 9766, 12160, 3e-5, 3e-6)
+        self.assertAlmostEqual(start, 3e-5)
+        self.assertLess(next_update, start)
+        self.assertGreater(next_update, 2.99e-5)
+        self.assertAlmostEqual(end, 3e-6)
+
+    def test_retention_never_removes_preexisting_checkpoints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp) / "phase"
+            folder = stage / "checkpoints"
+            folder.mkdir(parents=True)
+            old = folder / "p_step_00000001.pt"
+            old.write_bytes(b"existing")
+            protected = {old.resolve()}
+            (folder / "p_step_00000002.pt").write_bytes(b"new-2")
+            (folder / "p_step_00000003.pt").write_bytes(b"new-3")
+            removed = _apply_checkpoint_retention(stage, "p", protected, 1)
+            self.assertTrue(old.exists())
+            self.assertFalse((folder / "p_step_00000002.pt").exists())
+            self.assertTrue((folder / "p_step_00000003.pt").exists())
+            self.assertEqual(len(removed), 1)
 
 
 if __name__ == "__main__":

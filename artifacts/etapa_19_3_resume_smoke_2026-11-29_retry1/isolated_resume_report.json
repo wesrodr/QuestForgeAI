@@ -1,0 +1,36 @@
+{
+  "status": "isolated_resume_and_transition_passed",
+  "device": "cuda",
+  "source_checkpoint_hashes": {
+    "19_pretraining_step_00009766.pt": "288e2b9c98fc75ac8a6f8ddd2892f7a95aa97f68d22a7a39d8df43ac826ebf2f",
+    "19_pretraining_best_00009766.pt": "7b16cf99c8bbdef714e637cefbc7c3f3124f4266a4ed234d3bf17ae56b46b6a2"
+  },
+  "source_checkpoints_unchanged": true,
+  "phase19_resume": {
+    "prior_step": 9766,
+    "prior_tokens": 17550743,
+    "new_step": 9767,
+    "new_tokens": 17550803,
+    "target": 17550744,
+    "approved_for_transition": true,
+    "schedule": {
+      "mode": "resume_cosine_continuation",
+      "start_step": 9766,
+      "total_updates": 9767,
+      "start_lr": 2.9999999999999997e-05,
+      "end_lr": 2.9999999999999997e-06,
+      "warmup_repeated": false,
+      "update_safety_factor": 2.0,
+      "hard_update_cap": 50000
+    }
+  },
+  "phase20_transition": {
+    "started_from_phase19_best": "artifacts\\etapa_19_3_resume_smoke_2026-11-29_retry1\\19_pretraining\\checkpoints\\19_pretraining_best_00009766.pt",
+    "updates": 1,
+    "tokens": 24,
+    "status": "approved"
+  },
+  "test_data_opened": false,
+  "classicc_used": false,
+  "original_run_modified": false
+}

@@ -91,3 +91,33 @@ O limite de 7.200 s por fase é um teto de tempo, não uma redução silenciosa 
 - O smoke não altera os checkpoints oficiais e não mede qualidade de missão. Os arquivos do smoke são apenas experimentais.
 
 Recomendação: V4-A FP32, batch 4/contexto 512 é a escolha viável para prosseguir no hardware disponível, condicionada à revisão dos manifests/licenças e monitoramento do primeiro ciclo. Não é possível afirmar que V4 melhora qualidade sem concluir e avaliar as fases sequenciais em validação apropriada. O checkpoint neuro-simbólico v2 permanece o gerador de produção enquanto isso.
+
+## Etapa 19.3 — correção da retomada por tokens-alvo (29/11/2026)
+
+### Causa e correção
+
+O encerramento prematuro veio de `total_updates = ceil(token_budget / (batch_size * block_size * accumulation_steps))`. Isso supunha 2.048 alvos por update no batch 4/contexto 512, embora o contador real exclua padding/máscaras e janelas finais sejam menores. No checkpoint havia média efetiva de aproximadamente 1.796 tokens por update; o teto derivado de 9.766 updates parou em 17.550.743/20.000.000.
+
+O critério de conclusão continua sendo `tokens_seen >= token_budget`, onde `tokens_seen` soma `y != -100` depois de cada microbatch, portanto não conta padding nem tokens de prompt mascarados. O estimador de updates agora usa margem configurável de 2x e há teto de segurança independente de 50.000 updates por fase. No estado atual, para os 2.449.257 tokens restantes, a margem estima teto absoluto 12.158 updates (2.392 updates adicionais); somente o contador real de tokens encerra a fase como completa. O usuário pode ajustar `--update-safety-factor` e `--hard-update-cap`; `--max-updates-per-phase` continua sendo um limite explícito opcional.
+
+Na retomada, o código carrega o checkpoint em CPU para preservar o tensor RNG CPU, move os pesos/estados do otimizador para o dispositivo através de `load_state_dict`, restaura AdamW, scheduler, RNG Python/amostrador/Torch CPU/CUDA, contador de update, tokens, melhor loss e paciência. A continuação do scheduler começa exatamente na taxa restaurada (3e-5 no checkpoint) e decai por cosseno, sem repetir warmup e sem salto de volta à LR base. Se uma interrupção acontecer durante as fases seguintes, a mesma regra continua válida. Os critérios de loss finita, melhor checkpoint, validação e gate de saída da fase 21 não foram reduzidos.
+
+### Integridade e ensaio isolado
+
+O relatório anterior tinha 9.766 updates, 17.550.743 tokens e `not_approved`; o step e o best checkpoint abrem em CPU e concordam nesses contadores. Ambos têm arquitetura V4-A, tokenizer SHA-256 e fingerprint de train/validation esperados, estados de AdamW com 133 entradas, scheduler em epoch 9.766 e RNG presente. SHA-256 do step: `288e2b9c98fc75ac8a6f8ddd2892f7a95aa97f68d22a7a39d8df43ac826ebf2f`; best: `7b16cf99c8bbdef714e637cefbc7c3f3124f4266a4ed234d3bf17ae56b46b6a2`. O fingerprint atual dos dados e hash do tokenizer conferem. Os hashes foram verificados novamente após o ensaio e os arquivos oficiais permaneceram inalterados.
+
+Antes de atualizar relatórios, os arquivos anteriores `pipeline_report.json`, `phase_report.json` e `pipeline_config.json` foram copiados para `artifacts/etapa_19_21_run_2026-11-29/reports/pre_19_3_backup_20261129/`.
+
+Teste isolado CUDA carregou cópias dos dois checkpoints em `artifacts/etapa_19_3_resume_smoke_2026-11-29_retry1/`: continuou o step 9.766 para 9.767 e 17.550.743 para 17.550.803 tokens, concluiu um budget de teste (overshoot de 59 tokens pelo batch), restaurou LR 3e-5 sem warmup e criou checkpoint aprovado para transição. A fase 20 então carregou esse best e completou um update de 24 tokens sintéticos. Teste/validação desse ensaio usaram apenas amostras sintéticas, não o corpus nem os splits de teste. Relatório: `isolated_resume_report.json`. Um primeiro ensaio isolado falhou antes do backward por mapear RNG CPU para CUDA; corrigido o `map_location`, o ensaio seguinte passou. O diretório do primeiro ensaio contém apenas cópias temporárias, nunca o run oficial.
+
+Foi adicionada retenção configurável `--keep-last-checkpoints N`, padrão 0 (sem retenção automática). Quando ativada, somente arquivos criados durante aquela invocação podem ser podados; checkpoints preexistentes no diretório de execução são protegidos. Nenhum checkpoint atual foi excluído ou movido.
+
+### Comando de retomada validado
+
+O comando abaixo foi validado quanto aos argumentos e pela continuação/avanço de fase em cópia isolada. Ele **não foi executado na execução oficial**. Ao rodá-lo, a fase 19 parte do step 9.766 e só então, aprovada ao completar os 20 milhões de tokens e seus critérios originais, segue para 20 e 21:
+
+```powershell
+python experiments/train_v4_sequential.py --phase all --run-dir artifacts/etapa_19_21_run_2026-11-29 --resume --pretrain-tokens 20000000 --instruction-tokens 2000000 --mission-tokens 600000 --batch-size 4 --block-size 512 --accumulation-steps 1 --learning-rate 0.0003 --instruction-learning-rate 0.0001 --mission-learning-rate 0.00003 --weight-decay 0.01 --grad-clip 1.0 --warmup-fraction 0.03 --eval-every 200 --checkpoint-every 500 --eval-batches 20 --patience-evals 8 --instruction-replay 0.05 --mission-replay 0.05 --mission-min-valid-rate 0.75 --max-seconds-per-phase 7200 --update-safety-factor 2.0 --hard-update-cap 50000 --keep-last-checkpoints 2 --device cuda
+```
+
+O limite de 7.200 s continua sendo teto por fase; se ele for atingido antes do token budget, a fase permanece não aprovada e a sequência para, podendo ser retomada com o mesmo comando. `--keep-last-checkpoints 2` não remove nenhum arquivo que já existia quando a fase iniciou.

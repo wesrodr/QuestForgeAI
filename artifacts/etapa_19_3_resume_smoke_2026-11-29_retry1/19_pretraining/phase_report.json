@@ -1,0 +1,76 @@
+{
+  "phase": "19_pretraining",
+  "baseline_validation": {
+    "global_loss": 6.157881673177084,
+    "groups": {
+      "brazilian_literature": {
+        "loss": 6.157881673177084,
+        "tokens": 60
+      },
+      "wikipedia_pt": {
+        "loss": 6.157881673177084,
+        "tokens": 60
+      },
+      "historinhas": {
+        "loss": 6.157881673177084,
+        "tokens": 60
+      }
+    }
+  },
+  "training_pools": {
+    "brazilian_literature": 1,
+    "wikipedia_pt": 1,
+    "historinhas": 1
+  },
+  "validation_pools": {
+    "brazilian_literature": 1,
+    "wikipedia_pt": 1,
+    "historinhas": 1
+  },
+  "replay_probability": 0.0,
+  "max_tokens": 17550744,
+  "max_updates": 9767,
+  "updates": 9767,
+  "tokens_seen": 17550803,
+  "best_validation_loss": 3.908623090981433,
+  "best_step": 9766,
+  "checkpoint_paths": [
+    "artifacts/etapa_19_3_resume_smoke_2026-11-29_retry1/19_pretraining/checkpoints/19_pretraining_step_00009767.pt"
+  ],
+  "status": "approved",
+  "update_safety_factor": 2.0,
+  "hard_update_cap": 50000,
+  "schedule": {
+    "mode": "resume_cosine_continuation",
+    "start_step": 9766,
+    "total_updates": 9767,
+    "start_lr": 2.9999999999999997e-05,
+    "end_lr": 2.9999999999999997e-06,
+    "warmup_repeated": false,
+    "update_safety_factor": 2.0,
+    "hard_update_cap": 50000
+  },
+  "retention_removed": [],
+  "final_validation": {
+    "global_loss": 6.005543009440105,
+    "groups": {
+      "brazilian_literature": {
+        "loss": 6.005543009440104,
+        "tokens": 60
+      },
+      "wikipedia_pt": {
+        "loss": 6.005543009440104,
+        "tokens": 60
+      },
+      "historinhas": {
+        "loss": 6.005543009440104,
+        "tokens": 60
+      }
+    }
+  },
+  "elapsed_seconds": 1.6015069000131916,
+  "peak_cuda_memory_bytes": 346862592,
+  "token_budget_complete": true,
+  "stop_reason": "token_budget_complete",
+  "best_checkpoint": "artifacts/etapa_19_3_resume_smoke_2026-11-29_retry1/19_pretraining/checkpoints/19_pretraining_best_00009766.pt"
+}
