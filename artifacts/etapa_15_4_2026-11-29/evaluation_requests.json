@@ -1,0 +1,122 @@
+[
+  {
+    "id": "math_exact",
+    "theme": "Matematica",
+    "type": "Investigação",
+    "difficulty": "Média",
+    "description": "Professor de matematica",
+    "universe": "",
+    "constraints": "",
+    "seed": 154401
+  },
+  {
+    "id": "runner_exact",
+    "theme": "Corredor",
+    "type": "Proteção",
+    "difficulty": "Média",
+    "description": "Ao correr, o corredor encontrou um corpo.",
+    "universe": "",
+    "constraints": "",
+    "seed": 154402
+  },
+  {
+    "id": "football_exact",
+    "theme": "Futebol",
+    "type": "Sabotagem",
+    "difficulty": "Difícil",
+    "description": "",
+    "universe": "",
+    "constraints": "",
+    "seed": 154403
+  },
+  {
+    "id": "chemistry_new",
+    "theme": "Química",
+    "type": "Investigação",
+    "difficulty": "Média",
+    "description": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.",
+    "universe": "",
+    "constraints": "",
+    "seed": 154404
+  },
+  {
+    "id": "music_new",
+    "theme": "Música",
+    "type": "Proteção",
+    "difficulty": "Difícil",
+    "description": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.",
+    "universe": "",
+    "constraints": "Sem interromper a evacuação do público.",
+    "seed": 154405
+  },
+  {
+    "id": "custom_ocean",
+    "theme": "Civilização submarina",
+    "type": "Diplomacia",
+    "difficulty": "Média",
+    "description": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.",
+    "universe": "Cidades submarinas conectadas por jardins de algas bioluminescentes.",
+    "constraints": "Evite combate; preserve o abastecimento de ambas as cidades.",
+    "seed": 154406
+  },
+  {
+    "id": "astronomy_new",
+    "theme": "Astronomia",
+    "type": "Resgate",
+    "difficulty": "Difícil",
+    "description": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.",
+    "universe": "",
+    "constraints": "",
+    "seed": 154407
+  },
+  {
+    "id": "education_new",
+    "theme": "Educação",
+    "type": "Investigação",
+    "difficulty": "Fácil",
+    "description": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.",
+    "universe": "",
+    "constraints": "Proteja os dados pessoais dos alunos.",
+    "seed": 154408
+  },
+  {
+    "id": "nature_new",
+    "theme": "Natureza",
+    "type": "Sobrevivência",
+    "difficulty": "Média",
+    "description": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.",
+    "universe": "",
+    "constraints": "",
+    "seed": 154409
+  },
+  {
+    "id": "technology_new",
+    "theme": "Tecnologia",
+    "type": "Sabotagem",
+    "difficulty": "Difícil",
+    "description": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.",
+    "universe": "",
+    "constraints": "Não danifique os registros originais.",
+    "seed": 154410
+  },
+  {
+    "id": "history_new",
+    "theme": "Arqueologia",
+    "type": "Exploração",
+    "difficulty": "Fácil",
+    "description": "Uma escavação encontra marcas recentes perto de uma ponte antiga.",
+    "universe": "",
+    "constraints": "Não remova artefatos do local.",
+    "seed": 154411
+  },
+  {
+    "id": "profession_new",
+    "theme": "Medicina",
+    "type": "Contenção",
+    "difficulty": "Média",
+    "description": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.",
+    "universe": "",
+    "constraints": "",
+    "seed": 154412
+  }
+]

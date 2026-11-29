@@ -1,0 +1,1392 @@
+[
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+    "seed": 1090766977522750897,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] - Contemporo\n[CONTEXTO] A fluclo de uma ordem e a feira é uma rota.\n[RECOMPENSA] - Futurisão\n[FIM]",
+    "completion": " - Contemporo\n[CONTEXTO] A fluclo de uma ordem e a feira é uma rota.\n[RECOMPENSA] - Futurisão\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Matemática",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "- Contemporo",
+        "CONTEXTO": "A fluclo de uma ordem e a feira é uma rota."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2301,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO] A equipe.\n[FIM]",
+    "completion": " A equipe.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "A equipe."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 2302,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A Vigênio, e orijo\n[CONTEXTO] E A baselhou abrente.\n[OBJETIVO] Recuperar a ordem e as colmensões têm o armênio.\n[OBSTACULO] A ponte não permite as folhas do bairro.\n[FIM]",
+    "completion": " A Vigênio, e orijo\n[CONTEXTO] E A baselhou abrente.\n[OBJETIVO] Recuperar a ordem e as colmensões têm o armênio.\n[OBSTACULO] A ponte não permite as folhas do bairro.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A Vigênio, e orijo",
+        "CONTEXTO": "E A baselhou abrente.",
+        "OBJETIVO": "Recuperar a ordem e as colmensões têm o armênio.",
+        "OBSTACULO": "A ponte não permite as folhas do bairro."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2303,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO] O painel, uma rota e a ponte de um arquivo.\n[RECOMPENSA] kit kit de reserva.\n[FIM]",
+    "completion": " O painel, uma rota e a ponte de um arquivo.\n[RECOMPENSA] kit kit de reserva.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corrida",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "O painel, uma rota e a ponte de um arquivo."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2304,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO] A noite, cada passo que está perdido.\n[FIM]",
+    "completion": " A noite, cada passo que está perdido.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "A noite, cada passo que está perdido."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2305,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO] A rota de pedra.\n[RECOMPENSA].\n[FIM]",
+    "completion": " A rota de pedra.\n[RECOMPENSA].\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "A rota de pedra."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2306,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO] Dágua muda.\n[FIM]",
+    "completion": " Dágua muda.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Dágua muda."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2307,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO] O vento de robura.\n[RECOMPENSA] Kit de girata\n[FIM]",
+    "completion": " O vento de robura.\n[RECOMPENSA] Kit de girata\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Contenção",
+        "TITULO": "O vento de robura."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2308,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO] O sino não aparece a noite.\n[RECOMPENSA] de calor\n[FIM]",
+    "completion": " O sino não aparece a noite.\n[RECOMPENSA] de calor\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Média",
+        "TIPO": "Recuperação",
+        "TITULO": "O sino não aparece a noite."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2309,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO] Chonhôno e o outro lado só pode ser perto do jardim.\n[FIM]",
+    "completion": " Chonhôno e o outro lado só pode ser perto do jardim.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Arquitetura",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Construção",
+        "TITULO": "Chonhôno e o outro lado só pode ser perto do jardim."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "law_conflicting_documents",
+      "theme": "Direito",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "Uma defensora recebe duas cópias diferentes do mesmo contrato.",
+      "universe": "",
+      "seed": 2310
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2310,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO] Inter o ponto de energia.\n[FIM]",
+    "completion": " Inter o ponto de energia.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Direito",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Inter o ponto de energia."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "request": {
+      "id": "agriculture_threat",
+      "theme": "Agricultura",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "description": "Uma praga ameaça a colheita de uma estufa comunitária.",
+      "universe": "",
+      "seed": 2311
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2311,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO] Venôno de carga.\n[FIM]",
+    "completion": " Venôno de carga.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Agricultura",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Venôno de carga."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+    "seed": 1090766977522750897,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] A mapa no Cedro - Futurista\n[CONTEXTO] Uma compezada de renda se abre a citação de uma colmeia redeia.\n[OBJETIVO] Comparar o painel de horários e manter a mesma compelação.\n[OBSTACULO] O teto está longe e a mapa está próxima reserva.\n[RECOMPENSA] Mapa de cobragem\n[FIM]",
+    "completion": " A mapa no Cedro - Futurista\n[CONTEXTO] Uma compezada de renda se abre a citação de uma colmeia redeia.\n[OBJETIVO] Comparar o painel de horários e manter a mesma compelação.\n[OBSTACULO] O teto está longe e a mapa está próxima reserva.\n[RECOMPENSA] Mapa de cobragem\n[FIM]",
+    "structural_fields_once": true,
+    "fim": true,
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matemática",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "A mapa no Cedro - Futurista",
+        "CONTEXTO": "Uma compezada de renda se abre a citação de uma colmeia redeia.",
+        "OBJETIVO": "Comparar o painel de horários e manter a mesma compelação.",
+        "OBSTACULO": "O teto está longe e a mapa está próxima reserva.",
+        "RECOMPENSA": "Mapa de cobragem"
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2301,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO] Registro - Futurista\n[CONTEXTO] Um brilho está longe e manter quem ocorrer sua faixa.\n[OBJETIVO] Mapear qual flube e localizar o calor.\n[OBSTACULO] O sino foi curta e a ponte redequação regrama.\n[RECOMPENSA] Consegu de acesso\n[FIM]",
+    "completion": " Registro - Futurista\n[CONTEXTO] Um brilho está longe e manter quem ocorrer sua faixa.\n[OBJETIVO] Mapear qual flube e localizar o calor.\n[OBSTACULO] O sino foi curta e a ponte redequação regrama.\n[RECOMPENSA] Consegu de acesso\n[FIM]",
+    "structural_fields_once": true,
+    "fim": true,
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Registro - Futurista",
+        "CONTEXTO": "Um brilho está longe e manter quem ocorrer sua faixa.",
+        "OBJETIVO": "Mapear qual flube e localizar o calor.",
+        "OBSTACULO": "O sino foi curta e a ponte redequação regrama.",
+        "RECOMPENSA": "Consegu de acesso"
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 2302,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A água das Lanternas - Medieval\n[CONTEXTO] Uma estação estátuativa de caixas para a mesma ordem.\n[OBJETIVO] Encontrar os dois pedras uma coincinação sem interromper a mesma carga do bairro.\n[OBSTACULO] A chuva apaga as margens e um limite de coleta rede.\n[RECOMPENSA] Libilidade de cada grupo.\n[FIM]",
+    "completion": " A água das Lanternas - Medieval\n[CONTEXTO] Uma estação estátuativa de caixas para a mesma ordem.\n[OBJETIVO] Encontrar os dois pedras uma coincinação sem interromper a mesma carga do bairro.\n[OBSTACULO] A chuva apaga as margens e um limite de coleta rede.\n[RECOMPENSA] Libilidade de cada grupo.\n[FIM]",
+    "structural_fields_once": true,
+    "fim": true,
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A água das Lanternas - Medieval",
+        "CONTEXTO": "Uma estação estátuativa de caixas para a mesma ordem.",
+        "OBJETIVO": "Encontrar os dois pedras uma coincinação sem interromper a mesma carga do bairro.",
+        "OBSTACULO": "A chuva apaga as margens e um limite de coleta rede.",
+        "RECOMPENSA": "Libilidade de cada grupo."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2303,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO] O terreno de raítelo\n[CONTEXTO] Farte de Nacar - Ficção Científica\n[CONTEXTO] Uma ponte tem igua sem reservar com o grupo.\n[RECOMPENSA] mapa de tanimônia\n[FIM]",
+    "completion": " O terreno de raítelo\n[CONTEXTO] Farte de Nacar - Ficção Científica\n[CONTEXTO] Uma ponte tem igua sem reservar com o grupo.\n[RECOMPENSA] mapa de tanimônia\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corrida",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "O terreno de raítelo",
+        "CONTEXTO": "Farte de Nacar - Ficção Científica"
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2304,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO] Catura de acesso\n[CONTEXTO] Um grupo de rota com uma feira de um coinel de passagem.\n[OBJETIVO] Localizar a praça e aceita que não pode ser aberto.\n[OBSTACULO] A outra noite cobre os moradores e por vez está longe.\n[RECOMPENSA] Criatoria.\n[FIM]",
+    "completion": " Catura de acesso\n[CONTEXTO] Um grupo de rota com uma feira de um coinel de passagem.\n[OBJETIVO] Localizar a praça e aceita que não pode ser aberto.\n[OBSTACULO] A outra noite cobre os moradores e por vez está longe.\n[RECOMPENSA] Criatoria.\n[FIM]",
+    "structural_fields_once": true,
+    "fim": true,
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Catura de acesso",
+        "CONTEXTO": "Um grupo de rota com uma feira de um coinel de passagem.",
+        "OBJETIVO": "Localizar a praça e aceita que não pode ser aberto.",
+        "OBSTACULO": "A outra noite cobre os moradores e por vez está longe.",
+        "RECOMPENSA": "Criatoria."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2305,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO] A rota de manter o fogo\n[CONTEXTO] Uma ponte mapa cobôs as marcas e a fumaça dos peixes.\n[OBSTACULO] O calor reduz\n[FIM]",
+    "completion": " A rota de manter o fogo\n[CONTEXTO] Uma ponte mapa cobôs as marcas e a fumaça dos peixes.\n[OBSTACULO] O calor reduz\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "A rota de manter o fogo",
+        "CONTEXTO": "Uma ponte mapa cobôs as marcas e a fumaça dos peixes."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2306,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO] Dágua de pesquisa\n[FIM]",
+    "completion": " Dágua de pesquisa\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Dágua de pesquisa"
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2307,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO] O grupo de energia\n[CONTEXTO] Um equivo de gelo não pode ser visto por três luas para a ponte.\n[RECOMPENSA] mapa de tangue\n[FIM]",
+    "completion": " O grupo de energia\n[CONTEXTO] Um equivo de gelo não pode ser visto por três luas para a ponte.\n[RECOMPENSA] mapa de tangue\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Contenção",
+        "TITULO": "O grupo de energia",
+        "CONTEXTO": "Um equivo de gelo não pode ser visto por três luas para a ponte."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2308,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO] O sino de acusar\n[CONTEXTO] Uma carta de uma faixa e um sinal de uma estação.\n[RECOMPENSA] Mapa de uma platala de um laboratório.\n[FIM]",
+    "completion": " O sino de acusar\n[CONTEXTO] Uma carta de uma faixa e um sinal de uma estação.\n[RECOMPENSA] Mapa de uma platala de um laboratório.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Média",
+        "TIPO": "Recuperação",
+        "TITULO": "O sino de acusar",
+        "CONTEXTO": "Uma carta de uma faixa e um sinal de uma estação."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2309,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO] A rota de tábula\n[CONTEXTO] Rastreárias tem licença em três marcas.\n[RECOMPENSA] kit de abrigo\n[FIM]",
+    "completion": " A rota de tábula\n[CONTEXTO] Rastreárias tem licença em três marcas.\n[RECOMPENSA] kit de abrigo\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Arquitetura",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Construção",
+        "TITULO": "A rota de tábula",
+        "CONTEXTO": "Rastreárias tem licença em três marcas."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "law_conflicting_documents",
+      "theme": "Direito",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "Uma defensora recebe duas cópias diferentes do mesmo contrato.",
+      "universe": "",
+      "seed": 2310
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2310,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO] Identificar qual deção de uma carta de uma equipe de um sótornotele.\n[OBSTACULO] A guagem foi curta para os dias de um ladrão.\n[RECOMPENSA] Pensão de coleir evrofinir os sinais que prendem o protocolo de escolher o artestável.\n[FIM]",
+    "completion": " Identificar qual deção de uma carta de uma equipe de um sótornotele.\n[OBSTACULO] A guagem foi curta para os dias de um ladrão.\n[RECOMPENSA] Pensão de coleir evrofinir os sinais que prendem o protocolo de escolher o artestável.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Direito",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Identificar qual deção de uma carta de uma equipe de um sótornotele."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "agriculture_threat",
+      "theme": "Agricultura",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "description": "Uma praga ameaça a colheita de uma estufa comunitária.",
+      "universe": "",
+      "seed": 2311
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2311,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO] Vencê-la abregação dados de uma carta de uma espécie.\n[OBSTACULO] A equipe\n[RECOMPENSA] de geloressores\n[FIM]",
+    "completion": " Vencê-la abregação dados de uma carta de uma espécie.\n[OBSTACULO] A equipe\n[RECOMPENSA] de geloressores\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Agricultura",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Vencê-la abregação dados de uma carta de uma espécie."
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+    "seed": 1090766977522750897,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] A mapa dos biblioteradores\n[CONTEXTO] Uma tempestade comunitária de oxigênio.\n[OBJETIVO] Retirar dois símbolos antes do painel.\n[OBSTACULO] O grupo foi a outra vez e a margem precisa ser fechada.\n[RECOMPENSA] chave de pontes\n[FIM]",
+    "completion": " A mapa dos biblioteradores\n[CONTEXTO] Uma tempestade comunitária de oxigênio.\n[OBJETIVO] Retirar dois símbolos antes do painel.\n[OBSTACULO] O grupo foi a outra vez e a margem precisa ser fechada.\n[RECOMPENSA] chave de pontes\n[FIM]",
+    "structural_fields_once": true,
+    "fim": true,
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matemática",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "A mapa dos biblioteradores",
+        "CONTEXTO": "Uma tempestade comunitária de oxigênio.",
+        "OBJETIVO": "Retirar dois símbolos antes do painel.",
+        "OBSTACULO": "O grupo foi a outra vez e a margem precisa ser fechada.",
+        "RECOMPENSA": "chave de pontes"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2301,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO] Registro - Futurista\n[FIM]",
+    "completion": " Registro - Futurista\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Registro - Futurista"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 2302,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A água das Lanternas - Medieval\n[CONTEXTO] Uma estação estátuante pelo anel de Arven - Ficção Científica\n[CONTEXTO] O coinel de mineração da estação.\n[OBJETIVO] Descobrir que a saída apagou e a lista está perdido.\n[OBSTACULO] A rota foi reservo e o vento se apagam o grupo.\n[RECOMPENSA] kit de pedra\n[FIM]",
+    "completion": " A água das Lanternas - Medieval\n[CONTEXTO] Uma estação estátuante pelo anel de Arven - Ficção Científica\n[CONTEXTO] O coinel de mineração da estação.\n[OBJETIVO] Descobrir que a saída apagou e a lista está perdido.\n[OBSTACULO] A rota foi reservo e o vento se apagam o grupo.\n[RECOMPENSA] kit de pedra\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:10:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A água das Lanternas - Medieval",
+        "CONTEXTO": "Uma estação estátuante pelo anel de Arven - Ficção Científica"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2303,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO] O terreno de controle\n[CONTEXTO] A corrente de três passagens mudam a cada ruídora.\n[RECOMPENSA] Mapa de reserva\n[FIM]",
+    "completion": " O terreno de controle\n[CONTEXTO] A corrente de três passagens mudam a cada ruídora.\n[RECOMPENSA] Mapa de reserva\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corrida",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "O terreno de controle",
+        "CONTEXTO": "A corrente de três passagens mudam a cada ruídora."
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2304,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO] A chuva de três canternas\n[FIM]",
+    "completion": " A chuva de três canternas\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "A chuva de três canternas"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2305,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO] A rota de mapa\n[FIM]",
+    "completion": " A rota de mapa\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "A rota de mapa"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2306,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO] O mapa de peso\n[FIM]",
+    "completion": " O mapa de peso\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "O mapa de peso"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2307,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO] O texto de moradores\n[FIM]",
+    "completion": " O texto de moradores\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Contenção",
+        "TITULO": "O texto de moradores"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2308,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO] O sino de acessoia\n[CONTEXTO] Uma carta de uma faixa e a causa de uma estação tem a cada vez de origem.\n[OBSTACULO] A ponte temperatura muda da cobre uma ponte.\n[RECOMPENSA] kit de primeiros curais\n[FIM]",
+    "completion": " O sino de acessoia\n[CONTEXTO] Uma carta de uma faixa e a causa de uma estação tem a cada vez de origem.\n[OBSTACULO] A ponte temperatura muda da cobre uma ponte.\n[RECOMPENSA] kit de primeiros curais\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Média",
+        "TIPO": "Recuperação",
+        "TITULO": "O sino de acessoia",
+        "CONTEXTO": "Uma carta de uma faixa e a causa de uma estação tem a cada vez de origem."
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2309,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO] A rota de tábula\n[FIM]",
+    "completion": " A rota de tábula\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Arquitetura",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Construção",
+        "TITULO": "A rota de tábula"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "law_conflicting_documents",
+      "theme": "Direito",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "Uma defensora recebe duas cópias diferentes do mesmo contrato.",
+      "universe": "",
+      "seed": 2310
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2310,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO] Abrir o ponto de energia\n[CONTEXTO] Uma equipe de regramação.\n[RECOMPENSA] Criar orige de platais e a outra moeda.\n[FIM]",
+    "completion": " Abrir o ponto de energia\n[CONTEXTO] Uma equipe de regramação.\n[RECOMPENSA] Criar orige de platais e a outra moeda.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Direito",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Abrir o ponto de energia",
+        "CONTEXTO": "Uma equipe de regramação."
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "agriculture_threat",
+      "theme": "Agricultura",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "description": "Uma praga ameaça a colheita de uma estufa comunitária.",
+      "universe": "",
+      "seed": 2311
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2311,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO] Transtante\n[OBSTACULO] A água da lua principal de uma equipe de robótico\n[CONTEXTO] Uma voz cobre o campo surgem por entregue e a equipe de um limite equipe.\n[RECOMPENSA] Partiza de energia opostos.\n[FIM]",
+    "completion": " Transtante\n[OBSTACULO] A água da lua principal de uma equipe de robótico\n[CONTEXTO] Uma voz cobre o campo surgem por entregue e a equipe de um limite equipe.\n[RECOMPENSA] Partiza de energia opostos.\n[FIM]",
+    "structural_fields_once": false,
+    "fim": true,
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Agricultura",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Transtante"
+      }
+    }
+  }
+]

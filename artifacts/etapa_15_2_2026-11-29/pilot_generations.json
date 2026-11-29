@@ -1,0 +1,230 @@
+[
+  {
+    "request": {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 1090766977522750897,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] A praça de courora - Ficção Científica\n[CONTEXTO] Uma rota comunitária instavisado em querem a rota de um atalho.\n[OBJETIVO] Levar uma estação sem interromper a feira e o outro morado.\n[OBSTACULO] Os córregos ficam com um grupo para cada aves dadosão.\n[RECOMPENSA] Acessaro de coletas de gravidade.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2301,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO] A rota de carga\n[CONTEXTO] Uma tempestade de gelo e um mapa revisa a cada saída.\n[OBJETIVO] Descobrir sua módula para oriclo comida com o mesmo.\n[OBSTACULO] O grupo não aparece a rota e a chuva não temperativa.\n[RECOMPENSA] Cópia de cobôsticos.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2302,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A rota dos bescos querem de um madeira\n[CONTEXTO] Pegagens cobrem os molhos da lua\n[CONTEXTO] Uma rota de clube os grupores de uma equipe sem interromper a pisca de támbolo.\n[OBJETIVO] Localizar a rota e abrir a reserva comunitária.\n[OBSTACULO] A estrada está transportável de cobrente e a ponte está longe está revista.\n[RECOMPENSA] Acordo de anunciar a outra comunicação e abre a rota de orijo.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2303,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO] O painel de um sistema de cobóticos.\n[OBSTACULO] O fogo muda a cada vez e os sinais que sejam acesso.\n[RECOMPENSA] kit de uma placa de gravação.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2304,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO] A encosta de dois ladrões\n[CONTEXTO] A água dourador de um centro de uma rota de pedra.\n[RECOMPENSA] kit de arquivo\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2305,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO] A ponte de uma praça\n[CONTEXTO] Um limitada com a mesma rota de uma equipe de um sistema de feira.\n[OBJETIVO] Recolher com copúsgio e manter as lâmeias.\n[OBSTACULO] Cada com horário e a feira tem a ordem de umidade.\n[RECOMPENSA] Calendário de acesso e mapa do retorno.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2306,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO] Acordo de arma de pedra\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2307,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO] Acordar tércila de copiar os detos\n[CONTEXTO] Aprendias de uma estação sem interromper os dois moradores.\n[OBSTACULO] A estação quer interromper a equipe\n[RECOMPENSA] manter o portores interiores.\n[RECOMPENSA] Mapa de cúneis\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2308,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO] O mapa de um coinel de arma de energia e o de uma tempestade.\n[OBSTACULO] A equipe de uma cobre uma cobre detagência.\n[RECOMPENSA] kit de sinais equivo\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2309,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO] A coberta de três modeias\n[CONTEXTO] Rastreárias de três mochas de uma feira.\n[RECOMPENSA] kit de cúne ceníriego.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "law_conflicting_documents",
+      "theme": "Direito",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "Uma defensora recebe duas cópias diferentes do mesmo contrato.",
+      "universe": "",
+      "seed": 2310
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2310,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO] A equipe de um mapa de três marcas\n[CONTEXTO] Duas mudam de reunidade e o retorma e cada raça.\n[RECOMPENSA] mapa de energia\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma defensora recebe duas cópias diferentes do mesmo contrato.\n[RESTRICOES] \n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "agriculture_threat",
+      "theme": "Agricultura",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "description": "Uma praga ameaça a colheita de uma estufa comunitária.",
+      "universe": "",
+      "seed": 2311
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "seed": 2311,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO] Criaboamento comunitária de um deslizador.\n[OBJETIVO] Definir os sinais de orientação e manter as duas locas de uma redequência.\n[OBSTACULO] A moeda não medifica a cada morado e a modelo sem rederar o outro morado.\n[RECOMPENSA] Acesso e mantenhado.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma praga ameaça a colheita de uma estufa comunitária.\n[RESTRICOES] \n[TITULO]"
+  }
+]

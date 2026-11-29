@@ -1,0 +1,132 @@
+{
+  "dataset_counts": {
+    "train": 400,
+    "validation": 50
+  },
+  "encoded_fit_counts": {
+    "train": 400,
+    "validation": 50
+  },
+  "excluded_over_block_size": {
+    "train": 0,
+    "validation": 0
+  },
+  "tokenizer_vocab": 4096,
+  "tokenizer_version": "questforge-byte-bpe-v1",
+  "model_params": 5857280,
+  "model_device": "cuda:0",
+  "block_size": 256,
+  "base_checkpoint_sha256": "34ca237cf0dc2e9c44cb1a78c6244732dca0341145f720772d2398f81ee8f40b",
+  "held_out_requests": [
+    {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    {
+      "id": "law_conflicting_documents",
+      "theme": "Direito",
+      "type": "Investigação",
+      "difficulty": "Difícil",
+      "description": "Uma defensora recebe duas cópias diferentes do mesmo contrato.",
+      "universe": "",
+      "seed": 2310
+    },
+    {
+      "id": "agriculture_threat",
+      "theme": "Agricultura",
+      "type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "description": "Uma praga ameaça a colheita de uma estufa comunitária.",
+      "universe": "",
+      "seed": 2311
+    }
+  ],
+  "instruction_tokens_train_median": 69.0,
+  "instruction_target_total_median": 162.0
+}

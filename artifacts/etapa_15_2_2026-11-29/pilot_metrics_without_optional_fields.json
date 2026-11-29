@@ -1,0 +1,109 @@
+{
+  "base_checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+  "base_sha256": "34ca237cf0dc2e9c44cb1a78c6244732dca0341145f720772d2398f81ee8f40b",
+  "new_checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+  "new_sha256": "b4241ac25c0cf109c09c84416529b4e324632134136adf35bd1be4024accfb47",
+  "steps": 200,
+  "device": "cuda",
+  "parameter_count": 5857280,
+  "tokenizer_version": "questforge-byte-bpe-v1",
+  "vocab_size": 4096,
+  "train_rows": 400,
+  "validation_rows": 50,
+  "train_rows_fitting_window": 400,
+  "validation_rows_fitting_window": 50,
+  "baseline_train_loss": 2.6933859379775367,
+  "baseline_validation_loss": 3.49881092526908,
+  "final_train_loss": 2.5262291008587616,
+  "final_validation_loss": 3.42550548098092,
+  "gradient_nonzero_max_norm": 1.626282811164856,
+  "elapsed_seconds": 20.53051690000575,
+  "seconds_per_update": 0.10265258450002875,
+  "estimated_tokens_per_update": 512.0,
+  "peak_cuda_memory_bytes": 319174144,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": 2.6933859379775367,
+      "validation_loss": 3.49881092526908,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "step": 25,
+      "train_loss": 2.6154736664285685,
+      "validation_loss": 3.4498176589637355,
+      "elapsed_seconds": 4.050604100004421,
+      "cuda_peak_bytes": 289948160
+    },
+    {
+      "step": 50,
+      "train_loss": 2.591787327408192,
+      "validation_loss": 3.43891062876483,
+      "elapsed_seconds": 6.407129200000782,
+      "cuda_peak_bytes": 319174144
+    },
+    {
+      "step": 75,
+      "train_loss": 2.5769271503036633,
+      "validation_loss": 3.4349289149454196,
+      "elapsed_seconds": 8.699776800000109,
+      "cuda_peak_bytes": 319174144
+    },
+    {
+      "step": 100,
+      "train_loss": 2.56446284774095,
+      "validation_loss": 3.430827280779874,
+      "elapsed_seconds": 11.34934990000329,
+      "cuda_peak_bytes": 319174144
+    },
+    {
+      "step": 125,
+      "train_loss": 2.553198774703726,
+      "validation_loss": 3.428587314434014,
+      "elapsed_seconds": 13.901969500002451,
+      "cuda_peak_bytes": 319174144
+    },
+    {
+      "step": 150,
+      "train_loss": 2.5434520171149146,
+      "validation_loss": 3.427479699539812,
+      "elapsed_seconds": 16.052489499998046,
+      "cuda_peak_bytes": 319174144
+    },
+    {
+      "step": 175,
+      "train_loss": 2.5343050652252264,
+      "validation_loss": 3.4259988385403926,
+      "elapsed_seconds": 18.32318849999865,
+      "cuda_peak_bytes": 319174144
+    },
+    {
+      "step": 200,
+      "train_loss": 2.5262291008587616,
+      "validation_loss": 3.42550548098092,
+      "elapsed_seconds": 20.5302789999987,
+      "cuda_peak_bytes": 319174144
+    }
+  ],
+  "config": {
+    "batch_size": 4,
+    "block_size": 256,
+    "learning_rate": 1e-05,
+    "max_iters": 200,
+    "eval_interval": 25,
+    "eval_iters": 1,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "seed": 152026,
+    "dropout": 0.1,
+    "n_embd": 256,
+    "n_head": 8,
+    "n_layer": 6,
+    "vocab_size": 4096,
+    "tie_embeddings": true,
+    "optimizer_name": "AdamW",
+    "dtype": "torch.float32",
+    "device": "cuda"
+  },
+  "note": "Controlled instruction-conditioning pilot; source training/validation records only; held-out prompt set was not used for updates; test split not read."
+}

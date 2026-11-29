@@ -1,0 +1,17 @@
+{
+  "source": "original train/validation only; no test content read",
+  "method": "5 derived next-field tasks plus 1 complete-mission task per source mission when within 256 tokens",
+  "train_tasks": 2400,
+  "validation_tasks": 300,
+  "train_full_mission_tasks": 400,
+  "validation_full_mission_tasks": 50,
+  "train_field_tasks": 2000,
+  "validation_field_tasks": 250,
+  "excluded_over_context": {
+    "train": [],
+    "validation": []
+  },
+  "independent_descriptions": 0,
+  "novel_mission_targets": 0,
+  "test_split_read_for_content": false
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "request": {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+    "seed": 1090766977522750897,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] Abrir a mesma escadara.\n[OBJETIVO] A ponte de pesada\n[CONTEXTO] Plano com aurora\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2301,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma estudante encontra cristais que mudam de cor ao amanhecer.\n[RESTRICOES] \n[TITULO] A equipe de um arquivo.\n[RECOMPENSA] Acordo.\n[CONTEXTO] A água sequinha o armário\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 2302,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A Penena do Eco.\n[RECOMPENSA] - Fantasia\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2303,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, a atleta encontra um corpo na trilha.\n[RESTRICOES] \n[TITULO] Orieva.\n[RECOMPENSA] Cágua desaparece\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2304,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com a observadora na estação lunar.\n[RESTRICOES] \n[TITULO] - Ficção do outro lado do outro lado.\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2305,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] O caderno de receitas da cozinheira desapareceu antes do festival.\n[RESTRICOES] \n[TITULO] A escadara.\n[RECOMPENSA] Crúpula.\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2306,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Uma civilização submarina que utiliza cristais como fonte de energia\n[DESCRICAO] Duas comunidades disputam cristais usados para energia.\n[RESTRICOES] \n[TITULO] A feira de armário.\n[RECOMPENSA] bloqueo inercepção.\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2307,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma médica percebe inconsistências nos registros de uma ala hospitalar.\n[RESTRICOES] \n[TITULO] A noite do lado e o flem de uma espécie de uma sala.\n[RECOMPENSA] Acesso e o único caminho não tem abrente.\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2308,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[UNIVERSO] \n[DESCRICAO] Durante um concerto, a maestrina recebe uma carta anônima.\n[RESTRICOES] \n[TITULO] Orieval\n[FIM]"
+  },
+  {
+    "request": {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    "model": "bpe_specialized_stage11_4",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO]",
+    "seed": 2309,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[UNIVERSO] \n[DESCRICAO] Uma ponte histórica precisa reabrir antes da feira.\n[RESTRICOES] \n[TITULO] A Plaque.\n[RECOMPENSA] - Fantasia.\n[FIM]"
+  }
+]

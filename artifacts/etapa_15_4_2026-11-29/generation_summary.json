@@ -1,0 +1,43 @@
+{
+  "stage_15_2": {
+    "samples": 12,
+    "strict_complete": 1,
+    "errors": 0
+  },
+  "stage_15_3_full": {
+    "samples": 12,
+    "strict_complete": 2,
+    "errors": 0
+  },
+  "stage_15_4_sequential": {
+    "samples": 12,
+    "strict_complete": 0,
+    "errors": 6,
+    "per_field_stop": {
+      "CONTEXTO": 4,
+      "OBJETIVO": 6,
+      "OBSTACULO": 6,
+      "RECOMPENSA": 0,
+      "TITULO": 6
+    },
+    "raw_fields_preserved": 47
+  },
+  "stage_15_4_combined": {
+    "samples": 12,
+    "strict_complete": 0,
+    "errors": 10,
+    "per_field_stop": {
+      "CONTEXTO": 2,
+      "OBJETIVO": 3,
+      "OBSTACULO": 2,
+      "RECOMPENSA": 0,
+      "TITULO": 2
+    },
+    "raw_fields_preserved": 38
+  },
+  "stage_15_1_neuro_symbolic": {
+    "samples": 12,
+    "strict_complete": 12,
+    "errors": 0
+  }
+}

@@ -1,0 +1,404 @@
+[
+  {
+    "model": "specialization_preconditioned",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 153201
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO]",
+    "seed": 153201,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO] O jogo e o fogo\n[CONTEXTO] A chuvantes de um sinado.\n[OBJETIVO] Plaquete a cada vez e o córrelo.\n[OBSTACULO] O campo apaga alança\n[RECOMPENSA] mapa de cozinha\n[FIM]",
+    "completion": " O jogo e o fogo\n[CONTEXTO] A chuvantes de um sinado.\n[OBJETIVO] Plaquete a cada vez e o córrelo.\n[OBSTACULO] O campo apaga alança\n[RECOMPENSA] mapa de cozinha\n[FIM]",
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "O jogo e o fogo",
+        "CONTEXTO": "A chuvantes de um sinado.",
+        "OBJETIVO": "Plaquete a cada vez e o córrelo.",
+        "OBSTACULO": "O campo apaga alança",
+        "RECOMPENSA": "mapa de cozinha"
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 153202
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO]",
+    "seed": 153202,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO] Um laborator.\n[RECOMPENSA].\n[FIM]",
+    "completion": " Um laborator.\n[RECOMPENSA].\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Um laborator."
+      }
+    }
+  },
+  {
+    "model": "specialization_preconditioned",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 153203
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 153203,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A sala fecha.\n[OBJETIVO] O sinal e o armazou do caco.\n[OBSTACULO] O cobre do leito\n[FIM]",
+    "completion": " A sala fecha.\n[OBJETIVO] O sinal e o armazou do caco.\n[OBSTACULO] O cobre do leito\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A sala fecha."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 153201
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO]",
+    "seed": 153201,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO] O portão de energia\n[CONTEXTO] Uma cobôs a rota de uma rota de reserva para revisões.\n[OBJETIVO] Criar uma ponte acesa que abrem em sinais e as módulas secam.\n[OBSTACULO] A equipe\n[RECOMPENSA] Criador com uma coleta que o vento muda a rota e a câmara do Norte do Prédito.\n[RECOMPENSA] Recolo de cli-pestade.\n[FIM]",
+    "completion": " O portão de energia\n[CONTEXTO] Uma cobôs a rota de uma rota de reserva para revisões.\n[OBJETIVO] Criar uma ponte acesa que abrem em sinais e as módulas secam.\n[OBSTACULO] A equipe\n[RECOMPENSA] Criador com uma coleta que o vento muda a rota e a câmara do Norte do Prédito.\n[RECOMPENSA] Recolo de cli-pestade.\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:10:expected:9",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10"
+      ],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "O portão de energia",
+        "CONTEXTO": "Uma cobôs a rota de uma rota de reserva para revisões.",
+        "OBJETIVO": "Criar uma ponte acesa que abrem em sinais e as módulas secam.",
+        "OBSTACULO": "A equipe",
+        "RECOMPENSA": "Criador com uma coleta que o vento muda a rota e a câmara do Norte do Prédito."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 153202
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO]",
+    "seed": 153202,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO] O regitor de água e o final.\n[OBJETIVO] Conchegar a guilda e retirar a noite.\n[OBSTACULO] O leito está fechada na rua e os ladrões.\n[RECOMPENSA] redete de ferro\n[FIM]",
+    "completion": " O regitor de água e o final.\n[OBJETIVO] Conchegar a guilda e retirar a noite.\n[OBSTACULO] O leito está fechada na rua e os ladrões.\n[RECOMPENSA] redete de ferro\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "O regitor de água e o final."
+      }
+    }
+  },
+  {
+    "model": "stage_15_2_pilot",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 153203
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 153203,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A colônia de Fantasia\n[CONTEXTO] Uma guildada do Vale de Arven - Medieval\n[CONTEXTO] Os grupos de baixa inverticção do mercado.\n[OBJETIVO] Reconstruir a área e alcançar a rota.\n[OBSTACULO] O cão tem um limite de pesa.\n[RECOMPENSA] mapa de carga\n[FIM]",
+    "completion": " A colônia de Fantasia\n[CONTEXTO] Uma guildada do Vale de Arven - Medieval\n[CONTEXTO] Os grupos de baixa inverticção do mercado.\n[OBJETIVO] Reconstruir a área e alcançar a rota.\n[OBSTACULO] O cão tem um limite de pesa.\n[RECOMPENSA] mapa de carga\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:10:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A colônia de Fantasia",
+        "CONTEXTO": "Uma guildada do Vale de Arven - Medieval"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 153201
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO]",
+    "seed": 153201,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO] O significo das Lanternas - Ficção Científica\n[CONTEXTO] Uma temperatura reserva cobre os dezealhogeiros.\n[OBJETIVO] Descobrir quem aparece a porta dos animais.\n[OBSTACULO] O centro de cópia\n[RECOMPENSA] módulo de passagem\n[FIM]",
+    "completion": " O significo das Lanternas - Ficção Científica\n[CONTEXTO] Uma temperatura reserva cobre os dezealhogeiros.\n[OBJETIVO] Descobrir quem aparece a porta dos animais.\n[OBSTACULO] O centro de cópia\n[RECOMPENSA] módulo de passagem\n[FIM]",
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "O significo das Lanternas - Ficção Científica",
+        "CONTEXTO": "Uma temperatura reserva cobre os dezealhogeiros.",
+        "OBJETIVO": "Descobrir quem aparece a porta dos animais.",
+        "OBSTACULO": "O centro de cópia",
+        "RECOMPENSA": "módulo de passagem"
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 153202
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO]",
+    "seed": 153202,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO] O texto de aviso\n[CONTEXTO] Uma equipe de uma carta precisa de um retrato.\n[OBSTACULO] A pontença está a cada pessoa, mas a última equipe.\n[RECOMPENSA] carga de revisão\n[FIM]",
+    "completion": " O texto de aviso\n[CONTEXTO] Uma equipe de uma carta precisa de um retrato.\n[OBSTACULO] A pontença está a cada pessoa, mas a última equipe.\n[RECOMPENSA] carga de revisão\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "O texto de aviso",
+        "CONTEXTO": "Uma equipe de uma carta precisa de um retrato."
+      }
+    }
+  },
+  {
+    "model": "stage_15_3_candidate",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 153203
+    },
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+    "seed": 153203,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A colônia de Fantasia\n[CONTEXTO] Uma criatura cozinha muda do Cedro - Futurista\n[CONTEXTO] A torre de relógio e o invador de oxigênio.\n[OBJETIVO] Acordar a rota e traduzi a cada pessoa.\n[OBSTACULO] O cão tem um limite de pesa.\n[RECOMPENSA] mapa de carga\n[FIM]",
+    "completion": " A colônia de Fantasia\n[CONTEXTO] Uma criatura cozinha muda do Cedro - Futurista\n[CONTEXTO] A torre de relógio e o invador de oxigênio.\n[OBJETIVO] Acordar a rota e traduzi a cada pessoa.\n[OBSTACULO] O cão tem um limite de pesa.\n[RECOMPENSA] mapa de carga\n[FIM]",
+    "strict_validation": {
+      "valid": false,
+      "errors": [
+        "line_count:10:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A colônia de Fantasia",
+        "CONTEXTO": "Uma criatura cozinha muda do Cedro - Futurista"
+      }
+    }
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 153201
+    },
+    "raw_output": "[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo situação\n[CONTEXTO] Professor de matematica\n[OBJETIVO] Investigar origem do acontecimento envolvendo situação e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo situação forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a situação descrita estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre o resultado da missão são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo situação",
+        "CONTEXTO": "Professor de matematica",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo situação e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo situação forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a situação descrita estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre o resultado da missão são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    },
+    "semantic_validation": {
+      "valid": true,
+      "errors": []
+    }
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 153202
+    },
+    "raw_output": "[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Proteger o corredor após encontrar um corpo\n[CONTEXTO] Ao correr, o corredor encontrou um corpo\n[OBJETIVO] Proteger o corredor e preservar o local onde um corpo foi encontrado até que as pessoas responsáveis assumam a apuração. A missão termina quando o corredor permanecer em segurança e o local onde um corpo foi encontrado ser preservado até a transferência de responsabilidade.\n[OBSTACULO] As condições em torno do corpo ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe responsável reconhece a atuação do grupo e garante apoio à pessoa protegida.\n[FIM]",
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger o corredor após encontrar um corpo",
+        "CONTEXTO": "Ao correr, o corredor encontrou um corpo",
+        "OBJETIVO": "Proteger o corredor e preservar o local onde um corpo foi encontrado até que as pessoas responsáveis assumam a apuração. A missão termina quando o corredor permanecer em segurança e o local onde um corpo foi encontrado ser preservado até a transferência de responsabilidade.",
+        "OBSTACULO": "As condições em torno do corpo ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe responsável reconhece a atuação do grupo e garante apoio à pessoa protegida."
+      },
+      "plan_errors": []
+    },
+    "semantic_validation": {
+      "valid": true,
+      "errors": []
+    }
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 153203
+    },
+    "raw_output": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Sabotar o plano de votação do grupo rival\n[CONTEXTO] Uma votação sobre o futuro do clube foi convocada. Dois grupos apresentam versões incompatíveis sobre o uso das receitas.\n[OBJETIVO] Sabotar o plano de votação do grupo rival ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva do plano de votação do grupo rival for comprometida e o efeito da sabotagem puder ser verificado.\n[OBSTACULO] Parte das atas não foi distribuída aos associados. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.\n[FIM]",
+    "strict_validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Sabotar o plano de votação do grupo rival",
+        "CONTEXTO": "Uma votação sobre o futuro do clube foi convocada. Dois grupos apresentam versões incompatíveis sobre o uso das receitas.",
+        "OBJETIVO": "Sabotar o plano de votação do grupo rival ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva do plano de votação do grupo rival for comprometida e o efeito da sabotagem puder ser verificado.",
+        "OBSTACULO": "Parte das atas não foi distribuída aos associados. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa."
+      },
+      "plan_errors": []
+    },
+    "semantic_validation": {
+      "valid": true,
+      "errors": []
+    }
+  }
+]

@@ -1,0 +1,237 @@
+{
+  "base_checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+  "base_sha256": "34ca237cf0dc2e9c44cb1a78c6244732dca0341145f720772d2398f81ee8f40b",
+  "new_checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+  "new_sha256": "2e786403cad776f178028a9e3f63b9bc479923e889267366ddc4990e409590e2",
+  "requested_steps": 600,
+  "actual_steps": 600,
+  "best_step": 525,
+  "device": "cuda",
+  "parameter_count": 5857280,
+  "tokenizer_version": "questforge-byte-bpe-v1",
+  "vocab_size": 4096,
+  "train_rows": 400,
+  "validation_rows": 50,
+  "train_rows_fitting_window": 400,
+  "validation_rows_fitting_window": 50,
+  "baseline_train_loss": 2.9077133812939335,
+  "baseline_validation_loss": 3.6391511263912673,
+  "final_train_loss": 2.431794672990425,
+  "final_validation_loss": 3.423446816520915,
+  "gradient_nonzero_max_norm": 1.8636789321899414,
+  "elapsed_seconds": 60.15293840000231,
+  "seconds_per_update": 0.10025489733333719,
+  "estimated_tokens_per_update": 644.0,
+  "peak_cuda_memory_bytes": 400357888,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": 2.9077133812939335,
+      "validation_loss": 3.6391511263912673,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "step": 25,
+      "train_loss": 2.711715110353699,
+      "validation_loss": 3.504573742890778,
+      "elapsed_seconds": 3.917113400006201,
+      "cuda_peak_bytes": 351246336
+    },
+    {
+      "step": 50,
+      "train_loss": 2.6510273369011186,
+      "validation_loss": 3.4736302444846197,
+      "elapsed_seconds": 6.318437000008998,
+      "cuda_peak_bytes": 397462016
+    },
+    {
+      "step": 75,
+      "train_loss": 2.621387066692018,
+      "validation_loss": 3.462095961598734,
+      "elapsed_seconds": 8.721014800001285,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 100,
+      "train_loss": 2.602159519806713,
+      "validation_loss": 3.456177331136864,
+      "elapsed_seconds": 11.085479700006545,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 125,
+      "train_loss": 2.5871374899717297,
+      "validation_loss": 3.4519606498822775,
+      "elapsed_seconds": 13.480327400000533,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 150,
+      "train_loss": 2.5744833139574923,
+      "validation_loss": 3.4493210883989724,
+      "elapsed_seconds": 15.856548399999156,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 175,
+      "train_loss": 2.5628930912255905,
+      "validation_loss": 3.4454556280386193,
+      "elapsed_seconds": 18.21360740000091,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 200,
+      "train_loss": 2.5531040048801734,
+      "validation_loss": 3.4442386992990155,
+      "elapsed_seconds": 20.633312300007674,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 225,
+      "train_loss": 2.5435187599340194,
+      "validation_loss": 3.4416132917609468,
+      "elapsed_seconds": 23.320124300007592,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 250,
+      "train_loss": 2.5345298514772976,
+      "validation_loss": 3.4387649565993454,
+      "elapsed_seconds": 26.199802600007388,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 275,
+      "train_loss": 2.5253376254978948,
+      "validation_loss": 3.4366213565236667,
+      "elapsed_seconds": 28.70610460000171,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 300,
+      "train_loss": 2.517577235902112,
+      "validation_loss": 3.4340969735162363,
+      "elapsed_seconds": 31.09929290000582,
+      "cuda_peak_bytes": 398117376
+    },
+    {
+      "step": 325,
+      "train_loss": 2.50989433448604,
+      "validation_loss": 3.4339293119725416,
+      "elapsed_seconds": 33.5580076000042,
+      "cuda_peak_bytes": 398923776
+    },
+    {
+      "step": 350,
+      "train_loss": 2.502435327867884,
+      "validation_loss": 3.4335070585784613,
+      "elapsed_seconds": 36.00578050001059,
+      "cuda_peak_bytes": 398923776
+    },
+    {
+      "step": 375,
+      "train_loss": 2.4947176589543654,
+      "validation_loss": 3.431851273926737,
+      "elapsed_seconds": 38.55982260000019,
+      "cuda_peak_bytes": 398923776
+    },
+    {
+      "step": 400,
+      "train_loss": 2.4867304339400897,
+      "validation_loss": 3.4319717795414935,
+      "elapsed_seconds": 40.92146280000452,
+      "cuda_peak_bytes": 398923776
+    },
+    {
+      "step": 425,
+      "train_loss": 2.4795396489904373,
+      "validation_loss": 3.4305014653215204,
+      "elapsed_seconds": 43.316125600002124,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 450,
+      "train_loss": 2.472599906955749,
+      "validation_loss": 3.4288851206083355,
+      "elapsed_seconds": 45.79223570000613,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 475,
+      "train_loss": 2.4651699468200077,
+      "validation_loss": 3.425856809373471,
+      "elapsed_seconds": 48.196601000003284,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 500,
+      "train_loss": 2.4580556376408986,
+      "validation_loss": 3.425878392646924,
+      "elapsed_seconds": 50.59566610000911,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 525,
+      "train_loss": 2.4518512235432115,
+      "validation_loss": 3.4235206798098092,
+      "elapsed_seconds": 52.98100470000645,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 550,
+      "train_loss": 2.4451133538544245,
+      "validation_loss": 3.425347303177746,
+      "elapsed_seconds": 55.40144090000831,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 575,
+      "train_loss": 2.438846170388353,
+      "validation_loss": 3.4253838406616928,
+      "elapsed_seconds": 57.740617100003874,
+      "cuda_peak_bytes": 400357888
+    },
+    {
+      "step": 600,
+      "train_loss": 2.431794672990425,
+      "validation_loss": 3.423446816520915,
+      "elapsed_seconds": 60.15270190000592,
+      "cuda_peak_bytes": 400357888
+    }
+  ],
+  "config": {
+    "batch_size": 4,
+    "block_size": 256,
+    "learning_rate": 1e-05,
+    "max_iters": 600,
+    "eval_interval": 25,
+    "eval_iters": 1,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "seed": 152027,
+    "dropout": 0.1,
+    "n_embd": 256,
+    "n_head": 8,
+    "n_layer": 6,
+    "vocab_size": 4096,
+    "tie_embeddings": true,
+    "optimizer_name": "AdamW",
+    "dtype": "torch.float32",
+    "device": "cuda"
+  },
+  "early_stopping": {
+    "patience_evaluations": 8,
+    "minimum_validation_improvement": 0.0001
+  },
+  "note": "Controlled instruction-conditioning probe; source training/validation records only; held-out prompt set was not used for updates; test split not read.",
+  "checkpoint_iteration": 525,
+  "checkpoint_validation_loss": 3.4235206798098092,
+  "checkpoint_train_loss": 2.4518512235432115,
+  "final_attempt_step": 600,
+  "final_attempt_validation_loss": 3.423446816520915,
+  "final_attempt_train_loss": 2.431794672990425,
+  "checkpoint_selection_note": "Checkpoint selecionado por melhoria m?nima de valida??o > 1e-4; a avalia??o final no passo 600 caiu mais 0.000074, abaixo desse limiar, por isso as m?tricas do passo 600 n?o s?o atribu?das ao checkpoint no passo 525.",
+  "validation_relative_improvement_to_checkpoint_pct": 5.92529518814697,
+  "processed_training_input_tokens_exact": 462944,
+  "effective_training_input_tokens_per_second_including_eval": 7696.116138525698
+}

@@ -1,0 +1,209 @@
+{
+  "stage": "Etapa 17.5 pilot",
+  "generated_at": "2026-11-29T12:27:12-0300",
+  "config": {
+    "max_tokens_per_text_source": 100000,
+    "max_documents_per_text_source": 10000,
+    "max_aya_pairs": 8997,
+    "validation_policy": "stable normalized-content hash; 11% hash boundary for Wikipedia/Historinhas; existing literature and QuestForge splits preserved; Aya 2% holdout from official train split",
+    "context_window": 256,
+    "tokenizer_path": "artifacts\\etapa_11_4_2026-11-26\\tokenizer_bpe_4096.json",
+    "tokenizer_version": "questforge-byte-bpe-v1",
+    "vocab_size": 4096,
+    "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+    "no_truncation": true,
+    "pretraining_references_not_text_copies": true
+  },
+  "sources": [
+    {
+      "source": "brazilian_literature",
+      "raw_files": 162,
+      "raw_unique_works": 81,
+      "examined": 81,
+      "accepted": {
+        "train": 69,
+        "validation": 12
+      },
+      "rejected_or_duplicate": {},
+      "redacted_email_literals": 45,
+      "questforge_tokens": {
+        "train": 5983951,
+        "validation": 782561
+      },
+      "processed_bytes": 23327000,
+      "license": "CC0/Public Domain (declared; retain source/provenance attribution)",
+      "training_permitted": true,
+      "existing_split_preserved": true,
+      "artifact": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\corpora\\brazilian_literature\\index.jsonl",
+      "source_corpus_not_duplicated": true,
+      "index_bytes": 56351,
+      "text_transformations_applied_by_consumer": true
+    },
+    {
+      "source": "wikipedia_pt",
+      "raw_records": 1103446,
+      "rows_examined": 15,
+      "accepted_unique_documents": 14,
+      "rejected": {
+        "too_short": 1
+      },
+      "near_duplicate_method": null,
+      "questforge_tokens": 107341,
+      "bytes_on_disk_source_files": 1516857634,
+      "license": "CC-BY-SA-3.0 + GFDL (atribuição/share-alike; revisão de obrigações por distribuição necessária)",
+      "training_permitted": true,
+      "splits": {
+        "train": [
+          13,
+          103604
+        ],
+        "validation": [
+          1,
+          3737
+        ]
+      },
+      "elapsed_seconds_this_run": 0.9839128999738023,
+      "artifact": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\corpora\\wikipedia_pt",
+      "processed_bytes": 320403
+    },
+    {
+      "source": "historinhas",
+      "raw_records": 1255240,
+      "rows_examined": 199,
+      "accepted_unique_documents": 199,
+      "rejected": {},
+      "near_duplicate_method": "SimHash LSH Hamming<=3 within source",
+      "questforge_tokens": 100118,
+      "bytes_on_disk_source_files": 1634706508,
+      "license": "Apache-2.0 declarado no cartão local; conferir atribuições/termos da versão de origem antes de distribuir derivados",
+      "training_permitted": true,
+      "splits": {
+        "train": [
+          174,
+          87333
+        ],
+        "validation": [
+          25,
+          12785
+        ]
+      },
+      "elapsed_seconds_this_run": 6.9550230000168085,
+      "artifact": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\corpora\\historinhas",
+      "processed_bytes": 450950
+    },
+    {
+      "source": "aya_dataset_pt",
+      "raw_train_rows": 8997,
+      "examined": 8997,
+      "accepted": 7790,
+      "rejected": {
+        "invalid_or_overlong_pair": 1052,
+        "possible_high_confidence_pii": 3
+      },
+      "duplicates": 152,
+      "questforge_tokens": 856535,
+      "source_bytes": 1736415,
+      "license": "Apache-2.0 (declared in local card)",
+      "training_permitted": true,
+      "split": {
+        "train": 7637,
+        "validation": 153
+      },
+      "test_split_rows_reserved_not_opened": 250,
+      "elapsed_seconds": 13.534986600017874,
+      "artifact": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\supervised\\aya_general",
+      "processed_bytes": 5490328,
+      "test_rows_read": false,
+      "test_file_bytes_hashed_for_integrity": true
+    },
+    {
+      "source": "questforge_authored",
+      "raw_records": 500,
+      "examined_train_validation": 450,
+      "accepted": {
+        "train": 400,
+        "validation": 50
+      },
+      "rejected": {},
+      "questforge_tokens": {
+        "train": 59893,
+        "validation": 7730
+      },
+      "source_bytes": 201271,
+      "license": "Projeto QuestForgeAI; direitos autorais internos",
+      "training_permitted": true,
+      "reserved_test_records": 50,
+      "split_manifest_sha256": "5c89bc87eda667c8051ea1363c3676a54c87a957f9610d1611c4bf16f71d2190",
+      "artifact": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\supervised\\authored_missions",
+      "processed_bytes": 367312,
+      "test_records_parsed": false
+    }
+  ],
+  "supervised_corpora": {
+    "aya_general": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\supervised\\aya_general",
+    "historinhas_conditioned": {
+      "source": "historinhas",
+      "accepted": {
+        "train": 174,
+        "validation": 25
+      },
+      "excluded": {},
+      "questforge_tokens": {
+        "train": 104839,
+        "validation": 15306
+      },
+      "attributes_fabricated": false,
+      "training_permitted": true,
+      "artifact": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\supervised\\historinhas_conditioned"
+    },
+    "authored_missions": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\supervised\\authored_missions",
+    "aya_general_processed_bytes": 5490328,
+    "authored_missions_processed_bytes": 367312
+  },
+  "classicc_pt": {
+    "candidate_count_preserved": 76,
+    "state": "quarantine_only",
+    "license": "missing_or_unverified",
+    "training_permitted": false,
+    "included": false
+  },
+  "elapsed_seconds": 58.40053389998502,
+  "limits": {
+    "no_external_ai": true,
+    "no_downloads": true,
+    "no_training": true,
+    "source_content_dedup": "exact NFC/casefold/whitespace SHA-256 across sources; SimHash LSH Hamming<=3 within Historinhas; no broader semantic-family claim"
+  },
+  "pretraining_mixture": {
+    "schema": "questforge-v4-pretraining-mixture-index-v1",
+    "sources": [
+      "brazilian_literature",
+      "wikipedia_pt",
+      "historinhas"
+    ],
+    "split_index_files": {
+      "train": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\pretraining\\train_index.jsonl",
+      "validation": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_122614\\pretraining\\validation_index.jsonl"
+    },
+    "unique_documents": {
+      "train": 256,
+      "validation": 38
+    },
+    "unique_questforge_tokens": {
+      "train": 6174888,
+      "validation": 799083
+    },
+    "text_copied": false,
+    "weights": null,
+    "weight_policy": "not fixed; choose after review of per-source token availability",
+    "excluded": {
+      "classicc_pt": "unverified license, quarantine only"
+    },
+    "reserved_test": {
+      "questforge_missions": 50,
+      "aya_dataset_pt": 250,
+      "test_records_used": false,
+      "source_file_checksums_checked_without_loading_rows": true
+    }
+  }
+}

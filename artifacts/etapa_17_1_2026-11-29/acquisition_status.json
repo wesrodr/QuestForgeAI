@@ -1,0 +1,62 @@
+{
+  "stage": "17.1",
+  "recorded_on": "2026-11-29",
+  "source": "ClassiCC-Corpus/ClassiCC-PT",
+  "source_payload_downloaded": true,
+  "payload_bytes_transferred": 94596622,
+  "candidate_documents": 76,
+  "prepared_documents": 0,
+  "questforge_tokens_counted": 75108,
+  "train_validation_split_created": false,
+  "probe_executed": false,
+  "blockers": [
+    "Python network access from this Codex session remains blocked with WinError 10013, so the revised acquisition could not be run here.",
+    "Dataset card still exposes no license metadata; candidate rows remain quarantined."
+  ],
+  "environment": {
+    "python": "3.14.4",
+    "torch": "2.14.1+cu130",
+    "pyarrow": "26.0.1",
+    "huggingface_hub": "2.5.0",
+    "free_disk_bytes_observed": 172315844608
+  },
+  "tokenizer": {
+    "snapshot": "artifacts/etapa_11_4_2026-11-26/tokenizer_bpe_4096.json",
+    "version": "questforge-byte-bpe-v1",
+    "vocab_size": 4096,
+    "changed": false
+  },
+  "model_weights_changed": false,
+  "reserved_mission_test_read": false,
+  "generated_at": "2026-11-29",
+  "source_revision": "5d33e811a4ee51c9fb2385f85615db3bcb88eb79",
+  "acquisition": {
+    "documents_examined": 25000,
+    "documents_accepted": 76,
+    "acceptance_percent": 0.304,
+    "duplicate_id_legacy_rejections": 18788,
+    "possible_personal_data_legacy_rejections": 2662,
+    "corrupt_encoding_or_nul_legacy_rejections": 1081,
+    "elapsed_seconds": 304.26,
+    "free_disk_before_bytes": 171979235328,
+    "stopped_at_default_max_documents": true
+  },
+  "migration_17_1_1": {
+    "state_schema_version": 2,
+    "max_documents_is_per_run": true,
+    "hard_id_dedup_removed": true,
+    "legacy_id_rejections_preserved": 18788,
+    "previous_offsets_marked_for_replay": 25000,
+    "candidates_preserved": true,
+    "candidate_sha256": "5044b50059579a148fc25773d9294115d14e2efad7dfffb32f579c0aa72b3f59",
+    "backup_directory": "dataset/external/classicc_pt/metadata/backups/17_1_1_prechange",
+    "progress_interval_rows": 500,
+    "range_cache_blocks_per_shard": 16,
+    "pii_filter_shadow_comparison_enabled": true,
+    "full_suite_tests": {
+      "discovered": 129,
+      "passed": 128,
+      "skipped": 1
+    }
+  }
+}

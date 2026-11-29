@@ -1,0 +1,120 @@
+{
+  "stage": "17.1.1",
+  "recorded_on": "2026-11-29",
+  "source_revision": "5d33e811a4ee51c9fb2385f85615db3bcb88eb79",
+  "historical_run": {
+    "examined": 25000,
+    "accepted": 76,
+    "candidate_tokens": 75108,
+    "transfer_bytes": 94596622,
+    "seconds": 304.2565457999881,
+    "free_disk_before_bytes": 171979235328,
+    "accepted_percent": 0.304,
+    "transfer_bytes_per_examined_row": 3783.86488,
+    "rows_per_second": 82.16750089720166,
+    "candidate_bytes": 246521,
+    "rejections": {
+      "commercial_listing_heuristic": 413,
+      "duplicate_id": 18788,
+      "too_short": 909,
+      "possible_personal_data": 2662,
+      "corrupt_encoding_or_nul": 1081,
+      "too_few_words": 467,
+      "portuguese_heuristic_low": 113,
+      "repeated_navigation_or_lines": 156,
+      "link_heavy": 115,
+      "local_profanity_heuristic": 93,
+      "repetitive_text": 59,
+      "too_long": 16,
+      "likely_non_portuguese": 52
+    },
+    "stopped_at_default_max_documents": true
+  },
+  "id_audit": {
+    "old_rule_rejections": 18788,
+    "raw_candidates": 76,
+    "candidate_distinct_ids": 76,
+    "candidate_id_collisions": 0,
+    "candidate_distinct_urls": 76,
+    "candidate_distinct_content_hashes": 76,
+    "historical_rejected_rows_with_distinct_text_verifiable": false,
+    "reason": "Rejection logs kept counts only; text of rejected rows was not persisted. The ID field?s uniqueness contract is not documented in the dataset card."
+  },
+  "parquet_iteration": {
+    "rows_per_shard": {
+      "data/train-00000-of-00058.parquet": 3125,
+      "data/train-00008-of-00058.parquet": 3125,
+      "data/train-00016-of-00058.parquet": 3125,
+      "data/train-00024-of-00058.parquet": 3125,
+      "data/train-00033-of-00058.parquet": 3125,
+      "data/train-00041-of-00058.parquet": 3125,
+      "data/train-00049-of-00058.parquet": 3125,
+      "data/train-00057-of-00058.parquet": 3125
+    },
+    "sum_rows": 25000,
+    "examined_total": 25000,
+    "round_robin_allocation_matches": true,
+    "source_code_review": "No row-group offset defect found; added an offline two-row-group resume-offset regression test."
+  },
+  "filter_comparison": {
+    "baseline_historical_counts": {
+      "commercial_listing_heuristic": 413,
+      "duplicate_id": 18788,
+      "too_short": 909,
+      "possible_personal_data": 2662,
+      "corrupt_encoding_or_nul": 1081,
+      "too_few_words": 467,
+      "portuguese_heuristic_low": 113,
+      "repeated_navigation_or_lines": 156,
+      "link_heavy": 115,
+      "local_profanity_heuristic": 93,
+      "repetitive_text": 59,
+      "too_long": 16,
+      "likely_non_portuguese": 52
+    },
+    "candidate_subset_n": 76,
+    "candidate_subset_old_pii_flags": 0,
+    "candidate_subset_new_pii_flags": 0,
+    "candidate_subset_survives_new_clean_text": 76,
+    "historical_pii_rows_disaggregated": false,
+    "historical_corrupt_or_nul_rows": 1081,
+    "historical_corrupt_categories_disaggregated": false,
+    "future_same-row_shadow_metrics": "enabled during replay for legacy vs high-confidence PII flags and U+FFFD vs NUL counts"
+  },
+  "fixes": {
+    "hard_dedup_by_id_removed": true,
+    "id_collision_is_diagnostic_only": true,
+    "dedup_keys": [
+      "canonical_url",
+      "normalized_content_sha256"
+    ],
+    "record_identity": "source_revision:shard:zero_based_row_index",
+    "replay_previous_positions": true,
+    "max_documents_semantics": "per_run",
+    "progress_every_rows": 500,
+    "range_cache_blocks_per_shard": 16
+  },
+  "migration": {
+    "backup_directory": "dataset/external/classicc_pt/metadata/backups/17_1_1_prechange",
+    "candidate_sha256_unchanged": "5044b50059579a148fc25773d9294115d14e2efad7dfffb32f579c0aa72b3f59",
+    "legacy_duplicate_id_rejections_preserved": 18788,
+    "legacy_positions_to_replay": 25000,
+    "backup_sha256": {
+      "acquisition_state.json": "4c0a85e0c2559d40c405bbb992cbaa94f0e37176205dab567cdbf13a93cf340f",
+      "latest_acquisition.json": "71419e628d9e843efa0d808bb24fc238810f6b7dddadff8662ba24fece99c00c",
+      "source_snapshot.json": "c0e1467f77a05f143ccc502c511d269332b68d42e492420b5317b9a8fe1edb4b"
+    }
+  },
+  "license_status": "missing_or_unverified",
+  "training_permitted": false,
+  "quarantine_only": true,
+  "new_acquisition_run_after_changes": false,
+  "implementation_verification": {
+    "focused_tests_passed": 16,
+    "full_suite_discovered": 130,
+    "full_suite_passed": 129,
+    "full_suite_skipped": 1,
+    "new_network_acquisition_after_fix": false,
+    "network_error": "WinError 10013"
+  }
+}

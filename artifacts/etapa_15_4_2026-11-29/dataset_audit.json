@@ -1,0 +1,75 @@
+{
+  "source": "dataset/quests.txt split strictly by dataset/splits_manifest.json; train and validation only",
+  "train": {
+    "tasks": 2000,
+    "unique_source_missions": 400,
+    "unique_field_targets": 1738,
+    "families": 307,
+    "field_counts": {
+      "CONTEXTO": 400,
+      "OBJETIVO": 400,
+      "OBSTACULO": 400,
+      "RECOMPENSA": 400,
+      "TITULO": 400
+    },
+    "unique_targets_by_field": {
+      "CONTEXTO": 400,
+      "OBJETIVO": 307,
+      "OBSTACULO": 320,
+      "RECOMPENSA": 311,
+      "TITULO": 400
+    },
+    "unique_contexts": 400,
+    "unique_objectives": 307,
+    "unique_obstacles": 320,
+    "unique_rewards": 311,
+    "min_tokens": 90,
+    "mean_tokens": 139.1145,
+    "median_tokens": 137.0,
+    "p95_tokens": 190,
+    "max_tokens": 239,
+    "over_window": 0
+  },
+  "validation": {
+    "tasks": 250,
+    "unique_source_missions": 50,
+    "unique_field_targets": 236,
+    "families": 43,
+    "field_counts": {
+      "CONTEXTO": 50,
+      "OBJETIVO": 50,
+      "OBSTACULO": 50,
+      "RECOMPENSA": 50,
+      "TITULO": 50
+    },
+    "unique_targets_by_field": {
+      "CONTEXTO": 50,
+      "OBJETIVO": 43,
+      "OBSTACULO": 43,
+      "RECOMPENSA": 50,
+      "TITULO": 50
+    },
+    "unique_contexts": 50,
+    "unique_objectives": 43,
+    "unique_obstacles": 43,
+    "unique_rewards": 50,
+    "min_tokens": 93,
+    "mean_tokens": 143.052,
+    "median_tokens": 143.0,
+    "p95_tokens": 192,
+    "max_tokens": 217,
+    "over_window": 0
+  },
+  "excluded": {
+    "train": [],
+    "validation": []
+  },
+  "new_independent_descriptions": 0,
+  "description_source": "not present in available mission pairs; no description was fabricated from answer text",
+  "unique_new_mission_answers": 0,
+  "method": "five next-field prompt/target pairs derived per existing training mission; source split/family retained; answers are existing fields, not new stories",
+  "optional_request_fields": "description, universe, restrictions remain blank because no independent aligned data exists",
+  "test_split_read_for_content": false,
+  "tokenizer": "questforge-byte-bpe-v1",
+  "block_size": 256
+}

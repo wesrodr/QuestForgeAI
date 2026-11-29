@@ -1,0 +1,22 @@
+{
+  "cpu": {
+    "eval_mode": true,
+    "params": 5857280,
+    "reproducible_same_device": true,
+    "seconds": [
+      0.9831465999886859,
+      0.9324415999872144
+    ],
+    "fim": false
+  },
+  "cuda": {
+    "eval_mode": true,
+    "params": 5857280,
+    "reproducible_same_device": true,
+    "seconds": [
+      0.8050808999978472,
+      0.4828702000086196
+    ],
+    "fim": true
+  }
+}

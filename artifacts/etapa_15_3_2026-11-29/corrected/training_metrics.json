@@ -1,0 +1,115 @@
+{
+  "source_checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+  "source_sha256": "2e786403cad776f178028a9e3f63b9bc479923e889267366ddc4990e409590e2",
+  "selected_checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+  "selected_sha256": "70af1f8aeb4bf20391530213ab44f989b3ec9057c0c9d9a065a9c92c0d63da19",
+  "device": "cuda",
+  "params": 5857280,
+  "block_size": 256,
+  "requested_steps": 1000,
+  "actual_steps": 1000,
+  "best_step": 1000,
+  "elapsed_seconds": 77.76723969999875,
+  "processed_supervised_answer_tokens_estimate": 388965,
+  "train_unique_answer_tokens": 77710,
+  "train_pairs": 800,
+  "validation_pairs": 100,
+  "initial_train_loss": 2.452139390614821,
+  "initial_validation_loss": 3.4234764860567513,
+  "best_validation_loss": 3.4042565452142703,
+  "final_attempt_train_loss": 2.4131419569503203,
+  "final_attempt_validation_loss": 3.4042565452142703,
+  "peak_cuda_bytes": 422842880,
+  "estimated_seconds_per_update": 0.07776723969999876,
+  "history": [
+    {
+      "step": 0,
+      "train_loss": 2.452139390614821,
+      "validation_loss": 3.4234764860567513,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "step": 100,
+      "train_loss": 2.461022576535934,
+      "validation_loss": 3.4192040251192513,
+      "elapsed_seconds": 6.987544000003254,
+      "cuda_peak_bytes": 422027264
+    },
+    {
+      "step": 200,
+      "train_loss": 2.4598866149643155,
+      "validation_loss": 3.4174024548315955,
+      "elapsed_seconds": 14.65827120000904,
+      "cuda_peak_bytes": 422027264
+    },
+    {
+      "step": 300,
+      "train_loss": 2.455189418535008,
+      "validation_loss": 3.415374098925208,
+      "elapsed_seconds": 21.93889130000025,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 400,
+      "train_loss": 2.4494306945997137,
+      "validation_loss": 3.4123224545831548,
+      "elapsed_seconds": 29.876424900008715,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 500,
+      "train_loss": 2.4451607320901125,
+      "validation_loss": 3.410794616818661,
+      "elapsed_seconds": 38.22818869999901,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 600,
+      "train_loss": 2.4383781730584113,
+      "validation_loss": 3.4089981168683496,
+      "elapsed_seconds": 46.10331570000562,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 700,
+      "train_loss": 2.4318873088219624,
+      "validation_loss": 3.4079016698549873,
+      "elapsed_seconds": 53.90185310000379,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 800,
+      "train_loss": 2.4275038402431215,
+      "validation_loss": 3.4065547875928783,
+      "elapsed_seconds": 61.799129499995615,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 900,
+      "train_loss": 2.419948554612728,
+      "validation_loss": 3.405151056636803,
+      "elapsed_seconds": 69.59188720000384,
+      "cuda_peak_bytes": 422842880
+    },
+    {
+      "step": 1000,
+      "train_loss": 2.4131419569503203,
+      "validation_loss": 3.4042565452142703,
+      "elapsed_seconds": 77.28299089999928,
+      "cuda_peak_bytes": 422842880
+    }
+  ],
+  "config": {
+    "batch_size": 4,
+    "learning_rate": 5e-06,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "evaluation_interval": 100,
+    "early_stop_patience_evaluations": 5,
+    "seed": 153015,
+    "loss": "causal cross-entropy, answer tokens only; padding ignored_index=-100"
+  },
+  "note": "No test split used; held-out 15.3 generalization requests are kept outside training. The number of supervised answer tokens was replayed exactly from the fixed sampler seed.",
+  "processed_supervised_answer_tokens_exact": 388965,
+  "checkpoint_config_corrected_without_weight_change": true
+}

@@ -1,0 +1,22 @@
+{
+  "specialization_preconditioned": {
+    "complete": 1,
+    "of": 3,
+    "fim": 3
+  },
+  "stage_15_2_pilot": {
+    "complete": 0,
+    "of": 3,
+    "fim": 3
+  },
+  "stage_15_3_candidate": {
+    "complete": 1,
+    "of": 3,
+    "fim": 3
+  },
+  "stage_15_1_neuro_symbolic": {
+    "complete": 3,
+    "of": 3,
+    "causal_semantic_valid": 3
+  }
+}

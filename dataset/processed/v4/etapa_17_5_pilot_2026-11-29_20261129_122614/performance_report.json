@@ -1,0 +1,56 @@
+{
+  "stage": "Etapa 17.5 pilot",
+  "total_elapsed_seconds": 58.40053389998502,
+  "per_source": [
+    {
+      "source": "brazilian_literature",
+      "records": 81,
+      "tokens": 6766512,
+      "elapsed_seconds": null,
+      "note": "processed as part of the run; no isolated timer was recorded"
+    },
+    {
+      "source": "wikipedia_pt",
+      "records_examined": 15,
+      "accepted": 14,
+      "tokens": 107341,
+      "elapsed_seconds": 0.9839
+    },
+    {
+      "source": "historinhas",
+      "raw_records_counted": 1255240,
+      "records_examined": 199,
+      "accepted": 199,
+      "tokens": 100118,
+      "elapsed_seconds": 6.955
+    },
+    {
+      "source": "aya_dataset_pt",
+      "train_records_examined": 8997,
+      "accepted": 7790,
+      "tokens": 856535,
+      "elapsed_seconds": 13.535
+    },
+    {
+      "source": "questforge_authored",
+      "records_used": 450,
+      "tokens": 67623,
+      "elapsed_seconds": null,
+      "note": "included in total; no isolated timer was recorded"
+    }
+  ],
+  "terminal_progress": {
+    "interval_records": 500,
+    "observed_processing_rate_approx_rows_per_second": "558?788 across progress samples; throughput varies with tokenization",
+    "free_disk_sample_bytes": 165216399360
+  },
+  "byte_counts": {
+    "pretraining_corpus_bytes_reused": 23327000,
+    "pilot_text_and_supervised_outputs_bytes": 7342108,
+    "interpretation": "existing literature text is referenced; outputs avoid a duplicate copy"
+  },
+  "no_parallelism": "single-process streaming/batched I/O selected; no measured workload justified parallel workers on the same local storage",
+  "no_training": true,
+  "no_downloads": true,
+  "no_dependency_installation": true
+}

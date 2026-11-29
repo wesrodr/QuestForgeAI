@@ -1,0 +1,171 @@
+{
+  "specialization_preconditioned": {
+    "samples": 12,
+    "structurally_complete": 0,
+    "fim": 12,
+    "request_conditioned_cases": {
+      "math_entity_only": {
+        "complete": false,
+        "fim": true
+      },
+      "chem_short": {
+        "complete": false,
+        "fim": true
+      },
+      "football_no_description": {
+        "complete": false,
+        "fim": true
+      },
+      "running_event": {
+        "complete": false,
+        "fim": true
+      },
+      "astronomy_location": {
+        "complete": false,
+        "fim": true
+      },
+      "cooking_object": {
+        "complete": false,
+        "fim": true
+      },
+      "custom_universe": {
+        "complete": false,
+        "fim": true
+      },
+      "medicine_actor": {
+        "complete": false,
+        "fim": true
+      },
+      "music_event": {
+        "complete": false,
+        "fim": true
+      },
+      "architecture_constraints": {
+        "complete": false,
+        "fim": true
+      },
+      "law_conflicting_documents": {
+        "complete": false,
+        "fim": true
+      },
+      "agriculture_threat": {
+        "complete": false,
+        "fim": true
+      }
+    }
+  },
+  "stage_15_2_pilot": {
+    "samples": 12,
+    "structurally_complete": 0,
+    "fim": 12,
+    "request_conditioned_cases": {
+      "math_entity_only": {
+        "complete": false,
+        "fim": true
+      },
+      "chem_short": {
+        "complete": false,
+        "fim": true
+      },
+      "football_no_description": {
+        "complete": false,
+        "fim": true
+      },
+      "running_event": {
+        "complete": false,
+        "fim": true
+      },
+      "astronomy_location": {
+        "complete": false,
+        "fim": true
+      },
+      "cooking_object": {
+        "complete": false,
+        "fim": true
+      },
+      "custom_universe": {
+        "complete": false,
+        "fim": true
+      },
+      "medicine_actor": {
+        "complete": false,
+        "fim": true
+      },
+      "music_event": {
+        "complete": false,
+        "fim": true
+      },
+      "architecture_constraints": {
+        "complete": false,
+        "fim": true
+      },
+      "law_conflicting_documents": {
+        "complete": false,
+        "fim": true
+      },
+      "agriculture_threat": {
+        "complete": false,
+        "fim": true
+      }
+    }
+  },
+  "stage_15_3_candidate": {
+    "samples": 12,
+    "structurally_complete": 0,
+    "fim": 12,
+    "request_conditioned_cases": {
+      "math_entity_only": {
+        "complete": false,
+        "fim": true
+      },
+      "chem_short": {
+        "complete": false,
+        "fim": true
+      },
+      "football_no_description": {
+        "complete": false,
+        "fim": true
+      },
+      "running_event": {
+        "complete": false,
+        "fim": true
+      },
+      "astronomy_location": {
+        "complete": false,
+        "fim": true
+      },
+      "cooking_object": {
+        "complete": false,
+        "fim": true
+      },
+      "custom_universe": {
+        "complete": false,
+        "fim": true
+      },
+      "medicine_actor": {
+        "complete": false,
+        "fim": true
+      },
+      "music_event": {
+        "complete": false,
+        "fim": true
+      },
+      "architecture_constraints": {
+        "complete": false,
+        "fim": true
+      },
+      "law_conflicting_documents": {
+        "complete": false,
+        "fim": true
+      },
+      "agriculture_threat": {
+        "complete": false,
+        "fim": true
+      }
+    }
+  },
+  "stage_15_1_neuro_symbolic": {
+    "samples": 12,
+    "validated": 12
+  }
+}

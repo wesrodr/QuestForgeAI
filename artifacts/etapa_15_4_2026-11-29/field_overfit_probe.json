@@ -1,0 +1,10 @@
+{
+  "steps": 30,
+  "tasks": 8,
+  "loss_initial": 3.0368751808449073,
+  "loss_final": 2.668291106047454,
+  "loss_decreased": true,
+  "nonzero_finite_gradients": true,
+  "elapsed_seconds": 1.4428446000092663,
+  "checkpoint_saved": false
+}

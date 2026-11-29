@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-11-29",
+  "hub_page": "https://huggingface.co/datasets/ClassiCC-Corpus/ClassiCC-PT",
+  "repository": "ClassiCC-Corpus/ClassiCC-PT",
+  "current_git_revision": "5d33e811a4ee51c9fb2385f85615db3bcb88eb79",
+  "revision_reason": "Recovered from local source_snapshot.json and validated against acquisition_state.json and latest_acquisition.json.",
+  "license_metadata": null,
+  "license_finding": "The dataset card has no License section or license metadata field. CC BY 4.0 seen on the academic article does not license the scraped documents in the corpus.",
+  "format": "Parquet",
+  "number_of_rows_reported_by_hub": 96975210,
+  "total_download_size_bytes_reported_by_card": 164777356452,
+  "dataset_storage_size_bytes_reported_by_card": 285576324067,
+  "repository_size_as_shown_in_files_page": "165 GB",
+  "dataset_card_overview_estimate": "approximately 120 billion Portuguese tokens",
+  "dataset_card_final_corpus_claim": "approximately 106 million documents and 125 billion tokens measured with Llama 2 tokenizer",
+  "fields": {
+    "text": "string document text",
+    "id": "string source record identifier; preview IDs include Common Crawl snapshot identifiers",
+    "url": "string source URL",
+    "edu_score": "float32 regression score associated with educational content",
+    "stem_score": "float32 regression score associated with STEM content",
+    "toxic_score": "float32 regression score associated with toxicity"
+  },
+  "score_note": "Hub preview ranges include values below zero and above six. The scores are not probabilities and may be unclamped regression outputs from models trained against labels in the 0-5 range. The local pipeline audits the empirical distribution before using a percentile filter.",
+  "documented_sources": [
+    "Common Crawl snapshots CC-2021-31, CC-2021-39 and CC-2022-40",
+    "Portuguese language filtering using Common Crawl language metadata",
+    "HTML extraction with Trafilatura",
+    "Intra-crawl MinHash deduplication (the card reports approximately 40 percent removed)",
+    "BERTimbau-based education, STEM and toxic-content regression classifiers; the card says their labels were trained from GPT-4o annotations"
+  ],
+  "questforge_did_not_use": [
+    "any external model or classifier",
+    "any API for AI",
+    "any third-party pretrained tokenizer",
+    "any classifier score as a neural model or weight"
+  ],
+  "citation": {
+    "authors": "Thales Sales Almeida, Rodrigo Nogueira, Hélio Pedrini",
+    "title": "Building High-Quality Datasets for Portuguese LLMs: From Common Crawl Snapshots to Industrial-Grade Corpora",
+    "journal": "Journal of the Brazilian Computer Society",
+    "volume_issue": "31(1)",
+    "pages": "1246-1262",
+    "year": 2025,
+    "doi": "10.5753/jbcs.2025.5788",
+    "doi_url": "https://doi.org/10.5753/jbcs.2025.5788",
+    "preprint_url": "https://arxiv.org/abs/2509.08824"
+  },
+  "payload_bytes_downloaded_this_session": 94596622,
+  "repository_revision_pinned_for_data": true,
+  "legal_gate": "Dataset card still has no license metadata. All 76 retained documents remain quarantined; no preparation for definitive training or probe is permitted.",
+  "acquisition_result": "25,000 rows examined; 76 retained as candidates in raw quarantine; 75,108 QuestForge tokens; no training authorization.",
+  "id_field_audit": {
+    "hub_preview_length": 52,
+    "sample_format": "CC-MAIN-<crawl-snapshot>-<UUID>",
+    "uniqueness_guarantee_documented": false,
+    "observed_legacy_id_rejection_rows": 18788,
+    "distinct_content_collision_count_recoverable": false,
+    "reason": "Rejected rows were not retained; source access is unavailable in this session."
+  },
+  "dataset_payload_downloaded_in_initial_17_1_acquisition": true
+}

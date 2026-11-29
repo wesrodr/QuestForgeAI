@@ -1,0 +1,116 @@
+{
+  "verified_by": "SHA-256 against local Hugging Face cache tree LFS metadata; Parquet footers checked with pyarrow; no network request",
+  "source_revisions": {
+    "historinhas": "5c9e42e00b6dc440a15c06b76dcefe506ba6c7fb",
+    "wikipedia_pt": "81aeee176c2cfe9b37b2d39eaba4c04d24dfa60c",
+    "aya_dataset_pt": "40343d896a9fc8e99b4890de40d5e097f8659774",
+    "classicc_pt": "5d33e811a4ee51c9fb2385f85615db3bcb88eb79"
+  },
+  "sha256_verified_files": [
+    {
+      "path": "dataset/external/historinhas/raw/historinhas_train.json",
+      "bytes": 1634706508,
+      "sha256": "bca0389cc8644071701e4793e232f120c4b98b17545a119bb93c52a21262cf3c",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/data/train-00000-of-00006.parquet",
+      "bytes": 259398735,
+      "sha256": "b8a27781ff29f6da164b04d4163fb5c78ae4365f09cb23e02aac3074dcbbf6cf",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/data/train-00001-of-00006.parquet",
+      "bytes": 244389077,
+      "sha256": "16dd51d01e7cce11ddfae42e6e36b31696a5c43b4e6fe2bb3dffc65fac0e6688",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/data/train-00002-of-00006.parquet",
+      "bytes": 260244962,
+      "sha256": "868b5195649acb78d3efe94cf2e822b9d60bfe7f31081d19015a73c0f210812e",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/data/train-00003-of-00006.parquet",
+      "bytes": 246662542,
+      "sha256": "717dffe4b85910b8d5f3ffa4ab6511ef4e6c8a5867efdb8d4e86d0051c0d7c59",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/data/train-00004-of-00006.parquet",
+      "bytes": 260567520,
+      "sha256": "a2dd929835b9ae05c5542c0ef63b2fb4f0d63ccb10522de2f23a64276b5b7117",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/data/train-00005-of-00006.parquet",
+      "bytes": 245594798,
+      "sha256": "17dd35235c70ac589663897b54af3029efdf3cdcf189ace0e5ab3831cf74d890",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/wikipedia_pt/raw/wikipedia_pt_1M.txt",
+      "bytes": 172120094,
+      "sha256": "37faad751d7affe07aec68158dd8ddc0ead002f3be697152f5d8ff2d0b74e674",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/aya_dataset_pt/raw/train-00000-of-00001-port.parquet",
+      "bytes": 1736415,
+      "sha256": "5543ae30ff912c59ad1b231399d489993aa9bfd9b7c6a7b7d36eb9a7c0262265",
+      "status": "match"
+    },
+    {
+      "path": "dataset/external/aya_dataset_pt/raw/test-00000-of-00001-port.parquet",
+      "bytes": 57047,
+      "sha256": "da4a10de27667cb055a5e9ec95703d83628c7cd8a721578f84a9e609507d8a3b",
+      "status": "match; bytes hashed only, rows not read"
+    }
+  ],
+  "parquet_inventory": {
+    "wikipedia_pt": {
+      "rows": 1103446,
+      "shards": 6,
+      "schemas": [
+        "text:string"
+      ]
+    },
+    "aya_dataset_pt": {
+      "train_rows": 8997,
+      "test_rows": 250,
+      "test_rows_read": false
+    },
+    "classicc_pt": {
+      "rows": 1671987,
+      "schema": [
+        "text:string",
+        "id:string",
+        "url:string",
+        "edu_score:float",
+        "stem_score:float",
+        "toxic_score:float"
+      ],
+      "license": "missing_or_unverified",
+      "processed_or_used": false,
+      "actual_sha256": "94bd4c05518d59687e817cc5f6ca4d64c6f99d49ddba4e21605bb3889190aae2",
+      "expected_lfs_hash_present": false,
+      "candidate_file_sha256": "5044b50059579a148fc25773d9294115d14e2efad7dfffb32f579c0aa72b3f59"
+    }
+  },
+  "historinhas_json": {
+    "rows": 1255240,
+    "count_method": "counted top-level object-start lines in the downloaded pretty-printed JSON; content after pilot limit not parsed"
+  },
+  "mission_dataset": {
+    "records": 500,
+    "manifest_splits": {
+      "train": 400,
+      "validation": 50,
+      "test": 50
+    },
+    "prepared_train_validation_only": true
+  },
+  "classicc_limit": "ClassiCC local parquet had no expected LFS digest in the captured tree metadata; only size and readable Parquet footer were verified. It remains quarantined and excluded.",
+  "all_lfs_checksums_match": true
+}

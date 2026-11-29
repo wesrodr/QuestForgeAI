@@ -1,0 +1,23 @@
+{
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.14.1+cu130",
+  "torch_cuda_build": "13.0",
+  "cuda_available": true,
+  "device": "NVIDIA GeForce GTX 1650",
+  "vram_total_bytes": 4294639616,
+  "cuda_capability": [
+    7,
+    5
+  ],
+  "tokenizer_version": "questforge-byte-bpe-v1",
+  "tokenizer_vocab_size": 4096,
+  "tokenizer_source": "artifacts/etapa_11_4_2026-11-26/tokenizer_bpe_4096.json",
+  "held_out_prompt_count": 12,
+  "source_train_records": 400,
+  "source_validation_records": 50,
+  "source_test_records_reserved": 50,
+  "test_rows_tokenized_or_trained": false,
+  "candidate_mode_integrated": false,
+  "network_services_used": false
+}

@@ -1,0 +1,26 @@
+{
+  "bpe_pretraining_10000": {
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\pretraining\\questforge_pretraining_best_010000.pt",
+    "iteration": 10000,
+    "params": 5857280,
+    "train_loss_on_conditioned_train": 6.240125669431017,
+    "loss_on_same_validation": 6.169303090791646,
+    "device": "cuda"
+  },
+  "mission_specialization_2000": {
+    "checkpoint": "checkpoints\\etapa_11_4_2026-11-26\\specialization_from_best_v3\\questforge_specialization_from_best_v3_best_002000.pt",
+    "iteration": 2000,
+    "params": 5857280,
+    "train_loss_on_conditioned_train": 2.905104699758869,
+    "loss_on_same_validation": 3.6375827617607936,
+    "device": "cuda"
+  },
+  "stage_15_2_pilot_selected_525": {
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "iteration": 525,
+    "params": 5857280,
+    "train_loss_on_conditioned_train": 2.452139390614821,
+    "loss_on_same_validation": 3.4234764860567513,
+    "device": "cuda"
+  }
+}

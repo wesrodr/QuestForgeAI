@@ -1,0 +1,1094 @@
+[
+  {
+    "request_id": "math_entity_only",
+    "mode": "neural",
+    "seed": 1090766977522750897,
+    "raw_output": "[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo situação\n[CONTEXTO] Professor de matemática\n[OBJETIVO] Investigar origem do acontecimento envolvendo situação e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo situação forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a situação descrita estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre o resultado da missão são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "intent": "investigar",
+    "probabilities": [
+      0.7512205839157104,
+      0.2487795054912567,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matemática",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo situação",
+        "CONTEXTO": "Professor de matemática",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo situação e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo situação forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a situação descrita estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre o resultado da missão são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "math_entity_only",
+    "mode": "random_weights",
+    "seed": 1090766977522750897,
+    "raw_output": "[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Localizar local relacionado ao acontecimento\n[CONTEXTO] Professor de matemática\n[OBJETIVO] Localizar local relacionado ao acontecimento e confirmar o local com as pessoas responsáveis. A missão termina quando a localização de local relacionado ao acontecimento for confirmada.\n[OBSTACULO] Os últimos registros sobre a situação descrita são incompletos e indicam locais diferentes. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o resultado da missão é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [
+      0.5370786190032959,
+      0.4629213809967041,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matemática",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Localizar local relacionado ao acontecimento",
+        "CONTEXTO": "Professor de matemática",
+        "OBJETIVO": "Localizar local relacionado ao acontecimento e confirmar o local com as pessoas responsáveis. A missão termina quando a localização de local relacionado ao acontecimento for confirmada.",
+        "OBSTACULO": "Os últimos registros sobre a situação descrita são incompletos e indicam locais diferentes. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o resultado da missão é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "math_entity_only",
+    "mode": "uniform",
+    "seed": 1090766977522750897,
+    "raw_output": "[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Localizar local relacionado ao acontecimento\n[CONTEXTO] Professor de matemática\n[OBJETIVO] Localizar local relacionado ao acontecimento e confirmar o local com as pessoas responsáveis. A missão termina quando a localização de local relacionado ao acontecimento for confirmada.\n[OBSTACULO] Os últimos registros sobre a situação descrita são incompletos e indicam locais diferentes. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o resultado da missão é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matemática",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Localizar local relacionado ao acontecimento",
+        "CONTEXTO": "Professor de matemática",
+        "OBJETIVO": "Localizar local relacionado ao acontecimento e confirmar o local com as pessoas responsáveis. A missão termina quando a localização de local relacionado ao acontecimento for confirmada.",
+        "OBSTACULO": "Os últimos registros sobre a situação descrita são incompletos e indicam locais diferentes. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o resultado da missão é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "chem_short",
+    "mode": "neural",
+    "seed": 2301,
+    "raw_output": "[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] Explorar o local relacionado a Uma estudante encontra cristais\n[CONTEXTO] Uma estudante encontra cristais que mudam de cor ao amanhecer\n[OBJETIVO] Explorar o local relacionado a Uma estudante encontra cristais, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma estudante encontra cristais e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à estudante encontra cristais não foi verificado por completo.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma estudante encontra cristais e pode compartilhar a descoberta.\n[FIM]",
+    "intent": "explorar",
+    "probabilities": [
+      0.0,
+      0.7275579571723938,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2724420130252838,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Explorar o local relacionado a Uma estudante encontra cristais",
+        "CONTEXTO": "Uma estudante encontra cristais que mudam de cor ao amanhecer",
+        "OBJETIVO": "Explorar o local relacionado a Uma estudante encontra cristais, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma estudante encontra cristais e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à estudante encontra cristais não foi verificado por completo.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma estudante encontra cristais e pode compartilhar a descoberta."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "chem_short",
+    "mode": "random_weights",
+    "seed": 2301,
+    "raw_output": "[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] Explorar o local relacionado a Uma estudante encontra cristais\n[CONTEXTO] Uma estudante encontra cristais que mudam de cor ao amanhecer\n[OBJETIVO] Explorar o local relacionado a Uma estudante encontra cristais, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma estudante encontra cristais e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à estudante encontra cristais não foi verificado por completo.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma estudante encontra cristais e pode compartilhar a descoberta.\n[FIM]",
+    "intent": "explorar",
+    "probabilities": [
+      0.0,
+      0.42897510528564453,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5710248947143555,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Explorar o local relacionado a Uma estudante encontra cristais",
+        "CONTEXTO": "Uma estudante encontra cristais que mudam de cor ao amanhecer",
+        "OBJETIVO": "Explorar o local relacionado a Uma estudante encontra cristais, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma estudante encontra cristais e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à estudante encontra cristais não foi verificado por completo.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma estudante encontra cristais e pode compartilhar a descoberta."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "chem_short",
+    "mode": "uniform",
+    "seed": 2301,
+    "raw_output": "[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] Explorar o local relacionado a Uma estudante encontra cristais\n[CONTEXTO] Uma estudante encontra cristais que mudam de cor ao amanhecer\n[OBJETIVO] Explorar o local relacionado a Uma estudante encontra cristais, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma estudante encontra cristais e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à estudante encontra cristais não foi verificado por completo.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma estudante encontra cristais e pode compartilhar a descoberta.\n[FIM]",
+    "intent": "explorar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Explorar o local relacionado a Uma estudante encontra cristais",
+        "CONTEXTO": "Uma estudante encontra cristais que mudam de cor ao amanhecer",
+        "OBJETIVO": "Explorar o local relacionado a Uma estudante encontra cristais, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma estudante encontra cristais e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à estudante encontra cristais não foi verificado por completo.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma estudante encontra cristais e pode compartilhar a descoberta."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "football_no_description",
+    "mode": "neural",
+    "seed": 2302,
+    "raw_output": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Sabotar a estratégia do clube rival para explorar a falha do placar\n[CONTEXTO] O placar eletrônico parou durante a preparação para a partida. A equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados.\n[OBJETIVO] Sabotar a estratégia do clube rival para explorar a falha do placar ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia do clube rival para explorar a falha do placar for comprometida e o efeito da sabotagem puder ser verificado.\n[OBSTACULO] O painel voltou a responder, mas os dados ainda divergem da súmula oficial. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.\n[FIM]",
+    "intent": "impedir",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Sabotar a estratégia do clube rival para explorar a falha do placar",
+        "CONTEXTO": "O placar eletrônico parou durante a preparação para a partida. A equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados.",
+        "OBJETIVO": "Sabotar a estratégia do clube rival para explorar a falha do placar ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia do clube rival para explorar a falha do placar for comprometida e o efeito da sabotagem puder ser verificado.",
+        "OBSTACULO": "O painel voltou a responder, mas os dados ainda divergem da súmula oficial. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "football_no_description",
+    "mode": "random_weights",
+    "seed": 2302,
+    "raw_output": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Sabotar a estratégia do clube rival para explorar a falha do placar\n[CONTEXTO] O placar eletrônico parou durante a preparação para a partida. A equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados.\n[OBJETIVO] Sabotar a estratégia do clube rival para explorar a falha do placar ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia do clube rival para explorar a falha do placar for comprometida e o efeito da sabotagem puder ser verificado.\n[OBSTACULO] O painel voltou a responder, mas os dados ainda divergem da súmula oficial. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.\n[FIM]",
+    "intent": "impedir",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Sabotar a estratégia do clube rival para explorar a falha do placar",
+        "CONTEXTO": "O placar eletrônico parou durante a preparação para a partida. A equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados.",
+        "OBJETIVO": "Sabotar a estratégia do clube rival para explorar a falha do placar ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia do clube rival para explorar a falha do placar for comprometida e o efeito da sabotagem puder ser verificado.",
+        "OBSTACULO": "O painel voltou a responder, mas os dados ainda divergem da súmula oficial. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "football_no_description",
+    "mode": "uniform",
+    "seed": 2302,
+    "raw_output": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Sabotar a estratégia do clube rival para explorar a falha do placar\n[CONTEXTO] O placar eletrônico parou durante a preparação para a partida. A equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados.\n[OBJETIVO] Sabotar a estratégia do clube rival para explorar a falha do placar ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia do clube rival para explorar a falha do placar for comprometida e o efeito da sabotagem puder ser verificado.\n[OBSTACULO] O painel voltou a responder, mas os dados ainda divergem da súmula oficial. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.\n[FIM]",
+    "intent": "impedir",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Sabotar a estratégia do clube rival para explorar a falha do placar",
+        "CONTEXTO": "O placar eletrônico parou durante a preparação para a partida. A equipe precisa distinguir uma falha do painel de uma divergência nos dados enviados.",
+        "OBJETIVO": "Sabotar a estratégia do clube rival para explorar a falha do placar ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia do clube rival para explorar a falha do placar for comprometida e o efeito da sabotagem puder ser verificado.",
+        "OBSTACULO": "O painel voltou a responder, mas os dados ainda divergem da súmula oficial. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "running_event",
+    "mode": "neural",
+    "seed": 2303,
+    "raw_output": "[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Proteger a atleta encontra um\n[CONTEXTO] Ao correr, a atleta encontra um corpo na trilha\n[OBJETIVO] Proteger a atleta encontra um durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da atleta encontra um estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da atleta encontra um ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "intent": "proteger",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.5549313426017761,
+      0.0,
+      0.0,
+      0.0,
+      0.4450686573982239,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Corrida",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger a atleta encontra um",
+        "CONTEXTO": "Ao correr, a atleta encontra um corpo na trilha",
+        "OBJETIVO": "Proteger a atleta encontra um durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da atleta encontra um estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da atleta encontra um ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "running_event",
+    "mode": "random_weights",
+    "seed": 2303,
+    "raw_output": "[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Proteger a atleta encontra um\n[CONTEXTO] Ao correr, a atleta encontra um corpo na trilha\n[OBJETIVO] Proteger a atleta encontra um durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da atleta encontra um estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da atleta encontra um ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "intent": "proteger",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.4813658893108368,
+      0.0,
+      0.0,
+      0.0,
+      0.5186340808868408,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Corrida",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger a atleta encontra um",
+        "CONTEXTO": "Ao correr, a atleta encontra um corpo na trilha",
+        "OBJETIVO": "Proteger a atleta encontra um durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da atleta encontra um estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da atleta encontra um ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "running_event",
+    "mode": "uniform",
+    "seed": 2303,
+    "raw_output": "[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Proteger a atleta encontra um\n[CONTEXTO] Ao correr, a atleta encontra um corpo na trilha\n[OBJETIVO] Proteger a atleta encontra um durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da atleta encontra um estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da atleta encontra um ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "intent": "proteger",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Corrida",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger a atleta encontra um",
+        "CONTEXTO": "Ao correr, a atleta encontra um corpo na trilha",
+        "OBJETIVO": "Proteger a atleta encontra um durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da atleta encontra um estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da atleta encontra um ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "astronomy_location",
+    "mode": "neural",
+    "seed": 2304,
+    "raw_output": "[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO] Localizar a equipe\n[CONTEXTO] A equipe perde contato com a observadora na estação lunar\n[OBJETIVO] Localizar a equipe e confirmar que cada pessoa foi encontrada. A missão termina quando a localização da equipe for confirmada às equipes responsáveis.\n[OBSTACULO] Os últimos registros sobre o contato com a observadora na estação lunar são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o contato com a observadora na estação lunar é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [
+      0.0,
+      0.3494950830936432,
+      0.2501310706138611,
+      0.0,
+      0.4003738760948181,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Localizar a equipe",
+        "CONTEXTO": "A equipe perde contato com a observadora na estação lunar",
+        "OBJETIVO": "Localizar a equipe e confirmar que cada pessoa foi encontrada. A missão termina quando a localização da equipe for confirmada às equipes responsáveis.",
+        "OBSTACULO": "Os últimos registros sobre o contato com a observadora na estação lunar são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o contato com a observadora na estação lunar é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "astronomy_location",
+    "mode": "random_weights",
+    "seed": 2304,
+    "raw_output": "[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO] Localizar a equipe\n[CONTEXTO] A equipe perde contato com a observadora na estação lunar\n[OBJETIVO] Localizar a equipe e confirmar que cada pessoa foi encontrada. A missão termina quando a localização da equipe for confirmada às equipes responsáveis.\n[OBSTACULO] Os últimos registros sobre o contato com a observadora na estação lunar são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o contato com a observadora na estação lunar é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [
+      0.0,
+      0.3201461136341095,
+      0.3286009132862091,
+      0.0,
+      0.351252943277359,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Localizar a equipe",
+        "CONTEXTO": "A equipe perde contato com a observadora na estação lunar",
+        "OBJETIVO": "Localizar a equipe e confirmar que cada pessoa foi encontrada. A missão termina quando a localização da equipe for confirmada às equipes responsáveis.",
+        "OBSTACULO": "Os últimos registros sobre o contato com a observadora na estação lunar são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o contato com a observadora na estação lunar é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "astronomy_location",
+    "mode": "uniform",
+    "seed": 2304,
+    "raw_output": "[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO] Localizar a equipe\n[CONTEXTO] A equipe perde contato com a observadora na estação lunar\n[OBJETIVO] Localizar a equipe e confirmar que cada pessoa foi encontrada. A missão termina quando a localização da equipe for confirmada às equipes responsáveis.\n[OBSTACULO] Os últimos registros sobre o contato com a observadora na estação lunar são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o contato com a observadora na estação lunar é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Localizar a equipe",
+        "CONTEXTO": "A equipe perde contato com a observadora na estação lunar",
+        "OBJETIVO": "Localizar a equipe e confirmar que cada pessoa foi encontrada. A missão termina quando a localização da equipe for confirmada às equipes responsáveis.",
+        "OBSTACULO": "Os últimos registros sobre o contato com a observadora na estação lunar são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o contato com a observadora na estação lunar é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "cooking_object",
+    "mode": "neural",
+    "seed": 2305,
+    "raw_output": "[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO] Investigar último paradeiro do caderno de receitas da cozinheira\n[CONTEXTO] O caderno de receitas da cozinheira desapareceu antes do festival\n[OBJETIVO] Investigar último paradeiro do caderno de receitas da cozinheira e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre último paradeiro do caderno de receitas da cozinheira forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre o caderno de receitas da cozinheira estão incompletos e ainda precisam ser confrontados.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre o caderno de receitas da cozinheira são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "intent": "investigar",
+    "probabilities": [
+      0.8609429597854614,
+      0.13905704021453857,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar último paradeiro do caderno de receitas da cozinheira",
+        "CONTEXTO": "O caderno de receitas da cozinheira desapareceu antes do festival",
+        "OBJETIVO": "Investigar último paradeiro do caderno de receitas da cozinheira e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre último paradeiro do caderno de receitas da cozinheira forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre o caderno de receitas da cozinheira estão incompletos e ainda precisam ser confrontados.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre o caderno de receitas da cozinheira são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "cooking_object",
+    "mode": "random_weights",
+    "seed": 2305,
+    "raw_output": "[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO] Localizar o caderno de receitas da cozinheira\n[CONTEXTO] O caderno de receitas da cozinheira desapareceu antes do festival\n[OBJETIVO] Localizar o caderno de receitas da cozinheira e confirmar o local com as pessoas responsáveis. A missão termina quando a localização do caderno de receitas da cozinheira for confirmada.\n[OBSTACULO] Os últimos registros sobre o caderno de receitas da cozinheira são incompletos e indicam locais diferentes.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o caderno de receitas da cozinheira é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [
+      0.5402516722679138,
+      0.4597482979297638,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Localizar o caderno de receitas da cozinheira",
+        "CONTEXTO": "O caderno de receitas da cozinheira desapareceu antes do festival",
+        "OBJETIVO": "Localizar o caderno de receitas da cozinheira e confirmar o local com as pessoas responsáveis. A missão termina quando a localização do caderno de receitas da cozinheira for confirmada.",
+        "OBSTACULO": "Os últimos registros sobre o caderno de receitas da cozinheira são incompletos e indicam locais diferentes.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o caderno de receitas da cozinheira é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "cooking_object",
+    "mode": "uniform",
+    "seed": 2305,
+    "raw_output": "[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO] Localizar o caderno de receitas da cozinheira\n[CONTEXTO] O caderno de receitas da cozinheira desapareceu antes do festival\n[OBJETIVO] Localizar o caderno de receitas da cozinheira e confirmar o local com as pessoas responsáveis. A missão termina quando a localização do caderno de receitas da cozinheira for confirmada.\n[OBSTACULO] Os últimos registros sobre o caderno de receitas da cozinheira são incompletos e indicam locais diferentes.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre o caderno de receitas da cozinheira é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Culinária",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Localizar o caderno de receitas da cozinheira",
+        "CONTEXTO": "O caderno de receitas da cozinheira desapareceu antes do festival",
+        "OBJETIVO": "Localizar o caderno de receitas da cozinheira e confirmar o local com as pessoas responsáveis. A missão termina quando a localização do caderno de receitas da cozinheira for confirmada.",
+        "OBSTACULO": "Os últimos registros sobre o caderno de receitas da cozinheira são incompletos e indicam locais diferentes.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre o caderno de receitas da cozinheira é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "custom_universe",
+    "mode": "neural",
+    "seed": 2306,
+    "raw_output": "[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[TITULO] Negociar um acordo sobre cristais usados para energia\n[CONTEXTO] Duas comunidades disputam cristais usados para energia. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia\n[OBJETIVO] Negociar um acordo sobre cristais usados para energia, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre cristais usados para energia.\n[OBSTACULO] As partes envolvidas discordam sobre os cristais usados para energia e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre os cristais usados para energia e convidam o grupo a acompanhar sua execução.\n[FIM]",
+    "intent": "negociar",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5189395546913147,
+      0.0,
+      0.0,
+      0.4810603857040405
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Negociar um acordo sobre cristais usados para energia",
+        "CONTEXTO": "Duas comunidades disputam cristais usados para energia. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia",
+        "OBJETIVO": "Negociar um acordo sobre cristais usados para energia, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre cristais usados para energia.",
+        "OBSTACULO": "As partes envolvidas discordam sobre os cristais usados para energia e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre os cristais usados para energia e convidam o grupo a acompanhar sua execução."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "custom_universe",
+    "mode": "random_weights",
+    "seed": 2306,
+    "raw_output": "[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[TITULO] Negociar um acordo sobre cristais usados para energia\n[CONTEXTO] Duas comunidades disputam cristais usados para energia. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia\n[OBJETIVO] Negociar um acordo sobre cristais usados para energia, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre cristais usados para energia.\n[OBSTACULO] As partes envolvidas discordam sobre os cristais usados para energia e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre os cristais usados para energia e convidam o grupo a acompanhar sua execução.\n[FIM]",
+    "intent": "negociar",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.5143208503723145,
+      0.0,
+      0.0,
+      0.48567917943000793
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Negociar um acordo sobre cristais usados para energia",
+        "CONTEXTO": "Duas comunidades disputam cristais usados para energia. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia",
+        "OBJETIVO": "Negociar um acordo sobre cristais usados para energia, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre cristais usados para energia.",
+        "OBSTACULO": "As partes envolvidas discordam sobre os cristais usados para energia e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre os cristais usados para energia e convidam o grupo a acompanhar sua execução."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "custom_universe",
+    "mode": "uniform",
+    "seed": 2306,
+    "raw_output": "[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[TITULO] Negociar um acordo sobre cristais usados para energia\n[CONTEXTO] Duas comunidades disputam cristais usados para energia. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia\n[OBJETIVO] Negociar um acordo sobre cristais usados para energia, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre cristais usados para energia.\n[OBSTACULO] As partes envolvidas discordam sobre os cristais usados para energia e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre os cristais usados para energia e convidam o grupo a acompanhar sua execução.\n[FIM]",
+    "intent": "negociar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Negociar um acordo sobre cristais usados para energia",
+        "CONTEXTO": "Duas comunidades disputam cristais usados para energia. Cenário informado: Uma civilização submarina que utiliza cristais como fonte de energia",
+        "OBJETIVO": "Negociar um acordo sobre cristais usados para energia, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre cristais usados para energia.",
+        "OBSTACULO": "As partes envolvidas discordam sobre os cristais usados para energia e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre os cristais usados para energia e convidam o grupo a acompanhar sua execução."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "medicine_actor",
+    "mode": "neural",
+    "seed": 2307,
+    "raw_output": "[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[TITULO] Proteger uma ala hospitalar\n[CONTEXTO] Uma médica percebe inconsistências nos registros de uma ala hospitalar\n[OBJETIVO] Proteger uma ala hospitalar durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança de uma ala hospitalar estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da ala hospitalar ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "intent": "proteger",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.6650919318199158,
+      0.0,
+      0.0,
+      0.0,
+      0.33490797877311707,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Contenção",
+        "TITULO": "Proteger uma ala hospitalar",
+        "CONTEXTO": "Uma médica percebe inconsistências nos registros de uma ala hospitalar",
+        "OBJETIVO": "Proteger uma ala hospitalar durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança de uma ala hospitalar estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da ala hospitalar ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "medicine_actor",
+    "mode": "random_weights",
+    "seed": 2307,
+    "raw_output": "[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[TITULO] Proteger uma ala hospitalar\n[CONTEXTO] Uma médica percebe inconsistências nos registros de uma ala hospitalar\n[OBJETIVO] Proteger uma ala hospitalar durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança de uma ala hospitalar estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da ala hospitalar ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "intent": "proteger",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.0,
+      0.47749754786491394,
+      0.0,
+      0.0,
+      0.0,
+      0.5225024819374084,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Contenção",
+        "TITULO": "Proteger uma ala hospitalar",
+        "CONTEXTO": "Uma médica percebe inconsistências nos registros de uma ala hospitalar",
+        "OBJETIVO": "Proteger uma ala hospitalar durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança de uma ala hospitalar estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da ala hospitalar ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "medicine_actor",
+    "mode": "uniform",
+    "seed": 2307,
+    "raw_output": "[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[TITULO] Interromper agravamento do acontecimento envolvendo uma ala hospitalar\n[CONTEXTO] Uma médica percebe inconsistências nos registros de uma ala hospitalar\n[OBJETIVO] Interromper agravamento do acontecimento envolvendo uma ala hospitalar antes que a consequência prevista ocorra e registrar o resultado. A missão termina quando agravamento do acontecimento envolvendo uma ala hospitalar for interrompido e o resultado puder ser verificado.\n[OBSTACULO] A situação envolvendo a ala hospitalar continua em andamento e seus efeitos ainda não são conhecidos. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas afetadas reconhecem que a consequência envolvendo uma ala hospitalar foi evitada.\n[FIM]",
+    "intent": "impedir",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Contenção",
+        "TITULO": "Interromper agravamento do acontecimento envolvendo uma ala hospitalar",
+        "CONTEXTO": "Uma médica percebe inconsistências nos registros de uma ala hospitalar",
+        "OBJETIVO": "Interromper agravamento do acontecimento envolvendo uma ala hospitalar antes que a consequência prevista ocorra e registrar o resultado. A missão termina quando agravamento do acontecimento envolvendo uma ala hospitalar for interrompido e o resultado puder ser verificado.",
+        "OBSTACULO": "A situação envolvendo a ala hospitalar continua em andamento e seus efeitos ainda não são conhecidos. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas afetadas reconhecem que a consequência envolvendo uma ala hospitalar foi evitada."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "music_event",
+    "mode": "neural",
+    "seed": 2308,
+    "raw_output": "[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[TITULO] Localizar a maestrina recebe uma\n[CONTEXTO] Durante um concerto, a maestrina recebe uma carta anônima\n[OBJETIVO] Localizar a maestrina recebe uma e confirmar o local com as pessoas responsáveis. A missão termina quando a localização da maestrina recebe uma for confirmada.\n[OBSTACULO] Os últimos registros sobre a maestrina recebe uma são incompletos e indicam locais diferentes. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre a maestrina recebe uma é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [
+      0.34848570823669434,
+      0.32048097252845764,
+      0.053510166704654694,
+      0.03236021474003792,
+      0.04706919938325882,
+      0.008612999692559242,
+      0.03009585663676262,
+      0.025953689590096474,
+      0.10656651854515076,
+      0.026864735409617424
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Média",
+        "TIPO": "Recuperação",
+        "TITULO": "Localizar a maestrina recebe uma",
+        "CONTEXTO": "Durante um concerto, a maestrina recebe uma carta anônima",
+        "OBJETIVO": "Localizar a maestrina recebe uma e confirmar o local com as pessoas responsáveis. A missão termina quando a localização da maestrina recebe uma for confirmada.",
+        "OBSTACULO": "Os últimos registros sobre a maestrina recebe uma são incompletos e indicam locais diferentes. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre a maestrina recebe uma é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "music_event",
+    "mode": "random_weights",
+    "seed": 2308,
+    "raw_output": "[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[TITULO] Organizar um plano de resposta para a maestrina recebe uma\n[CONTEXTO] Durante um concerto, a maestrina recebe uma carta anônima\n[OBJETIVO] Organizar um plano de resposta para a maestrina recebe uma em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para a maestrina recebe uma for aprovado pelos envolvidos e suas etapas puderem ser verificadas.\n[OBSTACULO] As pessoas envolvidas ainda não concordaram sobre como responder à maestrina recebe uma. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo.\n[FIM]",
+    "intent": "criar",
+    "probabilities": [
+      0.0796930342912674,
+      0.07932556420564651,
+      0.09832952916622162,
+      0.11013618111610413,
+      0.12077455222606659,
+      0.09388229250907898,
+      0.09682685881853104,
+      0.11866311728954315,
+      0.10590680688619614,
+      0.09646207094192505
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Média",
+        "TIPO": "Recuperação",
+        "TITULO": "Organizar um plano de resposta para a maestrina recebe uma",
+        "CONTEXTO": "Durante um concerto, a maestrina recebe uma carta anônima",
+        "OBJETIVO": "Organizar um plano de resposta para a maestrina recebe uma em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para a maestrina recebe uma for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+        "OBSTACULO": "As pessoas envolvidas ainda não concordaram sobre como responder à maestrina recebe uma. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "music_event",
+    "mode": "uniform",
+    "seed": 2308,
+    "raw_output": "[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[TITULO] Negociar um acordo sobre a maestrina recebe uma\n[CONTEXTO] Durante um concerto, a maestrina recebe uma carta anônima\n[OBJETIVO] Negociar um acordo sobre a maestrina recebe uma, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a maestrina recebe uma.\n[OBSTACULO] As partes envolvidas discordam sobre a maestrina recebe uma e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a maestrina recebe uma e convidam o grupo a acompanhar sua execução.\n[FIM]",
+    "intent": "negociar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Média",
+        "TIPO": "Recuperação",
+        "TITULO": "Negociar um acordo sobre a maestrina recebe uma",
+        "CONTEXTO": "Durante um concerto, a maestrina recebe uma carta anônima",
+        "OBJETIVO": "Negociar um acordo sobre a maestrina recebe uma, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre a maestrina recebe uma.",
+        "OBSTACULO": "As partes envolvidas discordam sobre a maestrina recebe uma e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre a maestrina recebe uma e convidam o grupo a acompanhar sua execução."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "architecture_constraints",
+    "mode": "neural",
+    "seed": 2309,
+    "raw_output": "[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[TITULO] Investigar origem do acontecimento envolvendo ponte histórica precisa\n[CONTEXTO] Uma ponte histórica precisa reabrir antes da feira\n[OBJETIVO] Investigar origem do acontecimento envolvendo ponte histórica precisa e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo ponte histórica precisa forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a ponte histórica precisa estão incompletos e ainda precisam ser confrontados.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma ponte histórica precisa são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "intent": "investigar",
+    "probabilities": [
+      0.5813593864440918,
+      0.15961958467960358,
+      0.04523913934826851,
+      0.02094191499054432,
+      0.07927633076906204,
+      0.0023809545673429966,
+      0.026239417493343353,
+      0.007915626280009747,
+      0.053726717829704285,
+      0.02330089919269085
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Arquitetura",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Construção",
+        "TITULO": "Investigar origem do acontecimento envolvendo ponte histórica precisa",
+        "CONTEXTO": "Uma ponte histórica precisa reabrir antes da feira",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo ponte histórica precisa e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo ponte histórica precisa forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a ponte histórica precisa estão incompletos e ainda precisam ser confrontados.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma ponte histórica precisa são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "architecture_constraints",
+    "mode": "random_weights",
+    "seed": 2309,
+    "raw_output": "[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[TITULO] Organizar um plano de resposta para Uma ponte histórica precisa\n[CONTEXTO] Uma ponte histórica precisa reabrir antes da feira\n[OBJETIVO] Organizar um plano de resposta para Uma ponte histórica precisa em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para Uma ponte histórica precisa for aprovado pelos envolvidos e suas etapas puderem ser verificadas.\n[OBSTACULO] As pessoas envolvidas ainda não concordaram sobre como responder à ponte histórica precisa.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo.\n[FIM]",
+    "intent": "criar",
+    "probabilities": [
+      0.09012410044670105,
+      0.08142668008804321,
+      0.09392020851373672,
+      0.10919538885354996,
+      0.12022361904382706,
+      0.09935760498046875,
+      0.10336995124816895,
+      0.11051120609045029,
+      0.10434470325708389,
+      0.08752655982971191
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Arquitetura",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Construção",
+        "TITULO": "Organizar um plano de resposta para Uma ponte histórica precisa",
+        "CONTEXTO": "Uma ponte histórica precisa reabrir antes da feira",
+        "OBJETIVO": "Organizar um plano de resposta para Uma ponte histórica precisa em etapas verificáveis e obter a aprovação dos envolvidos. A missão termina quando um plano de resposta para Uma ponte histórica precisa for aprovado pelos envolvidos e suas etapas puderem ser verificadas.",
+        "OBSTACULO": "As pessoas envolvidas ainda não concordaram sobre como responder à ponte histórica precisa.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas envolvidas aprovam o plano de resposta e liberam os recursos previstos para executá-lo."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "architecture_constraints",
+    "mode": "uniform",
+    "seed": 2309,
+    "raw_output": "[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[TITULO] Explorar o local relacionado a Uma ponte histórica precisa\n[CONTEXTO] Uma ponte histórica precisa reabrir antes da feira\n[OBJETIVO] Explorar o local relacionado a Uma ponte histórica precisa, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma ponte histórica precisa e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à ponte histórica precisa não foi verificado por completo.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma ponte histórica precisa e pode compartilhar a descoberta.\n[FIM]",
+    "intent": "explorar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Arquitetura",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Construção",
+        "TITULO": "Explorar o local relacionado a Uma ponte histórica precisa",
+        "CONTEXTO": "Uma ponte histórica precisa reabrir antes da feira",
+        "OBJETIVO": "Explorar o local relacionado a Uma ponte histórica precisa, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a Uma ponte histórica precisa e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à ponte histórica precisa não foi verificado por completo.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma ponte histórica precisa e pode compartilhar a descoberta."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "law_conflicting_documents",
+    "mode": "neural",
+    "seed": 2310,
+    "raw_output": "[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo defensora recebe duas\n[CONTEXTO] Uma defensora recebe duas cópias diferentes do mesmo contrato\n[OBJETIVO] Investigar origem do acontecimento envolvendo defensora recebe duas e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo defensora recebe duas forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a defensora recebe duas estão incompletos e ainda precisam ser confrontados. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma defensora recebe duas são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "intent": "investigar",
+    "probabilities": [
+      0.879504382610321,
+      0.12049564719200134,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Direito",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo defensora recebe duas",
+        "CONTEXTO": "Uma defensora recebe duas cópias diferentes do mesmo contrato",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo defensora recebe duas e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo defensora recebe duas forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a defensora recebe duas estão incompletos e ainda precisam ser confrontados. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma defensora recebe duas são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "law_conflicting_documents",
+    "mode": "random_weights",
+    "seed": 2310,
+    "raw_output": "[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo defensora recebe duas\n[CONTEXTO] Uma defensora recebe duas cópias diferentes do mesmo contrato\n[OBJETIVO] Investigar origem do acontecimento envolvendo defensora recebe duas e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo defensora recebe duas forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a defensora recebe duas estão incompletos e ainda precisam ser confrontados. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma defensora recebe duas são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "intent": "investigar",
+    "probabilities": [
+      0.5173973441123962,
+      0.482602596282959,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Direito",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo defensora recebe duas",
+        "CONTEXTO": "Uma defensora recebe duas cópias diferentes do mesmo contrato",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo defensora recebe duas e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo defensora recebe duas forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a defensora recebe duas estão incompletos e ainda precisam ser confrontados. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma defensora recebe duas são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "law_conflicting_documents",
+    "mode": "uniform",
+    "seed": 2310,
+    "raw_output": "[TEMA] Direito\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[TITULO] Localizar uma defensora recebe duas\n[CONTEXTO] Uma defensora recebe duas cópias diferentes do mesmo contrato\n[OBJETIVO] Localizar uma defensora recebe duas e confirmar o local com as pessoas responsáveis. A missão termina quando a localização de uma defensora recebe duas for confirmada.\n[OBSTACULO] Os últimos registros sobre a defensora recebe duas são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a confirmação sobre uma defensora recebe duas é transmitida às pessoas que aguardavam a informação.\n[FIM]",
+    "intent": "localizar",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Direito",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "Localizar uma defensora recebe duas",
+        "CONTEXTO": "Uma defensora recebe duas cópias diferentes do mesmo contrato",
+        "OBJETIVO": "Localizar uma defensora recebe duas e confirmar o local com as pessoas responsáveis. A missão termina quando a localização de uma defensora recebe duas for confirmada.",
+        "OBSTACULO": "Os últimos registros sobre a defensora recebe duas são incompletos e indicam locais diferentes. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a confirmação sobre uma defensora recebe duas é transmitida às pessoas que aguardavam a informação."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "agriculture_threat",
+    "mode": "neural",
+    "seed": 2311,
+    "raw_output": "[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[TITULO] Recuperar Uma praga\n[CONTEXTO] Uma praga ameaça a colheita de uma estufa comunitária\n[OBJETIVO] Recuperar Uma praga e registrar sua entrega em segurança. A missão termina quando a recuperação de Uma praga e sua entrega em segurança forem confirmadas.\n[OBSTACULO] O acesso à colheita de uma estufa comunitária está restrito e a retirada precisa evitar danos. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a entrega segura da colheita de uma estufa comunitária é registrada e o grupo recebe apoio para a próxima etapa.\n[FIM]",
+    "intent": "recuperar",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.3785427212715149,
+      0.1203400120139122,
+      0.5011172294616699,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Agricultura",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Recuperar Uma praga",
+        "CONTEXTO": "Uma praga ameaça a colheita de uma estufa comunitária",
+        "OBJETIVO": "Recuperar Uma praga e registrar sua entrega em segurança. A missão termina quando a recuperação de Uma praga e sua entrega em segurança forem confirmadas.",
+        "OBSTACULO": "O acesso à colheita de uma estufa comunitária está restrito e a retirada precisa evitar danos. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a entrega segura da colheita de uma estufa comunitária é registrada e o grupo recebe apoio para a próxima etapa."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "agriculture_threat",
+    "mode": "random_weights",
+    "seed": 2311,
+    "raw_output": "[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[TITULO] Recuperar Uma praga\n[CONTEXTO] Uma praga ameaça a colheita de uma estufa comunitária\n[OBJETIVO] Recuperar Uma praga e registrar sua entrega em segurança. A missão termina quando a recuperação de Uma praga e sua entrega em segurança forem confirmadas.\n[OBSTACULO] O acesso à colheita de uma estufa comunitária está restrito e a retirada precisa evitar danos. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a entrega segura da colheita de uma estufa comunitária é registrada e o grupo recebe apoio para a próxima etapa.\n[FIM]",
+    "intent": "recuperar",
+    "probabilities": [
+      0.0,
+      0.0,
+      0.3074030876159668,
+      0.36937323212623596,
+      0.32322365045547485,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Agricultura",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Recuperar Uma praga",
+        "CONTEXTO": "Uma praga ameaça a colheita de uma estufa comunitária",
+        "OBJETIVO": "Recuperar Uma praga e registrar sua entrega em segurança. A missão termina quando a recuperação de Uma praga e sua entrega em segurança forem confirmadas.",
+        "OBSTACULO": "O acesso à colheita de uma estufa comunitária está restrito e a retirada precisa evitar danos. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a entrega segura da colheita de uma estufa comunitária é registrada e o grupo recebe apoio para a próxima etapa."
+      },
+      "plan_errors": []
+    }
+  },
+  {
+    "request_id": "agriculture_threat",
+    "mode": "uniform",
+    "seed": 2311,
+    "raw_output": "[TEMA] Agricultura\n[DIFICULDADE] Difícil\n[TIPO] Sobrevivência\n[TITULO] Proteger Uma praga\n[CONTEXTO] Uma praga ameaça a colheita de uma estufa comunitária\n[OBJETIVO] Proteger Uma praga durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança de Uma praga estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da colheita de uma estufa comunitária ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "intent": "proteger",
+    "probabilities": [],
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Agricultura",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Proteger Uma praga",
+        "CONTEXTO": "Uma praga ameaça a colheita de uma estufa comunitária",
+        "OBJETIVO": "Proteger Uma praga durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança de Uma praga estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da colheita de uma estufa comunitária ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    }
+  }
+]

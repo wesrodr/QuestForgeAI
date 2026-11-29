@@ -1,0 +1,16 @@
+{
+  "cuda": {
+    "eval_mode": true,
+    "seconds_first": 0.8488536000077147,
+    "seconds_repeat": 0.4588464999978896,
+    "same_seed_same_output": true,
+    "output": "[INSTRUCAO] Gere uma miss?o.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] A praça dos bibliotecos\n[CONTEXTO] Um anoitelo de um copirro com a mesma rota de umidade.\n[OBJETIVO] Vistrar o corredor sem tocar o"
+  },
+  "cpu": {
+    "eval_mode": true,
+    "seconds_first": 1.5542057999991812,
+    "seconds_repeat": 0.8089348999928916,
+    "same_seed_same_output": true,
+    "output": "[INSTRUCAO] Gere uma miss?o.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] A mapa no Cedro - Futurista\n[CONTEXTO] Uma faixa apaga uma rotalada de uma praça apagam em praça e o recado.\n[OBJETIVO] Ma"
+  }
+}

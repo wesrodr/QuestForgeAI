@@ -1,0 +1,95 @@
+{
+  "source": "dataset/quests.txt + dataset/splits_manifest.json",
+  "tokenizer": "questforge-byte-bpe-v1",
+  "block_size": 256,
+  "source_split_audit": {
+    "train": {
+      "pairs": 800,
+      "unique_requests": 400,
+      "unique_targets": 400,
+      "families": 307,
+      "duplicate_serializations": 0,
+      "min_tokens": 134,
+      "mean_tokens": 166.935,
+      "median_tokens": 162.0,
+      "p95_tokens": 218,
+      "max_tokens": 252,
+      "prompt_min": 66,
+      "prompt_max": 77,
+      "answer_min": 66,
+      "answer_max": 183,
+      "over_window": 0,
+      "marker_or_structure_failures": 0,
+      "themes": {
+        "Fantasia": 158,
+        "Ficção Científica": 160,
+        "Medieval": 162,
+        "Futurista": 164,
+        "Contemporâneo": 156
+      },
+      "types": {
+        "Exploração": 164,
+        "Combate": 152,
+        "Investigação": 164,
+        "Sobrevivência": 160,
+        "Diplomacia e intriga social": 160
+      },
+      "difficulties": {
+        "Fácil": 288,
+        "Média": 266,
+        "Difícil": 246
+      },
+      "description_examples": 0,
+      "detailed_description_examples": 0,
+      "empty_description_examples": 800
+    },
+    "validation": {
+      "pairs": 100,
+      "unique_requests": 50,
+      "unique_targets": 50,
+      "families": 43,
+      "duplicate_serializations": 0,
+      "min_tokens": 144,
+      "mean_tokens": 171.9,
+      "median_tokens": 165.0,
+      "p95_tokens": 211,
+      "max_tokens": 229,
+      "prompt_min": 66,
+      "prompt_max": 77,
+      "answer_min": 78,
+      "answer_max": 162,
+      "over_window": 0,
+      "marker_or_structure_failures": 0,
+      "themes": {
+        "Fantasia": 22,
+        "Ficção Científica": 18,
+        "Medieval": 20,
+        "Futurista": 20,
+        "Contemporâneo": 20
+      },
+      "types": {
+        "Combate": 28,
+        "Investigação": 18,
+        "Sobrevivência": 20,
+        "Exploração": 14,
+        "Diplomacia e intriga social": 20
+      },
+      "difficulties": {
+        "Fácil": 40,
+        "Difícil": 26,
+        "Média": 34
+      },
+      "description_examples": 0,
+      "detailed_description_examples": 0,
+      "empty_description_examples": 100
+    }
+  },
+  "encoded": {
+    "train_fit": 800,
+    "validation_fit": 100,
+    "train_excluded": [],
+    "validation_excluded": []
+  },
+  "method": "two instruction phrasings per source mission; same target, not new story; only source theme/type/difficulty; optional context stays empty to avoid leakage; test split not used",
+  "external_data_or_models": false
+}

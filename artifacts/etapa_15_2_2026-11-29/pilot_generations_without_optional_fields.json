@@ -1,0 +1,192 @@
+[
+  {
+    "request": {
+      "id": "math_entity_only",
+      "theme": "Matemática",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matemática",
+      "universe": "",
+      "seed": 1090766977522750897
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 1090766977522750897,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] A praça do Cedro - Futurista\n[CONTEXTO] A água muda no arquivo de Vigília - Ficção Científica\n[CONTEXTO] Uma caixa apaga curta do balanco.\n[OBJETIVO] Repiar as marcas de cúpulo e abrir o córrego comunitária.\n[OBSTACULO] Os círâneores ficaram o gelo de coleta.\n[RECOMPENSA] Crôno de carga de corega e abre as marcas de pedra.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "chem_short",
+      "theme": "Química",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma estudante encontra cristais que mudam de cor ao amanhecer.",
+      "universe": "",
+      "seed": 2301
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2301,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] A rota de carga\n[CONTEXTO] Uma tempestade de gelo de um mapa que se aproxima a altente.\n[OBJETIVO] Descobrir sua módula para oriclo comida com orientação.\n[OBSTACULO] A ponte tem as duas marcas e a mesma temperativa.\n[RECOMPENSA] Crro de gravar uma colônia de revisação.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "football_no_description",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "seed": 2302
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2302,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] A rota dos boscos querem de um madeira\n[CONTEXTO] Pedras de coleta segui e cobre o mesmo espaço para orientar o arquivo de uma cante.\n[OBJETIVO] Reconstruir o arbusto de energia.\n[OBSTACULO] Uma plata cobre o laboratório e os pulsos de umidade precisa a cada qual abre a cada parte de um acesso.\n[RECOMPENSA] Licença para o lado do bainel de coleta.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "running_event",
+      "theme": "Corrida",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, a atleta encontra um corpo na trilha.",
+      "universe": "",
+      "seed": 2303
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2303,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] O painel de um sino de arquipes\n[CONTEXTO] O pântico e a ponte estáticada na colônia.\n[OBJETIVO] Reconstruir qual reserva antes de acesso.\n[OBSTACULO] O arquivo foi fechado e a câmara perde o vento.\n[RECOMPENSA] chaminó\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corrida\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "astronomy_location",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com a observadora na estação lunar.",
+      "universe": "",
+      "seed": 2304
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2304,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO] O salão de Nacar - Contemporâneo\n[CONTEXTO] Um centro de uma rota de pedra surge em que o clínico se aproxima em três luas.\n[OBJETIVO] Encontrar uma faixa e apontar a rota sem tocar.\n[OBSTACULO] A ponte foi reduzida.\n[RECOMPENSA] chave de coleta\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "cooking_object",
+      "theme": "Culinária",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "O caderno de receitas da cozinheira desapareceu antes do festival.",
+      "universe": "",
+      "seed": 2305
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2305,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO] A escada de Arven - Ficção Científica\n[CONTEXTO] Uma praça fechada do outro lado da rota da estação.\n[OBJETIVO] Registrar uma cozinha e manter uma faixa de papelão.\n[OBSTACULO] O vento toquete e a feira tem a ordem de umidade.\n[RECOMPENSA] Calendimento de uma espécie de um acesso.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Culinária\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "custom_universe",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades disputam cristais usados para energia.",
+      "universe": "Uma civilização submarina que utiliza cristais como fonte de energia",
+      "seed": 2306
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2306,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[TITULO] A colônia de Arven - Medieval\n[CONTEXTO] Uma alaidedada tem a saída do arquivo.\n[OBJETIVO] Retenter a praça e registrar o mapa.\n[OBSTACULO] Ecores diferentes\n[RECOMPENSA] mapa\n[RECOMPENSA] mapa final de moentes\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "medicine_actor",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Difícil",
+      "description": "Uma médica percebe inconsistências nos registros de uma ala hospitalar.",
+      "universe": "",
+      "seed": 2307
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2307,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[TITULO] Apreta de Arven - Medieval\n[CONTEXTO] Uma criatura apaga um retorno de água do arquivo de Arven - Ficção Científica\n[CONTEXTO] O sistema dizia o sinal de água cobre um sinal de carrédito.\n[OBJETIVO] Encontrar a rota comum e registrar o cão sem recarcar.\n[OBSTACULO] A sonda fica no outro lado e o gelo se apaga as frias.\n[RECOMPENSA] Crânico da coleta.\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Difícil\n[TIPO] Contenção\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "music_event",
+      "theme": "Música",
+      "type": "Recuperação",
+      "difficulty": "Média",
+      "description": "Durante um concerto, a maestrina recebe uma carta anônima.",
+      "universe": "",
+      "seed": 2308
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2308,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[TITULO] O laboratório de módulos\n[CONTEXTO] Uma criatura de cluga que abrem todos em uma ponte diferentes de umidade.\n[OBJETIVO] Encontrar o ar deteto sem ser pressão.\n[OBSTACULO] O mapa não pode ser visto e os veíclos não podem ser levada portátil.\n[RECOMPENSA] kit de primeiros labios\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Média\n[TIPO] Recuperação\n[TITULO]"
+  },
+  {
+    "request": {
+      "id": "architecture_constraints",
+      "theme": "Arquitetura",
+      "type": "Construção",
+      "difficulty": "Fácil",
+      "description": "Uma ponte histórica precisa reabrir antes da feira.",
+      "universe": "",
+      "seed": 2309
+    },
+    "model": "minigpt_instruction_pilot",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_0200.pt",
+    "seed": 2309,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[TITULO] Aprendiz de Arven - Futurista\n[CONTEXTO] Uma tempestade de uma final.\n[OBJETIVO] Abrir quem teto coleto e alcançar um grupo.\n[OBSTACULO] Uma equipe disputa muda que o peso está perdido.\n[RECOMPENSA] chave na mesma carga\n[FIM]",
+    "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arquitetura\n[DIFICULDADE] Fácil\n[TIPO] Construção\n[TITULO]"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "revision": "5d33e811a4ee51c9fb2385f85615db3bcb88eb79",
+  "license_metadata": null,
+  "selected_shards": [
+    "data/train-00000-of-00058.parquet",
+    "data/train-00008-of-00058.parquet",
+    "data/train-00016-of-00058.parquet",
+    "data/train-00024-of-00058.parquet",
+    "data/train-00033-of-00058.parquet",
+    "data/train-00041-of-00058.parquet",
+    "data/train-00049-of-00058.parquet",
+    "data/train-00057-of-00058.parquet"
+  ],
+  "docs_examined_total": 25000,
+  "candidate_docs_total": 76,
+  "candidate_tokens_questforge_bpe_total": 75108,
+  "bytes_transferred_payload_this_run": 94596622,
+  "bytes_transferred_payload_total": 94596622,
+  "transfer_budget_bytes_this_run": 536870912,
+  "candidate_file_bytes": 246521,
+  "max_disk_bytes": 1073741824,
+  "disk_limit_reached": false,
+  "elapsed_seconds_this_run": 304.2565457999881,
+  "rejections_cumulative": {
+    "commercial_listing_heuristic": 413,
+    "duplicate_id": 18788,
+    "too_short": 909,
+    "possible_personal_data": 2662,
+    "corrupt_encoding_or_nul": 1081,
+    "too_few_words": 467,
+    "portuguese_heuristic_low": 113,
+    "repeated_navigation_or_lines": 156,
+    "link_heavy": 115,
+    "local_profanity_heuristic": 93,
+    "repetitive_text": 59,
+    "too_long": 16,
+    "likely_non_portuguese": 52
+  },
+  "disk_free_before_bytes": 171979235328,
+  "license_status": "missing_or_unverified",
+  "training_permitted": false,
+  "quarantine_only": true
+}

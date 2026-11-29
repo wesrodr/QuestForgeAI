@@ -1,0 +1,3201 @@
+[
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 154401
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO] O cronestos comunitária\n[CONTEXTO] Um arma de feira troca cobre uma rota de regiões de umidade.\n[OBJETIVO] Rastreá-la sem atendimento para o próximo ciclo.\n[OBSTACULO] O arquivo de regrama com um sistema de redeia.\n[RECOMPENSA] Chama de final que mantenha.\n[FIM]",
+    "completion": " O cronestos comunitária\n[CONTEXTO] Um arma de feira troca cobre uma rota de regiões de umidade.\n[OBJETIVO] Rastreá-la sem atendimento para o próximo ciclo.\n[OBSTACULO] O arquivo de regrama com um sistema de redeia.\n[RECOMPENSA] Chama de final que mantenha.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "O cronestos comunitária",
+        "CONTEXTO": "Um arma de feira troca cobre uma rota de regiões de umidade.",
+        "OBJETIVO": "Rastreá-la sem atendimento para o próximo ciclo.",
+        "OBSTACULO": "O arquivo de regrama com um sistema de redeia.",
+        "RECOMPENSA": "Chama de final que mantenha."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154402
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO] Marco de três plantas de pedra\n[CONTEXTO] Acordar uma rotação de uma coleção.\n[OBSTACULO] Duas cobremanhas e uma rota de calor\n[RECOMPENSA] mapa de energia\n[RECOMPENSA] Um produto de coletas diferentes.\n[RECOMPENSA] Libilidade de prioridade\n[FIM]",
+    "completion": " Marco de três plantas de pedra\n[CONTEXTO] Acordar uma rotação de uma coleção.\n[OBSTACULO] Duas cobremanhas e uma rota de calor\n[RECOMPENSA] mapa de energia\n[RECOMPENSA] Um produto de coletas diferentes.\n[RECOMPENSA] Libilidade de prioridade\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:10:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Marco de três plantas de pedra",
+        "CONTEXTO": "Acordar uma rotação de uma coleção.",
+        "RECOMPENSA": "Um produto de coletas diferentes."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 154403
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] Morado - Futurista\n[CONTEXTO] Uma praça foi um grupo por quê.\n[OBJETIVO] Abrir que preparar os suprimentos para o ponto da rotação.\n[OBSTACULO] O mapa usa de cão\n[RECOMPENSA] armante.\n[RECOMPENSA] ponte\n[FIM]",
+    "completion": " Morado - Futurista\n[CONTEXTO] Uma praça foi um grupo por quê.\n[OBJETIVO] Abrir que preparar os suprimentos para o ponto da rotação.\n[OBSTACULO] O mapa usa de cão\n[RECOMPENSA] armante.\n[RECOMPENSA] ponte\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:10:expected:9",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Morado - Futurista",
+        "CONTEXTO": "Uma praça foi um grupo por quê.",
+        "OBJETIVO": "Abrir que preparar os suprimentos para o ponto da rotação.",
+        "OBSTACULO": "O mapa usa de cão",
+        "RECOMPENSA": "armante."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "chemistry_new",
+      "theme": "Química",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154404
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.\n[RESTRICOES] \n[TITULO] A reserva de um arquivo de moradores e a torre que teme que a equipe.\n[FIM]",
+    "completion": " A reserva de um arquivo de moradores e a torre que teme que a equipe.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "A reserva de um arquivo de moradores e a torre que teme que a equipe."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "music_new",
+      "theme": "Música",
+      "type": "Proteção",
+      "difficulty": "Difícil",
+      "description": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.",
+      "universe": "",
+      "constraints": "Sem interromper a evacuação do público.",
+      "seed": 154405
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Difícil\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.\n[RESTRICOES] Sem interromper a evacuação do público.\n[TITULO] Crutura de três cúpulas\n[FIM]",
+    "completion": " Crutura de três cúpulas\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Proteção",
+        "TITULO": "Crutura de três cúpulas"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "custom_ocean",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.",
+      "universe": "Cidades submarinas conectadas por jardins de algas bioluminescentes.",
+      "constraints": "Evite combate; preserve o abastecimento de ambas as cidades.",
+      "seed": 154406
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Cidades submarinas conectadas por jardins de algas bioluminescentes.\n[DESCRICAO] Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.\n[RESTRICOES] Evite combate; preserve o abastecimento de ambas as cidades.\n[TITULO] Acesso de aceita para registro e o fumamento com o fluxo do anel de moentes.\n[FIM]",
+    "completion": " Acesso de aceita para registro e o fumamento com o fluxo do anel de moentes.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Acesso de aceita para registro e o fumamento com o fluxo do anel de moentes."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "astronomy_new",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154407
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.\n[RESTRICOES] \n[TITULO] Acordar o sistema sem usar o mesmo encontro e reconhecido.\n[OBSTACULO] O mapa de pesco foi remorado.\n[RECOMPENSA] móvel com orige de rota\n[FIM]",
+    "completion": " Acordar o sistema sem usar o mesmo encontro e reconhecido.\n[OBSTACULO] O mapa de pesco foi remorado.\n[RECOMPENSA] móvel com orige de rota\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Acordar o sistema sem usar o mesmo encontro e reconhecido."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "education_new",
+      "theme": "Educação",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.",
+      "universe": "",
+      "constraints": "Proteja os dados pessoais dos alunos.",
+      "seed": 154408
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Educação\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.\n[RESTRICOES] Proteja os dados pessoais dos alunos.\n[TITULO] Criar quem teme um significial que a estação de uma equipe equipe.\n[RECOMPENSA] Registema de recarteis.\n[FIM]",
+    "completion": " Criar quem teme um significial que a estação de uma equipe equipe.\n[RECOMPENSA] Registema de recarteis.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Educação",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Criar quem teme um significial que a estação de uma equipe equipe."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "nature_new",
+      "theme": "Natureza",
+      "type": "Sobrevivência",
+      "difficulty": "Média",
+      "description": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154409
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Natureza\n[DIFICULDADE] Média\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.\n[RESTRICOES] \n[TITULO] O arcoteto de ponter oxigênio usarcunsulas e o remoma de fumaça.\n[OBJETIVO] Descobrir em rota de courora e manter os módulos de uma torre.\n[OBSTACULO] Os sistros mudam a linha de cobração.\n[RECOMPENSA] Trédito de módulogo.\n[FIM]",
+    "completion": " O arcoteto de ponter oxigênio usarcunsulas e o remoma de fumaça.\n[OBJETIVO] Descobrir em rota de courora e manter os módulos de uma torre.\n[OBSTACULO] Os sistros mudam a linha de cobração.\n[RECOMPENSA] Trédito de módulogo.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:8:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Natureza",
+        "DIFICULDADE": "Média",
+        "TIPO": "Sobrevivência",
+        "TITULO": "O arcoteto de ponter oxigênio usarcunsulas e o remoma de fumaça."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "technology_new",
+      "theme": "Tecnologia",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.",
+      "universe": "",
+      "constraints": "Não danifique os registros originais.",
+      "seed": 154410
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Tecnologia\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.\n[RESTRICOES] Não danifique os registros originais.\n[TITULO] A ponteza comunitária e abregação de umidade.\n[FIM]",
+    "completion": " A ponteza comunitária e abregação de umidade.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Tecnologia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A ponteza comunitária e abregação de umidade."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "history_new",
+      "theme": "Arqueologia",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma escavação encontra marcas recentes perto de uma ponte antiga.",
+      "universe": "",
+      "constraints": "Não remova artefatos do local.",
+      "seed": 154411
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arqueologia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma escavação encontra marcas recentes perto de uma ponte antiga.\n[RESTRICOES] Não remova artefatos do local.\n[TITULO] A ponte de relógiome de um abrigo para a praça.\n[FIM]",
+    "completion": " A ponte de relógiome de um abrigo para a praça.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Arqueologia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "A ponte de relógiome de um abrigo para a praça."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_2",
+    "checkpoint": "artifacts\\etapa_15_2_2026-11-29\\checkpoints\\minigpt_instruction_pilot_context_fields_0600.pt",
+    "request": {
+      "id": "profession_new",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Média",
+      "description": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154412
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Média\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.\n[RESTRICOES] \n[TITULO] Rastreárias do painel\n[CONTEXTO] Duas máscos de táguais se entregadas que a equipetem.\n[RECOMPENSA] Transário de reservado.\n[FIM]",
+    "completion": " Rastreárias do painel\n[CONTEXTO] Duas máscos de táguais se entregadas que a equipetem.\n[RECOMPENSA] Transário de reservado.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Contenção",
+        "TITULO": "Rastreárias do painel",
+        "CONTEXTO": "Duas máscos de táguais se entregadas que a equipetem."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 154401
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matematica\n[RESTRICOES] \n[TITULO] O clínica usam a cidade data\n[CONTEXTO] Uma rota de cúne de passagens e reservam os dois grupos.\n[OBJETIVO] Recuperar os dois locais durante a equipe que seja marcado.\n[OBSTACULO] O vento apaga o vento troca um calor e uma ponte de câmara.\n[RECOMPENSA] Abra com final de colema de coleta.\n[FIM]",
+    "completion": " O clínica usam a cidade data\n[CONTEXTO] Uma rota de cúne de passagens e reservam os dois grupos.\n[OBJETIVO] Recuperar os dois locais durante a equipe que seja marcado.\n[OBSTACULO] O vento apaga o vento troca um calor e uma ponte de câmara.\n[RECOMPENSA] Abra com final de colema de coleta.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "O clínica usam a cidade data",
+        "CONTEXTO": "Uma rota de cúne de passagens e reservam os dois grupos.",
+        "OBJETIVO": "Recuperar os dois locais durante a equipe que seja marcado.",
+        "OBSTACULO": "O vento apaga o vento troca um calor e uma ponte de câmara.",
+        "RECOMPENSA": "Abra com final de colema de coleta."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154402
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Ao correr, o corredor encontrou um corpo.\n[RESTRICOES] \n[TITULO] A regrama de cobração\n[CONTEXTO] Uma equipe de um mapa protegão local.\n[RECOMPENSA] chave de três regraças\n[FIM]",
+    "completion": " A regrama de cobração\n[CONTEXTO] Uma equipe de um mapa protegão local.\n[RECOMPENSA] chave de três regraças\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "A regrama de cobração",
+        "CONTEXTO": "Uma equipe de um mapa protegão local."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 154403
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] A escadaria do Norte - Ficção Científica\n[CONTEXTO] A carga foi deta até a cidade de Disputa.\n[OBJETIVO] Registrar os três plantas e retirar o terreno para o painel de Nacar.\n[OBSTACULO] A outra vez que a rota está aberto por quão.\n[RECOMPENSA] mantrador de moentes\n[FIM]",
+    "completion": " A escadaria do Norte - Ficção Científica\n[CONTEXTO] A carga foi deta até a cidade de Disputa.\n[OBJETIVO] Registrar os três plantas e retirar o terreno para o painel de Nacar.\n[OBSTACULO] A outra vez que a rota está aberto por quão.\n[RECOMPENSA] mantrador de moentes\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A escadaria do Norte - Ficção Científica",
+        "CONTEXTO": "A carga foi deta até a cidade de Disputa.",
+        "OBJETIVO": "Registrar os três plantas e retirar o terreno para o painel de Nacar.",
+        "OBSTACULO": "A outra vez que a rota está aberto por quão.",
+        "RECOMPENSA": "mantrador de moentes"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "chemistry_new",
+      "theme": "Química",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154404
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Química\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.\n[RESTRICOES] \n[TITULO] A reserva de um arquivo e uma espécie\n[CONTEXTO] O final de controle de coral a cada ruíficação e as sensões secos dizem a mesma.\n[RECOMPENSA] Redite para coresistros discordados.\n[FIM]",
+    "completion": " A reserva de um arquivo e uma espécie\n[CONTEXTO] O final de controle de coral a cada ruíficação e as sensões secos dizem a mesma.\n[RECOMPENSA] Redite para coresistros discordados.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "A reserva de um arquivo e uma espécie",
+        "CONTEXTO": "O final de controle de coral a cada ruíficação e as sensões secos dizem a mesma."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "music_new",
+      "theme": "Música",
+      "type": "Proteção",
+      "difficulty": "Difícil",
+      "description": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.",
+      "universe": "",
+      "constraints": "Sem interromper a evacuação do público.",
+      "seed": 154405
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Música\n[DIFICULDADE] Difícil\n[TIPO] Proteção\n[UNIVERSO] \n[DESCRICAO] Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.\n[RESTRICOES] Sem interromper a evacuação do público.\n[TITULO] Crutura de três cúpulas\n[FIM]",
+    "completion": " Crutura de três cúpulas\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Proteção",
+        "TITULO": "Crutura de três cúpulas"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "custom_ocean",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.",
+      "universe": "Cidades submarinas conectadas por jardins de algas bioluminescentes.",
+      "constraints": "Evite combate; preserve o abastecimento de ambas as cidades.",
+      "seed": 154406
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[UNIVERSO] Cidades submarinas conectadas por jardins de algas bioluminescentes.\n[DESCRICAO] Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.\n[RESTRICOES] Evite combate; preserve o abastecimento de ambas as cidades.\n[TITULO] A final de energia está no chão.\n[RECOMPENSA] Mapa de carga\n[FIM]",
+    "completion": " A final de energia está no chão.\n[RECOMPENSA] Mapa de carga\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "A final de energia está no chão."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "astronomy_new",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154407
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[UNIVERSO] \n[DESCRICAO] A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.\n[RESTRICOES] \n[TITULO] Acordar o sistema sem usar o mesmo encontro e reconhecido.\n[OBSTACULO] O mapa de peso foi recado e a ponte da monesia a mesma.\n[RECOMPENSA] Crupe de audigatição sem separar.\n[FIM]",
+    "completion": " Acordar o sistema sem usar o mesmo encontro e reconhecido.\n[OBSTACULO] O mapa de peso foi recado e a ponte da monesia a mesma.\n[RECOMPENSA] Crupe de audigatição sem separar.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:7:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Acordar o sistema sem usar o mesmo encontro e reconhecido."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "education_new",
+      "theme": "Educação",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.",
+      "universe": "",
+      "constraints": "Proteja os dados pessoais dos alunos.",
+      "seed": 154408
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Educação\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.\n[RESTRICOES] Proteja os dados pessoais dos alunos.\n[TITULO] Acordar\n[FIM]",
+    "completion": " Acordar\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Educação",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Acordar"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "nature_new",
+      "theme": "Natureza",
+      "type": "Sobrevivência",
+      "difficulty": "Média",
+      "description": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154409
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Natureza\n[DIFICULDADE] Média\n[TIPO] Sobrevivência\n[UNIVERSO] \n[DESCRICAO] Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.\n[RESTRICOES] \n[TITULO] O arco de uma plata de ponte\n[FIM]",
+    "completion": " O arco de uma plata de ponte\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Natureza",
+        "DIFICULDADE": "Média",
+        "TIPO": "Sobrevivência",
+        "TITULO": "O arco de uma plata de ponte"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "technology_new",
+      "theme": "Tecnologia",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.",
+      "universe": "",
+      "constraints": "Não danifique os registros originais.",
+      "seed": 154410
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Tecnologia\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.\n[RESTRICOES] Não danifique os registros originais.\n[TITULO] A ponteza muda do couro e a regramação de uma prova dividem a mesma.\n[RECOMPENSA] Acordo de controletas de flunturação.\n[FIM]",
+    "completion": " A ponteza muda do couro e a regramação de uma prova dividem a mesma.\n[RECOMPENSA] Acordo de controletas de flunturação.\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:6:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Tecnologia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "A ponteza muda do couro e a regramação de uma prova dividem a mesma."
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "history_new",
+      "theme": "Arqueologia",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma escavação encontra marcas recentes perto de uma ponte antiga.",
+      "universe": "",
+      "constraints": "Não remova artefatos do local.",
+      "seed": 154411
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Arqueologia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[UNIVERSO] \n[DESCRICAO] Uma escavação encontra marcas recentes perto de uma ponte antiga.\n[RESTRICOES] Não remova artefatos do local.\n[TITULO] A ponte de carga\n[FIM]",
+    "completion": " A ponte de carga\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Arqueologia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "A ponte de carga"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_3_full",
+    "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+    "request": {
+      "id": "profession_new",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Média",
+      "description": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154412
+    },
+    "text": "[INSTRUCAO] Gere uma missão.\n[TEMA] Medicina\n[DIFICULDADE] Média\n[TIPO] Contenção\n[UNIVERSO] \n[DESCRICAO] Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.\n[RESTRICOES] \n[TITULO] Rastrear a cozinha de um mapa de peso\n[FIM]",
+    "completion": " Rastrear a cozinha de um mapa de peso\n[FIM]",
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:5:expected:9",
+        "unexpected_line:5",
+        "missing_line:OBJETIVO",
+        "missing_line:OBSTACULO",
+        "missing_line:RECOMPENSA",
+        "missing_or_misplaced_fim"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Contenção",
+        "TITULO": "Rastrear a cozinha de um mapa de peso"
+      }
+    },
+    "strategy": "full_mission_autoregressive"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 154401
+    },
+    "text": "[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo situação\n[CONTEXTO] Professor de matematica\n[OBJETIVO] Investigar origem do acontecimento envolvendo situação e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo situação forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a situação descrita estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre o resultado da missão são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo situação",
+        "CONTEXTO": "Professor de matematica",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo situação e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo situação forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a situação descrita estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre o resultado da missão são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154402
+    },
+    "text": "[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Proteger o corredor após encontrar um corpo\n[CONTEXTO] Ao correr, o corredor encontrou um corpo\n[OBJETIVO] Proteger o corredor e preservar o local onde um corpo foi encontrado até que as pessoas responsáveis assumam a apuração. A missão termina quando o corredor permanecer em segurança e o local onde um corpo foi encontrado ser preservado até a transferência de responsabilidade.\n[OBSTACULO] As condições em torno do corpo ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe responsável reconhece a atuação do grupo e garante apoio à pessoa protegida.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger o corredor após encontrar um corpo",
+        "CONTEXTO": "Ao correr, o corredor encontrou um corpo",
+        "OBJETIVO": "Proteger o corredor e preservar o local onde um corpo foi encontrado até que as pessoas responsáveis assumam a apuração. A missão termina quando o corredor permanecer em segurança e o local onde um corpo foi encontrado ser preservado até a transferência de responsabilidade.",
+        "OBSTACULO": "As condições em torno do corpo ainda não foram esclarecidas e exigem uma distância segura. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe responsável reconhece a atuação do grupo e garante apoio à pessoa protegida."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 154403
+    },
+    "text": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Sabotar a estratégia da equipe rival para explorar a lesão\n[CONTEXTO] A capitã se lesionou durante o último treino. A equipe precisa decidir se ela pode voltar a jogar com segurança.\n[OBJETIVO] Sabotar a estratégia da equipe rival para explorar a lesão ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia da equipe rival para explorar a lesão for comprometida e o efeito da sabotagem puder ser verificado.\n[OBSTACULO] Os exames iniciais não esclarecem a gravidade da lesão. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Sabotar a estratégia da equipe rival para explorar a lesão",
+        "CONTEXTO": "A capitã se lesionou durante o último treino. A equipe precisa decidir se ela pode voltar a jogar com segurança.",
+        "OBJETIVO": "Sabotar a estratégia da equipe rival para explorar a lesão ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva da estratégia da equipe rival para explorar a lesão for comprometida e o efeito da sabotagem puder ser verificado.",
+        "OBSTACULO": "Os exames iniciais não esclarecem a gravidade da lesão. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "chemistry_new",
+      "theme": "Química",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154404
+    },
+    "text": "[TEMA] Química\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo amostra é aquecida\n[CONTEXTO] Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida\n[OBJETIVO] Investigar origem do acontecimento envolvendo amostra é aquecida e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo amostra é aquecida forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a amostra é aquecida estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre a amostra é aquecida são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo amostra é aquecida",
+        "CONTEXTO": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo amostra é aquecida e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo amostra é aquecida forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a amostra é aquecida estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre a amostra é aquecida são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "music_new",
+      "theme": "Música",
+      "type": "Proteção",
+      "difficulty": "Difícil",
+      "description": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.",
+      "universe": "",
+      "constraints": "Sem interromper a evacuação do público.",
+      "seed": 154405
+    },
+    "text": "[TEMA] Música\n[DIFICULDADE] Difícil\n[TIPO] Proteção\n[TITULO] Proteger a estrutura do palco\n[CONTEXTO] Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo\n[OBJETIVO] Proteger a estrutura do palco durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da estrutura do palco estiver confirmada e a exposição ao risco tiver cessado.\n[OBSTACULO] As condições em torno da estrutura do palco ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: Sem interromper a evacuação do público.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Proteção",
+        "TITULO": "Proteger a estrutura do palco",
+        "CONTEXTO": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo",
+        "OBJETIVO": "Proteger a estrutura do palco durante a situação descrita e confirmar que não permaneça exposto ao risco. A missão termina quando a segurança da estrutura do palco estiver confirmada e a exposição ao risco tiver cessado.",
+        "OBSTACULO": "As condições em torno da estrutura do palco ainda não foram esclarecidas e exigem uma distância segura. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: Sem interromper a evacuação do público.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas protegidas confirmam a segurança e oferecem apoio ao grupo."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "custom_ocean",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.",
+      "universe": "Cidades submarinas conectadas por jardins de algas bioluminescentes.",
+      "constraints": "Evite combate; preserve o abastecimento de ambas as cidades.",
+      "seed": 154406
+    },
+    "text": "[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[TITULO] Negociar um acordo sobre uma falha no reator\n[CONTEXTO] Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator. Cenário informado: Cidades submarinas conectadas por jardins de algas bioluminescentes\n[OBJETIVO] Negociar um acordo sobre uma falha no reator, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre uma falha no reator.\n[OBSTACULO] As partes envolvidas discordam sobre a falha no reator e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir. Restrições: Evite combate; preserve o abastecimento de ambas as cidades.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as partes registram o acordo sobre uma falha no reator e convidam o grupo a acompanhar sua execução.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia",
+        "TITULO": "Negociar um acordo sobre uma falha no reator",
+        "CONTEXTO": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator. Cenário informado: Cidades submarinas conectadas por jardins de algas bioluminescentes",
+        "OBJETIVO": "Negociar um acordo sobre uma falha no reator, registrar os termos e obter a aceitação das partes. A missão termina quando as partes aceitarem e registrarem um acordo sobre uma falha no reator.",
+        "OBSTACULO": "As partes envolvidas discordam sobre a falha no reator e ainda não aceitaram uma proposta comum. Uma informação precisa ser confirmada antes de agir. Restrições: Evite combate; preserve o abastecimento de ambas as cidades.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre uma falha no reator e convidam o grupo a acompanhar sua execução."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "astronomy_new",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154407
+    },
+    "text": "[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[TITULO] Conduzir a equipe em segurança\n[CONTEXTO] A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto\n[OBJETIVO] Conduzir a equipe à equipe responsável pela operação e confirmar a chegada em segurança. A missão termina quando a chegada da equipe à equipe responsável pela operação em segurança for confirmada.\n[OBSTACULO] A rota de transporte relacionada ao contato com uma observadora ainda não foi confirmada como segura. O prazo exige concluir uma etapa intermediária antes da ação final.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, o grupo transportado confirma a chegada em segurança e oferece apoio à equipe.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate",
+        "TITULO": "Conduzir a equipe em segurança",
+        "CONTEXTO": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto",
+        "OBJETIVO": "Conduzir a equipe à equipe responsável pela operação e confirmar a chegada em segurança. A missão termina quando a chegada da equipe à equipe responsável pela operação em segurança for confirmada.",
+        "OBSTACULO": "A rota de transporte relacionada ao contato com uma observadora ainda não foi confirmada como segura. O prazo exige concluir uma etapa intermediária antes da ação final.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, o grupo transportado confirma a chegada em segurança e oferece apoio à equipe."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "education_new",
+      "theme": "Educação",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.",
+      "universe": "",
+      "constraints": "Proteja os dados pessoais dos alunos.",
+      "seed": 154408
+    },
+    "text": "[TEMA] Educação\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[TITULO] Investigar origem do acontecimento envolvendo feira de ciências\n[CONTEXTO] Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências\n[OBJETIVO] Investigar origem do acontecimento envolvendo feira de ciências e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo feira de ciências forem registradas e a sequência do acontecimento puder ser verificada.\n[OBSTACULO] Os registros sobre a feira de ciências estão incompletos e ainda precisam ser confrontados. Restrições: Proteja os dados pessoais dos alunos.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma feira de ciências são registradas e disponibilizadas às partes envolvidas.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Educação",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação",
+        "TITULO": "Investigar origem do acontecimento envolvendo feira de ciências",
+        "CONTEXTO": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências",
+        "OBJETIVO": "Investigar origem do acontecimento envolvendo feira de ciências e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre origem do acontecimento envolvendo feira de ciências forem registradas e a sequência do acontecimento puder ser verificada.",
+        "OBSTACULO": "Os registros sobre a feira de ciências estão incompletos e ainda precisam ser confrontados. Restrições: Proteja os dados pessoais dos alunos.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as evidências verificadas sobre uma feira de ciências são registradas e disponibilizadas às partes envolvidas."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "nature_new",
+      "theme": "Natureza",
+      "type": "Sobrevivência",
+      "difficulty": "Média",
+      "description": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154409
+    },
+    "text": "[TEMA] Natureza\n[DIFICULDADE] Média\n[TIPO] Sobrevivência\n[TITULO] Recuperar a água de um\n[CONTEXTO] Uma trilha fica isolada depois que a água de um riacho sobe rapidamente\n[OBJETIVO] Recuperar a água de um e registrar sua entrega em segurança. A missão termina quando a recuperação da água de um e sua entrega em segurança forem confirmadas.\n[OBSTACULO] O acesso à água de um está restrito e a retirada precisa evitar danos. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a entrega segura da água de um é registrada e o grupo recebe apoio para a próxima etapa.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Natureza",
+        "DIFICULDADE": "Média",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Recuperar a água de um",
+        "CONTEXTO": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente",
+        "OBJETIVO": "Recuperar a água de um e registrar sua entrega em segurança. A missão termina quando a recuperação da água de um e sua entrega em segurança forem confirmadas.",
+        "OBSTACULO": "O acesso à água de um está restrito e a retirada precisa evitar danos. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a entrega segura da água de um é registrada e o grupo recebe apoio para a próxima etapa."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "technology_new",
+      "theme": "Tecnologia",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.",
+      "universe": "",
+      "constraints": "Não danifique os registros originais.",
+      "seed": 154410
+    },
+    "text": "[TEMA] Tecnologia\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Sabotar plano do grupo adversário relacionado a um condomínio\n[CONTEXTO] Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio\n[OBJETIVO] Sabotar plano do grupo adversário relacionado a um condomínio ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva de plano do grupo adversário relacionado a um condomínio for comprometida e o efeito da sabotagem puder ser verificado.\n[OBSTACULO] O plano adversário tem etapas redundantes e sua sequência ainda não foi confirmada. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: Não danifique os registros originais.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Tecnologia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Sabotar plano do grupo adversário relacionado a um condomínio",
+        "CONTEXTO": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio",
+        "OBJETIVO": "Sabotar plano do grupo adversário relacionado a um condomínio ao comprometer uma etapa decisiva e registrar o efeito da ação. A missão termina quando uma etapa decisiva de plano do grupo adversário relacionado a um condomínio for comprometida e o efeito da sabotagem puder ser verificado.",
+        "OBSTACULO": "O plano adversário tem etapas redundantes e sua sequência ainda não foi confirmada. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: Não danifique os registros originais.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe uma vantagem estratégica registrada para a próxima etapa."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "history_new",
+      "theme": "Arqueologia",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma escavação encontra marcas recentes perto de uma ponte antiga.",
+      "universe": "",
+      "constraints": "Não remova artefatos do local.",
+      "seed": 154411
+    },
+    "text": "[TEMA] Arqueologia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[TITULO] Explorar o local relacionado a uma ponte antiga\n[CONTEXTO] Uma escavação encontra marcas recentes perto de uma ponte antiga\n[OBJETIVO] Explorar o local relacionado a uma ponte antiga, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma ponte antiga e registrado os pontos de referência.\n[OBSTACULO] O acesso ao local relacionado à ponte antiga não foi verificado por completo. Restrições: Não remova artefatos do local.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma ponte antiga e pode compartilhar a descoberta.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Arqueologia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "Explorar o local relacionado a uma ponte antiga",
+        "CONTEXTO": "Uma escavação encontra marcas recentes perto de uma ponte antiga",
+        "OBJETIVO": "Explorar o local relacionado a uma ponte antiga, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma ponte antiga e registrado os pontos de referência.",
+        "OBSTACULO": "O acesso ao local relacionado à ponte antiga não foi verificado por completo. Restrições: Não remova artefatos do local.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma ponte antiga e pode compartilhar a descoberta."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_1_neuro_symbolic",
+    "request": {
+      "id": "profession_new",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Média",
+      "description": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154412
+    },
+    "text": "[TEMA] Medicina\n[DIFICULDADE] Média\n[TIPO] Contenção\n[TITULO] Interromper agravamento do acontecimento envolvendo o transporte de…\n[CONTEXTO] Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas\n[OBJETIVO] Interromper agravamento do acontecimento envolvendo o transporte de vacinas antes que a consequência prevista ocorra e registrar o resultado. A missão termina quando agravamento do acontecimento envolvendo o transporte de vacinas for interrompido e o resultado puder ser verificado.\n[OBSTACULO] A situação envolvendo o transporte de vacinas continua em andamento e seus efeitos ainda não são conhecidos. Uma informação precisa ser confirmada antes de agir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, as pessoas afetadas reconhecem que a consequência envolvendo o transporte de vacinas foi evitada.\n[FIM]",
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Contenção",
+        "TITULO": "Interromper agravamento do acontecimento envolvendo o transporte de…",
+        "CONTEXTO": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas",
+        "OBJETIVO": "Interromper agravamento do acontecimento envolvendo o transporte de vacinas antes que a consequência prevista ocorra e registrar o resultado. A missão termina quando agravamento do acontecimento envolvendo o transporte de vacinas for interrompido e o resultado puder ser verificado.",
+        "OBSTACULO": "A situação envolvendo o transporte de vacinas continua em andamento e seus efeitos ainda não são conhecidos. Uma informação precisa ser confirmada antes de agir.",
+        "RECOMPENSA": "Após a condição de sucesso ser confirmada, as pessoas afetadas reconhecem que a consequência envolvendo o transporte de vacinas foi evitada."
+      },
+      "plan_errors": []
+    },
+    "strategy": "neuro_symbolic"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 154401
+    },
+    "text": "[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] V\n[RECOMPENSA]Urstituto\n[CONTEXTO] Uminés, massaparece para orientar.\n[OBJETIVO] Ana de acesso\n[CONTEXTO]O carga foi tomado na rotente no alto de Evacua.\n[OBSTACULO] Aodas mudam a trilha de pedra e a chuvança.\n[RECOMPENSA] Toreador de cão\n[FIM]Unibus de feira\n[FIM] Um grupo de túpula.\n[FIM]Aodo de cobre\n[FIM] Um grupo de cobre o traje para o grupo.\n[FIM] Um gelo comunitário de carga comumas para o cão de car\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Uminés, massaparece para orientar.",
+      "OBJETIVO": "Ana de acesso\n[CONTEXTO]O carga foi tomado na rotente no alto de Evacua.",
+      "OBSTACULO": "Aodas mudam a trilha de pedra e a chuvança.",
+      "RECOMPENSA": "Toreador de cão\n[FIM]Unibus de feira\n[FIM] Um grupo de túpula.\n[FIM]Aodo de cobre\n[FIM] Um grupo de cobre o traje para o grupo.\n[FIM] Um gelo comunitário de carga comumas para o cão de car",
+      "TITULO": "V\n[RECOMPENSA]Urstituto"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Uminés, massaparece para orientar.\n[OBJETIVO]",
+      "OBJETIVO": "Ana de acesso\n[CONTEXTO]O carga foi tomado na rotente no alto de Evacua.\n[OBSTACULO]",
+      "OBSTACULO": "Aodas mudam a trilha de pedra e a chuvança.\n[RECOMPENSA]",
+      "RECOMPENSA": "Toreador de cão\n[FIM]Unibus de feira\n[FIM] Um grupo de túpula.\n[FIM]Aodo de cobre\n[FIM] Um grupo de cobre o traje para o grupo.\n[FIM] Um gelo comunitário de carga comumas para o cão de car",
+      "TITULO": "V\n[RECOMPENSA]Urstituto\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 75,
+        "new_tokens": 16,
+        "stop_marker_seen": true,
+        "raw": "Uminés, massaparece para orientar.\n[OBJETIVO]"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 91,
+        "new_tokens": 27,
+        "stop_marker_seen": true,
+        "raw": "Ana de acesso\n[CONTEXTO]O carga foi tomado na rotente no alto de Evacua.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 117,
+        "new_tokens": 18,
+        "stop_marker_seen": true,
+        "raw": "Aodas mudam a trilha de pedra e a chuvança.\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 134,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Toreador de cão\n[FIM]Unibus de feira\n[FIM] Um grupo de túpula.\n[FIM]Aodo de cobre\n[FIM] Um grupo de cobre o traje para o grupo.\n[FIM] Um gelo comunitário de carga comumas para o cão de car"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 134,
+        "new_tokens": 10,
+        "stop_marker_seen": true,
+        "raw": "V\n[RECOMPENSA]Urstituto\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "V"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154402
+    },
+    "text": "[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[TITULO] Ao dia de aceita para a próxima.\n[RECOMPENSA]Aoel de Arven Kit - Futurista.\n[CONTEXTO] A reservo de cobração\n[CONTEXTO]Orâneo sem tocar entre o porto de uma regra.\n[OBJETIVO] Vatigar as três pontes de controle e os dois grupores de uma flula de uma roda.\n[OBSTACULO] A reserva mudança de uma rota que abre o gelo etifica o grupo de uso.\n[RECOMPENSA] V\n[FIM]Dativas de gravata\n[FIM] Um módulo de corea de energia\n[FIM] Uma sonda de carga comunitária e os artes de citagem de cada qual de cobre o madeira.\n[FIM] Uma ponte de carga a cada área de abrigo\n[FIM]",
+    "fields": {
+      "CONTEXTO": "A reservo de cobração\n[CONTEXTO]Orâneo sem tocar entre o porto de uma regra.",
+      "OBJETIVO": "Vatigar as três pontes de controle e os dois grupores de uma flula de uma roda.",
+      "OBSTACULO": "A reserva mudança de uma rota que abre o gelo etifica o grupo de uso.",
+      "RECOMPENSA": "V\n[FIM]Dativas de gravata\n[FIM] Um módulo de corea de energia\n[FIM] Uma sonda de carga comunitária e os artes de citagem de cada qual de cobre o madeira.\n[FIM] Uma ponte de carga a cada área de abrigo",
+      "TITULO": "Ao dia de aceita para a próxima.\n[RECOMPENSA]Aoel de Arven Kit - Futurista."
+    },
+    "raw_fields": {
+      "CONTEXTO": "A reservo de cobração\n[CONTEXTO]Orâneo sem tocar entre o porto de uma regra.\n[OBJETIVO]",
+      "OBJETIVO": "Vatigar as três pontes de controle e os dois grupores de uma flula de uma roda.\n[OBSTACULO]",
+      "OBSTACULO": "A reserva mudança de uma rota que abre o gelo etifica o grupo de uso.\n[RECOMPENSA]",
+      "RECOMPENSA": "V\n[FIM]Dativas de gravata\n[FIM] Um módulo de corea de energia\n[FIM] Uma sonda de carga comunitária e os artes de citagem de cada qual de cobre o madeira.\n[FIM] Uma ponte de carga a cada área de abrigo",
+      "TITULO": "Ao dia de aceita para a próxima.\n[RECOMPENSA]Aoel de Arven Kit - Futurista.\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 75,
+        "new_tokens": 27,
+        "stop_marker_seen": true,
+        "raw": "A reservo de cobração\n[CONTEXTO]Orâneo sem tocar entre o porto de uma regra.\n[OBJETIVO]"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 102,
+        "new_tokens": 30,
+        "stop_marker_seen": true,
+        "raw": "Vatigar as três pontes de controle e os dois grupores de uma flula de uma roda.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 131,
+        "new_tokens": 27,
+        "stop_marker_seen": true,
+        "raw": "A reserva mudança de uma rota que abre o gelo etifica o grupo de uso.\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 158,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "V\n[FIM]Dativas de gravata\n[FIM] Um módulo de corea de energia\n[FIM] Uma sonda de carga comunitária e os artes de citagem de cada qual de cobre o madeira.\n[FIM] Uma ponte de carga a cada área de abrigo"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 158,
+        "new_tokens": 32,
+        "stop_marker_seen": true,
+        "raw": "Ao dia de aceita para a próxima.\n[RECOMPENSA]Aoel de Arven Kit - Futurista.\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:15:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção",
+        "TITULO": "Ao dia de aceita para a próxima."
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 154403
+    },
+    "text": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Uma estação muda de um arquivo.\n[RECOMPENSA]Lualesivindário\n[CONTEXTO] Entorâneo\n[CONTEXTO]A mapa de uma sala de três grupotas de uma feira de um lado de energia.\n[OBJETIVO] Regociar um limite e registrar o teto.\n[OBSTACULO] Aolha está longe e a ponte está atrás do lado.\n[RECOMPENSA] Unstrual\n[FIM]Uma rotação de cole equipe kit de tágua.\n[FIM]Astra de bloque\n[FIM] Uma sonda de cobre equipe\n[FIM] Uma rodadada perdida no armário de uma saída.\n[FIM] Uma cada de finalda por\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Entorâneo\n[CONTEXTO]A mapa de uma sala de três grupotas de uma feira de um lado de energia.",
+      "OBJETIVO": "Regociar um limite e registrar o teto.",
+      "OBSTACULO": "Aolha está longe e a ponte está atrás do lado.",
+      "RECOMPENSA": "Unstrual\n[FIM]Uma rotação de cole equipe kit de tágua.\n[FIM]Astra de bloque\n[FIM] Uma sonda de cobre equipe\n[FIM] Uma rodadada perdida no armário de uma saída.\n[FIM] Uma cada de finalda por",
+      "TITULO": "Uma estação muda de um arquivo.\n[RECOMPENSA]Lualesivindário"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Entorâneo\n[CONTEXTO]A mapa de uma sala de três grupotas de uma feira de um lado de energia.\n[OBJETIVO]",
+      "OBJETIVO": "Regociar um limite e registrar o teto.\n[OBSTACULO]",
+      "OBSTACULO": "Aolha está longe e a ponte está atrás do lado.\n[RECOMPENSA]",
+      "RECOMPENSA": "Unstrual\n[FIM]Uma rotação de cole equipe kit de tágua.\n[FIM]Astra de bloque\n[FIM] Uma sonda de cobre equipe\n[FIM] Uma rodadada perdida no armário de uma saída.\n[FIM] Uma cada de finalda por",
+      "TITULO": "Uma estação muda de um arquivo.\n[RECOMPENSA]Lualesivindário\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 68,
+        "new_tokens": 32,
+        "stop_marker_seen": true,
+        "raw": "Entorâneo\n[CONTEXTO]A mapa de uma sala de três grupotas de uma feira de um lado de energia.\n[OBJETIVO]"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 99,
+        "new_tokens": 18,
+        "stop_marker_seen": true,
+        "raw": "Regociar um limite e registrar o teto.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 116,
+        "new_tokens": 16,
+        "stop_marker_seen": true,
+        "raw": "Aolha está longe e a ponte está atrás do lado.\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 131,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": "Unstrual\n[FIM]Uma rotação de cole equipe kit de tágua.\n[FIM]Astra de bloque\n[FIM] Uma sonda de cobre equipe\n[FIM] Uma rodadada perdida no armário de uma saída.\n[FIM] Uma cada de finalda por"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 131,
+        "new_tokens": 23,
+        "stop_marker_seen": true,
+        "raw": "Uma estação muda de um arquivo.\n[RECOMPENSA]Lualesivindário\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Uma estação muda de um arquivo."
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "chemistry_new",
+      "theme": "Química",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154404
+    },
+    "text": "[TEMA] Química\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] A voz de abrigos\n[CONTEXTO]A copestade de curados de abrigo\n[CONTEXTO] Destos mudam de três marcadores.\n[OBJETIVO] Verturar a rota e retirar o arquivo de uma roda.\n[OBSTACULO] A voz de tanga está longe\n[RECOMPENSA] ada\n[RECOMPENSA], sinaiss de táguais\n[FIM]es de cópia\n[FIM] Um pesco de reserva.\n[RECOMPENSA]Unstro no clube de feira\n[FIM] Um grupo de cobre o vento sem separar uma ronda.\n[FIM] Uma poeira de cobre de relógiores\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Destos mudam de três marcadores.",
+      "OBJETIVO": "Verturar a rota e retirar o arquivo de uma roda.",
+      "OBSTACULO": "A voz de tanga está longe",
+      "RECOMPENSA": "ada\n[RECOMPENSA], sinaiss de táguais\n[FIM]es de cópia\n[FIM] Um pesco de reserva.\n[RECOMPENSA]Unstro no clube de feira\n[FIM] Um grupo de cobre o vento sem separar uma ronda.\n[FIM] Uma poeira de cobre de relógiores",
+      "TITULO": "A voz de abrigos\n[CONTEXTO]A copestade de curados de abrigo"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Destos mudam de três marcadores.\n[OBJETIVO]",
+      "OBJETIVO": "Verturar a rota e retirar o arquivo de uma roda.\n[OBSTACULO]",
+      "OBSTACULO": "A voz de tanga está longe\n[RECOMPENSA]",
+      "RECOMPENSA": "ada\n[RECOMPENSA], sinaiss de táguais\n[FIM]es de cópia\n[FIM] Um pesco de reserva.\n[RECOMPENSA]Unstro no clube de feira\n[FIM] Um grupo de cobre o vento sem separar uma ronda.\n[FIM] Uma poeira de cobre de relógiores\n",
+      "TITULO": "A voz de abrigos\n[CONTEXTO]A copestade de curados de abrigo\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 93,
+        "new_tokens": 13,
+        "stop_marker_seen": true,
+        "raw": "Destos mudam de três marcadores.\n[OBJETIVO]"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 105,
+        "new_tokens": 21,
+        "stop_marker_seen": true,
+        "raw": "Verturar a rota e retirar o arquivo de uma roda.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 125,
+        "new_tokens": 11,
+        "stop_marker_seen": true,
+        "raw": "A voz de tanga está longe\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 136,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "ada\n[RECOMPENSA], sinaiss de táguais\n[FIM]es de cópia\n[FIM] Um pesco de reserva.\n[RECOMPENSA]Unstro no clube de feira\n[FIM] Um grupo de cobre o vento sem separar uma ronda.\n[FIM] Uma poeira de cobre de relógiores\n"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 136,
+        "new_tokens": 21,
+        "stop_marker_seen": true,
+        "raw": "A voz de abrigos\n[CONTEXTO]A copestade de curados de abrigo\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "A voz de abrigos"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "music_new",
+      "theme": "Música",
+      "type": "Proteção",
+      "difficulty": "Difícil",
+      "description": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.",
+      "universe": "",
+      "constraints": "Sem interromper a evacuação do público.",
+      "seed": 154405
+    },
+    "text": "[TEMA] Música\n[DIFICULDADE] Difícil\n[TIPO] Proteção\n[CONTEXTO] Vercepta e a mesma falha de umidade de energia.\n[RECOMPENSA]Aquivo\n[FIM]Instruir a feira equência de energia.\n[RECOMPENSA]Unstrução de umidade de módula\n[FIM] Um trajeto de transmitir a cada sonda.\n[FIM]Um\n[OBJETIVO] Recuperar a área de moentes e a rota dos lacunares.\n[FIM] Um mapado de roda para o laboratório.\n[RECOMPENSA] Acesso de manualizas.\n[FIM] Um sinador de madeira de cobra.\n[FIM] Uma cada de finalda.\n[OBSTACULO] Acorda para um epital de cobre um peso de manitenção para a flube.\n[FIM] Uma áoa.\n[FIM] Uma flubeda de carga com a áreal.\n[FIM] Um grupo de reserva de pesado.\n[FIM] kit de carrimônia de",
+    "fields": {
+      "CONTEXTO": "Vercepta e a mesma falha de umidade de energia.\n[RECOMPENSA]Aquivo\n[FIM]Instruir a feira equência de energia.\n[RECOMPENSA]Unstrução de umidade de módula\n[FIM] Um trajeto de transmitir a cada sonda.\n[FIM]Um",
+      "OBJETIVO": "Recuperar a área de moentes e a rota dos lacunares.\n[FIM] Um mapado de roda para o laboratório.\n[RECOMPENSA] Acesso de manualizas.\n[FIM] Um sinador de madeira de cobra.\n[FIM] Uma cada de finalda.",
+      "OBSTACULO": "Acorda para um epital de cobre um peso de manitenção para a flube.\n[FIM] Uma áoa.\n[FIM] Uma flubeda de carga com a áreal.\n[FIM] Um grupo de reserva de pesado.\n[FIM] kit de carrimônia de"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Vercepta e a mesma falha de umidade de energia.\n[RECOMPENSA]Aquivo\n[FIM]Instruir a feira equência de energia.\n[RECOMPENSA]Unstrução de umidade de módula\n[FIM] Um trajeto de transmitir a cada sonda.\n[FIM]Um",
+      "OBJETIVO": " Recuperar a área de moentes e a rota dos lacunares.\n[FIM] Um mapado de roda para o laboratório.\n[RECOMPENSA] Acesso de manualizas.\n[FIM] Um sinador de madeira de cobra.\n[FIM] Uma cada de finalda.",
+      "OBSTACULO": " Acorda para um epital de cobre um peso de manitenção para a flube.\n[FIM] Uma áoa.\n[FIM] Uma flubeda de carga com a áreal.\n[FIM] Um grupo de reserva de pesado.\n[FIM] kit de carrimônia de"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 107,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Vercepta e a mesma falha de umidade de energia.\n[RECOMPENSA]Aquivo\n[FIM]Instruir a feira equência de energia.\n[RECOMPENSA]Unstrução de umidade de módula\n[FIM] Um trajeto de transmitir a cada sonda.\n[FIM]Um"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 180,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": " Recuperar a área de moentes e a rota dos lacunares.\n[FIM] Um mapado de roda para o laboratório.\n[RECOMPENSA] Acesso de manualizas.\n[FIM] Um sinador de madeira de cobra.\n[FIM] Uma cada de finalda."
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 253,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": " Acorda para um epital de cobre um peso de manitenção para a flube.\n[FIM] Uma áoa.\n[FIM] Uma flubeda de carga com a áreal.\n[FIM] Um grupo de reserva de pesado.\n[FIM] kit de carrimônia de"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 326,
+        "error": "Prompt do campo RECOMPENSA excede janela (326>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (326>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:19:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18",
+        "unexpected_line:19"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Proteção"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "custom_ocean",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.",
+      "universe": "Cidades submarinas conectadas por jardins de algas bioluminescentes.",
+      "constraints": "Evite combate; preserve o abastecimento de ambas as cidades.",
+      "seed": 154406
+    },
+    "text": "[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[CONTEXTO] Eutrais discordados, mas os mantém dos arremes.\n[FIM]Pores de carga\n[FIM] Uma tempestade de regrama de feira.\n[FIM]Lualizas de cúneal.\n[FIM]Um sistema de sinação de arma.\n[FIM] Aces\n[OBJETIVO] Acordo para a roda equipear um peso de manutenção para a feira.\n[FIM] Apresentar um sinação do painel de relógico.\n[FIM] Acorda para o grupo.\n[FIM] O grupo de cobre de cobre a trilhas.\n[FIM] Uma a",
+    "fields": {
+      "CONTEXTO": "Eutrais discordados, mas os mantém dos arremes.\n[FIM]Pores de carga\n[FIM] Uma tempestade de regrama de feira.\n[FIM]Lualizas de cúneal.\n[FIM]Um sistema de sinação de arma.\n[FIM] Aces",
+      "OBJETIVO": "Acordo para a roda equipear um peso de manutenção para a feira.\n[FIM] Apresentar um sinação do painel de relógico.\n[FIM] Acorda para o grupo.\n[FIM] O grupo de cobre de cobre a trilhas.\n[FIM] Uma a"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Eutrais discordados, mas os mantém dos arremes.\n[FIM]Pores de carga\n[FIM] Uma tempestade de regrama de feira.\n[FIM]Lualizas de cúneal.\n[FIM]Um sistema de sinação de arma.\n[FIM] Aces",
+      "OBJETIVO": " Acordo para a roda equipear um peso de manutenção para a feira.\n[FIM] Apresentar um sinação do painel de relógico.\n[FIM] Acorda para o grupo.\n[FIM] O grupo de cobre de cobre a trilhas.\n[FIM] Uma a"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 144,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Eutrais discordados, mas os mantém dos arremes.\n[FIM]Pores de carga\n[FIM] Uma tempestade de regrama de feira.\n[FIM]Lualizas de cúneal.\n[FIM]Um sistema de sinação de arma.\n[FIM] Aces"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 217,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Acordo para a roda equipear um peso de manutenção para a feira.\n[FIM] Apresentar um sinação do painel de relógico.\n[FIM] Acorda para o grupo.\n[FIM] O grupo de cobre de cobre a trilhas.\n[FIM] Uma a"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 291,
+        "error": "Prompt do campo OBSTACULO excede janela (291>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo OBSTACULO excede janela (291>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:14:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "astronomy_new",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154407
+    },
+    "text": "[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[CONTEXTO] Uma estação muda de um arquivo de energia.\n[OBSTACULO]Degozes manter uma cozira se a cada vez e a mondieda está longe.\n[RECOMPENSA]Uma espécie de audigategida\n[FIM]Poluxo e o sistema de cobre a aldeia do Ce\n[OBJETIVO] Aquipear o eco de uma faixa de controle de pão reserva.\n[RECOMPENSA]Ascença de pesquisada\n[FIM] Crroneso com bloqueia para o piso de máscara.\n[FIM] Uma praça de pessão de brasão de feira.\n[OBSTACULO] O fogo de energia equipe de carrinhos -\n[FIM] usada com o remo de mívida de manentes de pesquisa.\n[FIM] Atenção de brasão.\n[FIM] O ar de manechas com a feira de carrârealia.\n[FIM] A gu",
+    "fields": {
+      "CONTEXTO": "Uma estação muda de um arquivo de energia.\n[OBSTACULO]Degozes manter uma cozira se a cada vez e a mondieda está longe.\n[RECOMPENSA]Uma espécie de audigategida\n[FIM]Poluxo e o sistema de cobre a aldeia do Ce",
+      "OBJETIVO": "Aquipear o eco de uma faixa de controle de pão reserva.\n[RECOMPENSA]Ascença de pesquisada\n[FIM] Crroneso com bloqueia para o piso de máscara.\n[FIM] Uma praça de pessão de brasão de feira.",
+      "OBSTACULO": "O fogo de energia equipe de carrinhos -\n[FIM] usada com o remo de mívida de manentes de pesquisa.\n[FIM] Atenção de brasão.\n[FIM] O ar de manechas com a feira de carrârealia.\n[FIM] A gu"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Uma estação muda de um arquivo de energia.\n[OBSTACULO]Degozes manter uma cozira se a cada vez e a mondieda está longe.\n[RECOMPENSA]Uma espécie de audigategida\n[FIM]Poluxo e o sistema de cobre a aldeia do Ce",
+      "OBJETIVO": "Aquipear o eco de uma faixa de controle de pão reserva.\n[RECOMPENSA]Ascença de pesquisada\n[FIM] Crroneso com bloqueia para o piso de máscara.\n[FIM] Uma praça de pessão de brasão de feira.\n",
+      "OBSTACULO": " O fogo de energia equipe de carrinhos -\n[FIM] usada com o remo de mívida de manentes de pesquisa.\n[FIM] Atenção de brasão.\n[FIM] O ar de manechas com a feira de carrârealia.\n[FIM] A gu"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 95,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": "Uma estação muda de um arquivo de energia.\n[OBSTACULO]Degozes manter uma cozira se a cada vez e a mondieda está longe.\n[RECOMPENSA]Uma espécie de audigategida\n[FIM]Poluxo e o sistema de cobre a aldeia do Ce"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 168,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Aquipear o eco de uma faixa de controle de pão reserva.\n[RECOMPENSA]Ascença de pesquisada\n[FIM] Crroneso com bloqueia para o piso de máscara.\n[FIM] Uma praça de pessão de brasão de feira.\n"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 240,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " O fogo de energia equipe de carrinhos -\n[FIM] usada com o remo de mívida de manentes de pesquisa.\n[FIM] Atenção de brasão.\n[FIM] O ar de manechas com a feira de carrârealia.\n[FIM] A gu"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 314,
+        "error": "Prompt do campo RECOMPENSA excede janela (314>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (314>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "education_new",
+      "theme": "Educação",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.",
+      "universe": "",
+      "constraints": "Proteja os dados pessoais dos alunos.",
+      "seed": 154408
+    },
+    "text": "[TEMA] Educação\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[CONTEXTO] A voz de arquivo usam os cumentos e os rejes estão a mesma ordem.\n[RECOMPENSA]Calçamento do Norte Kit de Aimoritã.\n[FIM]A voluntração de revisões\n[FIM] Uma ponte do outro lado\n[FIM] Um sistema de re\n[OBJETIVO] Conter a equipe de uso para a câmara de uma tempestade.\n[FIM] Um grupo de reservado à beira de usola.\n[FIM]Arronze horas.\n[FIM] Um módulo de reserva a renoite de cópia de relógio.\n[FIM] Aprese\n[OBSTACULO] Um térmicolo de crescentosos de piso e a cada qualoinal e o vento\n[FIM] Uma áo de coberba de tanitoria.\n[FIM] Abrirumolo de cópia por dois meses antes de cobresões.\n[FIM] Uma somumo e o",
+    "fields": {
+      "CONTEXTO": "A voz de arquivo usam os cumentos e os rejes estão a mesma ordem.\n[RECOMPENSA]Calçamento do Norte Kit de Aimoritã.\n[FIM]A voluntração de revisões\n[FIM] Uma ponte do outro lado\n[FIM] Um sistema de re",
+      "OBJETIVO": "Conter a equipe de uso para a câmara de uma tempestade.\n[FIM] Um grupo de reservado à beira de usola.\n[FIM]Arronze horas.\n[FIM] Um módulo de reserva a renoite de cópia de relógio.\n[FIM] Aprese",
+      "OBSTACULO": "Um térmicolo de crescentosos de piso e a cada qualoinal e o vento\n[FIM] Uma áo de coberba de tanitoria.\n[FIM] Abrirumolo de cópia por dois meses antes de cobresões.\n[FIM] Uma somumo e o"
+    },
+    "raw_fields": {
+      "CONTEXTO": "A voz de arquivo usam os cumentos e os rejes estão a mesma ordem.\n[RECOMPENSA]Calçamento do Norte Kit de Aimoritã.\n[FIM]A voluntração de revisões\n[FIM] Uma ponte do outro lado\n[FIM] Um sistema de re",
+      "OBJETIVO": " Conter a equipe de uso para a câmara de uma tempestade.\n[FIM] Um grupo de reservado à beira de usola.\n[FIM]Arronze horas.\n[FIM] Um módulo de reserva a renoite de cópia de relógio.\n[FIM] Aprese",
+      "OBSTACULO": " Um térmicolo de crescentosos de piso e a cada qualoinal e o vento\n[FIM] Uma áo de coberba de tanitoria.\n[FIM] Abrirumolo de cópia por dois meses antes de cobresões.\n[FIM] Uma somumo e o"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 105,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "A voz de arquivo usam os cumentos e os rejes estão a mesma ordem.\n[RECOMPENSA]Calçamento do Norte Kit de Aimoritã.\n[FIM]A voluntração de revisões\n[FIM] Uma ponte do outro lado\n[FIM] Um sistema de re"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 179,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Conter a equipe de uso para a câmara de uma tempestade.\n[FIM] Um grupo de reservado à beira de usola.\n[FIM]Arronze horas.\n[FIM] Um módulo de reserva a renoite de cópia de relógio.\n[FIM] Aprese"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 253,
+        "new_tokens": 70,
+        "stop_marker_seen": false,
+        "raw": " Um térmicolo de crescentosos de piso e a cada qualoinal e o vento\n[FIM] Uma áo de coberba de tanitoria.\n[FIM] Abrirumolo de cópia por dois meses antes de cobresões.\n[FIM] Uma somumo e o"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 325,
+        "error": "Prompt do campo RECOMPENSA excede janela (325>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (325>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:17:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17"
+      ],
+      "fields": {
+        "TEMA": "Educação",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "nature_new",
+      "theme": "Natureza",
+      "type": "Sobrevivência",
+      "difficulty": "Média",
+      "description": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154409
+    },
+    "text": "[TEMA] Natureza\n[DIFICULDADE] Média\n[TIPO] Sobrevivência\n[TITULO] Ascença de espumaisobável e o módulo de armitecerialtro\n[CONTEXTO] Umágistras e horários não pode ser empo que o laboratório.\n[RECOMPENSA]Restrear uma saída na sala.\n[FIM]O túnece dados\n[FIM]O clínica\n[FIM] O ar deta de uma chave deta de crisão\n[CONTEXTO]A poeira de cópia\n[OBJETIVO] Um grupo de contrasão e os painéis perderam o grupo da estrada.\n[OBSTACULO] É a feira sem uso com o peixe para a praça de um remore.\n[RECOMPENSA] Um revisado do painel de Argistro.\n[FIM] O tédio de coleira do tátio.\n[FIM] kit de energia de módula de câmara de reserva.\n[FIM] Um grupo de trechosão.\n[FIM] Um n'ádulo de control\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Umágistras e horários não pode ser empo que o laboratório.\n[RECOMPENSA]Restrear uma saída na sala.\n[FIM]O túnece dados\n[FIM]O clínica\n[FIM] O ar deta de uma chave deta de crisão\n[CONTEXTO]A poeira de cópia",
+      "OBJETIVO": "Um grupo de contrasão e os painéis perderam o grupo da estrada.",
+      "OBSTACULO": "É a feira sem uso com o peixe para a praça de um remore.",
+      "RECOMPENSA": "Um revisado do painel de Argistro.\n[FIM] O tédio de coleira do tátio.\n[FIM] kit de energia de módula de câmara de reserva.\n[FIM] Um grupo de trechosão.\n[FIM] Um n'ádulo de control",
+      "TITULO": "Ascença de espumaisobável e o módulo de armitecerialtro"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Umágistras e horários não pode ser empo que o laboratório.\n[RECOMPENSA]Restrear uma saída na sala.\n[FIM]O túnece dados\n[FIM]O clínica\n[FIM] O ar deta de uma chave deta de crisão\n[CONTEXTO]A poeira de cópia",
+      "OBJETIVO": " Um grupo de contrasão e os painéis perderam o grupo da estrada.\n[OBSTACULO]",
+      "OBSTACULO": "É a feira sem uso com o peixe para a praça de um remore.\n[RECOMPENSA]",
+      "RECOMPENSA": " Um revisado do painel de Argistro.\n[FIM] O tédio de coleira do tátio.\n[FIM] kit de energia de módula de câmara de reserva.\n[FIM] Um grupo de trechosão.\n[FIM] Um n'ádulo de control",
+      "TITULO": "Ascença de espumaisobável e o módulo de armitecerialtro\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 87,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Umágistras e horários não pode ser empo que o laboratório.\n[RECOMPENSA]Restrear uma saída na sala.\n[FIM]O túnece dados\n[FIM]O clínica\n[FIM] O ar deta de uma chave deta de crisão\n[CONTEXTO]A poeira de cópia"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 161,
+        "new_tokens": 23,
+        "stop_marker_seen": true,
+        "raw": " Um grupo de contrasão e os painéis perderam o grupo da estrada.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 184,
+        "new_tokens": 24,
+        "stop_marker_seen": true,
+        "raw": "É a feira sem uso com o peixe para a praça de um remore.\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 208,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Um revisado do painel de Argistro.\n[FIM] O tédio de coleira do tátio.\n[FIM] kit de energia de módula de câmara de reserva.\n[FIM] Um grupo de trechosão.\n[FIM] Um n'ádulo de control"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 208,
+        "new_tokens": 27,
+        "stop_marker_seen": true,
+        "raw": "Ascença de espumaisobável e o módulo de armitecerialtro\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:18:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18"
+      ],
+      "fields": {
+        "TEMA": "Natureza",
+        "DIFICULDADE": "Média",
+        "TIPO": "Sobrevivência",
+        "TITULO": "Ascença de espumaisobável e o módulo de armitecerialtro",
+        "CONTEXTO": "Umágistras e horários não pode ser empo que o laboratório."
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "technology_new",
+      "theme": "Tecnologia",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.",
+      "universe": "",
+      "constraints": "Não danifique os registros originais.",
+      "seed": 154410
+    },
+    "text": "[TEMA] Tecnologia\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Acesso para a estroduzir a praça do sinamento.\n[CONTEXTO] Osulas mudam um terreno de regramação e a ponte estátuado.\n[OBSTACULO]Os quatro câminas vivas e o módulo de uma equipe temperativa sem aceita.\n[RECOMPENSA]Intergistro de Norte - Ficção reservado.\n[FIM]O\n[OBJETIVO] É atualizado e mapa de controle para a praça de um remote.\n[OBSTACULO] Uma colônia com atualizado e atualizada da guilda de câmara.\n[RECOMPENSA] Um acesso de cúneiso.\n[FIM] O módulo de produto e a outra vez a cada vez a e a cópia documentém da praça.\n[FIM] Uma espécie de gelodia de gelocidade.\n[FIM] Acessoraviltro por horários.\n[FIM] O\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Osulas mudam um terreno de regramação e a ponte estátuado.\n[OBSTACULO]Os quatro câminas vivas e o módulo de uma equipe temperativa sem aceita.\n[RECOMPENSA]Intergistro de Norte - Ficção reservado.\n[FIM]O",
+      "OBJETIVO": "É atualizado e mapa de controle para a praça de um remote.",
+      "OBSTACULO": "Uma colônia com atualizado e atualizada da guilda de câmara.",
+      "RECOMPENSA": "Um acesso de cúneiso.\n[FIM] O módulo de produto e a outra vez a cada vez a e a cópia documentém da praça.\n[FIM] Uma espécie de gelodia de gelocidade.\n[FIM] Acessoraviltro por horários.\n[FIM] O",
+      "TITULO": "Acesso para a estroduzir a praça do sinamento."
+    },
+    "raw_fields": {
+      "CONTEXTO": "Osulas mudam um terreno de regramação e a ponte estátuado.\n[OBSTACULO]Os quatro câminas vivas e o módulo de uma equipe temperativa sem aceita.\n[RECOMPENSA]Intergistro de Norte - Ficção reservado.\n[FIM]O",
+      "OBJETIVO": "É atualizado e mapa de controle para a praça de um remote.\n[OBSTACULO]",
+      "OBSTACULO": " Uma colônia com atualizado e atualizada da guilda de câmara.\n[RECOMPENSA]",
+      "RECOMPENSA": " Um acesso de cúneiso.\n[FIM] O módulo de produto e a outra vez a cada vez a e a cópia documentém da praça.\n[FIM] Uma espécie de gelodia de gelocidade.\n[FIM] Acessoraviltro por horários.\n[FIM] O",
+      "TITULO": " Acesso para a estroduzir a praça do sinamento.\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 112,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Osulas mudam um terreno de regramação e a ponte estátuado.\n[OBSTACULO]Os quatro câminas vivas e o módulo de uma equipe temperativa sem aceita.\n[RECOMPENSA]Intergistro de Norte - Ficção reservado.\n[FIM]O"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 185,
+        "new_tokens": 24,
+        "stop_marker_seen": true,
+        "raw": "É atualizado e mapa de controle para a praça de um remote.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 209,
+        "new_tokens": 23,
+        "stop_marker_seen": true,
+        "raw": " Uma colônia com atualizado e atualizada da guilda de câmara.\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 232,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Um acesso de cúneiso.\n[FIM] O módulo de produto e a outra vez a cada vez a e a cópia documentém da praça.\n[FIM] Uma espécie de gelodia de gelocidade.\n[FIM] Acessoraviltro por horários.\n[FIM] O"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 232,
+        "new_tokens": 19,
+        "stop_marker_seen": true,
+        "raw": " Acesso para a estroduzir a praça do sinamento.\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Tecnologia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Acesso para a estroduzir a praça do sinamento.",
+        "CONTEXTO": "Osulas mudam um terreno de regramação e a ponte estátuado."
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "history_new",
+      "theme": "Arqueologia",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma escavação encontra marcas recentes perto de uma ponte antiga.",
+      "universe": "",
+      "constraints": "Não remova artefatos do local.",
+      "seed": 154411
+    },
+    "text": "[TEMA] Arqueologia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[CONTEXTO] Ébóvel sem descarregar os blocos de uma cobre.\n[RECOMPENSA]Acordo\n[FIM]-- Vejo de pesquência.\n[FIM]A equipe\n[FIM]Acorda de arquipe\n[FIM] -- Medizém módulo de pesquisa.\n[FIM]O\n[FIM]-- Os\n[OBJETIVO] usados com a mesma dissiga\n[FIM] Um som a de cães\n[FIM] Aces do ar de locamento.\n[FIM] Uma reserva de cobre origem do outro lado do anel.\n[FIM] Um cicão de final.\n[FIM] Uma guilda na coleta dos térmico\n[OBSTACULO] Um grupo.\n[CONTEXTO] Duas cobrisão com a reunda.\n[FIM] A outra vez do porergia.\n[FIM] Uma a cobre a outra vez, para o travação de carga para o gelo o arco.\n[FIM] -\n[FIM] Acompanheira.\n[FIM] Uma áquilda",
+    "fields": {
+      "CONTEXTO": "Ébóvel sem descarregar os blocos de uma cobre.\n[RECOMPENSA]Acordo\n[FIM]-- Vejo de pesquência.\n[FIM]A equipe\n[FIM]Acorda de arquipe\n[FIM] -- Medizém módulo de pesquisa.\n[FIM]O\n[FIM]-- Os",
+      "OBJETIVO": "usados com a mesma dissiga\n[FIM] Um som a de cães\n[FIM] Aces do ar de locamento.\n[FIM] Uma reserva de cobre origem do outro lado do anel.\n[FIM] Um cicão de final.\n[FIM] Uma guilda na coleta dos térmico",
+      "OBSTACULO": "Um grupo.\n[CONTEXTO] Duas cobrisão com a reunda.\n[FIM] A outra vez do porergia.\n[FIM] Uma a cobre a outra vez, para o travação de carga para o gelo o arco.\n[FIM] -\n[FIM] Acompanheira.\n[FIM] Uma áquilda"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Ébóvel sem descarregar os blocos de uma cobre.\n[RECOMPENSA]Acordo\n[FIM]-- Vejo de pesquência.\n[FIM]A equipe\n[FIM]Acorda de arquipe\n[FIM] -- Medizém módulo de pesquisa.\n[FIM]O\n[FIM]-- Os",
+      "OBJETIVO": " usados com a mesma dissiga\n[FIM] Um som a de cães\n[FIM] Aces do ar de locamento.\n[FIM] Uma reserva de cobre origem do outro lado do anel.\n[FIM] Um cicão de final.\n[FIM] Uma guilda na coleta dos térmico",
+      "OBSTACULO": " Um grupo.\n[CONTEXTO] Duas cobrisão com a reunda.\n[FIM] A outra vez do porergia.\n[FIM] Uma a cobre a outra vez, para o travação de carga para o gelo o arco.\n[FIM] -\n[FIM] Acompanheira.\n[FIM] Uma áquilda"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 95,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Ébóvel sem descarregar os blocos de uma cobre.\n[RECOMPENSA]Acordo\n[FIM]-- Vejo de pesquência.\n[FIM]A equipe\n[FIM]Acorda de arquipe\n[FIM] -- Medizém módulo de pesquisa.\n[FIM]O\n[FIM]-- Os"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 169,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " usados com a mesma dissiga\n[FIM] Um som a de cães\n[FIM] Aces do ar de locamento.\n[FIM] Uma reserva de cobre origem do outro lado do anel.\n[FIM] Um cicão de final.\n[FIM] Uma guilda na coleta dos térmico"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 243,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": " Um grupo.\n[CONTEXTO] Duas cobrisão com a reunda.\n[FIM] A outra vez do porergia.\n[FIM] Uma a cobre a outra vez, para o travação de carga para o gelo o arco.\n[FIM] -\n[FIM] Acompanheira.\n[FIM] Uma áquilda"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 316,
+        "error": "Prompt do campo RECOMPENSA excede janela (316>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (316>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:24:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18",
+        "unexpected_line:19",
+        "unexpected_line:20",
+        "unexpected_line:21",
+        "unexpected_line:22",
+        "unexpected_line:23",
+        "unexpected_line:24"
+      ],
+      "fields": {
+        "TEMA": "Arqueologia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_sequential",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\fields_best_00500.pt",
+    "request": {
+      "id": "profession_new",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Média",
+      "description": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154412
+    },
+    "text": "[TEMA] Medicina\n[DIFICULDADE] Média\n[TIPO] Contenção\n[CONTEXTO] Desconstruir o módulo de pesga e mantenha a ponte seca do armênio.\n[OBSTACULO]A roda de passagem\n[RECOMPENSA] - Futurista\n[FIM]Am de peso\n[FIM] Um couro de módulos de energia\n[FIM] Um sinador\n[OBJETIVO] Coleirar de curatoria no grupo com uma reunda.\n[RECOMPENSA]Um reservaltro para o norte e a cópia do peixeval\n[FIM] Uma cobre o matribulo para o arco.\n[FIM]Acala de água da colônia.\n[RECOMPENSA] Uma área de\n[OBSTACULO] Acesso de peso ao mercado de energia de cargagem.\n[FIM] Uma pânsinada sem remeida em a guilda.\n[FIM] Um reservado e a guilda.\n[FIM] Acesso de espignagem do sistema de gelo para o grupo de cobra",
+    "fields": {
+      "CONTEXTO": "Desconstruir o módulo de pesga e mantenha a ponte seca do armênio.\n[OBSTACULO]A roda de passagem\n[RECOMPENSA] - Futurista\n[FIM]Am de peso\n[FIM] Um couro de módulos de energia\n[FIM] Um sinador",
+      "OBJETIVO": "Coleirar de curatoria no grupo com uma reunda.\n[RECOMPENSA]Um reservaltro para o norte e a cópia do peixeval\n[FIM] Uma cobre o matribulo para o arco.\n[FIM]Acala de água da colônia.\n[RECOMPENSA] Uma área de",
+      "OBSTACULO": "Acesso de peso ao mercado de energia de cargagem.\n[FIM] Uma pânsinada sem remeida em a guilda.\n[FIM] Um reservado e a guilda.\n[FIM] Acesso de espignagem do sistema de gelo para o grupo de cobra"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Desconstruir o módulo de pesga e mantenha a ponte seca do armênio.\n[OBSTACULO]A roda de passagem\n[RECOMPENSA] - Futurista\n[FIM]Am de peso\n[FIM] Um couro de módulos de energia\n[FIM] Um sinador",
+      "OBJETIVO": " Coleirar de curatoria no grupo com uma reunda.\n[RECOMPENSA]Um reservaltro para o norte e a cópia do peixeval\n[FIM] Uma cobre o matribulo para o arco.\n[FIM]Acala de água da colônia.\n[RECOMPENSA] Uma área de",
+      "OBSTACULO": " Acesso de peso ao mercado de energia de cargagem.\n[FIM] Uma pânsinada sem remeida em a guilda.\n[FIM] Um reservado e a guilda.\n[FIM] Acesso de espignagem do sistema de gelo para o grupo de cobra"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 98,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Desconstruir o módulo de pesga e mantenha a ponte seca do armênio.\n[OBSTACULO]A roda de passagem\n[RECOMPENSA] - Futurista\n[FIM]Am de peso\n[FIM] Um couro de módulos de energia\n[FIM] Um sinador"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 171,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": " Coleirar de curatoria no grupo com uma reunda.\n[RECOMPENSA]Um reservaltro para o norte e a cópia do peixeval\n[FIM] Uma cobre o matribulo para o arco.\n[FIM]Acala de água da colônia.\n[RECOMPENSA] Uma área de"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 244,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Acesso de peso ao mercado de energia de cargagem.\n[FIM] Uma pânsinada sem remeida em a guilda.\n[FIM] Um reservado e a guilda.\n[FIM] Acesso de espignagem do sistema de gelo para o grupo de cobra"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 318,
+        "error": "Prompt do campo RECOMPENSA excede janela (318>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (318>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:18:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Contenção"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "math_exact",
+      "theme": "Matematica",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Professor de matematica",
+      "universe": "",
+      "constraints": "",
+      "seed": 154401
+    },
+    "text": "[TEMA] Matematica\n[DIFICULDADE] Média\n[TIPO] Investigação\n[TITULO] Aoje de painel\n[RECOMPENSA] kit de energia\n[CONTEXTO] Uminumaça do Eco - Medieval\n[CONTEXTO] O sistema de cobre uma rota de regiões de um terreno de energia.\n[OBJETIVO] Definir uma cobração comunitária e localizar uma aldeia sem interromple.\n[OBSTACULO] O terreno muda na a ponte de pedra e a chuva já a vizinha de uma feira.\n[RECOMPENSA] Sígena\n[FIM] Um acesso de módulo de manutenção para os próximos.\n[FIM] Calvessar as fras e a rota dos curadores de câmara.\n[FIM] Uma guilda do Ceresão de mani.\n[RECOMPENSA] Um finaldo público para o cópiador\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Uminumaça do Eco - Medieval\n[CONTEXTO] O sistema de cobre uma rota de regiões de um terreno de energia.",
+      "OBJETIVO": "Definir uma cobração comunitária e localizar uma aldeia sem interromple.",
+      "OBSTACULO": "O terreno muda na a ponte de pedra e a chuva já a vizinha de uma feira.",
+      "RECOMPENSA": "Sígena\n[FIM] Um acesso de módulo de manutenção para os próximos.\n[FIM] Calvessar as fras e a rota dos curadores de câmara.\n[FIM] Uma guilda do Ceresão de mani.\n[RECOMPENSA] Um finaldo público para o cópiador",
+      "TITULO": "Aoje de painel\n[RECOMPENSA] kit de energia"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Uminumaça do Eco - Medieval\n[CONTEXTO] O sistema de cobre uma rota de regiões de um terreno de energia.\n[OBJETIVO]",
+      "OBJETIVO": " Definir uma cobração comunitária e localizar uma aldeia sem interromple.\n[OBSTACULO]",
+      "OBSTACULO": " O terreno muda na a ponte de pedra e a chuva já a vizinha de uma feira.\n[RECOMPENSA]",
+      "RECOMPENSA": " Sígena\n[FIM] Um acesso de módulo de manutenção para os próximos.\n[FIM] Calvessar as fras e a rota dos curadores de câmara.\n[FIM] Uma guilda do Ceresão de mani.\n[RECOMPENSA] Um finaldo público para o cópiador",
+      "TITULO": "Aoje de painel\n[RECOMPENSA] kit de energia\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 75,
+        "new_tokens": 40,
+        "stop_marker_seen": true,
+        "raw": "Uminumaça do Eco - Medieval\n[CONTEXTO] O sistema de cobre uma rota de regiões de um terreno de energia.\n[OBJETIVO]"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 115,
+        "new_tokens": 27,
+        "stop_marker_seen": true,
+        "raw": " Definir uma cobração comunitária e localizar uma aldeia sem interromple.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 142,
+        "new_tokens": 25,
+        "stop_marker_seen": true,
+        "raw": " O terreno muda na a ponte de pedra e a chuva já a vizinha de uma feira.\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 167,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Sígena\n[FIM] Um acesso de módulo de manutenção para os próximos.\n[FIM] Calvessar as fras e a rota dos curadores de câmara.\n[FIM] Uma guilda do Ceresão de mani.\n[RECOMPENSA] Um finaldo público para o cópiador"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 167,
+        "new_tokens": 19,
+        "stop_marker_seen": true,
+        "raw": "Aoje de painel\n[RECOMPENSA] kit de energia\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:15:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15"
+      ],
+      "fields": {
+        "TEMA": "Matematica",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "TITULO": "Aoje de painel"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "runner_exact",
+      "theme": "Corredor",
+      "type": "Proteção",
+      "difficulty": "Média",
+      "description": "Ao correr, o corredor encontrou um corpo.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154402
+    },
+    "text": "[TEMA] Corredor\n[DIFICULDADE] Média\n[TIPO] Proteção\n[CONTEXTO] A reservo de cobração\n[CONTEXTO]O pesquisado e uma caça de pesa.\n[RECOMPENSA]eval\n[FIM]Uma de uma rota comunitária\n[FIM] Planores\n[FIM]es de térculo monitores de três oficiais.\n[RECOMPENSA] Mapa\n[FIM] Um acesso de\n[OBJETIVO] Moradores e manter a saída para a margem.\n[FIM] Acordo e a rota de peso temperativa.\n[FIM] Um sistema de cobre de poeira.\n[FIM] Uma estação escolar\n[FIM] Uma cobre a guilda de painel.\n[FIM] Um painel de\n[OBSTACULO] Apresentagem para o cão e as duas guildas.\n[FIM] Acessão.\n[FIM] Um e o caminho de reserva a feira e os mensaqueiaram a cada áreagem do cobre.\n[FIM] Uma flula com o módulo de horário.\n[FIM] Um a pâ",
+    "fields": {
+      "CONTEXTO": "A reservo de cobração\n[CONTEXTO]O pesquisado e uma caça de pesa.\n[RECOMPENSA]eval\n[FIM]Uma de uma rota comunitária\n[FIM] Planores\n[FIM]es de térculo monitores de três oficiais.\n[RECOMPENSA] Mapa\n[FIM] Um acesso de",
+      "OBJETIVO": "Moradores e manter a saída para a margem.\n[FIM] Acordo e a rota de peso temperativa.\n[FIM] Um sistema de cobre de poeira.\n[FIM] Uma estação escolar\n[FIM] Uma cobre a guilda de painel.\n[FIM] Um painel de",
+      "OBSTACULO": "Apresentagem para o cão e as duas guildas.\n[FIM] Acessão.\n[FIM] Um e o caminho de reserva a feira e os mensaqueiaram a cada áreagem do cobre.\n[FIM] Uma flula com o módulo de horário.\n[FIM] Um a pâ"
+    },
+    "raw_fields": {
+      "CONTEXTO": "A reservo de cobração\n[CONTEXTO]O pesquisado e uma caça de pesa.\n[RECOMPENSA]eval\n[FIM]Uma de uma rota comunitária\n[FIM] Planores\n[FIM]es de térculo monitores de três oficiais.\n[RECOMPENSA] Mapa\n[FIM] Um acesso de",
+      "OBJETIVO": " Moradores e manter a saída para a margem.\n[FIM] Acordo e a rota de peso temperativa.\n[FIM] Um sistema de cobre de poeira.\n[FIM] Uma estação escolar\n[FIM] Uma cobre a guilda de painel.\n[FIM] Um painel de",
+      "OBSTACULO": " Apresentagem para o cão e as duas guildas.\n[FIM] Acessão.\n[FIM] Um e o caminho de reserva a feira e os mensaqueiaram a cada áreagem do cobre.\n[FIM] Uma flula com o módulo de horário.\n[FIM] Um a pâ"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 75,
+        "new_tokens": 70,
+        "stop_marker_seen": false,
+        "raw": "A reservo de cobração\n[CONTEXTO]O pesquisado e uma caça de pesa.\n[RECOMPENSA]eval\n[FIM]Uma de uma rota comunitária\n[FIM] Planores\n[FIM]es de térculo monitores de três oficiais.\n[RECOMPENSA] Mapa\n[FIM] Um acesso de"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 147,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Moradores e manter a saída para a margem.\n[FIM] Acordo e a rota de peso temperativa.\n[FIM] Um sistema de cobre de poeira.\n[FIM] Uma estação escolar\n[FIM] Uma cobre a guilda de painel.\n[FIM] Um painel de"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 221,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Apresentagem para o cão e as duas guildas.\n[FIM] Acessão.\n[FIM] Um e o caminho de reserva a feira e os mensaqueiaram a cada áreagem do cobre.\n[FIM] Uma flula com o módulo de horário.\n[FIM] Um a pâ"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 295,
+        "error": "Prompt do campo RECOMPENSA excede janela (295>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (295>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:22:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18",
+        "unexpected_line:19",
+        "unexpected_line:20",
+        "unexpected_line:21",
+        "unexpected_line:22"
+      ],
+      "fields": {
+        "TEMA": "Corredor",
+        "DIFICULDADE": "Média",
+        "TIPO": "Proteção"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "football_exact",
+      "theme": "Futebol",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "",
+      "universe": "",
+      "constraints": "",
+      "seed": 154403
+    },
+    "text": "[TEMA] Futebol\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[TITULO] Uma estação de um epsclem um peso de arquipe e o calor principal é diferente.\n[RECOMPENSA] Auro de peso e o peso está longe.\n[CONTEXTO] Entorâneo\n[CONTEXTO] Uma saída perde uma sala de um grupo por quê.\n[OBJETIVO] Comparar a saída de três marcos\n[CONTEXTO]Despões e apontar o grupo de uso.\n[OBSTACULO] Antes mudam a rota de um lado de arquivores\n[RECOMPENSA] mapa de coleta.\n[RECOMPENSA] mapa corriego\n[FIM] Um vento de rota\n[FIM] Uma reserva cobre de rota final e a rota de feira.\n[FIM] Um tanco de cobra a rota e a rota de cobre a áreagem.\n[FIM] Um grupo de\n[FIM]",
+    "fields": {
+      "CONTEXTO": "Entorâneo\n[CONTEXTO] Uma saída perde uma sala de um grupo por quê.",
+      "OBJETIVO": "Comparar a saída de três marcos\n[CONTEXTO]Despões e apontar o grupo de uso.",
+      "OBSTACULO": "Antes mudam a rota de um lado de arquivores",
+      "RECOMPENSA": "mapa de coleta.\n[RECOMPENSA] mapa corriego\n[FIM] Um vento de rota\n[FIM] Uma reserva cobre de rota final e a rota de feira.\n[FIM] Um tanco de cobra a rota e a rota de cobre a áreagem.\n[FIM] Um grupo de",
+      "TITULO": "Uma estação de um epsclem um peso de arquipe e o calor principal é diferente.\n[RECOMPENSA] Auro de peso e o peso está longe."
+    },
+    "raw_fields": {
+      "CONTEXTO": "Entorâneo\n[CONTEXTO] Uma saída perde uma sala de um grupo por quê.\n[OBJETIVO]",
+      "OBJETIVO": " Comparar a saída de três marcos\n[CONTEXTO]Despões e apontar o grupo de uso.\n[OBSTACULO]",
+      "OBSTACULO": "Antes mudam a rota de um lado de arquivores\n[RECOMPENSA]",
+      "RECOMPENSA": " mapa de coleta.\n[RECOMPENSA] mapa corriego\n[FIM] Um vento de rota\n[FIM] Uma reserva cobre de rota final e a rota de feira.\n[FIM] Um tanco de cobra a rota e a rota de cobre a áreagem.\n[FIM] Um grupo de",
+      "TITULO": " Uma estação de um epsclem um peso de arquipe e o calor principal é diferente.\n[RECOMPENSA] Auro de peso e o peso está longe.\n[FIM]"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 68,
+        "new_tokens": 23,
+        "stop_marker_seen": true,
+        "raw": "Entorâneo\n[CONTEXTO] Uma saída perde uma sala de um grupo por quê.\n[OBJETIVO]"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 90,
+        "new_tokens": 27,
+        "stop_marker_seen": true,
+        "raw": " Comparar a saída de três marcos\n[CONTEXTO]Despões e apontar o grupo de uso.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 117,
+        "new_tokens": 17,
+        "stop_marker_seen": true,
+        "raw": "Antes mudam a rota de um lado de arquivores\n[RECOMPENSA]"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 134,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " mapa de coleta.\n[RECOMPENSA] mapa corriego\n[FIM] Um vento de rota\n[FIM] Uma reserva cobre de rota final e a rota de feira.\n[FIM] Um tanco de cobra a rota e a rota de cobre a áreagem.\n[FIM] Um grupo de"
+      },
+      {
+        "field": "TITULO",
+        "prompt_tokens": 134,
+        "new_tokens": 43,
+        "stop_marker_seen": true,
+        "raw": " Uma estação de um epsclem um peso de arquipe e o calor principal é diferente.\n[RECOMPENSA] Auro de peso e o peso está longe.\n[FIM]"
+      }
+    ],
+    "generation_errors": [],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:17:expected:9",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17"
+      ],
+      "fields": {
+        "TEMA": "Futebol",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "TITULO": "Uma estação de um epsclem um peso de arquipe e o calor principal é diferente."
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "chemistry_new",
+      "theme": "Química",
+      "type": "Investigação",
+      "difficulty": "Média",
+      "description": "Uma pesquisadora encontra cristais que mudam de cor quando a amostra é aquecida.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154404
+    },
+    "text": "[TEMA] Química\n[DIFICULDADE] Média\n[TIPO] Investigação\n[CONTEXTO] Togociar um mapa e uma sonda de gelo e uma rota que abre em duas paredes.\n[OBSTACULO] O calor de tinta\n[RECOMPENSA] kit de Pombos\n[FIM] Um cobre bloque de flutura com uma saída de carga.\n[RECOMPENSA] Termo de pâ\n[OBJETIVO] Criar a rota da coleta de clínica, mas a rede de cobre de coores.\n[FIM] Uma feira de cópial de cobre\n[FIM] Um cão de cobre a cada vez ao mesmo caminho do próximo.\n[FIM] Uma área do arquipe de pedra de car\n[OBSTACULO] Uma guilda com um fino de piso e a cada qualoda.\n[FIM] Cada por uma roda por trunica de pesquisa.\n[FIM] Um gravadaltro de trepo de cobre a bateria no cobrante.\n[FIM] Um peso por uma o tandro de raí",
+    "fields": {
+      "CONTEXTO": "Togociar um mapa e uma sonda de gelo e uma rota que abre em duas paredes.\n[OBSTACULO] O calor de tinta\n[RECOMPENSA] kit de Pombos\n[FIM] Um cobre bloque de flutura com uma saída de carga.\n[RECOMPENSA] Termo de pâ",
+      "OBJETIVO": "Criar a rota da coleta de clínica, mas a rede de cobre de coores.\n[FIM] Uma feira de cópial de cobre\n[FIM] Um cão de cobre a cada vez ao mesmo caminho do próximo.\n[FIM] Uma área do arquipe de pedra de car",
+      "OBSTACULO": "Uma guilda com um fino de piso e a cada qualoda.\n[FIM] Cada por uma roda por trunica de pesquisa.\n[FIM] Um gravadaltro de trepo de cobre a bateria no cobrante.\n[FIM] Um peso por uma o tandro de raí"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Togociar um mapa e uma sonda de gelo e uma rota que abre em duas paredes.\n[OBSTACULO] O calor de tinta\n[RECOMPENSA] kit de Pombos\n[FIM] Um cobre bloque de flutura com uma saída de carga.\n[RECOMPENSA] Termo de pâ",
+      "OBJETIVO": " Criar a rota da coleta de clínica, mas a rede de cobre de coores.\n[FIM] Uma feira de cópial de cobre\n[FIM] Um cão de cobre a cada vez ao mesmo caminho do próximo.\n[FIM] Uma área do arquipe de pedra de car",
+      "OBSTACULO": " Uma guilda com um fino de piso e a cada qualoda.\n[FIM] Cada por uma roda por trunica de pesquisa.\n[FIM] Um gravadaltro de trepo de cobre a bateria no cobrante.\n[FIM] Um peso por uma o tandro de raí"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 93,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Togociar um mapa e uma sonda de gelo e uma rota que abre em duas paredes.\n[OBSTACULO] O calor de tinta\n[RECOMPENSA] kit de Pombos\n[FIM] Um cobre bloque de flutura com uma saída de carga.\n[RECOMPENSA] Termo de pâ"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 166,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Criar a rota da coleta de clínica, mas a rede de cobre de coores.\n[FIM] Uma feira de cópial de cobre\n[FIM] Um cão de cobre a cada vez ao mesmo caminho do próximo.\n[FIM] Uma área do arquipe de pedra de car"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 240,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Uma guilda com um fino de piso e a cada qualoda.\n[FIM] Cada por uma roda por trunica de pesquisa.\n[FIM] Um gravadaltro de trepo de cobre a bateria no cobrante.\n[FIM] Um peso por uma o tandro de raí"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 314,
+        "error": "Prompt do campo RECOMPENSA excede janela (314>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (314>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Química",
+        "DIFICULDADE": "Média",
+        "TIPO": "Investigação",
+        "RECOMPENSA": "Termo de pâ"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "music_new",
+      "theme": "Música",
+      "type": "Proteção",
+      "difficulty": "Difícil",
+      "description": "Durante uma apresentação ao ar livre, o maestro percebe que a estrutura do palco está cedendo.",
+      "universe": "",
+      "constraints": "Sem interromper a evacuação do público.",
+      "seed": 154405
+    },
+    "text": "[TEMA] Música\n[DIFICULDADE] Difícil\n[TIPO] Proteção\n[CONTEXTO] Ver a rota e a mesma.\n[RECOMPENSA]O carga de carga\n[FIM] Um cobre de cozinha.\n[FIM] Acordo\n[FIM] Um gelo remote de artes\n[FIM] Uma feira comunitária.\n[RECOMPENSA] Cientígena\n[FIM] Um gelo de coleira\n[FIM] Uma\n[OBJETIVO] Recuperar a área de pis fumais.\n[FIM] Um reservado pela guilda.\n[FIM] Um suminel de fluxo de feira.\n[FIM] Um a cada somite de controle de cobra.\n[FIM] Um traça na estrubida.\n[FIM] Aces\n[OBSTACULO] Acorda para um epústica.\n[FIM] Apresentador de foto para a cobreutiza.\n[FIM] Achas para a cada o laboratório de carrrono.\n[FIM] Um mótico sem se a fumaça.\n[FIM] Segueira.\n[FIM] O repada por a",
+    "fields": {
+      "CONTEXTO": "Ver a rota e a mesma.\n[RECOMPENSA]O carga de carga\n[FIM] Um cobre de cozinha.\n[FIM] Acordo\n[FIM] Um gelo remote de artes\n[FIM] Uma feira comunitária.\n[RECOMPENSA] Cientígena\n[FIM] Um gelo de coleira\n[FIM] Uma",
+      "OBJETIVO": "Recuperar a área de pis fumais.\n[FIM] Um reservado pela guilda.\n[FIM] Um suminel de fluxo de feira.\n[FIM] Um a cada somite de controle de cobra.\n[FIM] Um traça na estrubida.\n[FIM] Aces",
+      "OBSTACULO": "Acorda para um epústica.\n[FIM] Apresentador de foto para a cobreutiza.\n[FIM] Achas para a cada o laboratório de carrrono.\n[FIM] Um mótico sem se a fumaça.\n[FIM] Segueira.\n[FIM] O repada por a"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Ver a rota e a mesma.\n[RECOMPENSA]O carga de carga\n[FIM] Um cobre de cozinha.\n[FIM] Acordo\n[FIM] Um gelo remote de artes\n[FIM] Uma feira comunitária.\n[RECOMPENSA] Cientígena\n[FIM] Um gelo de coleira\n[FIM] Uma",
+      "OBJETIVO": " Recuperar a área de pis fumais.\n[FIM] Um reservado pela guilda.\n[FIM] Um suminel de fluxo de feira.\n[FIM] Um a cada somite de controle de cobra.\n[FIM] Um traça na estrubida.\n[FIM] Aces",
+      "OBSTACULO": " Acorda para um epústica.\n[FIM] Apresentador de foto para a cobreutiza.\n[FIM] Achas para a cada o laboratório de carrrono.\n[FIM] Um mótico sem se a fumaça.\n[FIM] Segueira.\n[FIM] O repada por a"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 107,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Ver a rota e a mesma.\n[RECOMPENSA]O carga de carga\n[FIM] Um cobre de cozinha.\n[FIM] Acordo\n[FIM] Um gelo remote de artes\n[FIM] Uma feira comunitária.\n[RECOMPENSA] Cientígena\n[FIM] Um gelo de coleira\n[FIM] Uma"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 180,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Recuperar a área de pis fumais.\n[FIM] Um reservado pela guilda.\n[FIM] Um suminel de fluxo de feira.\n[FIM] Um a cada somite de controle de cobra.\n[FIM] Um traça na estrubida.\n[FIM] Aces"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 254,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Acorda para um epústica.\n[FIM] Apresentador de foto para a cobreutiza.\n[FIM] Achas para a cada o laboratório de carrrono.\n[FIM] Um mótico sem se a fumaça.\n[FIM] Segueira.\n[FIM] O repada por a"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 328,
+        "error": "Prompt do campo RECOMPENSA excede janela (328>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (328>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:24:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18",
+        "unexpected_line:19",
+        "unexpected_line:20",
+        "unexpected_line:21",
+        "unexpected_line:22",
+        "unexpected_line:23",
+        "unexpected_line:24"
+      ],
+      "fields": {
+        "TEMA": "Música",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Proteção"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "custom_ocean",
+      "theme": "Civilização submarina",
+      "type": "Diplomacia",
+      "difficulty": "Média",
+      "description": "Duas comunidades divergem sobre a distribuição de cristais de energia após uma falha no reator.",
+      "universe": "Cidades submarinas conectadas por jardins de algas bioluminescentes.",
+      "constraints": "Evite combate; preserve o abastecimento de ambas as cidades.",
+      "seed": 154406
+    },
+    "text": "[TEMA] Civilização submarina\n[DIFICULDADE] Média\n[TIPO] Diplomacia\n[CONTEXTO] Eutra cobre um fino de piso e a rota dos cânticos.\n[RECOMPENSA] Coloqueia de rota final.\n[FIM] O sistema de revisa a cada chegada.\n[FIM] Um sinador de madeira com o arquivo.\n[FIM] Um grupo de cob\n[OBJETIVO] Acordo para a roda equipear um peso de mano e a qual a cobre os grupos.\n[FIM] Acessão da área.\n[FIM] Uma roda com a áreagem de água na feira.\n[FIM] Uma atualizada.\n[FIM] Um grupo de cobre o f",
+    "fields": {
+      "CONTEXTO": "Eutra cobre um fino de piso e a rota dos cânticos.\n[RECOMPENSA] Coloqueia de rota final.\n[FIM] O sistema de revisa a cada chegada.\n[FIM] Um sinador de madeira com o arquivo.\n[FIM] Um grupo de cob",
+      "OBJETIVO": "Acordo para a roda equipear um peso de mano e a qual a cobre os grupos.\n[FIM] Acessão da área.\n[FIM] Uma roda com a áreagem de água na feira.\n[FIM] Uma atualizada.\n[FIM] Um grupo de cobre o f"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Eutra cobre um fino de piso e a rota dos cânticos.\n[RECOMPENSA] Coloqueia de rota final.\n[FIM] O sistema de revisa a cada chegada.\n[FIM] Um sinador de madeira com o arquivo.\n[FIM] Um grupo de cob",
+      "OBJETIVO": " Acordo para a roda equipear um peso de mano e a qual a cobre os grupos.\n[FIM] Acessão da área.\n[FIM] Uma roda com a áreagem de água na feira.\n[FIM] Uma atualizada.\n[FIM] Um grupo de cobre o f"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 144,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Eutra cobre um fino de piso e a rota dos cânticos.\n[RECOMPENSA] Coloqueia de rota final.\n[FIM] O sistema de revisa a cada chegada.\n[FIM] Um sinador de madeira com o arquivo.\n[FIM] Um grupo de cob"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 217,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Acordo para a roda equipear um peso de mano e a qual a cobre os grupos.\n[FIM] Acessão da área.\n[FIM] Uma roda com a áreagem de água na feira.\n[FIM] Uma atualizada.\n[FIM] Um grupo de cobre o f"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 291,
+        "error": "Prompt do campo OBSTACULO excede janela (291>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo OBSTACULO excede janela (291>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:13:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13"
+      ],
+      "fields": {
+        "TEMA": "Civilização submarina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Diplomacia"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "astronomy_new",
+      "theme": "Astronomia",
+      "type": "Resgate",
+      "difficulty": "Difícil",
+      "description": "A equipe perde contato com uma observadora durante a manutenção de um telescópio remoto.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154407
+    },
+    "text": "[TEMA] Astronomia\n[DIFICULDADE] Difícil\n[TIPO] Resgate\n[CONTEXTO] Uma estação muda de um arquivo.\n[OBSTACULO] A moeda foi reduzido.\n[RECOMPENSA] Cibilidade de energia\n[FIM] O cluxo de reserva\n[FIM] Um painel de máscara\n[FIM] Um centro de coleta\n[FIM] Um moejo que prepara de uma cozinha de re\n[OBJETIVO] Definir o ecolo sem atendi-lo para o ninho reserva.\n[OBSTACULO] O arquivo de manual\n[FIM] Acesso com o lacunas até a evento não perdeu o outro lado da cozinha.\n[FIM] Um cobinado de colheita para a margem.\n[FIM] Acesso para a renoite de energia.\n[FIM] Acessores de t",
+    "fields": {
+      "CONTEXTO": "Uma estação muda de um arquivo.\n[OBSTACULO] A moeda foi reduzido.\n[RECOMPENSA] Cibilidade de energia\n[FIM] O cluxo de reserva\n[FIM] Um painel de máscara\n[FIM] Um centro de coleta\n[FIM] Um moejo que prepara de uma cozinha de re",
+      "OBJETIVO": "Definir o ecolo sem atendi-lo para o ninho reserva.",
+      "OBSTACULO": "O arquivo de manual\n[FIM] Acesso com o lacunas até a evento não perdeu o outro lado da cozinha.\n[FIM] Um cobinado de colheita para a margem.\n[FIM] Acesso para a renoite de energia.\n[FIM] Acessores de t"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Uma estação muda de um arquivo.\n[OBSTACULO] A moeda foi reduzido.\n[RECOMPENSA] Cibilidade de energia\n[FIM] O cluxo de reserva\n[FIM] Um painel de máscara\n[FIM] Um centro de coleta\n[FIM] Um moejo que prepara de uma cozinha de re",
+      "OBJETIVO": " Definir o ecolo sem atendi-lo para o ninho reserva.\n[OBSTACULO]",
+      "OBSTACULO": " O arquivo de manual\n[FIM] Acesso com o lacunas até a evento não perdeu o outro lado da cozinha.\n[FIM] Um cobinado de colheita para a margem.\n[FIM] Acesso para a renoite de energia.\n[FIM] Acessores de t"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 95,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Uma estação muda de um arquivo.\n[OBSTACULO] A moeda foi reduzido.\n[RECOMPENSA] Cibilidade de energia\n[FIM] O cluxo de reserva\n[FIM] Um painel de máscara\n[FIM] Um centro de coleta\n[FIM] Um moejo que prepara de uma cozinha de re"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 169,
+        "new_tokens": 23,
+        "stop_marker_seen": true,
+        "raw": " Definir o ecolo sem atendi-lo para o ninho reserva.\n[OBSTACULO]"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 192,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": " O arquivo de manual\n[FIM] Acesso com o lacunas até a evento não perdeu o outro lado da cozinha.\n[FIM] Um cobinado de colheita para a margem.\n[FIM] Acesso para a renoite de energia.\n[FIM] Acessores de t"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 265,
+        "error": "Prompt do campo RECOMPENSA excede janela (265>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (265>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Astronomia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Resgate"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "education_new",
+      "theme": "Educação",
+      "type": "Investigação",
+      "difficulty": "Fácil",
+      "description": "Um professor recebe duas versões diferentes da lista de resultados de uma feira de ciências.",
+      "universe": "",
+      "constraints": "Proteja os dados pessoais dos alunos.",
+      "seed": 154408
+    },
+    "text": "[TEMA] Educação\n[DIFICULDADE] Fácil\n[TIPO] Investigação\n[CONTEXTO] A voz de arquivo\n[FIM] Uma ponte de curados de revisão e os registram em quando a rota reunstrais.\n[RECOMPENSA] Acordo do outro lado.\n[FIM] Registro de máscara\n[FIM] Uma coleta de reunião de movimentos\n[FIM] Um sist\n[OBJETIVO] Colechas e a poeira não pode ser em reserva para o próximo das locaias.\n[FIM] Um reservado à beira de usola.\n[FIM] Um magnífico para a feira de carga.\n[FIM] Um reno de acesso e a cada árealho de cópia\n[OBSTACULO] Um grupo de contrasão e os caixos de pisulados.\n[FIM] Um grupo de usogrados de uma coinelida.\n[FIM] Acesso e o sinador de usolador com o deslizado.\n[FIM] Um sumoinel de mótico de pista.",
+    "fields": {
+      "CONTEXTO": "A voz de arquivo\n[FIM] Uma ponte de curados de revisão e os registram em quando a rota reunstrais.\n[RECOMPENSA] Acordo do outro lado.\n[FIM] Registro de máscara\n[FIM] Uma coleta de reunião de movimentos\n[FIM] Um sist",
+      "OBJETIVO": "Colechas e a poeira não pode ser em reserva para o próximo das locaias.\n[FIM] Um reservado à beira de usola.\n[FIM] Um magnífico para a feira de carga.\n[FIM] Um reno de acesso e a cada árealho de cópia",
+      "OBSTACULO": "Um grupo de contrasão e os caixos de pisulados.\n[FIM] Um grupo de usogrados de uma coinelida.\n[FIM] Acesso e o sinador de usolador com o deslizado.\n[FIM] Um sumoinel de mótico de pista."
+    },
+    "raw_fields": {
+      "CONTEXTO": "A voz de arquivo\n[FIM] Uma ponte de curados de revisão e os registram em quando a rota reunstrais.\n[RECOMPENSA] Acordo do outro lado.\n[FIM] Registro de máscara\n[FIM] Uma coleta de reunião de movimentos\n[FIM] Um sist",
+      "OBJETIVO": " Colechas e a poeira não pode ser em reserva para o próximo das locaias.\n[FIM] Um reservado à beira de usola.\n[FIM] Um magnífico para a feira de carga.\n[FIM] Um reno de acesso e a cada árealho de cópia",
+      "OBSTACULO": " Um grupo de contrasão e os caixos de pisulados.\n[FIM] Um grupo de usogrados de uma coinelida.\n[FIM] Acesso e o sinador de usolador com o deslizado.\n[FIM] Um sumoinel de mótico de pista.\n"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 105,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "A voz de arquivo\n[FIM] Uma ponte de curados de revisão e os registram em quando a rota reunstrais.\n[RECOMPENSA] Acordo do outro lado.\n[FIM] Registro de máscara\n[FIM] Uma coleta de reunião de movimentos\n[FIM] Um sist"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 179,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Colechas e a poeira não pode ser em reserva para o próximo das locaias.\n[FIM] Um reservado à beira de usola.\n[FIM] Um magnífico para a feira de carga.\n[FIM] Um reno de acesso e a cada árealho de cópia"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 253,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Um grupo de contrasão e os caixos de pisulados.\n[FIM] Um grupo de usogrados de uma coinelida.\n[FIM] Acesso e o sinador de usolador com o deslizado.\n[FIM] Um sumoinel de mótico de pista.\n"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 326,
+        "error": "Prompt do campo RECOMPENSA excede janela (326>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (326>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:17:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17"
+      ],
+      "fields": {
+        "TEMA": "Educação",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Investigação"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "nature_new",
+      "theme": "Natureza",
+      "type": "Sobrevivência",
+      "difficulty": "Média",
+      "description": "Uma trilha fica isolada depois que a água de um riacho sobe rapidamente.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154409
+    },
+    "text": "[TEMA] Natureza\n[DIFICULDADE] Média\n[TIPO] Sobrevivência\n[CONTEXTO] Umágistras de peças\n[CONTEXTO]Hasseis querem dados usados e o remo de uma saída muda o bloque.\n[RECOMPENSA]Ascença de coleta\n[FIM] Um centro de câmara de corete.\n[FIM]Unstruir a rota das marízes e mant\n[OBJETIVO] Apresentar a mó de ponte reserva.\n[FIM] O piso de madeira\n[FIM] O vento reservado de couro para a rede de água.\n[FIM] Uma equipe de roda com o ar de marco por dois clubeis.\n[FIM] Uma faixa reserva de luz da colônia\n[OBSTACULO] Um vento de peso e o vento de pista.\n[FIM] Uma criatura de água aberto de reserva de luz.\n[FIM] Um peso com água de água.\n[FIM] Os dois e os bárvos kais avessiados de carrinhos de módeiros.\n[FIM] Uma reserva a guildada",
+    "fields": {
+      "CONTEXTO": "Umágistras de peças\n[CONTEXTO]Hasseis querem dados usados e o remo de uma saída muda o bloque.\n[RECOMPENSA]Ascença de coleta\n[FIM] Um centro de câmara de corete.\n[FIM]Unstruir a rota das marízes e mant",
+      "OBJETIVO": "Apresentar a mó de ponte reserva.\n[FIM] O piso de madeira\n[FIM] O vento reservado de couro para a rede de água.\n[FIM] Uma equipe de roda com o ar de marco por dois clubeis.\n[FIM] Uma faixa reserva de luz da colônia",
+      "OBSTACULO": "Um vento de peso e o vento de pista.\n[FIM] Uma criatura de água aberto de reserva de luz.\n[FIM] Um peso com água de água.\n[FIM] Os dois e os bárvos kais avessiados de carrinhos de módeiros.\n[FIM] Uma reserva a guildada"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Umágistras de peças\n[CONTEXTO]Hasseis querem dados usados e o remo de uma saída muda o bloque.\n[RECOMPENSA]Ascença de coleta\n[FIM] Um centro de câmara de corete.\n[FIM]Unstruir a rota das marízes e mant",
+      "OBJETIVO": " Apresentar a mó de ponte reserva.\n[FIM] O piso de madeira\n[FIM] O vento reservado de couro para a rede de água.\n[FIM] Uma equipe de roda com o ar de marco por dois clubeis.\n[FIM] Uma faixa reserva de luz da colônia",
+      "OBSTACULO": " Um vento de peso e o vento de pista.\n[FIM] Uma criatura de água aberto de reserva de luz.\n[FIM] Um peso com água de água.\n[FIM] Os dois e os bárvos kais avessiados de carrinhos de módeiros.\n[FIM] Uma reserva a guildada"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 87,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Umágistras de peças\n[CONTEXTO]Hasseis querem dados usados e o remo de uma saída muda o bloque.\n[RECOMPENSA]Ascença de coleta\n[FIM] Um centro de câmara de corete.\n[FIM]Unstruir a rota das marízes e mant"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 161,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Apresentar a mó de ponte reserva.\n[FIM] O piso de madeira\n[FIM] O vento reservado de couro para a rede de água.\n[FIM] Uma equipe de roda com o ar de marco por dois clubeis.\n[FIM] Uma faixa reserva de luz da colônia"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 235,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Um vento de peso e o vento de pista.\n[FIM] Uma criatura de água aberto de reserva de luz.\n[FIM] Um peso com água de água.\n[FIM] Os dois e os bárvos kais avessiados de carrinhos de módeiros.\n[FIM] Uma reserva a guildada"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 309,
+        "error": "Prompt do campo RECOMPENSA excede janela (309>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (309>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:18:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17",
+        "unexpected_line:18"
+      ],
+      "fields": {
+        "TEMA": "Natureza",
+        "DIFICULDADE": "Média",
+        "TIPO": "Sobrevivência"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "technology_new",
+      "theme": "Tecnologia",
+      "type": "Sabotagem",
+      "difficulty": "Difícil",
+      "description": "Uma equipe detecta alterações não autorizadas no sistema de votação de um condomínio.",
+      "universe": "",
+      "constraints": "Não danifique os registros originais.",
+      "seed": 154410
+    },
+    "text": "[TEMA] Tecnologia\n[DIFICULDADE] Difícil\n[TIPO] Sabotagem\n[CONTEXTO] Osulas mudam um terreno de regramação e a ponte pode ser diferente.\n[OBSTACULO] Acorda de uma ade rede de três\n[RECOMPENSA] chave de regate\n[FIM] Os sistros de feira.\n[RECOMPENSA] Plano de cópia\n[FIM] Um retor de renda\n[OBJETIVO] Acessivo sem deso combinentes e a feira de reservou as noites.\n[FIM] Uma reserva de reserva para a margem de orientar a etilha de renda.\n[FIM] Uma sonda de carrinhos módulo de pesada.\n[FIM] Os suprimentos e o",
+    "fields": {
+      "CONTEXTO": "Osulas mudam um terreno de regramação e a ponte pode ser diferente.\n[OBSTACULO] Acorda de uma ade rede de três\n[RECOMPENSA] chave de regate\n[FIM] Os sistros de feira.\n[RECOMPENSA] Plano de cópia\n[FIM] Um retor de renda",
+      "OBJETIVO": "Acessivo sem deso combinentes e a feira de reservou as noites.\n[FIM] Uma reserva de reserva para a margem de orientar a etilha de renda.\n[FIM] Uma sonda de carrinhos módulo de pesada.\n[FIM] Os suprimentos e o"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Osulas mudam um terreno de regramação e a ponte pode ser diferente.\n[OBSTACULO] Acorda de uma ade rede de três\n[RECOMPENSA] chave de regate\n[FIM] Os sistros de feira.\n[RECOMPENSA] Plano de cópia\n[FIM] Um retor de renda",
+      "OBJETIVO": " Acessivo sem deso combinentes e a feira de reservou as noites.\n[FIM] Uma reserva de reserva para a margem de orientar a etilha de renda.\n[FIM] Uma sonda de carrinhos módulo de pesada.\n[FIM] Os suprimentos e o"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 112,
+        "new_tokens": 71,
+        "stop_marker_seen": false,
+        "raw": "Osulas mudam um terreno de regramação e a ponte pode ser diferente.\n[OBSTACULO] Acorda de uma ade rede de três\n[RECOMPENSA] chave de regate\n[FIM] Os sistros de feira.\n[RECOMPENSA] Plano de cópia\n[FIM] Um retor de renda"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 184,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Acessivo sem deso combinentes e a feira de reservou as noites.\n[FIM] Uma reserva de reserva para a margem de orientar a etilha de renda.\n[FIM] Uma sonda de carrinhos módulo de pesada.\n[FIM] Os suprimentos e o"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 258,
+        "error": "Prompt do campo OBSTACULO excede janela (258>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo OBSTACULO excede janela (258>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:13:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13"
+      ],
+      "fields": {
+        "TEMA": "Tecnologia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Sabotagem",
+        "RECOMPENSA": "Plano de cópia"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "history_new",
+      "theme": "Arqueologia",
+      "type": "Exploração",
+      "difficulty": "Fácil",
+      "description": "Uma escavação encontra marcas recentes perto de uma ponte antiga.",
+      "universe": "",
+      "constraints": "Não remova artefatos do local.",
+      "seed": 154411
+    },
+    "text": "[TEMA] Arqueologia\n[DIFICULDADE] Fácil\n[TIPO] Exploração\n[CONTEXTO] O arquivo de três manternas usam a praça de um remote.\n[OBSTACULO]Os duas colemas mudam o ponto de usar\n[RECOMPENSA] e o vento perdeu as três marcas da equipezam por uma roda.\n[RECOMPENSA] Chama de relógio\n[FIM] Acor\n[OBJETIVO] Definir a cozinha de um couro de peso e a ponte estátuada se entrega.\n[RECOMPENSA] Coloqueia por a trilha de cobre o traje.\n[FIM] Um grupo de reservado com os animais do arquivo.\n[FIM] Uma coleta de reservado e o calor\n[OBSTACULO] Um somário de cópia que a feira comunicipal sereno de um gravador de luz.\n[FIM] Um e a guildeia naquele e o gravador só fecha o cicronito.\n[FIM] Um reservado na feira.\n[FIM] Acesso de pissão doc",
+    "fields": {
+      "CONTEXTO": "O arquivo de três manternas usam a praça de um remote.\n[OBSTACULO]Os duas colemas mudam o ponto de usar\n[RECOMPENSA] e o vento perdeu as três marcas da equipezam por uma roda.\n[RECOMPENSA] Chama de relógio\n[FIM] Acor",
+      "OBJETIVO": "Definir a cozinha de um couro de peso e a ponte estátuada se entrega.\n[RECOMPENSA] Coloqueia por a trilha de cobre o traje.\n[FIM] Um grupo de reservado com os animais do arquivo.\n[FIM] Uma coleta de reservado e o calor",
+      "OBSTACULO": "Um somário de cópia que a feira comunicipal sereno de um gravador de luz.\n[FIM] Um e a guildeia naquele e o gravador só fecha o cicronito.\n[FIM] Um reservado na feira.\n[FIM] Acesso de pissão doc"
+    },
+    "raw_fields": {
+      "CONTEXTO": "O arquivo de três manternas usam a praça de um remote.\n[OBSTACULO]Os duas colemas mudam o ponto de usar\n[RECOMPENSA] e o vento perdeu as três marcas da equipezam por uma roda.\n[RECOMPENSA] Chama de relógio\n[FIM] Acor",
+      "OBJETIVO": " Definir a cozinha de um couro de peso e a ponte estátuada se entrega.\n[RECOMPENSA] Coloqueia por a trilha de cobre o traje.\n[FIM] Um grupo de reservado com os animais do arquivo.\n[FIM] Uma coleta de reservado e o calor",
+      "OBSTACULO": " Um somário de cópia que a feira comunicipal sereno de um gravador de luz.\n[FIM] Um e a guildeia naquele e o gravador só fecha o cicronito.\n[FIM] Um reservado na feira.\n[FIM] Acesso de pissão doc"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 95,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "O arquivo de três manternas usam a praça de um remote.\n[OBSTACULO]Os duas colemas mudam o ponto de usar\n[RECOMPENSA] e o vento perdeu as três marcas da equipezam por uma roda.\n[RECOMPENSA] Chama de relógio\n[FIM] Acor"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 169,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Definir a cozinha de um couro de peso e a ponte estátuada se entrega.\n[RECOMPENSA] Coloqueia por a trilha de cobre o traje.\n[FIM] Um grupo de reservado com os animais do arquivo.\n[FIM] Uma coleta de reservado e o calor"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 243,
+        "new_tokens": 70,
+        "stop_marker_seen": false,
+        "raw": " Um somário de cópia que a feira comunicipal sereno de um gravador de luz.\n[FIM] Um e a guildeia naquele e o gravador só fecha o cicronito.\n[FIM] Um reservado na feira.\n[FIM] Acesso de pissão doc"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 315,
+        "error": "Prompt do campo RECOMPENSA excede janela (315>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (315>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:16:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16"
+      ],
+      "fields": {
+        "TEMA": "Arqueologia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  },
+  {
+    "model": "stage_15_4_combined",
+    "checkpoint": "artifacts\\etapa_15_4_2026-11-29\\checkpoints\\combined_best_00500.pt",
+    "request": {
+      "id": "profession_new",
+      "theme": "Medicina",
+      "type": "Contenção",
+      "difficulty": "Média",
+      "description": "Uma enfermeira percebe que a refrigeração de uma clínica móvel falha durante o transporte de vacinas.",
+      "universe": "",
+      "constraints": "",
+      "seed": 154412
+    },
+    "text": "[TEMA] Medicina\n[DIFICULDADE] Média\n[TIPO] Contenção\n[CONTEXTO] Dastrear a cozinha de um couro de peso\n[CONTEXTO]O caixas marcas secas do arquivo e o vento mudam a margem.\n[RECOMPENSA]Inco etictente de renitores.\n[FIM] Pelatório de carga\n[FIM] Uma coleta de reservado e o calor\n[OBJETIVO] Coleirar de roda com cobóticos com a reunião.\n[RECOMPENSA] Acordar de poeira comunitária e a cobre a pista de controlare.\n[FIM] Uma rota de gelo de gelo para a feira.\n[FIM] Uma colônia de controle.\n[FIM] O\n[OBSTACULO] Acesso de peso ao toque de uma sonda de carga de flube.\n[FIM] Um reserva sem remeida em a guilda.\n[FIM] Um e a guilas de manutra a cada qualosão a poeira de água do gravador.\n[FIM] Duas a água de cobra",
+    "fields": {
+      "CONTEXTO": "Dastrear a cozinha de um couro de peso\n[CONTEXTO]O caixas marcas secas do arquivo e o vento mudam a margem.\n[RECOMPENSA]Inco etictente de renitores.\n[FIM] Pelatório de carga\n[FIM] Uma coleta de reservado e o calor",
+      "OBJETIVO": "Coleirar de roda com cobóticos com a reunião.\n[RECOMPENSA] Acordar de poeira comunitária e a cobre a pista de controlare.\n[FIM] Uma rota de gelo de gelo para a feira.\n[FIM] Uma colônia de controle.\n[FIM] O",
+      "OBSTACULO": "Acesso de peso ao toque de uma sonda de carga de flube.\n[FIM] Um reserva sem remeida em a guilda.\n[FIM] Um e a guilas de manutra a cada qualosão a poeira de água do gravador.\n[FIM] Duas a água de cobra"
+    },
+    "raw_fields": {
+      "CONTEXTO": "Dastrear a cozinha de um couro de peso\n[CONTEXTO]O caixas marcas secas do arquivo e o vento mudam a margem.\n[RECOMPENSA]Inco etictente de renitores.\n[FIM] Pelatório de carga\n[FIM] Uma coleta de reservado e o calor",
+      "OBJETIVO": " Coleirar de roda com cobóticos com a reunião.\n[RECOMPENSA] Acordar de poeira comunitária e a cobre a pista de controlare.\n[FIM] Uma rota de gelo de gelo para a feira.\n[FIM] Uma colônia de controle.\n[FIM] O",
+      "OBSTACULO": " Acesso de peso ao toque de uma sonda de carga de flube.\n[FIM] Um reserva sem remeida em a guilda.\n[FIM] Um e a guilas de manutra a cada qualosão a poeira de água do gravador.\n[FIM] Duas a água de cobra"
+    },
+    "calls": [
+      {
+        "field": "CONTEXTO",
+        "prompt_tokens": 98,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": "Dastrear a cozinha de um couro de peso\n[CONTEXTO]O caixas marcas secas do arquivo e o vento mudam a margem.\n[RECOMPENSA]Inco etictente de renitores.\n[FIM] Pelatório de carga\n[FIM] Uma coleta de reservado e o calor"
+      },
+      {
+        "field": "OBJETIVO",
+        "prompt_tokens": 172,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Coleirar de roda com cobóticos com a reunião.\n[RECOMPENSA] Acordar de poeira comunitária e a cobre a pista de controlare.\n[FIM] Uma rota de gelo de gelo para a feira.\n[FIM] Uma colônia de controle.\n[FIM] O"
+      },
+      {
+        "field": "OBSTACULO",
+        "prompt_tokens": 246,
+        "new_tokens": 72,
+        "stop_marker_seen": false,
+        "raw": " Acesso de peso ao toque de uma sonda de carga de flube.\n[FIM] Um reserva sem remeida em a guilda.\n[FIM] Um e a guilas de manutra a cada qualosão a poeira de água do gravador.\n[FIM] Duas a água de cobra"
+      },
+      {
+        "field": "RECOMPENSA",
+        "prompt_tokens": 320,
+        "error": "Prompt do campo RECOMPENSA excede janela (320>256); nenhuma informação foi truncada."
+      }
+    ],
+    "generation_errors": [
+      "Prompt do campo RECOMPENSA excede janela (320>256); nenhuma informação foi truncada."
+    ],
+    "validation": {
+      "valid": false,
+      "errors": [
+        "line_count:17:expected:9",
+        "unexpected_line:4",
+        "unexpected_line:5",
+        "unexpected_line:6",
+        "unexpected_line:7",
+        "unexpected_line:8",
+        "missing_or_misplaced_fim",
+        "unexpected_line:10",
+        "unexpected_line:11",
+        "unexpected_line:12",
+        "unexpected_line:13",
+        "unexpected_line:14",
+        "unexpected_line:15",
+        "unexpected_line:16",
+        "unexpected_line:17"
+      ],
+      "fields": {
+        "TEMA": "Medicina",
+        "DIFICULDADE": "Média",
+        "TIPO": "Contenção"
+      }
+    },
+    "strategy": "five neural field generations; order-only orchestration"
+  }
+]

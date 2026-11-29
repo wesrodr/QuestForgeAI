@@ -1,0 +1,31 @@
+{
+  "schema": "questforge-v4-pretraining-mixture-index-v1",
+  "sources": [
+    "brazilian_literature",
+    "wikipedia_pt",
+    "historinhas"
+  ],
+  "split_index_files": {
+    "train": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_121758\\pretraining\\train_index.jsonl",
+    "validation": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_121758\\pretraining\\validation_index.jsonl"
+  },
+  "unique_documents": {
+    "train": 253,
+    "validation": 13
+  },
+  "unique_questforge_tokens": {
+    "train": 4274146,
+    "validation": 482468
+  },
+  "text_copied": false,
+  "weights": null,
+  "weight_policy": "not fixed; choose after review of per-source token availability",
+  "excluded": {
+    "classicc_pt": "unverified license, quarantine only"
+  },
+  "reserved_test": {
+    "questforge_missions": 50,
+    "aya_dataset_pt": 250,
+    "contents_read": false
+  }
+}

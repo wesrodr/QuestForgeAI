@@ -1,0 +1,4 @@
+# Isolated optional environment for bounded ClassiCC-PT Parquet acquisition.
+# No neural models, classifiers, or pretrained tokenizers are dependencies.
+huggingface_hub==2.5.0
+pyarrow==26.0.1

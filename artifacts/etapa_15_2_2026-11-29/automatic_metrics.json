@@ -1,0 +1,612 @@
+{
+  "baseline": {
+    "n": 12,
+    "complete": 0,
+    "fim": 12,
+    "duplicate_field_outputs": 0,
+    "description_term_overlap_count": 0,
+    "unique_exact_narratives": 12,
+    "per_output": [
+      {
+        "id": "math_entity_only",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[OBSTACULO]",
+          "[RECOMPENSA]"
+        ],
+        "description_content_terms": [
+          "professor",
+          "matematica"
+        ],
+        "description_term_overlap": [],
+        "body": " Abrir a mesma escadara.\n[OBJETIVO] A ponte de pesada\n[CONTEXTO] Plano com aurora\n[FIM]"
+      },
+      {
+        "id": "chem_short",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "estudante",
+          "encontra",
+          "cristais",
+          "mudam",
+          "amanhecer"
+        ],
+        "description_term_overlap": [],
+        "body": " A equipe de um arquivo.\n[RECOMPENSA] Acordo.\n[CONTEXTO] A água sequinha o armário\n[FIM]"
+      },
+      {
+        "id": "football_no_description",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [],
+        "description_term_overlap": [],
+        "body": " A Penena do Eco.\n[RECOMPENSA] - Fantasia\n[FIM]"
+      },
+      {
+        "id": "running_event",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "correr",
+          "atleta",
+          "encontra",
+          "corpo",
+          "trilha"
+        ],
+        "description_term_overlap": [],
+        "body": " Orieva.\n[RECOMPENSA] Cágua desaparece\n[FIM]"
+      },
+      {
+        "id": "astronomy_location",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]",
+          "[RECOMPENSA]"
+        ],
+        "description_content_terms": [
+          "equipe",
+          "perde",
+          "contato",
+          "observadora",
+          "estacao",
+          "lunar"
+        ],
+        "description_term_overlap": [],
+        "body": " - Ficção do outro lado do outro lado.\n[FIM]"
+      },
+      {
+        "id": "cooking_object",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "caderno",
+          "receitas",
+          "cozinheira",
+          "desapareceu",
+          "antes",
+          "festival"
+        ],
+        "description_term_overlap": [],
+        "body": " A escadara.\n[RECOMPENSA] Crúpula.\n[FIM]"
+      },
+      {
+        "id": "custom_universe",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "comunidades",
+          "disputam",
+          "cristais",
+          "usados",
+          "energia"
+        ],
+        "description_term_overlap": [],
+        "body": " A feira de armário.\n[RECOMPENSA] bloqueo inercepção.\n[FIM]"
+      },
+      {
+        "id": "medicine_actor",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "medica",
+          "percebe",
+          "inconsistencias",
+          "registros",
+          "hospitalar"
+        ],
+        "description_term_overlap": [],
+        "body": " A noite do lado e o flem de uma espécie de uma sala.\n[RECOMPENSA] Acesso e o único caminho não tem abrente.\n[FIM]"
+      },
+      {
+        "id": "music_event",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]",
+          "[RECOMPENSA]"
+        ],
+        "description_content_terms": [
+          "durante",
+          "concerto",
+          "maestrina",
+          "recebe",
+          "carta",
+          "anonima"
+        ],
+        "description_term_overlap": [],
+        "body": " Orieval\n[FIM]"
+      },
+      {
+        "id": "architecture_constraints",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "ponte",
+          "historica",
+          "precisa",
+          "reabrir",
+          "antes",
+          "feira"
+        ],
+        "description_term_overlap": [],
+        "body": " A Plaque.\n[RECOMPENSA] - Fantasia.\n[FIM]"
+      },
+      {
+        "id": "law_conflicting_documents",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "defensora",
+          "recebe",
+          "copias",
+          "diferentes",
+          "mesmo",
+          "contrato"
+        ],
+        "description_term_overlap": [],
+        "body": " A escada.\n[RECOMPENSA] - Falha.\n[FIM]"
+      },
+      {
+        "id": "agriculture_threat",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "praga",
+          "ameaca",
+          "colheita",
+          "estufa",
+          "comunitaria"
+        ],
+        "description_term_overlap": [],
+        "body": " Crédito de pão e o armênio se aproxima.\n[RECOMPENSA] Orúpula de cópia.\n[FIM]"
+      }
+    ],
+    "similarity_to_training_bigram_dice": {
+      "corpus": "400 train source missions only",
+      "mean_of_each_output_max_similarity": 0.047788827590656856,
+      "maximum_observed": 0.14634146341463414,
+      "per_prompt": {
+        "math_entity_only": 0.0625,
+        "chem_short": 0.1111111111111111,
+        "football_no_description": 0.04878048780487805,
+        "running_event": 0.0,
+        "astronomy_location": 0.14634146341463414,
+        "cooking_object": 0.0,
+        "custom_universe": 0.047619047619047616,
+        "medicine_actor": 0.06666666666666667,
+        "music_event": 0.0,
+        "architecture_constraints": 0.0,
+        "law_conflicting_documents": 0.041666666666666664,
+        "agriculture_threat": 0.04878048780487805
+      }
+    },
+    "inter_generation_bigram_dice": {
+      "mean_pairwise": 0.004797979797979798,
+      "maximum_pairwise": 0.25
+    },
+    "distinct_titles_exact": 12
+  },
+  "instruction_pilot": {
+    "n": 12,
+    "complete": 3,
+    "fim": 12,
+    "duplicate_field_outputs": 2,
+    "description_term_overlap_count": 2,
+    "unique_exact_narratives": 12,
+    "per_output": [
+      {
+        "id": "math_entity_only",
+        "complete": true,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [],
+        "description_content_terms": [
+          "professor",
+          "matematica"
+        ],
+        "description_term_overlap": [],
+        "body": " A praça de courora - Ficção Científica\n[CONTEXTO] Uma rota comunitária instavisado em querem a rota de um atalho.\n[OBJETIVO] Levar uma estação sem interromper a feira e o outro morado.\n[OBSTACULO] Os córregos ficam com um grupo para cada aves dadosão.\n[RECOMPENSA] Acessaro de coletas de gravidade.\n[FIM]"
+      },
+      {
+        "id": "chem_short",
+        "complete": true,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [],
+        "description_content_terms": [
+          "estudante",
+          "encontra",
+          "cristais",
+          "mudam",
+          "amanhecer"
+        ],
+        "description_term_overlap": [],
+        "body": " A rota de carga\n[CONTEXTO] Uma tempestade de gelo e um mapa revisa a cada saída.\n[OBJETIVO] Descobrir sua módula para oriclo comida com o mesmo.\n[OBSTACULO] O grupo não aparece a rota e a chuva não temperativa.\n[RECOMPENSA] Cópia de cobôsticos.\n[FIM]"
+      },
+      {
+        "id": "football_no_description",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [
+          "[CONTEXTO]"
+        ],
+        "missing_fields": [],
+        "description_content_terms": [],
+        "description_term_overlap": [],
+        "body": " A rota dos bescos querem de um madeira\n[CONTEXTO] Pegagens cobrem os molhos da lua\n[CONTEXTO] Uma rota de clube os grupores de uma equipe sem interromper a pisca de támbolo.\n[OBJETIVO] Localizar a rota e abrir a reserva comunitária.\n[OBSTACULO] A estrada está transportável de cobrente e a ponte está longe está revista.\n[RECOMPENSA] Acordo de anunciar a outra comunicação e abre a rota de orijo.\n[FIM]"
+      },
+      {
+        "id": "running_event",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]"
+        ],
+        "description_content_terms": [
+          "correr",
+          "atleta",
+          "encontra",
+          "corpo",
+          "trilha"
+        ],
+        "description_term_overlap": [],
+        "body": " O painel de um sistema de cobóticos.\n[OBSTACULO] O fogo muda a cada vez e os sinais que sejam acesso.\n[RECOMPENSA] kit de uma placa de gravação.\n[FIM]"
+      },
+      {
+        "id": "astronomy_location",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "equipe",
+          "perde",
+          "contato",
+          "observadora",
+          "estacao",
+          "lunar"
+        ],
+        "description_term_overlap": [],
+        "body": " A encosta de dois ladrões\n[CONTEXTO] A água dourador de um centro de uma rota de pedra.\n[RECOMPENSA] kit de arquivo\n[FIM]"
+      },
+      {
+        "id": "cooking_object",
+        "complete": true,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [],
+        "description_content_terms": [
+          "caderno",
+          "receitas",
+          "cozinheira",
+          "desapareceu",
+          "antes",
+          "festival"
+        ],
+        "description_term_overlap": [],
+        "body": " A ponte de uma praça\n[CONTEXTO] Um limitada com a mesma rota de uma equipe de um sistema de feira.\n[OBJETIVO] Recolher com copúsgio e manter as lâmeias.\n[OBSTACULO] Cada com horário e a feira tem a ordem de umidade.\n[RECOMPENSA] Calendário de acesso e mapa do retorno.\n[FIM]"
+      },
+      {
+        "id": "custom_universe",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]",
+          "[OBSTACULO]",
+          "[RECOMPENSA]"
+        ],
+        "description_content_terms": [
+          "comunidades",
+          "disputam",
+          "cristais",
+          "usados",
+          "energia"
+        ],
+        "description_term_overlap": [],
+        "body": " Acordo de arma de pedra\n[FIM]"
+      },
+      {
+        "id": "medicine_actor",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [
+          "[RECOMPENSA]"
+        ],
+        "missing_fields": [
+          "[OBJETIVO]"
+        ],
+        "description_content_terms": [
+          "medica",
+          "percebe",
+          "inconsistencias",
+          "registros",
+          "hospitalar"
+        ],
+        "description_term_overlap": [],
+        "body": " Acordar tércila de copiar os detos\n[CONTEXTO] Aprendias de uma estação sem interromper os dois moradores.\n[OBSTACULO] A estação quer interromper a equipe\n[RECOMPENSA] manter o portores interiores.\n[RECOMPENSA] Mapa de cúneis\n[FIM]"
+      },
+      {
+        "id": "music_event",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]",
+          "[OBJETIVO]"
+        ],
+        "description_content_terms": [
+          "durante",
+          "concerto",
+          "maestrina",
+          "recebe",
+          "carta",
+          "anonima"
+        ],
+        "description_term_overlap": [],
+        "body": " O mapa de um coinel de arma de energia e o de uma tempestade.\n[OBSTACULO] A equipe de uma cobre uma cobre detagência.\n[RECOMPENSA] kit de sinais equivo\n[FIM]"
+      },
+      {
+        "id": "architecture_constraints",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "ponte",
+          "historica",
+          "precisa",
+          "reabrir",
+          "antes",
+          "feira"
+        ],
+        "description_term_overlap": [
+          "feira"
+        ],
+        "body": " A coberta de três modeias\n[CONTEXTO] Rastreárias de três mochas de uma feira.\n[RECOMPENSA] kit de cúne ceníriego.\n[FIM]"
+      },
+      {
+        "id": "law_conflicting_documents",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[OBJETIVO]",
+          "[OBSTACULO]"
+        ],
+        "description_content_terms": [
+          "defensora",
+          "recebe",
+          "copias",
+          "diferentes",
+          "mesmo",
+          "contrato"
+        ],
+        "description_term_overlap": [],
+        "body": " A equipe de um mapa de três marcas\n[CONTEXTO] Duas mudam de reunidade e o retorma e cada raça.\n[RECOMPENSA] mapa de energia\n[FIM]"
+      },
+      {
+        "id": "agriculture_threat",
+        "complete": false,
+        "fim": true,
+        "duplicate_fields": [],
+        "missing_fields": [
+          "[CONTEXTO]"
+        ],
+        "description_content_terms": [
+          "praga",
+          "ameaca",
+          "colheita",
+          "estufa",
+          "comunitaria"
+        ],
+        "description_term_overlap": [
+          "comunitaria"
+        ],
+        "body": " Criaboamento comunitária de um deslizador.\n[OBJETIVO] Definir os sinais de orientação e manter as duas locas de uma redequência.\n[OBSTACULO] A moeda não medifica a cada morado e a modelo sem rederar o outro morado.\n[RECOMPENSA] Acesso e mantenhado.\n[FIM]"
+      }
+    ],
+    "similarity_to_training_bigram_dice": {
+      "corpus": "400 train source missions only",
+      "mean_of_each_output_max_similarity": 0.1073612440599981,
+      "maximum_observed": 0.1509433962264151,
+      "per_prompt": {
+        "math_entity_only": 0.14457831325301204,
+        "chem_short": 0.1038961038961039,
+        "football_no_description": 0.11764705882352941,
+        "running_event": 0.12903225806451613,
+        "astronomy_location": 0.1509433962264151,
+        "cooking_object": 0.09615384615384616,
+        "custom_universe": 0.05128205128205128,
+        "medicine_actor": 0.1188118811881188,
+        "music_event": 0.10344827586206896,
+        "architecture_constraints": 0.08163265306122448,
+        "law_conflicting_documents": 0.1,
+        "agriculture_threat": 0.09090909090909091
+      }
+    },
+    "inter_generation_bigram_dice": {
+      "mean_pairwise": 0.0685032361531769,
+      "maximum_pairwise": 0.2608695652173913
+    },
+    "distinct_titles_exact": 12
+  },
+  "method": "Automated field-tag counts/order, exact [FIM] presence, and lexical overlap of description content terms in the generated continuation after [TITULO]. Lexical overlap is not semantic understanding. Similarity uses word-bigram Dice after Unicode normalization; train comparison uses only the 400 derived training targets. It is a lexical proxy, not semantic similarity.",
+  "paired_design": {
+    "same_request_ids": true,
+    "same_seeds": true,
+    "same_prompts": true,
+    "temperature": 0.7,
+    "top_k": 20,
+    "max_new_tokens": 160,
+    "request_count": 12
+  },
+  "hybrid_neural_contribution": {
+    "mode_comparison_requests": 12,
+    "complete_triplets": 12,
+    "errors": 0,
+    "trained_intent_differs_from_uniform_count": 7,
+    "trained_intent_differs_from_random_weights_count": 4,
+    "intents_by_request": {
+      "math_entity_only": {
+        "neural": "investigar",
+        "uniform": "localizar",
+        "random_weights": "localizar"
+      },
+      "chem_short": {
+        "neural": "explorar",
+        "uniform": "explorar",
+        "random_weights": "explorar"
+      },
+      "football_no_description": {
+        "neural": "impedir",
+        "uniform": "impedir",
+        "random_weights": "impedir"
+      },
+      "running_event": {
+        "neural": "proteger",
+        "uniform": "proteger",
+        "random_weights": "proteger"
+      },
+      "astronomy_location": {
+        "neural": "localizar",
+        "uniform": "localizar",
+        "random_weights": "localizar"
+      },
+      "cooking_object": {
+        "neural": "investigar",
+        "uniform": "localizar",
+        "random_weights": "localizar"
+      },
+      "custom_universe": {
+        "neural": "negociar",
+        "uniform": "negociar",
+        "random_weights": "negociar"
+      },
+      "medicine_actor": {
+        "neural": "proteger",
+        "uniform": "impedir",
+        "random_weights": "proteger"
+      },
+      "music_event": {
+        "neural": "localizar",
+        "uniform": "negociar",
+        "random_weights": "criar"
+      },
+      "architecture_constraints": {
+        "neural": "investigar",
+        "uniform": "explorar",
+        "random_weights": "criar"
+      },
+      "law_conflicting_documents": {
+        "neural": "investigar",
+        "uniform": "localizar",
+        "random_weights": "investigar"
+      },
+      "agriculture_threat": {
+        "neural": "recuperar",
+        "uniform": "proteger",
+        "random_weights": "recuperar"
+      }
+    },
+    "text_generation_source": "The neural network changes intent selection; titles and prose fields remain generated by symbolic planning and realization."
+  },
+  "encoding_checks": {
+    "raw_bpe_baseline_u_fffd": 0,
+    "raw_bpe_pilot_u_fffd": 0,
+    "utf8_roundtrip": true,
+    "sample_prompt_contains_expected_accented_text": true
+  }
+}

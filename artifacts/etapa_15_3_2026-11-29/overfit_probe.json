@@ -1,0 +1,10 @@
+{
+  "steps": 60,
+  "examples": 8,
+  "initial_loss": 1.9008213846307052,
+  "final_loss": 1.3089017366108142,
+  "loss_decreased": true,
+  "nonzero_finite_gradients": true,
+  "elapsed_seconds": 2.9310568000073545,
+  "saved": false
+}

@@ -1,0 +1,73 @@
+{
+  "model": "stage_15_3_candidate",
+  "checkpoint": "artifacts\\etapa_15_3_2026-11-29\\corrected\\checkpoints\\conditioned_best_step_01000.pt",
+  "same_seed": 153155,
+  "cases": [
+    {
+      "field_changed": "base",
+      "value": null,
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] Um sário quer ser navegação\n[CONTEXTO] Uma avestreiam a ordem do Norte - Fantasia o qual abre uma feira de Donapões.\n[OBJETIVO] Identificar o sistema da colônia e o vento muda a cada racha.\n[OBSTACULO] Os placados não podem ser tomada.\n[RECOMPENSA] kit de revisão\n[FIM]"
+    },
+    {
+      "field_changed": "theme",
+      "value": "Futebol",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Futebol\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] Um sistema quer reduzir o produto querem a prova seca de um arquivo.\n[OBJETIVO] Identificar qual temperaões e mantenham a mesma ordem pública.\n[OBSTACULO] A rota muda de coz baixa chave\n[RECOMPENSA] curado na rota de uma praça.\n[RECOMPENSA] mapa de madeira\n[FIM]",
+      "output_differs_from_base": true
+    },
+    {
+      "field_changed": "type",
+      "value": "Sabotagem",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Sabotagem\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] Um sário quer ser naveta de Arven - Fantasia\n[CONTEXTO] Uma caixa seca cobre o caminho e o vento da torre.\n[OBJETIVO] Reconstruir o sinal e o vento se retire os magnérios.\n[OBSTACULO] O sistema e os placados não podem ser tocam as marcas e uma tempestade quer acessível.\n[RECOMPENSA] Termo de coletas para o abri",
+      "output_differs_from_base": true
+    },
+    {
+      "field_changed": "difficulty",
+      "value": "Difícil",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Difícil\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] Um sário quer ser navegação\n[CONTEXTO] Uma avestreiam para separar a ordem de três arquipes.\n[OBJETIVO] Convidir uma ponte comunicação e apresentar o mesmo tempo de uma saída.\n[OBSTACULO] Os placos mudam a rota de rota cobre os moradores.\n[RECOMPENSA] Acesso e registrado reviso.\n[FIM]",
+      "output_differs_from_base": true
+    },
+    {
+      "field_changed": "description",
+      "value": "Professora de matemática",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professora de matemática\n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professora de matemática\n[RESTRICOES] \n[TITULO] Um sistema quer reduzir o produto querem a prova seca.\n[OBJETIVO] Levar uma faixa até a rota da e os dois moradores querem ser presos.\n[OBSTACULO] O mapa dados mudam os dois peças e as casas mudam no chão.\n[RECOMPENSA] Crutura de coleta\n[FIM]",
+      "output_differs_from_base": true
+    },
+    {
+      "field_changed": "description",
+      "value": "",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] \n[RESTRICOES] \n[TITULO] Um sário quer ser navente\n[CONTEXTO] Uma ponte de microle de cigênio usados docronoro.\n[OBJETIVO] Redificar uma plata de relógios comunitária e a fluência de sua família que abre.\n[OBSTACULO] Placa reserva a margem cobre o e uma tempestade sem acessível.\n[RECOMPENSA] Protecolo de renda para o reg",
+      "output_differs_from_base": true
+    },
+    {
+      "field_changed": "universe",
+      "value": "Uma cidade orbital",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] Uma cidade orbital\n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] Uma cidade orbital\n[DESCRICAO] Professor de matemática\n[RESTRICOES] \n[TITULO] Um sistema de uma saúde de locales querem a rota de moradores locais.\n[OBJETIVO] Encontrar a equipe que não aceita a mesma ordem.\n[OBSTACULO] O sistema quer ser aberto e o artesão que seja levado.\n[RECOMPENSA] módulo de reserva.\n[FIM]",
+      "output_differs_from_base": true
+    },
+    {
+      "field_changed": "constraints",
+      "value": "Sem violência gráfica",
+      "prompt": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] Sem violência gráfica\n[TITULO]",
+      "seed": 153155,
+      "raw_output": "[INSTRUCAO] Gere uma missão.\n[TEMA] Matemática\n[DIFICULDADE] Média\n[TIPO] Investigação\n[UNIVERSO] \n[DESCRICAO] Professor de matemática\n[RESTRICOES] Sem violência gráfica\n[TITULO] Um sistema apagar a cada praça de energia sem derrubar a mesma carga.\n[OBJETIVO] Comparar a rota até a ponte do próximo movimentos.\n[OBSTACULO] A corrente seca muda de uma equipe e a chuvança apaga a cada plata de uma criatura.\n[RECOMPENSA] Acesso e registrado reviso.\n[FIM]",
+      "output_differs_from_base": true
+    }
+  ],
+  "different_outputs": 7,
+  "total_single_field_changes": 7,
+  "interpretation": "Output difference is only a sensitivity check; it does not establish semantic adherence."
+}

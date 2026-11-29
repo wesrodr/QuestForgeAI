@@ -1,0 +1,13 @@
+{
+  "max_tokens_per_text_source": 100000,
+  "max_documents_per_text_source": 10000,
+  "max_aya_pairs": 8997,
+  "validation_policy": "stable normalized-content hash; 11% hash boundary for Wikipedia/Historinhas; literature and QuestForge official splits preserved; Aya 2% holdout from official train split",
+  "context_window": 256,
+  "tokenizer_path": "artifacts\\etapa_11_4_2026-11-26\\tokenizer_bpe_4096.json",
+  "tokenizer_version": "questforge-byte-bpe-v1",
+  "vocab_size": 4096,
+  "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+  "no_truncation": true,
+  "pretraining_references_not_text_copies": true
+}
