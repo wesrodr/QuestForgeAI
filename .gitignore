@@ -22,6 +22,7 @@ dataset/processed/v4/**/supervised/historinhas_conditioned/*.jsonl
 dataset/processed/v4/**/supervised/authored_missions/*.jsonl
 artifacts/etapa_15_3_2026-11-29/**/checkpoints/*.pt
 artifacts/etapa_15_4_2026-11-29/**/checkpoints/*.pt
+artifacts/etapa_19_21_*/**/checkpoints/*.pt
 
 # Local dataset backups
 dataset/local-backups/

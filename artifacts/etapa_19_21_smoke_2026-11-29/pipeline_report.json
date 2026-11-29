@@ -1,0 +1,103 @@
+{
+  "status": "smoke_completed_no_promotion",
+  "config": {
+    "architecture": {
+      "name": "v4_a",
+      "n_layer": 8,
+      "n_embd": 384,
+      "n_head": 8,
+      "block_size": 512,
+      "vocab_size": 4096,
+      "dropout": 0.1,
+      "tie_embeddings": true,
+      "feedforward_multiplier": 4,
+      "expected_parameters": 15970048
+    },
+    "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+    "device": "cuda",
+    "batch_size": 4,
+    "effective_batch_size": 4,
+    "block_size": 512,
+    "source_weights": {
+      "brazilian_literature": 0.4,
+      "wikipedia_pt": 0.3,
+      "historinhas": 0.3
+    },
+    "pretrain_tokens": 20000000,
+    "instruction_tokens": 2000000,
+    "mission_tokens": 600000,
+    "no_test_data": true,
+    "classicc_excluded": true,
+    "training_is_neural_not_symbolic_copy": true
+  },
+  "phases": [
+    {
+      "phase": "19_pretraining",
+      "baseline_validation": {
+        "global_loss": 8.389275326467047,
+        "groups": {
+          "brazilian_literature": {
+            "loss": 8.398879915300881,
+            "tokens": 4088
+          },
+          "wikipedia_pt": {
+            "loss": 8.373346575974846,
+            "tokens": 3757
+          },
+          "historinhas": {
+            "loss": 8.392397958514138,
+            "tokens": 3572
+          }
+        }
+      },
+      "training_pools": {
+        "brazilian_literature": 744,
+        "wikipedia_pt": 70,
+        "historinhas": 7
+      },
+      "validation_pools": {
+        "brazilian_literature": 616,
+        "wikipedia_pt": 38,
+        "historinhas": 6
+      },
+      "replay_probability": 0.0,
+      "max_tokens": 8192,
+      "max_updates": 4,
+      "updates": 4,
+      "tokens_seen": 7200,
+      "best_validation_loss": 7.811894882357906,
+      "best_step": 4,
+      "checkpoint_paths": [
+        "artifacts/etapa_19_21_smoke_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000004.pt"
+      ],
+      "status": "smoke_completed_no_promotion",
+      "best_checkpoint": "artifacts/etapa_19_21_smoke_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00000004.pt",
+      "final_validation": {
+        "global_loss": 7.782412312892178,
+        "groups": {
+          "brazilian_literature": {
+            "loss": 7.763083023101149,
+            "tokens": 4088
+          },
+          "wikipedia_pt": {
+            "loss": 7.867014069379892,
+            "tokens": 4088
+          },
+          "historinhas": {
+            "loss": 7.723582942792501,
+            "tokens": 3094
+          }
+        }
+      },
+      "elapsed_seconds": 4.311029000004055,
+      "peak_cuda_memory_bytes": 1385963520,
+      "token_budget_complete": false,
+      "stop_reason": "max_updates_per_phase"
+    }
+  ],
+  "reserved_mission_test_records_opened": 0,
+  "aya_test_records_opened": 0,
+  "classicc_rows_used": 0,
+  "external_services": false,
+  "generated_at": "2026-11-29T13:44:10.156331-03:00"
+}

@@ -1,0 +1,63 @@
+{
+  "phase": "19_pretraining",
+  "baseline_validation": {
+    "global_loss": 8.389275326467047,
+    "groups": {
+      "brazilian_literature": {
+        "loss": 8.398879915300881,
+        "tokens": 4088
+      },
+      "wikipedia_pt": {
+        "loss": 8.373346575974846,
+        "tokens": 3757
+      },
+      "historinhas": {
+        "loss": 8.392397958514138,
+        "tokens": 3572
+      }
+    }
+  },
+  "training_pools": {
+    "brazilian_literature": 744,
+    "wikipedia_pt": 70,
+    "historinhas": 7
+  },
+  "validation_pools": {
+    "brazilian_literature": 616,
+    "wikipedia_pt": 38,
+    "historinhas": 6
+  },
+  "replay_probability": 0.0,
+  "max_tokens": 8192,
+  "max_updates": 4,
+  "updates": 4,
+  "tokens_seen": 7200,
+  "best_validation_loss": 7.811894882357906,
+  "best_step": 4,
+  "checkpoint_paths": [
+    "artifacts/etapa_19_21_smoke_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000004.pt"
+  ],
+  "status": "smoke_completed_no_promotion",
+  "best_checkpoint": "artifacts/etapa_19_21_smoke_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00000004.pt",
+  "final_validation": {
+    "global_loss": 7.782412312892178,
+    "groups": {
+      "brazilian_literature": {
+        "loss": 7.763083023101149,
+        "tokens": 4088
+      },
+      "wikipedia_pt": {
+        "loss": 7.867014069379892,
+        "tokens": 4088
+      },
+      "historinhas": {
+        "loss": 7.723582942792501,
+        "tokens": 3094
+      }
+    }
+  },
+  "elapsed_seconds": 4.311029000004055,
+  "peak_cuda_memory_bytes": 1385963520,
+  "token_budget_complete": false,
+  "stop_reason": "max_updates_per_phase"
+}

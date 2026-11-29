@@ -10,12 +10,12 @@
     "validation": "dataset\\processed\\v4\\etapa_17_5_pilot_2026-11-29_20261129_124738\\pretraining\\validation_index.jsonl"
   },
   "unique_documents": {
-    "train": 255,
-    "validation": 39
+    "train": 11001,
+    "validation": 1344
   },
   "unique_questforge_tokens": {
-    "train": 6174418,
-    "validation": 799544
+    "train": 14896410,
+    "validation": 1870358
   },
   "text_copied": false,
   "weights": null,

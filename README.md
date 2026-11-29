@@ -179,3 +179,8 @@ O pipeline offline produziu um índice de pré-treino com 294 documentos e 6.973
 ## Etapa 18 — arquitetura neural V4 e benchmark (29/11/2026)
 
 Foram adicionados presets configuráveis sobre o MiniGPT existente: V3 (5.857.280 parâmetros), V4-A (15.970.048) e V4-B (27.583.488), todos compatíveis com o Byte-BPE 4096. Na GTX 1650, os três completaram 31 casos sintéticos FP32/FP16, batch 1/2/4/8 e probes de contexto 1024 em 90,28 s, sem OOM/instabilidade; FP16 foi mais lento. Recomendação inicial: V4-A, FP32, batch 4, contexto 512, sem treino nesta etapa. O checkpoint V3 carrega estritamente apenas na referência V3; nenhum peso foi alterado. Inventário, limites de contexto, resultados e plano estão em [Etapa 18](docs/ETAPA_18_ARQUITETURA_E_BENCHMARK.md) e [artefatos](artifacts/etapa_18_2026-11-29/).
+
+
+## QuestForgeAI V4 — Etapas 19–21
+
+A preparação incremental e o pipeline de treino sequencial V4 estão implementados. O comando de treinamento longo ainda não foi iniciado; foi executado apenas um smoke test de quatro updates em CUDA com dados liberados. A V4-A (15.970.048 parâmetros, contexto 512) é a configuração recomendada para a GTX 1650. Consulte [o relatório das Etapas 19–21](docs/ETAPA_19_21_TREINAMENTO_V4.md) para os manifests, métricas, limitações, comando retomável e status dos dados reservados.
