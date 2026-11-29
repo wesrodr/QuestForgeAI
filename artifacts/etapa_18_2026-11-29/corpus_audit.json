@@ -1,0 +1,150 @@
+{
+  "stage": "Etapa 18 corpus audit",
+  "pilot_directory": "dataset/processed/v4/etapa_17_5_pilot_2026-11-29_20261129_124738",
+  "tokenizer": {
+    "tokenizer_version": "questforge-byte-bpe-v1",
+    "vocab_size": 4096,
+    "special_ids": {
+      "[TEMA]": 256,
+      "[DIFICULDADE]": 257,
+      "[TIPO]": 258,
+      "[TITULO]": 259,
+      "[CONTEXTO]": 260,
+      "[OBJETIVO]": 261,
+      "[OBSTACULO]": 262,
+      "[RECOMPENSA]": 263,
+      "[FIM]": 264
+    },
+    "portuguese_round_trip": true,
+    "probe_tokens": 16
+  },
+  "sources": {
+    "brazilian_literature": {
+      "examples": 81,
+      "tokens": 6766512,
+      "min": 1654,
+      "median": 79192,
+      "p90": 163815,
+      "p95": 172076,
+      "max": 202050,
+      "le_256": 0,
+      "gt_256": 81,
+      "gt_512": 81,
+      "gt_1024": 81,
+      "top_decile_token_share": 0.2361
+    },
+    "wikipedia_pt": {
+      "examples": 14,
+      "tokens": 107332,
+      "min": 104,
+      "median": 2404,
+      "p90": 23859,
+      "p95": 27113,
+      "max": 32432,
+      "le_256": 2,
+      "gt_256": 12,
+      "gt_512": 11,
+      "gt_1024": 11,
+      "top_decile_token_share": 0.5548
+    },
+    "historinhas": {
+      "examples": 199,
+      "tokens": 100118,
+      "min": 345,
+      "median": 493,
+      "p90": 604,
+      "p95": 634,
+      "max": 792,
+      "le_256": 0,
+      "gt_256": 199,
+      "gt_512": 83,
+      "gt_1024": 0,
+      "top_decile_token_share": 0.1306
+    },
+    "aya_general": {
+      "examples": 7790,
+      "tokens": 856523,
+      "min": 10,
+      "median": 80,
+      "p90": 223,
+      "p95": 296,
+      "max": 1276,
+      "le_256": 7238,
+      "gt_256": 552,
+      "gt_512": 85,
+      "gt_1024": 2,
+      "top_decile_token_share": 0.3186
+    },
+    "historinhas_conditioned": {
+      "examples": 199,
+      "tokens": 120145,
+      "min": 443,
+      "median": 593,
+      "p90": 702,
+      "p95": 735,
+      "max": 890,
+      "le_256": 0,
+      "gt_256": 199,
+      "gt_512": 177,
+      "gt_1024": 0,
+      "top_decile_token_share": 0.1254
+    },
+    "authored_missions": {
+      "examples": 450,
+      "tokens": 67623,
+      "min": 115,
+      "median": 146,
+      "p90": 184,
+      "p95": 200,
+      "max": 236,
+      "le_256": 450,
+      "gt_256": 0,
+      "gt_512": 0,
+      "gt_1024": 0,
+      "top_decile_token_share": 0.1362
+    }
+  },
+  "pretraining_total": {
+    "documents": 294,
+    "tokens": 6973962,
+    "train_documents": 255,
+    "validation_documents": 39,
+    "train_tokens": 6174418,
+    "validation_tokens": 799544,
+    "token_counts_by_source": {
+      "brazilian_literature": 6766512,
+      "wikipedia_pt": 107332,
+      "historinhas": 100118
+    }
+  },
+  "supervised_pairs": {
+    "aya_general": 7790,
+    "historinhas_conditioned": 199,
+    "authored_missions": 450,
+    "authored_missions_train_validation": 450
+  },
+  "authorized_for_training_by_local_manifest": {
+    "brazilian_literature": true,
+    "wikipedia_pt": true,
+    "historinhas": true,
+    "aya_dataset_pt": true,
+    "questforge_authored": true,
+    "classicc_pt": false
+  },
+  "classicc_pt": {
+    "candidate_count": 76,
+    "status": "quarantine_only",
+    "license": "missing_or_unverified",
+    "used": false
+  },
+  "window_policy": "No silent truncation; overlong examples require explicit sliding-window or chunking policy. For supervised examples do not split expected response from its conditioning prompt.",
+  "architecture_parameter_counts": {
+    "reference_v3": 5857280,
+    "v4_a": 15970048,
+    "v4_b": 27583488
+  },
+  "context1024_parameter_counts": {
+    "v4_a": 16166656,
+    "v4_b": 27845632
+  }
+}

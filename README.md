@@ -175,3 +175,7 @@ Aquisição parcial: 25.000 linhas examinadas, 76 candidatos e 75.108 tokens em 
 ## Etapa 17.5 — preparação integrada piloto dos corpora V4 (29/11/2026)
 
 O pipeline offline produziu um índice de pré-treino com 294 documentos e 6.973.962 tokens disponíveis, em referências às fontes para evitar duplicar a literatura existente. Corpora supervisionados separados incluem 7.790 pares Aya, 199 narrativas com atributos originais e 400/50 missões autorais oficiais. 50 missões e 250 registros Aya de teste não foram usados; ClassiCC segue fora por licença não verificada. O byte-BPE 4096 não foi alterado e nenhum treino foi iniciado. Artefatos e limitações: [relatório da Etapa 17.5](docs/ETAPA_17_5_PREPARACAO_DATASETS_V4.md) e [piloto local](dataset/processed/v4/etapa_17_5_pilot_2026-11-29_20261129_124738/).
+
+## Etapa 18 — arquitetura neural V4 e benchmark (29/11/2026)
+
+Foram adicionados presets configuráveis sobre o MiniGPT existente: V3 (5.857.280 parâmetros), V4-A (15.970.048) e V4-B (27.583.488), todos compatíveis com o Byte-BPE 4096. Na GTX 1650, os três completaram 31 casos sintéticos FP32/FP16, batch 1/2/4/8 e probes de contexto 1024 em 90,28 s, sem OOM/instabilidade; FP16 foi mais lento. Recomendação inicial: V4-A, FP32, batch 4, contexto 512, sem treino nesta etapa. O checkpoint V3 carrega estritamente apenas na referência V3; nenhum peso foi alterado. Inventário, limites de contexto, resultados e plano estão em [Etapa 18](docs/ETAPA_18_ARQUITETURA_E_BENCHMARK.md) e [artefatos](artifacts/etapa_18_2026-11-29/).

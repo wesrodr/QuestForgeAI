@@ -1,0 +1,38 @@
+{
+  "reference_v3": {
+    "name": "reference_v3",
+    "n_layer": 6,
+    "n_embd": 256,
+    "n_head": 8,
+    "block_size": 256,
+    "vocab_size": 4096,
+    "dropout": 0.1,
+    "tie_embeddings": true,
+    "feedforward_multiplier": 4,
+    "expected_parameters": 5857280
+  },
+  "v4_a": {
+    "name": "v4_a",
+    "n_layer": 8,
+    "n_embd": 384,
+    "n_head": 8,
+    "block_size": 512,
+    "vocab_size": 4096,
+    "dropout": 0.1,
+    "tie_embeddings": true,
+    "feedforward_multiplier": 4,
+    "expected_parameters": 15970048
+  },
+  "v4_b": {
+    "name": "v4_b",
+    "n_layer": 8,
+    "n_embd": 512,
+    "n_head": 8,
+    "block_size": 512,
+    "vocab_size": 4096,
+    "dropout": 0.1,
+    "tie_embeddings": true,
+    "feedforward_multiplier": 4,
+    "expected_parameters": 27583488
+  }
+}

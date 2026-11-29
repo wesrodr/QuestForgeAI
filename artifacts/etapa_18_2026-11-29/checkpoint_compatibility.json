@@ -1,0 +1,33 @@
+{
+  "checkpoint": "checkpoints/etapa_11_4_2026-11-26/specialization_from_best_v3/questforge_specialization_from_best_v3_best_000600.pt",
+  "size_bytes": 72053253,
+  "format": "questforge_minigpt_checkpoint",
+  "iteration": 600,
+  "config": {
+    "batch_size": 4,
+    "block_size": 256,
+    "learning_rate": 3e-05,
+    "max_iters": 1000,
+    "eval_interval": 200,
+    "eval_iters": 20,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "seed": 42,
+    "dropout": 0.1,
+    "n_embd": 256,
+    "n_head": 8,
+    "n_layer": 6,
+    "vocab_size": 4096,
+    "tie_embeddings": true,
+    "optimizer_name": "AdamW",
+    "dtype": "float32",
+    "device": "cuda"
+  },
+  "strict_load_into_reference_v3": "passed",
+  "reference_v3_parameters": 5857280,
+  "tokenizer_snapshot_exact_match": true,
+  "v4_a_compatible": false,
+  "v4_b_compatible": false,
+  "reason": "V4 uses 8 layers (V3 has 6), wider hidden dimensions (384/512 vs 256), and context 512 (V3 positional embedding length is 256). Do not strict/partial-load or silently resize positions; initialize a new V4 model unless a separately reviewed transfer procedure is implemented.",
+  "no_checkpoint_files_modified": true
+}
