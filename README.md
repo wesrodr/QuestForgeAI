@@ -4,7 +4,7 @@ Sistema acadêmico local para planejar e gerar missões de RPG a partir de tema,
 
 ## Estado do projeto
 
-**MVP encerrado por enquanto.** A versão padrão usa o planejador neural V2 (3.850 parâmetros) e realização textual simbólica. O Transformer V4-A autoral tem 15.970.048 parâmetros, mas os checkpoints avaliados não produziram missões consistentemente coerentes; ele não foi promovido e não é carregado pela API. O requisito acadêmico de Transformer como gerador textual principal permanece pendente.
+A versão padrão usa o planejador neural V2 (3.850 parâmetros) e realização textual simbólica. O Transformer V4-A autoral tem 15.970.048 parâmetros, mas os checkpoints avaliados não produziram missões consistentemente coerentes; ele não foi promovido e não é carregado pela API. O requisito acadêmico de Transformer como gerador textual principal permanece pendente.
 
 O planejador combinatório e o conhecimento Aurora continuam experimentais e não são usados na produção. A qualidade e a diversidade narrativa do motor padrão ainda têm limitações; revise as missões antes de usá-las em publicação.
 
