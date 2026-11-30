@@ -1,0 +1,43 @@
+{
+  "suggestions_reviewed": 160,
+  "decisions": {
+    "aceita para experimento": 47,
+    "revisão humana": 53,
+    "rejected": 60
+  },
+  "accepted_experimental_frames_by_theme": {
+    "Fantasia": 10,
+    "Medieval": 11,
+    "Ficção científica": 16,
+    "Futurista": 10
+  },
+  "contexts_with_accepted_frames": 20,
+  "accepted_frames_by_context": {
+    "floresta-criaturas": 1,
+    "reino-maldicao": 3,
+    "ruinas-magicas": 3,
+    "conflito-magos": 1,
+    "artefato-desaparecido": 2,
+    "sucessao-trono": 3,
+    "castelo-cercado": 1,
+    "conflito-reinos": 2,
+    "caravana-desaparecida": 3,
+    "conspiracao-nobres": 1,
+    "fortaleza-abandonada": 1,
+    "planeta-desconhecido": 3,
+    "estacao-abandonada": 4,
+    "contato-alienigena": 4,
+    "nave-desaparecida": 2,
+    "anomalia-cosmica": 3,
+    "megacorporacao-corrupta": 2,
+    "rede-comprometida": 4,
+    "distrito-abandonado": 1,
+    "tecnologia-roubada": 3
+  },
+  "verified_dialogue_facts": 0,
+  "validated_causal_relations": 0,
+  "provenance_preserved": true,
+  "dialogue_claims_added_to_runtime": false,
+  "generic_scaffold_is_original_questforge_composition": true,
+  "production_knowledge_changed": false
+}

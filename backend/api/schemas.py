@@ -31,6 +31,7 @@ class MissionGenerateRequest(BaseModel):
     seed: Annotated[StrictInt | None, Field(ge=0, le=MAX_SEED)] = None
     quantidade: Annotated[StrictInt, Field(ge=1, le=5)] = 1
     evitar_assinatura: str | None = Field(default=None, max_length=4096)
+    evitar_assinaturas: list[Annotated[str, Field(max_length=4096)]] = Field(default_factory=list, max_length=20)
     evitar_intencao: Intent | None = None
 
     @field_validator("tema", "tipo")
@@ -118,3 +119,4 @@ class ModelInfoResponse(BaseModel):
     tipos_oficiais: list[str]
     dificuldades_oficiais: list[str]
     contextos_por_tema: dict[str, list[dict[str, str]]]
+    quadros_aleatorios_por_tema: dict[str, list[dict[str, str]]]

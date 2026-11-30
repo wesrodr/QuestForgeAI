@@ -33,6 +33,11 @@ class QuestForgeApiTests(unittest.TestCase):
         self.assertEqual(health.json()["dispositivo_inferencia"], "cpu")
         self.assertEqual(info.json()["parametros_neurais"], 3850)
         self.assertNotIn("checkpoints/", info.text)
+        random_frames = info.json()["quadros_aleatorios_por_tema"]
+        self.assertIn("Fantasia", random_frames)
+        self.assertTrue(random_frames["Fantasia"])
+        self.assertTrue(random_frames["Fantasia"][0]["evento"])
+        self.assertTrue(random_frames["Fantasia"][0]["conflito"])
         self.assertFalse(app.state.questforge_service.planner.training)
 
     def test_generate_official_domain_type_and_predefined_context(self):
@@ -85,6 +90,37 @@ class QuestForgeApiTests(unittest.TestCase):
         second_signature = json.dumps([second[key].strip() for key in keys], ensure_ascii=False, separators=(",", ":"))
         self.assertNotEqual(second_signature, signature)
         self.assertNotEqual(second["seed"], first["seed"])
+
+    def test_backend_rejects_any_recent_signature_from_the_client_history(self):
+        payload = {
+            "tema": "Fantasia", "tipo": "Exploração", "dificuldade": "Médio",
+            "contexto_id": "floresta-criaturas", "seed": 0,
+        }
+        first = self.client.post("/api/v1/missions/generate", json=payload).json()["missoes"][0]
+        keys = ("tema", "dificuldade", "tipo", "titulo", "contexto", "objetivo", "obstaculo", "recompensa")
+        signature = json.dumps([first[key].strip() for key in keys], ensure_ascii=False, separators=(",", ":"))
+        response = self.client.post(
+            "/api/v1/missions/generate",
+            json={**payload, "evitar_assinaturas": [signature]},
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        second = response.json()["missoes"][0]
+        second_signature = json.dumps([second[key].strip() for key in keys], ensure_ascii=False, separators=(",", ":"))
+        self.assertNotEqual(second_signature, signature)
+
+    def test_batch_generation_returns_distinct_missions(self):
+        payload = {
+            "tema": "Fantasia", "tipo": "Exploração", "dificuldade": "Médio",
+            "contexto_id": "floresta-criaturas", "seed": 27010, "quantidade": 5,
+        }
+        response = self.client.post("/api/v1/missions/generate", json=payload)
+        self.assertEqual(response.status_code, 200, response.text)
+        missions = response.json()["missoes"]
+        signatures = {
+            json.dumps([mission[key].strip() for key in ("tema", "dificuldade", "tipo", "titulo", "contexto", "objetivo", "obstaculo", "recompensa")], ensure_ascii=False, separators=(",", ":"))
+            for mission in missions
+        }
+        self.assertEqual(len(signatures), len(missions))
 
     def test_backend_avoids_repeating_the_previous_intent_for_random_seed(self):
         payload = {

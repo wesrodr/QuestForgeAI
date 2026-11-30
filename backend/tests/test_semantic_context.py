@@ -58,6 +58,16 @@ class SemanticContextTests(unittest.TestCase):
         frame_ids = [item["narrative_plan"]["frame_id"] for item in results]
         self.assertEqual(len(frame_ids), len(set(frame_ids)))
 
+    def test_batch_preserves_avoided_intent_and_returns_distinct_missions(self):
+        request = MissionRequest(
+            "Fantasia", "Exploração", "Médio", seed=27010,
+            context_id="floresta-criaturas", avoid_intent="explorar",
+        )
+        results = self.engine.generate(request, 3)
+        self.assertTrue(all(item["plan"]["intent"] == "localizar" for item in results))
+        signatures = {item["text"] for item in results}
+        self.assertEqual(len(signatures), 3)
+
     def test_same_seed_is_reproducible_and_different_seeds_use_local_rng_only(self):
         request = MissionRequest("Futebol", "Investigação", seed=28000)
         first = self.engine.generate_one(request)
@@ -72,12 +82,15 @@ class SemanticContextTests(unittest.TestCase):
         )
         first = self.engine.generate_one(request(0))
         self.assertEqual(first["text"], self.engine.generate_one(request(0))["text"])
-        results = [self.engine.generate_one(request(seed)) for seed in range(10)]
+        results = [self.engine.generate_one(request(seed)) for seed in range(20)]
         intents = {item["plan"]["intent"] for item in results}
+        frames = {item["narrative_plan"]["frame_id"] for item in results}
         objectives = {item["fields"]["OBJETIVO"] for item in results}
         self.assertTrue({"explorar", "localizar"}.issubset(intents))
-        self.assertGreater(len(objectives), 1)
+        self.assertGreaterEqual(len(frames), 4)
+        self.assertGreater(len(objectives), 2)
         for result in results:
+            self.assertIn("floresta encantada abriga criaturas m\u00edticas", result["fields"]["CONTEXTO"].casefold())
             self.assertTrue(result["validation"]["valid"])
             self.assertTrue(result["causal_validation"]["valid"])
             self.assertTrue(result["semantic_validation"]["valid"])

@@ -158,6 +158,11 @@ h1 {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+.random-context-preview { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.random-context-preview summary { color: var(--accent-hover); cursor: pointer; font-weight: 600; }
+.random-context-preview p { margin: 8px 0 4px; }
+.random-context-preview ul { display: grid; gap: 6px; max-height: 220px; overflow-y: auto; margin: 0; padding-left: 20px; }
+.random-context-preview li { padding-right: 6px; line-height: 1.45; }
 
 .form-error {
   margin-top: 16px;

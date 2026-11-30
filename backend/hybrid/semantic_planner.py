@@ -147,7 +147,7 @@ def _noun_phrase(value: str) -> str:
         feminine = first.endswith(("as", "\u00e7\u00f5es", "s\u00f5es", "dades", "gens", "\u00eancias", "uras", "ices", "agens"))
     if first in {"mapa", "sistema", "clima", "problema", "programa", "planeta"}:
         feminine = False
-    if first in {"corte", "esta\u00e7\u00e3o", "cidade", "col\u00f4nia", "anomalia", "expedi\u00e7\u00e3o", "regi\u00e3o", "tecnologia", "intelig\u00eancia", "aldeia", "floresta", "fortaleza", "caravana", "civiliza\u00e7\u00e3o", "rede", "nave", "lua", "\u00f3rbita"}:
+    if first in {"corte", "esta\u00e7\u00e3o", "cidade", "col\u00f4nia", "anomalia", "expedi\u00e7\u00e3o", "regi\u00e3o", "tecnologia", "intelig\u00eancia", "aldeia", "floresta", "fortaleza", "caravana", "civiliza\u00e7\u00e3o", "rede", "nave", "lua", "\u00f3rbita", "torre", "ponte"}:
         feminine = True
     plural = first.endswith("s")
     article = ("as" if feminine else "os") if plural else ("a" if feminine else "o")
@@ -170,6 +170,60 @@ def _sentence(value: str) -> str:
 
 def _lower_first(value: str) -> str:
     return value[:1].lower() + value[1:] if value else value
+
+
+_CONTEXT_EQUIVALENCE_GROUPS = (
+    {"floresta", "bosque", "mata", "selva"},
+    {"criatura", "monstro", "fera"},
+    {"ruina", "escombro"},
+    {"montanha", "serra", "cordilheira"},
+    {"rio", "riacho", "ribeirao"},
+    {"cidade", "metropole", "municipio"},
+    {"nave", "astronave", "estacao"},
+    {"reino", "imperio", "corte"},
+)
+
+
+def _context_frame_candidates(predefined_context: dict, frames: list[dict]) -> list[dict]:
+    """Find domain frames linked to a selected context through its entities or setting."""
+    def head_terms(value: str) -> set[str]:
+        words = [word for word in re.findall(r"[a-z0-9]+", fold(value)) if word not in {"o", "a", "os", "as", "um", "uma", "de", "da", "do", "em", "no", "na"}]
+        if not words:
+            return set()
+        word = words[0]
+        if word.endswith("s") and len(word) > 4:
+            word = word[:-1]
+        return {word}
+
+    anchors = set().union(*(head_terms(predefined_context.get(key, "")) for key in ("subject", "object", "place")))
+    if not anchors:
+        return []
+
+    def expand(terms: set[str]) -> set[str]:
+        expanded = set(terms)
+        for group in _CONTEXT_EQUIVALENCE_GROUPS:
+            if terms & group:
+                expanded.update(group)
+        return expanded
+
+    linked_anchors = expand(anchors)
+    candidates = []
+    for frame in frames:
+        # Experimental context-scoped frames must remain attached to the one
+        # official context they were reviewed against.
+        if frame.get("predefined_context_id") and frame["predefined_context_id"] != predefined_context.get("id"):
+            continue
+        frame_terms: set[str] = set()
+        for key in ("event", "conflict", "entity", "place", "role", "obstacle", "motivation", "consequence"):
+            frame_terms.update(head_terms(frame.get(key, "")))
+            frame_terms.update(
+                word[:-1] if word.endswith("s") and len(word) > 4 else word
+                for word in re.findall(r"[a-z0-9]+", fold(frame.get(key, "")))
+                if len(word) > 4
+            )
+        if linked_anchors & expand(frame_terms):
+            candidates.append(frame)
+    return candidates
 
 
 def _event_target(intent: str, facts: dict, frame: dict | None, action_mode: str, theme: str, universe: str) -> str:
@@ -447,7 +501,22 @@ def build_semantic_plan(*, theme: str, mission_type: str, difficulty: str, descr
     frames = list((domain or {}).get("story_frames", []))
     excluded = excluded_frame_ids or set()
     available = [frame for frame in frames if frame["id"] not in excluded]
-    frame = rng.choice(available or frames) if frames and not facts["raw"] else None
+    frame = rng.choice(available) if available and not facts["raw"] else None
+    if predefined_context and not description.strip() and not universe.strip():
+        related = _context_frame_candidates(predefined_context, available)
+        if related:
+            frame = rng.choice(related)
+            # The selected context stays in the scene; its linked story frame adds a
+            # concrete, varied event without replacing the user's chosen setting.
+            facts = {
+                "raw": "", "subject": "", "object": "", "verb": "", "place": "",
+                "state": "", "event_kind": "unspecified", "anchors": [],
+                "predefined_context_id": predefined_context["id"],
+            }
+        else:
+            # Never reselect an excluded frame when this context's alternatives
+            # have been exhausted by a bounded batch generation.
+            frame = None
     action_mode = classify_type(mission_type) or "acao_neural"
     if facts.get("event_kind") == "state":
         frame = None
@@ -483,7 +552,10 @@ def build_semantic_plan(*, theme: str, mission_type: str, difficulty: str, descr
         motivation = (frame or {}).get("motivation", f"responder ao acontecimento descrito: {facts['raw']}")
         consequence = (frame or {}).get("consequence", "a situação descrita permanecer sem uma resposta verificada")
     elif frame:
-        context = f"{_sentence(frame['event'])} {_sentence(frame['conflict'])}"
+        if predefined_context:
+            context = f"{_sentence(predefined_context['event'])} {_sentence(frame['event'])} {_sentence(frame['conflict'])} {_sentence(frame['consequence'])}"
+        else:
+            context = f"{_sentence(frame['event'])} {_sentence(frame['conflict'])}"
         if universe.strip() and fold(universe) not in fold(context):
             context += f" Cenário informado: {universe.strip().rstrip('.')}"
         conflict = frame["conflict"].strip().rstrip(".")
@@ -560,6 +632,7 @@ def build_semantic_plan(*, theme: str, mission_type: str, difficulty: str, descr
     if predefined_context:
         narrative["predefined_context_id"] = predefined_context["id"]
         narrative["context_label"] = predefined_context["label"]
+        narrative["predefined_context_event_kind"] = predefined_context["event_kind"]
     plan = NarrativePlan(intent, target, universe.strip() or theme.strip(), conflict, obstacle,
                          success, reward, difficulty, features)
     return {"plan": plan, "narrative": narrative, "domain": domain}

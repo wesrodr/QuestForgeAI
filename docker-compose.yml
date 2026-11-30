@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: questforgeai:etapa15
+    image: questforgeai:etapa24
     stdin_open: true
     tty: true
     network_mode: none
@@ -14,7 +14,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: questforgeai:etapa15
+    image: questforgeai:etapa24
     entrypoint: ["python", "-m", "uvicorn", "backend.api.main:app"]
     command: ["--host", "0.0.0.0", "--port", "8000"]
     networks:
@@ -32,7 +32,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: questforgeai:etapa15
+    image: questforgeai:etapa24
     entrypoint: ["python", "-m", "backend.api.offline_gateway"]
     environment:
       QUESTFORGE_UPSTREAM_IP: "10.203.14.2"

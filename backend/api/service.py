@@ -15,6 +15,7 @@ from backend.hybrid.generator import MissionRequest, QuestForgeHybrid
 from backend.hybrid.neural_model import allowed_intents_for_type, load_planner
 from backend.hybrid.world_knowledge import concepts_and_relations, load_knowledge
 from backend.hybrid.predefined_contexts import public_contexts
+from backend.product_scope import THEME_DOMAIN_IDS
 
 from .schemas import MAX_SEED, MissionGenerateRequest
 
@@ -86,6 +87,15 @@ class QuestForgeService:
         }
 
     def model_info(self) -> dict:
+        random_frames = {}
+        domains = (self.knowledge or {}).get("domains", [])
+        for theme, domain_id in THEME_DOMAIN_IDS.items():
+            domain = next((item for item in domains if item.get("id") == domain_id), {})
+            random_frames[theme] = [
+                {"evento": frame.get("event", ""), "conflito": frame.get("conflict", "")}
+                for frame in domain.get("story_frames", [])
+                if frame.get("event") and frame.get("conflict")
+            ]
         return {
             "nome": "QuestForgeAI",
             "arquitetura": "neuro-simbólica autoral",
@@ -99,6 +109,7 @@ class QuestForgeService:
             "tipos_oficiais": ["Exploração", "Combate", "Investigação", "Sobrevivência", "Diplomacia e intriga social"],
             "dificuldades_oficiais": ["Fácil", "Médio", "Difícil"],
             "contextos_por_tema": public_contexts(),
+            "quadros_aleatorios_por_tema": random_frames,
         }
 
     @staticmethod
@@ -115,7 +126,10 @@ class QuestForgeService:
         results = None
         compatible_intents = allowed_intents_for_type(request.tipo)
         avoid_intent = request.evitar_intencao if len(compatible_intents) > 1 and request.evitar_intencao in compatible_intents else None
-        attempts = 64 if request.evitar_assinatura or avoid_intent else 1
+        avoid_signatures = set(request.evitar_assinaturas)
+        if request.evitar_assinatura:
+            avoid_signatures.add(request.evitar_assinatura)
+        attempts = 64 if avoid_signatures or avoid_intent or request.quantidade > 1 else 1
         with self._lock, torch.inference_mode():
             for attempt in range(attempts):
                 seed = base_seed if attempt == 0 else retry_rng.randrange(MAX_SEED - request.quantidade + 2)
@@ -130,9 +144,9 @@ class QuestForgeService:
                 candidate = self.engine.generate(mission_request, request.quantidade)
                 signatures = [self._signature(result["fields"]) for result in candidate]
                 intents = [result.get("plan", {}).get("intent") for result in candidate]
-                batch_is_acceptable = request.quantidade > 1 or len(signatures) == len(set(signatures))
+                batch_is_acceptable = len(signatures) == len(set(signatures))
                 intent_is_acceptable = not avoid_intent or not intents or intents[0] != avoid_intent
-                if request.evitar_assinatura not in signatures and batch_is_acceptable and intent_is_acceptable:
+                if not avoid_signatures.intersection(signatures) and batch_is_acceptable and intent_is_acceptable:
                     results = candidate
                     break
         if results is None:

@@ -33,13 +33,14 @@ def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=No
         obstacle = narrative["obstacle"].strip().rstrip(".")
         if obstacle:
             obstacle = obstacle[0].upper() + obstacle[1:] + "."
-        if difficulty.casefold() == "difícil":
+        if difficulty.casefold() == "difícil" and narrative.get("composition_version") != "combinatorial-v1":
             obstacle += " O prazo exige concluir uma etapa intermediária antes da ação final."
-        elif difficulty.casefold() in {"média", "médio"}:
+        elif difficulty.casefold() in {"média", "médio"} and narrative.get("composition_version") != "combinatorial-v1":
             obstacle += " Uma informação precisa ser confirmada antes de agir."
         if constraints:
             obstacle += f" Restrições: {constraints.rstrip('.')} .".replace(" .", ".")
         reward = narrative["reward"].strip().rstrip(".")
+        reward = reward[0].lower() + reward[1:] if reward else reward
         reward_text = f"Após a condição de sucesso ser confirmada, {reward.rstrip('.')} .".replace(" .", ".")
         fields = {"TEMA": theme, "DIFICULDADE": difficulty, "TIPO": mission_type, "TITULO": title,
                   "CONTEXTO": context, "OBJETIVO": objective, "OBSTACULO": obstacle, "RECOMPENSA": reward_text}
@@ -50,6 +51,8 @@ def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=No
                                          (r"\bpor o\b", "pelo"), (r"\bpor a\b", "pela")):
                 value = re.sub(pattern, replacement, value)
             fields[key] = value
+        if narrative.get("composition_version") == "combinatorial-v1":
+            fields["CONTEXTO"] = fields["CONTEXTO"].rstrip(" .") + "."
         return fields
     cp=causal_plan.to_dict() if hasattr(causal_plan, "to_dict") else (causal_plan or {})
     event=cp.get("trigger",plan.conflict).strip().rstrip(".").removeprefix("Durante ")

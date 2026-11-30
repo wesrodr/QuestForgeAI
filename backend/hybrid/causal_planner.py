@@ -34,23 +34,38 @@ class CausalPlan:
     action_target: str = ""
     purpose: str = ""
     reward_unlock_condition: str = ""
+    causal_route: tuple[str, ...] = ()
     def to_dict(self): return asdict(self)
 
 def build_causal_plan(intent: str, target: str, event: str, obstacle: str, reward: str, difficulty: str,
-                      requester: str = "respons\u00e1vel local", location: str = "") -> CausalPlan:
+                      requester: str = "respons\u00e1vel local", location: str = "",
+                      causal_route: tuple[str, ...] | None = None,
+                      cause: str = "", motivation: str = "", consequence: str = "", purpose: str = "") -> CausalPlan:
     event=event.strip().rstrip("."); target=target.strip(); obstacle=obstacle.strip().rstrip(".")
     normalized=event.casefold()
     state=next((word for word in ("desapareceu","falhou","perdeu acesso","foi danificado","foi interrompida","est\u00e1 bloqueado") if word in normalized),"problema ativo")
     problem=f"problem:{event}"; target_state=f"target:{target}"; overcome=f"obstacle:overcome:{obstacle}"
     goal=f"goal:{intent}:{target}"; resolved=f"problem:resolved:{event}"; verified=f"success:verified:{target}"
     initial=("mission:active",problem,target_state)
-    actions=(CausalAction("superar_obstaculo",("mission:active",target_state),(overcome,),target),
-             CausalAction(f"executar_{intent}",(problem,target_state,overcome),(goal,),target),
-             CausalAction("verificar_resultado",(goal,),(resolved,verified),target))
-    return CausalPlan(initial,event,target,requester,f"resolver {event}",event,"A atividade relacionada permanece amea\u00e7ada",goal,target,actions,
+    if causal_route:
+        actions_list=[CausalAction("superar_obstaculo",("mission:active",target_state),(overcome,),target)]
+        previous=overcome
+        for index,stage in enumerate(causal_route):
+            stage_effect=f"route:{index}:{stage}:{target}"
+            actions_list.append(CausalAction(stage,(problem,target_state,previous),(stage_effect,),target))
+            previous=stage_effect
+        actions_list.extend((CausalAction(f"executar_{intent}",(problem,target_state,previous),(goal,),target),
+                             CausalAction("verificar_resultado",(goal,),(resolved,verified),target)))
+        actions=tuple(actions_list)
+    else:
+        actions=(CausalAction("superar_obstaculo",("mission:active",target_state),(overcome,),target),
+                 CausalAction(f"executar_{intent}",(problem,target_state,overcome),(goal,),target),
+                 CausalAction("verificar_resultado",(goal,),(resolved,verified),target))
+    return CausalPlan(initial,event,target,requester,motivation or f"resolver {event}",event,consequence or "A atividade relacionada permanece amea\u00e7ada",goal,target,actions,
         (obstacle,),(resolved,verified),(resolved,verified),reward,difficulty,
-        entity_state=state,event=event,location=location,cause="causa subjacente ainda n\u00e3o identificada",action=intent,action_target=target,
-        purpose="solucionar o problema central",reward_unlock_condition=verified)
+        entity_state=state,event=event,location=location,cause=cause or "causa subjacente ainda n\u00e3o identificada",action=intent,action_target=target,
+        purpose=purpose or "solucionar o problema central",reward_unlock_condition=verified,
+        causal_route=tuple(causal_route or ()))
 
 def validate_causal_plan(plan: CausalPlan) -> list[str]:
     errors=[]; state=set(plan.initial_state)
@@ -73,4 +88,11 @@ def validate_causal_plan(plan: CausalPlan) -> list[str]:
     if not set(plan.desired_final_state)<=state: errors.append("final_state_unreachable")
     if not plan.reward or not any(x.startswith("success:verified:") for x in plan.success_conditions): errors.append("reward_not_caused_by_success")
     if len({a.name for a in plan.actions})!=len(plan.actions): errors.append("duplicate_or_circular_actions")
+    if plan.causal_route:
+        names=[action.name for action in plan.actions]
+        start=names.index("superar_obstaculo")+1 if "superar_obstaculo" in names else 0
+        if tuple(names[start:start+len(plan.causal_route)])!=plan.causal_route:
+            errors.append("causal_route_not_preserved")
+        if len(plan.actions)<len(plan.causal_route)+3:
+            errors.append("causal_route_incomplete")
     return errors

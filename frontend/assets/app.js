@@ -30,6 +30,7 @@
   let busy = false;
   let toastTimer;
   let contextsByTheme = {};
+  let randomFramesByTheme = {};
   let previousMissionSignature = null;
   try { previousMissionSignature = window.sessionStorage.getItem("questforgeai.last-mission-signature"); } catch { /* storage can be disabled */ }
   let previousMissionIntent = null;
@@ -49,6 +50,17 @@
   function missionSignature(mission) {
     return JSON.stringify(["tema", "dificuldade", "tipo", "titulo", "contexto", "objetivo", "obstaculo", "recompensa"]
       .map((key) => String(mission[key] ?? "").trim()));
+  }
+
+  function recentMissionSignatures(limit = 20) {
+    try {
+      const entries = JSON.parse(window.localStorage.getItem(HISTORY_KEY) || "[]");
+      if (!Array.isArray(entries)) return [];
+      return [...new Set(entries
+        .map((entry) => entry?.mission)
+        .filter(Boolean)
+        .map(missionSignature))].slice(0, limit);
+    } catch { return []; }
   }
 
   function showToast(message) {
@@ -121,6 +133,7 @@
     try {
       const info = await requestJson("/api/v1/model/info", {}, 6000);
       contextsByTheme = info.contextos_por_tema || {};
+      randomFramesByTheme = info.quadros_aleatorios_por_tema || {};
       updateContextOptions(form.elements.tema.value, form.elements.contexto_id.value);
       document.querySelector("#about-parameters").textContent = info.parametros_neurais?.toLocaleString("pt-BR") ?? "Não informado";
       document.querySelector("#about-strategy").textContent = info.estrategia_geracao || "Não informado";
@@ -150,6 +163,22 @@
     }
     select.disabled = !OFFICIAL_THEMES.includes(theme) || options.length === 0;
     select.value = options.some((item) => item.id === selectedId) ? selectedId : "";
+    updateRandomContextPreview(theme);
+  }
+
+  function updateRandomContextPreview(theme) {
+    const preview = document.querySelector("#random-context-preview");
+    const list = document.querySelector("#random-context-list");
+    const contexts = randomFramesByTheme[theme] || [];
+    list.replaceChildren();
+    for (const frame of contexts) {
+      const event = String(frame.evento || "").trim();
+      const conflict = String(frame.conflito || "").trim();
+      if (!event || !conflict) continue;
+      const item = element("li", "", `${event.charAt(0).toLocaleUpperCase("pt-BR")}${event.slice(1)} — ${conflict}`);
+      list.append(item);
+    }
+    preview.hidden = !OFFICIAL_THEMES.includes(theme) || Boolean(form.elements.contexto_id.value) || list.children.length === 0;
   }
 
   function readRequest() {
@@ -300,7 +329,10 @@
       const automaticSeed = request.seed === null;
       const maxAttempts = 1;
       let activeRequest = { ...request, seed: automaticSeed ? randomSeed() : request.seed };
-      if (automaticSeed && previousMissionSignature) activeRequest.evitar_assinatura = previousMissionSignature;
+      const avoidedSignatures = automaticSeed
+        ? [...new Set([previousMissionSignature, ...recentMissionSignatures()].filter(Boolean))].slice(0, 20)
+        : [];
+      if (avoidedSignatures.length) activeRequest.evitar_assinaturas = avoidedSignatures;
       if (automaticSeed && previousMissionIntent) activeRequest.evitar_intencao = previousMissionIntent;
       let data;
       let unique = false;
@@ -312,7 +344,8 @@
         });
         if (!Array.isArray(data.missoes) || data.missoes.length !== data.quantidade) throw new Error("A resposta do backend n\u00e3o corresponde \u00e0 quantidade solicitada.");
         const signatures = data.missoes.map(missionSignature);
-        unique = !automaticSeed || signatures.every((signature, index) => signature !== previousMissionSignature && signatures.indexOf(signature) === index);
+        const avoided = new Set(avoidedSignatures);
+        unique = !automaticSeed || signatures.every((signature, index) => !avoided.has(signature) && signatures.indexOf(signature) === index);
         if (unique) break;
         if (attempt + 1 < maxAttempts) activeRequest = { ...activeRequest, seed: randomSeed() };
       }
@@ -506,6 +539,7 @@
     form.elements.tema.focus();
   });
   form.elements.tema.addEventListener("change", () => updateContextOptions(form.elements.tema.value, ""));
+  form.elements.contexto_id.addEventListener("change", () => updateRandomContextPreview(form.elements.tema.value));
   document.querySelector("#quantity").addEventListener("input", updateGenerateLabel);
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
   resultsList.addEventListener("click", handleAction);

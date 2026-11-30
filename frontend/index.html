@@ -7,8 +7,8 @@
     <meta name="description" content="QuestForgeAI — Inteligência Artificial Generativa Neuro-Simbólica Especializada em Missões de RPG.">
     <title>QuestForgeAI — Missões de RPG</title>
     <link rel="icon" type="image/svg+xml" href="/assets/questforge-mark.svg">
-    <link rel="stylesheet" href="/assets/styles.css?v=24.2.5">
-    <script src="/assets/app.js?v=24.2.5" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=24.3.0">
+    <script src="/assets/app.js?v=24.3.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -67,6 +67,11 @@
                   <select id="mission-context" name="contexto_id" disabled>
                     <option value="" selected>Contexto aleatório</option>
                   </select>
+                  <details class="random-context-preview" id="random-context-preview" hidden>
+                    <summary>Ver cenários que podem sair no modo aleatório</summary>
+                    <p>Com “Contexto aleatório”, a IA pode escolher um destes acontecimentos e conflitos do tema:</p>
+                    <ul id="random-context-list"></ul>
+                  </details>
                 </div>
                 <div class="field">
                   <label for="quantity">Quantidade (1 a 5)</label>
