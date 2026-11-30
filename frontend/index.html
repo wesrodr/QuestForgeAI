@@ -3,25 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b0e15">
+    <meta name="theme-color" content="#111318">
     <meta name="description" content="QuestForgeAI — Inteligência Artificial Generativa Neuro-Simbólica Especializada em Missões de RPG.">
     <title>QuestForgeAI — Missões de RPG</title>
     <link rel="icon" type="image/svg+xml" href="/assets/questforge-mark.svg">
-    <link rel="stylesheet" href="/assets/styles.css?v=24.2.4">
-    <script src="/assets/app.js?v=24.2.4" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=24.2.5">
+    <script src="/assets/app.js?v=24.2.5" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="/" aria-label="QuestForgeAI, início">
-          <img src="/assets/questforge-mark.svg" alt="" width="38" height="38">
-          <span class="brand-copy"><strong>QuestForge<span>AI</span></strong><small>IA AUTORAL PARA RPG</small></span>
+          <strong>QuestForge<span>AI</span></strong>
         </a>
         <nav class="main-nav" aria-label="Navegação principal">
           <button class="nav-link is-active" type="button" data-view="generator" aria-current="page">Gerador</button>
           <button class="nav-link" type="button" data-view="history">Histórico</button>
-          <button class="nav-link" type="button" data-view="about">Sobre o modelo</button>
+          <button class="nav-link" type="button" data-view="about">Sobre</button>
         </nav>
         <div class="system-status" id="system-status" role="status" aria-live="polite" data-state="checking">
           <span class="status-light" aria-hidden="true"></span>
@@ -32,100 +31,125 @@
       <main id="main-content" class="main-content">
         <section class="view" id="view-generator" aria-labelledby="page-title">
           <div class="hero-row">
-            <div>
-              <p class="eyebrow"><span class="eyebrow-line"></span> CRIAÇÃO NARRATIVA OFFLINE</p>
-              <h1 id="page-title">Forje uma nova <span>missão.</span></h1>
-              <p class="hero-copy">Escolha um dos quatro temas especializados. O planejador neural orienta a intenção e os componentes simbólicos constroem o plano causal.</p>
-            </div>
-            <div class="model-chip"><span aria-hidden="true">✦</span> Planejador neural + motor causal</div>
+            <h1 id="page-title">Gerador de Missões</h1>
+            <p class="hero-copy">Escolha tema, tipo e dificuldade para gerar uma missão localmente.</p>
           </div>
 
-          <div class="workspace-grid">
-            <section class="panel form-panel" id="mission-panel" aria-labelledby="form-title">
-              <div class="panel-heading" id="form-heading">
-                <div class="heading-icon" aria-hidden="true">⌘</div>
-                <div><h2 id="form-title">Parâmetros da missão</h2><p>Os campos marcados com <span class="required-mark">*</span> são obrigatórios.</p></div>
-              </div>
-              <form id="mission-form" novalidate>
-                <div class="field-grid">
-                  <div class="field field-wide">
-                    <label for="theme">Tema <span class="required-mark">*</span></label>
-                    <select id="theme" name="tema" required>
-                      <option value="" selected disabled>Selecione um tema</option>
-                      <option>Fantasia</option><option>Medieval</option><option>Ficção científica</option><option>Futurista</option>
-                    </select>
-                    <small class="field-hint">Selecione um contexto temático opcional ou deixe a escolha aleatória</small>
-                  </div>
-                  <div class="field">
-                    <label for="mission-type">Tipo de missão <span class="required-mark">*</span></label>
-                    <select id="mission-type" name="tipo" required>
-                      <option value="" selected disabled>Selecione um tipo</option>
-                      <option>Exploração</option><option>Combate</option><option>Investigação</option><option>Sobrevivência</option><option>Diplomacia e intriga social</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="difficulty">Dificuldade <span class="required-mark">*</span></label>
-                    <select id="difficulty" name="dificuldade" required>
-                      <option value="Fácil">Fácil</option><option value="Médio" selected>Médio</option><option value="Difícil">Difícil</option>
-                    </select>
-                  </div>
-                  <div class="field field-wide">
-                    <label for="mission-context">Contexto da missão <span class="optional-label">OPCIONAL</span></label>
-                    <select id="mission-context" name="contexto_id" disabled>
-                      <option value="" selected>Contexto aleatório</option>
-                    </select>
-                    <small class="field-hint">As opções disponíveis acompanham o tema selecionado</small>
-                  </div>
-                  <div class="field">
-                    <label for="quantity">Quantidade</label>
-                    <div class="number-wrap"><input id="quantity" name="quantidade" type="number" min="1" max="5" value="1"><span>missões · máx. 5</span></div>
-                  </div>
-                  <div class="field">
-                    <label for="seed">Seed <span class="optional-label">OPCIONAL</span></label>
-                    <input id="seed" name="seed" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="19" placeholder="Aleatória">
-                    <small class="field-hint">Repita o número para reproduzir</small>
-                  </div>
+          <section class="panel form-panel" id="mission-panel" aria-labelledby="form-title">
+            <div class="panel-heading" id="form-heading">
+              <h2 id="form-title">Parâmetros da missão</h2>
+              <p>Campos com <span class="required-mark">*</span> são obrigatórios.</p>
+            </div>
+            <form id="mission-form" novalidate>
+              <div class="field-grid">
+                <div class="field field-wide">
+                  <label for="theme">Tema <span class="required-mark">*</span></label>
+                  <select id="theme" name="tema" required>
+                    <option value="" selected disabled>Selecione um tema</option>
+                    <option>Fantasia</option><option>Medieval</option><option>Ficção científica</option><option>Futurista</option>
+                  </select>
                 </div>
-                <div id="form-error" class="form-error" role="alert" hidden></div>
-                <div class="form-actions">
-                  <button class="button button-primary" id="generate-button" type="submit"><span class="button-spark" aria-hidden="true">✦</span><span>Gerar missão</span></button>
-                  <button class="button button-secondary" id="example-button" type="button">Preencher exemplo</button>
-                  <button class="button button-quiet" id="clear-button" type="button">Limpar</button>
+                <div class="field">
+                  <label for="mission-type">Tipo de missão <span class="required-mark">*</span></label>
+                  <select id="mission-type" name="tipo" required>
+                    <option value="" selected disabled>Selecione um tipo</option>
+                    <option>Exploração</option><option>Combate</option><option>Investigação</option><option>Sobrevivência</option><option>Diplomacia e intriga social</option>
+                  </select>
                 </div>
-              </form>
-              <div class="local-note" id="local-note"><span aria-hidden="true">◉</span> Geração local · seus dados não saem deste computador</div>
-              <div class="mission-result-view" id="mission-result-view" aria-live="polite" hidden>
-                <div class="mission-result-heading">
-                  <div class="heading-icon" aria-hidden="true">✦</div>
-                  <div><p class="eyebrow">RESULTADO</p><h2 id="mission-result-title">Missão gerada</h2><p id="mission-result-summary"></p></div>
-                  <div id="result-actions" class="result-actions" hidden><button class="button button-small" type="button" data-action="export-all-txt">Exportar TXT</button><button class="button button-small" type="button" data-action="export-all-json">Exportar JSON</button></div>
+                <div class="field">
+                  <label for="difficulty">Dificuldade <span class="required-mark">*</span></label>
+                  <select id="difficulty" name="dificuldade" required>
+                    <option value="Fácil">Fácil</option><option value="Médio" selected>Médio</option><option value="Difícil">Difícil</option>
+                  </select>
                 </div>
-                <div id="results-list" class="results-list"></div>
-                <div class="rerun-actions" id="rerun-actions" hidden>
-                  <button class="button button-primary" type="button" data-action="new-mission">Criar outra missão</button>
+                <div class="field field-wide">
+                  <label for="mission-context">Contexto da missão <span class="optional-label">(opcional)</span></label>
+                  <select id="mission-context" name="contexto_id" disabled>
+                    <option value="" selected>Contexto aleatório</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="quantity">Quantidade (1 a 5)</label>
+                  <input id="quantity" name="quantidade" type="number" min="1" max="5" value="1">
+                </div>
+                <div class="field">
+                  <label for="seed">Seed <span class="optional-label">(opcional)</span></label>
+                  <input id="seed" name="seed" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="19" placeholder="Aleatória">
                 </div>
               </div>
-            </section>
-          </div>
+              <div id="form-error" class="form-error" role="alert" hidden></div>
+              <div class="form-actions">
+                <button class="button button-primary" id="generate-button" type="submit"><span></span><span>Gerar missão</span></button>
+                <button class="button button-secondary" id="example-button" type="button">Exemplo</button>
+                <button class="button button-quiet" id="clear-button" type="button">Limpar</button>
+              </div>
+            </form>
+            <div class="local-note" id="local-note">Geração 100% local e offline.</div>
+
+            <div class="mission-result-view" id="mission-result-view" aria-live="polite" hidden>
+              <div class="mission-result-heading">
+                <div>
+                  <h2 id="mission-result-title">Missão gerada</h2>
+                  <p id="mission-result-summary"></p>
+                </div>
+                <div id="result-actions" class="result-actions" hidden>
+                  <button class="button button-small" type="button" data-action="export-all-txt">Exportar TXT</button>
+                  <button class="button button-small" type="button" data-action="export-all-json">Exportar JSON</button>
+                </div>
+              </div>
+              <div id="results-list" class="results-list"></div>
+              <div class="rerun-actions" id="rerun-actions" hidden>
+                <button class="button button-primary" type="button" data-action="new-mission">Criar outra missão</button>
+              </div>
+            </div>
+          </section>
         </section>
 
         <section class="view" id="view-history" aria-labelledby="history-title" hidden>
-          <div class="subpage-heading"><p class="eyebrow">SEU ARQUIVO LOCAL</p><h1 id="history-title">Histórico de <span>missões.</span></h1><p>As gerações ficam salvas somente neste navegador.</p></div>
-          <div class="history-toolbar panel"><label class="search-field"><span aria-hidden="true">⌕</span><input id="history-search" type="search" placeholder="Buscar por título ou tema" aria-label="Buscar no histórico"></label><label class="filter-field"><span class="sr-only">Filtrar por dificuldade</span><select id="history-difficulty"><option value="">Todas as dificuldades</option><option>Fácil</option><option>Médio</option><option>Difícil</option></select></label><button class="button button-danger" id="clear-history" type="button">Limpar histórico</button></div>
+          <div class="subpage-heading">
+            <h1 id="history-title">Histórico</h1>
+            <p>Missões salvas localmente no navegador.</p>
+          </div>
+          <div class="history-toolbar panel">
+            <label class="search-field">
+              <input id="history-search" type="search" placeholder="Buscar por título ou tema" aria-label="Buscar no histórico">
+            </label>
+            <label class="filter-field">
+              <span class="sr-only">Filtrar por dificuldade</span>
+              <select id="history-difficulty">
+                <option value="">Todas as dificuldades</option>
+                <option>Fácil</option><option>Médio</option><option>Difícil</option>
+              </select>
+            </label>
+            <button class="button button-danger" id="clear-history" type="button">Limpar histórico</button>
+          </div>
           <div id="history-list" class="history-list"></div>
-          <div class="empty-state history-empty" id="history-empty"><div class="empty-art" aria-hidden="true"><span class="core-glyph">⌂</span></div><h3>Nenhuma missão no arquivo</h3><p>As missões geradas aparecerão aqui para você consultar depois.</p><button class="button button-secondary" type="button" data-view="generator">Ir para o gerador</button></div>
+          <div class="empty-state history-empty" id="history-empty">
+            <h3>Nenhuma missão salva</h3>
+            <p>As missões geradas aparecerão aqui.</p>
+            <button class="button button-secondary" type="button" data-view="generator">Ir para o gerador</button>
+          </div>
         </section>
 
         <section class="view" id="view-about" aria-labelledby="about-title" hidden>
-          <div class="subpage-heading"><p class="eyebrow">POR DENTRO DA FORJA</p><h1 id="about-title">Inteligência <span>autoral.</span></h1><p>QuestForgeAI — Inteligência Artificial Generativa Neuro-Simbólica Especializada em Missões de RPG.</p><p>Domínios: Fantasia, Medieval, Ficção científica e Futurista.</p></div>
-          <div class="about-layout">
-            <section class="panel model-overview"><div class="model-brand"><img src="/assets/questforge-mark.svg" alt="" width="54" height="54"><div><p class="eyebrow">MODELO ATIVO</p><h2>QuestForgeAI</h2></div></div><p>O planejador neural v2 autoral influencia a escolha de intenções compatíveis. A base temática, o plano causal, a realização textual e os validadores são componentes simbólicos locais.</p><div class="model-state-row"><span id="about-model-state" class="state-pill" data-state="checking">Verificando modelo</span><span id="about-device" class="detail-value">—</span></div></section>
-            <section class="panel model-details"><h2>Componentes do sistema</h2><ul class="component-list"><li><span class="component-index">01</span><span><strong>Planejador neural</strong><small>Seleciona a intenção da missão</small></span></li><li><span class="component-index">02</span><span><strong>Base contextual</strong><small>Relaciona conceitos e entidades locais</small></span></li><li><span class="component-index">03</span><span><strong>Planejamento causal</strong><small>Vincula problema, ação, sucesso e recompensa</small></span></li><li><span class="component-index">04</span><span><strong>Realizador linguístico</strong><small>Expressa o plano em campos narrativos</small></span></li></ul><div class="model-facts"><div><span>Parâmetros neurais</span><strong id="about-parameters">Carregando…</strong></div><div><span>Estratégia</span><strong id="about-strategy">Carregando…</strong></div><div><span>Versão do gerador</span><strong id="about-version">Carregando…</strong></div><div><span>Inferência</span><strong id="about-inference">Local · CPU</strong></div></div></section>
-            <aside class="notice-card"><span aria-hidden="true">ⓘ</span><div><strong>Sistema neuro-simbólico local</strong><p>O planejador neural não escreve a missão. Os campos narrativos são produzidos por relações e regras simbólicas locais; revise coerência, aderência e linguagem antes de usar como conteúdo final.</p></div></aside>
+          <div class="subpage-heading">
+            <h1 id="about-title">Sobre o modelo</h1>
+            <p>QuestForgeAI — Inteligência Artificial Generativa Neuro-Simbólica Especializada em Missões de RPG.</p>
+          </div>
+          <div class="panel about-card">
+            <div class="model-state-row">
+              <span id="about-model-state" class="state-pill" data-state="checking">Verificando modelo</span>
+              <span id="about-device" class="detail-value">—</span>
+            </div>
+            <div class="model-facts">
+              <div><span>Parâmetros neurais</span><strong id="about-parameters">Carregando…</strong></div>
+              <div><span>Versão</span><strong id="about-version">Carregando…</strong></div>
+              <div><span>Inferência</span><strong id="about-inference">Local</strong></div>
+              <div><span>Estratégia</span><strong id="about-strategy">Carregando…</strong></div>
+            </div>
           </div>
         </section>
       </main>
-      <footer class="footer"><span>QUESTFORGEAI <span class="footer-dot">·</span> INFERÊNCIA LOCAL</span><span>Planejamento autoral em português</span></footer>
     </div>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   </body>
