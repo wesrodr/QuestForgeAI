@@ -28,16 +28,33 @@ artifacts/etapa_19_21_*/**/checkpoints/*.pt
 dataset/local-backups/
 dataset/*.bak*
 
+# Etapa 35: user-supplied datasets, derived splits and isolated neural candidates
+dataset/dataset_candidato_1000_missoes.txt
+dataset/dataset2.txt
+dataset/corrected_etapa35/
+artifacts/etapa32/
+artifacts/etapa33/
+artifacts/etapa34/
+artifacts/etapa_30_neural_realizer/
+artifacts/etapa_31_finetune/
+artifacts/etapa_12_2026-11-27/superseded_*
+checkpoints/etapa32/
+checkpoints/etapa33/
+checkpoints/etapa34/
+
 # Processed datasets
 dataset/processed/**/*.jsonl
 dataset/processed/**/*.parquet
 dataset/processed/**/*.bin
 dataset/processed/**/*.npy
 dataset/processed/**/quarantine/
+dataset/processed/etapa_28_validation/
+dataset/processed/etapa_28_1_quality/
 
 # Model weights
 *.pt
 *.pth
+!checkpoints/hybrid/narrative_planner_best_v2.pt
 
 # Virtual environments
 .venv/

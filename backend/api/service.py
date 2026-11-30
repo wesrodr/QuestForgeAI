@@ -20,8 +20,8 @@ from backend.product_scope import THEME_DOMAIN_IDS
 from .schemas import MAX_SEED, MissionGenerateRequest
 
 logger = logging.getLogger(__name__)
-GENERATOR_VERSION = "24.2"
-STRATEGY = "planejador neural v2 (seleção probabilística de intenção) + base temática composicional + plano causal + realização simbólica"
+GENERATOR_VERSION = "24.3"
+STRATEGY = "planejador neural v2 + base temática composicional + plano causal + realização textual simbólica"
 
 
 class ServiceUnavailableError(RuntimeError):
@@ -35,6 +35,7 @@ class GeneratedMissionRejectedError(RuntimeError):
 class QuestForgeService:
     def __init__(self, checkpoint_path: Path, knowledge_path: Path):
         self._lock = RLock()
+        self.checkpoint_identifier = checkpoint_path.name
         self.knowledge = None
         self.planner = None
         self.engine = None
@@ -103,6 +104,10 @@ class QuestForgeService:
             "parametros_neurais": self.parameter_count,
             "dispositivo": self.device,
             "estrategia_geracao": STRATEGY,
+            "motor_padrao": "neuro-simbólico oficial",
+            "origem_do_texto": "realizador simbólico; o planejador neural seleciona a intenção",
+            "checkpoint_identificador": self.checkpoint_identifier,
+            "transformer_v4a_status": "experimental, não integrado à API; candidatos reprovados por qualidade",
             "base_conhecimento_disponivel": self.knowledge_loaded,
             "checkpoint_carregado": self.checkpoint_loaded,
             "temas_oficiais": ["Fantasia", "Medieval", "Ficção científica", "Futurista"],
@@ -179,6 +184,12 @@ class QuestForgeService:
                 "validacao": {"valid": True, "errors": []},
                 "metadados": {
                     "intencao": result.get("plan", {}).get("intent"),
+                    "motor": "neuro-simbólico oficial",
+                    "origem_geracao": "planejador neural v2 + realização textual simbólica",
+                    "checkpoint": self.checkpoint_identifier,
+                    "modo_experimental": False,
+                    "status_geracao": "aceita_validadores",
+                    "motivo_rejeicao": None,
                     "causal_valid": bool(causal_validation.get("valid")),
                     "semantic_valid": bool(semantic_validation.get("valid")),
                     "entendimento_contextual": result.get("context", {}).get("understanding"),

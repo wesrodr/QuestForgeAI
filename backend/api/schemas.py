@@ -113,6 +113,10 @@ class ModelInfoResponse(BaseModel):
     parametros_neurais: int | None
     dispositivo: str
     estrategia_geracao: str
+    motor_padrao: str
+    origem_do_texto: str
+    checkpoint_identificador: str
+    transformer_v4a_status: str
     base_conhecimento_disponivel: bool
     checkpoint_carregado: bool
     temas_oficiais: list[str]

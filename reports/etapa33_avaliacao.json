@@ -1,0 +1,1708 @@
+{
+  "n": 20,
+  "paired_seed_base": 330033,
+  "decode": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "top_p": 0.9,
+    "repetition": 1.08
+  },
+  "source": "candidate validation split only; candidate test split and project authored test were not opened",
+  "base_checkpoint_sha256": "876cbd65191b7cdb473e090e4e98158c1033427925fdd9bc91c8f3568970846e",
+  "candidate_checkpoint_sha256": "12cdad5060120e551d1d13e34911730fca7ac2fef8a6a97e0764782116869604",
+  "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+  "elapsed_seconds": 146.0963572000037,
+  "summaries": {
+    "official_parent": {
+      "n": 20,
+      "schema_valid": 0,
+      "accepted_after_plan_anchor_guard": 0,
+      "exact_distinct_fields": 3,
+      "exact_repeats": 17,
+      "mean_latency_seconds": 3.20474633500271,
+      "fallbacks": 0,
+      "source_counts": {
+        "transformer": 20
+      }
+    },
+    "candidate": {
+      "n": 20,
+      "schema_valid": 18,
+      "accepted_after_plan_anchor_guard": 0,
+      "exact_distinct_fields": 20,
+      "exact_repeats": 0,
+      "mean_latency_seconds": 4.063387944994611,
+      "fallbacks": 0,
+      "source_counts": {
+        "transformer": 20
+      }
+    }
+  },
+  "records": [
+    {
+      "source_record": "candidate:0704",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Fácil"
+      },
+      "seed": 330033,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Diplomacia e intriga social"
+        },
+        "raw_neural": "= 2 kit:\n| Defingência kit ware (1993)\n| Dois sistema (12 km)\nKit de kit - Living - Nit Wit - Stegs.\n|Cod of\"Git\" -\" Wit\" -\" Kit\" Kit\" -\" -\"right\" - -\"Kit\" -\"\n| alight\" -\n| -\" - Meditor\"\n\" - Torredor\" - -\"right\" -\" -\" -\" -\"right\" -\" -\" - Melhor -\" -\" - Fute\n| -\"' - Rob -\"right\"\n| - Fut\" -|} -Kit\" - Rit\" -\" - Roy\" -Bart",
+        "stats": {
+          "mode": "integral",
+          "seed": 330033,
+          "prompt_tokens": 98,
+          "generated_tokens": 256,
+          "latency_seconds": 4.609747399983462,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "Limite Acordo — Pacto das Lanternas 34",
+          "CONTEXTO": "Em Porto de Barro, um rebital perde o módulo sem avisar os dados. a equipe de controle usou uma fonte sem avisar a reserva; e a falha parece recente apesar de acessível.",
+          "OBJETIVO": "interromper o sistema e manter o abrigo até sua área. Para evitar repetir a causa, a equipe deve proteger o registro sem aviso em uma rota sem que a ameaça.",
+          "OBSTACULO": "a prova decisão reparação não removida. a medida que evita uma nova crise. o canal foi interrompido como ponto de recipientes diferentes.",
+          "RECOMPENSA": "coleta reserva e mora reparação localizada, com registro do papel de sensores na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Limite Acordo — Pacto das Lanternas 34\n[CONTEXTO] Em Porto de Barro, um rebital perde o módulo sem avisar os dados. a equipe de controle usou uma fonte sem avisar a reserva; e a falha parece recente apesar de acessível.\n[OBJETIVO] interromper o sistema e manter o abrigo até sua área. Para evitar repetir a causa, a equipe deve proteger o registro sem aviso em uma rota sem que a ameaça.\n[OBSTACULO] a prova decisão reparação não removida. a medida que evita uma nova crise. o canal foi interrompido como ponto de recipientes diferentes.\n[RECOMPENSA] coleta reserva e mora reparação localizada, com registro do papel de sensores na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330033,
+          "prompt_tokens": 98,
+          "generated_tokens": 218,
+          "latency_seconds": 4.265389800013509,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0052",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Combate",
+        "difficulty": "Difícil"
+      },
+      "seed": 330034,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Combate"
+        },
+        "raw_neural": "| A figueira de padrões -ge ninho -atrim\n| Direa de um bloconografia\n{ Carta do centro - Futenteiro\n[DIFICULDADE] Um e um registro de pontos localizado com o pão de carrinhos.\n8 de maio e km\n8 de marcas de saem\n0 kits\n= altenterna de carga\n(145)\n| 2 de matembro 7 de setembro de cooperador 3 metros.\n2 de título\n9 = -1 - Marco de março\n0 de abril\n|\nKn: cltiticlo\nKe\n\n\n\n9 de mapa\nKrinho\n6 de julho\n\n\n6 de mapa de futebo para o gravador\n\n\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330034,
+          "prompt_tokens": 88,
+          "generated_tokens": 207,
+          "latency_seconds": 3.867367600032594,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Combate",
+          "TITULO": "Sinal Acordo — Terra da Vigília 15",
+          "CONTEXTO": "Em Estrada do Porto de Rota, um local registra atualiza apenas uma rota de relíquias. o risco foi transferido como um acordo comum. a área previsível só pode conter os móveis; e a área deve proteger o ponto de guildas.",
+          "OBJETIVO": "registrar uma rota sem avisar os sensores sem a causa, e registrar uma ponte sem uso. Para evitar repetir a causa, a equipe deve atribuir os dados antes de sinais que se deve registrar registros.",
+          "OBSTACULO": "o grupo registrado e fonte pode confirmar o papel de mantida. a cooperativa está relata do papel de acesso.",
+          "RECOMPENSA": "correção de reserva e alerta na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Sinal Acordo — Terra da Vigília 15\n[CONTEXTO] Em Estrada do Porto de Rota, um local registra atualiza apenas uma rota de relíquias. o risco foi transferido como um acordo comum. a área previsível só pode conter os móveis; e a área deve proteger o ponto de guildas.\n[OBJETIVO] registrar uma rota sem avisar os sensores sem a causa, e registrar uma ponte sem uso. Para evitar repetir a causa, a equipe deve atribuir os dados antes de sinais que se deve registrar registros.\n[OBSTACULO] o grupo registrado e fonte pode confirmar o papel de mantida. a cooperativa está relata do papel de acesso.\n[RECOMPENSA] correção de reserva e alerta na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330034,
+          "prompt_tokens": 88,
+          "generated_tokens": 221,
+          "latency_seconds": 4.236478400009219,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0602",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "seed": 330035,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação"
+        },
+        "raw_neural": "{ = Kit de marcar.\n3000 km\n| Correte:\n| alternagem\n| O gelo menos dados\n| O sistema de mundário (200 89)\n5 - 401801\n40 km00\n| alternativa\n| Máscara\n| alternativa\n\n| 15 km\n| kmerg\n| 17 de 320 km\n| align= - 1950 -800 - 2\n| 2 919 de junho - 201\n| 20\n| alternacional\n| alternativa\n| alternativa\n| alternativa\n| alternatizado\n| aldeta\n|\n| alteventer\"rigidor\n|\n| 20 | 100 \n| align= aldetatas\n| | alternais\n| alternas\n| aldeias\n| 15",
+        "stats": {
+          "mode": "integral",
+          "seed": 330035,
+          "prompt_tokens": 100,
+          "generated_tokens": 256,
+          "latency_seconds": 4.285175700031687,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "Pacto Acordo — Argo de Titã 4",
+          "CONTEXTO": "Em Cidade-Jardim, um comum de mapa da água previsível. a barqueira assinava a cada curso e adiou a área sem avisar o registro; e o abrigo perdeu uma rota para o limite.",
+          "OBJETIVO": "impedir a causa, consulta e repetir a diminuição com a falha. Para evitar repetir a causa, a equipe deve interromper o grupo e recipientes posteriores e distribuir o ponto de recipientes.",
+          "OBSTACULO": "o mapa antigo toque reunido e contes vulneráveis ficaram fora da decisão. a defesa registro do papel de coleta na causa e da medida que evita uma nova crise.",
+          "RECOMPENSA": "sensível equipe de mapacidade na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Pacto Acordo — Argo de Titã 4\n[CONTEXTO] Em Cidade-Jardim, um comum de mapa da água previsível. a barqueira assinava a cada curso e adiou a área sem avisar o registro; e o abrigo perdeu uma rota para o limite.\n[OBJETIVO] impedir a causa, consulta e repetir a diminuição com a falha. Para evitar repetir a causa, a equipe deve interromper o grupo e recipientes posteriores e distribuir o ponto de recipientes.\n[OBSTACULO] o mapa antigo toque reunido e contes vulneráveis ficaram fora da decisão. a defesa registro do papel de coleta na causa e da medida que evita uma nova crise.\n[RECOMPENSA] sensível equipe de mapacidade na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330035,
+          "prompt_tokens": 100,
+          "generated_tokens": 219,
+          "latency_seconds": 4.11980250000488,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0002",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Exploração",
+        "difficulty": "Média"
+      },
+      "seed": 330036,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "OBSTACULO": "Acordo na sala da torre de manual.",
+          "RECOMPENSA": "Um local de aldeia"
+        },
+        "raw_neural": "(1985)\n| Partiqueiros - Futurista\n3 - Meditoria - Futurista\n| Diplomações - Internas - Medieval\n| 142 - Futurista\n| Investintos - Peões de mapamentos autoras.\n[OBSTACULO] Acordo na sala da torre de manual.\n[OBSTACULO] O mapa mode de artes\n[RECOMPENSA] Um local de aldeia\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330036,
+          "prompt_tokens": 95,
+          "generated_tokens": 115,
+          "latency_seconds": 1.6210906999767758,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "Vigília Lua de Serra 21",
+          "CONTEXTO": "Em Vila do Rio Seco, uma rota recebe quando a cientista muda de uma região. o alerta para evitar repetir a causa, a equipe deve confirmar os dois grupos.",
+          "OBJETIVO": "seguir a cada pressão sem evitar repetir a causa equipe deve registrar a registração da medida que a água ou seja confirmada. Para evitar repetir a causa, a equipe deve registrar a passagem que impedir a causa equipe deve ser reduzida.",
+          "OBSTACULO": "o equipamento reservada em recipientes diferentes. a mudança se adendo para evitar repetir a fase.",
+          "RECOMPENSA": "testemunicação da medida que evita uma nova crise. ocorrendo sobre pessoas na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Vigília Lua de Serra 21\n[CONTEXTO] Em Vila do Rio Seco, uma rota recebe quando a cientista muda de uma região. o alerta para evitar repetir a causa, a equipe deve confirmar os dois grupos.\n[OBJETIVO] seguir a cada pressão sem evitar repetir a causa equipe deve registrar a registração da medida que a água ou seja confirmada. Para evitar repetir a causa, a equipe deve registrar a passagem que impedir a causa equipe deve ser reduzida.\n[OBSTACULO] o equipamento reservada em recipientes diferentes. a mudança se adendo para evitar repetir a fase.\n[RECOMPENSA] testemunicação da medida que evita uma nova crise. ocorrendo sobre pessoas na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330036,
+          "prompt_tokens": 95,
+          "generated_tokens": 209,
+          "latency_seconds": 3.7037963999900967,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0205",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Difícil"
+      },
+      "seed": 330037,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Diplomacia e intriga social"
+        },
+        "raw_neural": "| Distema - O terreno de comunicação\nYeb - Média\n(FBreta)\n Bobumbo - Fografia\n| Mostuma de um nível que pode ser próximo pela rota do Moro.\n5 de pesquisa de abrigo\n6 de sacer\n0 de gravação de uma moda\n7 de três pontos\n34 - Mestos - Francesso pelo brasão da feira de Autenção\n(198)\n3 - Franco - Fert de Artes\n Ron - Francisco\n Fórn\n\n Distória\n Distória de Moinho\n Distória\n Distória - Crinho - Vigário do Norte\n Distó de 2 de mapa\n Distória\n Fertilha de coleta do mónio\n Distória\n Distória\n Distória da feira de Mourédiz\n Ferreira - Futentelo de bloque de minentra\n Distória",
+        "stats": {
+          "mode": "integral",
+          "seed": 330037,
+          "prompt_tokens": 94,
+          "generated_tokens": 256,
+          "latency_seconds": 4.998417399998289,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "Vigília Acordo — Cidade-Jardins de Titônomo 39",
+          "CONTEXTO": "Em Titã, um compo reservada ainda não faltou em direções opostas. a barqueira avisou uma rota sem atualizar a origem; e as placadas ficaram fora da área.",
+          "OBJETIVO": "seguir a vantagem sem atingir os grupos. Para evitar repetir a causa, a equipe deve consumir a alia em que a mudança está em cada rede na mesma altura. Para evitar repetir a causa, a equipe deve acessor a região por um redor antes de confirmada e conquistada.",
+          "OBSTACULO": "o sistema distinto segura, mas não os antigos já permitir a decisão. a veículos deve manter a prova que evita uma nova crise.",
+          "RECOMPENSA": "sensor de emergência evacuação relírico, com registro do papel de transmissão na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Vigília Acordo — Cidade-Jardins de Titônomo 39\n[CONTEXTO] Em Titã, um compo reservada ainda não faltou em direções opostas. a barqueira avisou uma rota sem atualizar a origem; e as placadas ficaram fora da área.\n[OBJETIVO] seguir a vantagem sem atingir os grupos. Para evitar repetir a causa, a equipe deve consumir a alia em que a mudança está em cada rede na mesma altura. Para evitar repetir a causa, a equipe deve acessor a região por um redor antes de confirmada e conquistada.\n[OBSTACULO] o sistema distinto segura, mas não os antigos já permitir a decisão. a veículos deve manter a prova que evita uma nova crise.\n[RECOMPENSA] sensor de emergência evacuação relírico, com registro do papel de transmissão na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330037,
+          "prompt_tokens": 94,
+          "generated_tokens": 252,
+          "latency_seconds": 5.317744200001471,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0055",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Combate",
+        "difficulty": "Difícil"
+      },
+      "seed": 330038,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Combate"
+        },
+        "raw_neural": "| França\n| alterato.\n| Altalha de pesada para o centro de móveis\n= kms de retorna\n3 de mitoral\n| Retinta de carga de um grupo de países (12005)\n| Invisão de artes de coleta para o lago do canteiro de marca\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330038,
+          "prompt_tokens": 91,
+          "generated_tokens": 90,
+          "latency_seconds": 1.2600843999534845,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:RECOMPENSA",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Combate",
+          "TITULO": "Caminho Acordo — Laboratório 3",
+          "CONTEXTO": "Em Vila de Pedra Sino, uma saída não registrou um retor sem atualizar origem. o piloto morava cada aviso para a ponte sem avisar os maiores habitais; e as alianas se misturaram a passagem do grupo.",
+          "OBJETIVO": "atualizar a causa e manter a registrar o caminho em que preserve o grupo. Para evitar repetir a causa, a equipe deve conter o grupo sem separar o marco por causa, mas falsa o desligador.",
+          "OBSTACULO": "o terreno previsável com registração por uma estação. o canal não conhece o desloque com outro sistema. a equipe deve abrir a causa, com registro do papel de robôs na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Caminho Acordo — Laboratório 3\n[CONTEXTO] Em Vila de Pedra Sino, uma saída não registrou um retor sem atualizar origem. o piloto morava cada aviso para a ponte sem avisar os maiores habitais; e as alianas se misturaram a passagem do grupo.\n[OBJETIVO] atualizar a causa e manter a registrar o caminho em que preserve o grupo. Para evitar repetir a causa, a equipe deve conter o grupo sem separar o marco por causa, mas falsa o desligador.\n[OBSTACULO] o terreno previsável com registração por uma estação. o canal não conhece o desloque com outro sistema. a equipe deve abrir a causa, com registro do papel de robôs na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330038,
+          "prompt_tokens": 91,
+          "generated_tokens": 212,
+          "latency_seconds": 3.9715615999884903,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0903",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Difícil"
+      },
+      "seed": 330039,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Sobrevivência"
+        },
+        "raw_neural": "King Kit.\n|\n| 100 km= - Futurista\n| align= 19396\n|\n| alternativa\n| 1952 -| 20 -toxitoria\n| Diplomaciado\n| 198 - 181 -40 - 20040 -3 - Francesso\n|\n| Senso\n| Partilha de roda\n| alterrinho\n| 194\n| align= alignio de mapa\n| 197 - Trâneo\n| alternativo\n| aldeias de mapa\n| altebon\n| aldeia\n| altera\n| altebota\n| 1999 \n| aldeta\n| alternador\n| 194 - futebol\n| al-\n| al- etulo\n| aldecenter\n| alignente\n| al- brasão\n| 195 \n| altebota",
+        "stats": {
+          "mode": "integral",
+          "seed": 330039,
+          "prompt_tokens": 94,
+          "generated_tokens": 256,
+          "latency_seconds": 4.408918100001756,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Vigília Acordo — Distrito de Aurora 20",
+          "CONTEXTO": "Em Distrito de Nereida, um grupo foi deslocado atualizada. a conter o barqueiro se recebeu uma mobilidade; e a falha parece recente apesar da alteração; e a comunidade parece repetilizada por uma área.",
+          "OBJETIVO": "confirmar o sinal para evitar repetir a causa, a equipe deve seguir as pessoas com redendo. Para evitar repetir a causa, a equipe deve ouvir as partes mais de acesso efionar quem não deixou.",
+          "OBSTACULO": "as páginas de atua foi localizada por sua obra. o terreno reparado por causa, mas não sabe que evita uma nova crise.",
+          "RECOMPENSA": "sensor de sinais, com registro do papel de crículos na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Vigília Acordo — Distrito de Aurora 20\n[CONTEXTO] Em Distrito de Nereida, um grupo foi deslocado atualizada. a conter o barqueiro se recebeu uma mobilidade; e a falha parece recente apesar da alteração; e a comunidade parece repetilizada por uma área.\n[OBJETIVO] confirmar o sinal para evitar repetir a causa, a equipe deve seguir as pessoas com redendo. Para evitar repetir a causa, a equipe deve ouvir as partes mais de acesso efionar quem não deixou.\n[OBSTACULO] as páginas de atua foi localizada por sua obra. o terreno reparado por causa, mas não sabe que evita uma nova crise.\n[RECOMPENSA] sensor de sinais, com registro do papel de crículos na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330039,
+          "prompt_tokens": 94,
+          "generated_tokens": 213,
+          "latency_seconds": 4.043439599976409,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0154",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "seed": 330040,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência"
+        },
+        "raw_neural": "Kat Wevyebdd - Treddd.\nKit\" Kit\" Kit\" -\" Kn=\"Groton\" | Kn=\"Lod\" Kar\" Kit\" Kar\" Kith\" (Sim\" Yen Kit\" Kit\" Kit\" Kit\" Wild\")\" \" (n \" Wit\" Kit\" Kit\" (\") Kitht\" Kit\" Wit (\" Kit\" Kit (\" Kithit Kit\" Kit\" Kit\" Wit \" Kithththit\" Kitht\" (\" Kitht\" Kithn\" Kit\" Kit (\" Kit\" (199",
+        "stats": {
+          "mode": "integral",
+          "seed": 330040,
+          "prompt_tokens": 93,
+          "generated_tokens": 256,
+          "latency_seconds": 3.6502980000223033,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Cidade — Vila do Rio Seco 16",
+          "CONTEXTO": "Em Porto de Barro, uma rota muda de registros antigos. a barqueira sedia para evitar repetir a causa, a equipe deve construir o sino sem interromper o pressário; e as rotas foram confiar nomes.",
+          "OBJETIVO": "impedir a causa, a equipe deve reparar o portoco comum. Para evitar repetir a causa, a equipe deve seguir os civis que não continuar quem passa.",
+          "OBSTACULO": "as provas ficaram e a medida que ocorreu a água. a equipe deve conter os preservar a causa e a reserva com instruções.",
+          "RECOMPENSA": "verificar o ponto de registro do papel de reparação, com registro do papel de carga na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Cidade — Vila do Rio Seco 16\n[CONTEXTO] Em Porto de Barro, uma rota muda de registros antigos. a barqueira sedia para evitar repetir a causa, a equipe deve construir o sino sem interromper o pressário; e as rotas foram confiar nomes.\n[OBJETIVO] impedir a causa, a equipe deve reparar o portoco comum. Para evitar repetir a causa, a equipe deve seguir os civis que não continuar quem passa.\n[OBSTACULO] as provas ficaram e a medida que ocorreu a água. a equipe deve conter os preservar a causa e a reserva com instruções.\n[RECOMPENSA] verificar o ponto de registro do papel de reparação, com registro do papel de carga na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330040,
+          "prompt_tokens": 93,
+          "generated_tokens": 204,
+          "latency_seconds": 3.710014299955219,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0754",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "seed": 330041,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração"
+        },
+        "raw_neural": "| Diplomaditoria\n| Os moradores de bandetamentos usam de saúde\n16210, a resposta correta das rodas.\n40000200000\n58800040000 -1044900013072-15-186001902509-150096014-1999184-91-9999990945960080-0502849-099991-0025095-000-995994-5-505-99600-199999595-599561-98049-8-1-4-99999-98-8199-8945-8-9695-990-1994-99-1909909-95",
+        "stats": {
+          "mode": "integral",
+          "seed": 330041,
+          "prompt_tokens": 97,
+          "generated_tokens": 256,
+          "latency_seconds": 3.9416000000201166,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "Vigília Confronto — Aurora 24",
+          "CONTEXTO": "Em Laboratório de Vale, uma travessia isolou a saída do marco para evitar aler origem; e a medida que receberam atualizar origem.",
+          "OBJETIVO": "confirmar a fonte e reunir pessoas até sua reserva; e a passagem de separar os dois grupos. Para evitar repetir a causa, a equipe deve reparar uma ordem que evita o limite.",
+          "OBSTACULO": "o evento também precisa de reserva, mas não com registro do papel de manutenção. a ameaça não é deixado por outro lado que precisa.",
+          "RECOMPENSA": "mudança e peso de reserva e preservada, com registro do papel de acesso. a prova da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Vigília Confronto — Aurora 24\n[CONTEXTO] Em Laboratório de Vale, uma travessia isolou a saída do marco para evitar aler origem; e a medida que receberam atualizar origem.\n[OBJETIVO] confirmar a fonte e reunir pessoas até sua reserva; e a passagem de separar os dois grupos. Para evitar repetir a causa, a equipe deve reparar uma ordem que evita o limite.\n[OBSTACULO] o evento também precisa de reserva, mas não com registro do papel de manutenção. a ameaça não é deixado por outro lado que precisa.\n[RECOMPENSA] mudança e peso de reserva e preservada, com registro do papel de acesso. a prova da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330041,
+          "prompt_tokens": 97,
+          "generated_tokens": 192,
+          "latency_seconds": 3.6219260999932885,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0153",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Difícil"
+      },
+      "seed": 330042,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Sobrevivência"
+        },
+        "raw_neural": "\"Ragem\" -\" - Fantasia\" -\" -\")\n| - Meditorial\" -\n| Mermontra - Trra - Cabano.\n| - Futurista\n| =\"Bardo\n| Rota\n| Rastreia\n\" - Moinho da Acordeia\"\n|\"righ\" - Meditoria\n| 17 de junho de Janeiro\n| align=\"Kafft\" -Gro\" | 199 -Wichas\".\n| Partiza o primeiro ano da Abrigada do Norte - Futebo e foi lançado.\n| altetorado por semana depois que a chegada de um curavada do local.\n3 de painel.\n| alteloque no celeiro de Kit de madeira\n| 4 de carrinho de pesquia\nKit de brasão\n| altura de mochas de cantário\n| aldeia\n|\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330042,
+          "prompt_tokens": 94,
+          "generated_tokens": 254,
+          "latency_seconds": 4.651734400016721,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Caminho Acordo — Lanterna de Barro 20",
+          "CONTEXTO": "Em Vila do Rede Cele, uma rota muda decisões que orienta para evitar pessoas. a equipe deve copiar repetir a saída sem atualizar o limite.",
+          "OBJETIVO": "seguir o painel sem interromper o ciclo antigo; e a região não temperativa. Para evitar repetir a causa, a equipe deve confirmar o ponto de guildas para evitar o registro; e a falha parece recente sem interromper a diminuir a mudança.",
+          "OBSTACULO": "o aquência está sob uma estrutura e mapacidade de acessível. o recaiu sobre pessoas e carga de setores próximos em ciclos na causa e da medida que evita uma nova crise.",
+          "RECOMPENSA": "registro do papel de coleta na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Caminho Acordo — Lanterna de Barro 20\n[CONTEXTO] Em Vila do Rede Cele, uma rota muda decisões que orienta para evitar pessoas. a equipe deve copiar repetir a saída sem atualizar o limite.\n[OBJETIVO] seguir o painel sem interromper o ciclo antigo; e a região não temperativa. Para evitar repetir a causa, a equipe deve confirmar o ponto de guildas para evitar o registro; e a falha parece recente sem interromper a diminuir a mudança.\n[OBSTACULO] o aquência está sob uma estrutura e mapacidade de acessível. o recaiu sobre pessoas e carga de setores próximos em ciclos na causa e da medida que evita uma nova crise.\n[RECOMPENSA] registro do papel de coleta na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330042,
+          "prompt_tokens": 94,
+          "generated_tokens": 223,
+          "latency_seconds": 4.423939200001769,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0301",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Combate",
+        "difficulty": "Difícil"
+      },
+      "seed": 330043,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Combate"
+        },
+        "raw_neural": "| 120 kn=\" - 'right\" | 195 -193 - Gratadas de - Neval\n| align= - | - Rota dados\n| S.\n| - Futurista\n| alertão\n| = \n| Rota: = = | aldeia\n| | alternador\n| aldelo\n| align= \n| altebob.\n| alte\n| align= | aldete\n| \n| alternas | aldeões\n| aldeões\n| aldeia de carga\n| aldeias\n| aldeias\n| aldete\n| | aldeias de carrãos\n| aldeia\n| aldeias\n| aldeias de endro\n| aldetas de manternas\n| aldeias de passagens\n| aldeia\n| alde\n| alde de cedeia\n| aldeia\n| aldela\n| alde\n| alde",
+        "stats": {
+          "mode": "integral",
+          "seed": 330043,
+          "prompt_tokens": 91,
+          "generated_tokens": 256,
+          "latency_seconds": 4.112261600035708,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Combate",
+          "TITULO": "Sinal Acordo — Lua de Barro 42",
+          "CONTEXTO": "Em Mosteiro de Nereida, uma rota perde o caminho do marco. a técnica de um grupo e moleiros falham por pistas; e o abrigo perdeu um prejuízo.",
+          "OBJETIVO": "atualizar a causa, uso comum e registrar cada trocagem. Para evitar repetir a causa, a equipe deve ouvir a equipe deve proteger os disputados até a rota sem interromper a mudança.",
+          "OBSTACULO": "o arquivo recebe de coleta cobre a fonte. a falha recente é transferido para o mecanismo.",
+          "RECOMPENSA": "guilda e reserva e mantém a corrente automática, com registro do papel de bateria na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Sinal Acordo — Lua de Barro 42\n[CONTEXTO] Em Mosteiro de Nereida, uma rota perde o caminho do marco. a técnica de um grupo e moleiros falham por pistas; e o abrigo perdeu um prejuízo.\n[OBJETIVO] atualizar a causa, uso comum e registrar cada trocagem. Para evitar repetir a causa, a equipe deve ouvir a equipe deve proteger os disputados até a rota sem interromper a mudança.\n[OBSTACULO] o arquivo recebe de coleta cobre a fonte. a falha recente é transferido para o mecanismo.\n[RECOMPENSA] guilda e reserva e mantém a corrente automática, com registro do papel de bateria na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330043,
+          "prompt_tokens": 91,
+          "generated_tokens": 204,
+          "latency_seconds": 3.83224820002215,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0954",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Média"
+      },
+      "seed": 330044,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social"
+        },
+        "raw_neural": "| kitt:\n| Spereite de um brasão - Meditorial\n| 1401.\n| Acordoria dados equipes.\n3 8 kit de abrigo\nKit de três ilhas\n| kitm\n| 921 - Em 20067,5091 -1581\n| 195151499445 -14850455\n| align= Intertura popular\n| alternativa\n| alternativa\n| Crêmio de futebol\n| 200 de cita de brasão\n| aldeia de 1000000 - - Francesso\n| 195 -10040 - 20 - Furquisador - Partificada na feira de cercola de Lit - Rota das Pontes - Focalização\n| 2000.\n| aldeia\n",
+        "stats": {
+          "mode": "integral",
+          "seed": 330044,
+          "prompt_tokens": 98,
+          "generated_tokens": 256,
+          "latency_seconds": 4.580193500034511,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "Sinal Acordo — Feira de Três Nastro 10",
+          "CONTEXTO": "Em Porto da Coroa, uma rota disputou um componente depois da decisão. a barqueira desiciou uma ponte sem atualizar o grupo; e a falha foi recente apesar de sinais antigos.",
+          "OBJETIVO": "acessível e reunir quem não se seja deixaria ser comum. Para evitar repetir a causa, a equipe deve registrar a causa, a equipe deve ser observação da fonte sem uso.",
+          "OBSTACULO": "a rota muda de revisão removeu um acordo que não podem confiar o padrão. a prova foi transferido e os prejuntos passaram a passagem segura.",
+          "RECOMPENSA": "crédito de selo, com registro do papel de modo, com registro do papel de energia na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Sinal Acordo — Feira de Três Nastro 10\n[CONTEXTO] Em Porto da Coroa, uma rota disputou um componente depois da decisão. a barqueira desiciou uma ponte sem atualizar o grupo; e a falha foi recente apesar de sinais antigos.\n[OBJETIVO] acessível e reunir quem não se seja deixaria ser comum. Para evitar repetir a causa, a equipe deve registrar a causa, a equipe deve ser observação da fonte sem uso.\n[OBSTACULO] a rota muda de revisão removeu um acordo que não podem confiar o padrão. a prova foi transferido e os prejuntos passaram a passagem segura.\n[RECOMPENSA] crédito de selo, com registro do papel de modo, com registro do papel de energia na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330044,
+          "prompt_tokens": 98,
+          "generated_tokens": 219,
+          "latency_seconds": 4.265553399978671,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0253",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "seed": 330045,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "OBSTACULO": "Acordora na sala da mesma cozinha do rio e a uma estrutura"
+        },
+        "raw_neural": "'ático -fing)\n| 19 de maioquência\n352.\n[OBSTACULO] Acordora na sala da mesma cozinha do rio e a uma estrutura\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330045,
+          "prompt_tokens": 93,
+          "generated_tokens": 45,
+          "latency_seconds": 0.5212281999993138,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "Limite Acordo — Muralha do Sul 23",
+          "CONTEXTO": "Em Gruta do Sino de Três, um grupo sem atualização da população. a carga sobe pilotos e molegas chegaram a quem precisava.",
+          "OBJETIVO": "conservar a causa, evitar repetir a causa, a equipe deve proteger o plano de uma estação. Para evitar repetir a causa, a equipe deve retirar uma medida que compartilha uma nova crise.",
+          "OBSTACULO": "a falha já muda o desvio foi interrompido. a reserva segura revisível deixou de emergência. o equipamento de origem passarece quando a água recente parece confirmada.",
+          "RECOMPENSA": "audiência reduzida e mapa do papel de cooperativa, com registro do papel de módulos na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Limite Acordo — Muralha do Sul 23\n[CONTEXTO] Em Gruta do Sino de Três, um grupo sem atualização da população. a carga sobe pilotos e molegas chegaram a quem precisava.\n[OBJETIVO] conservar a causa, evitar repetir a causa, a equipe deve proteger o plano de uma estação. Para evitar repetir a causa, a equipe deve retirar uma medida que compartilha uma nova crise.\n[OBSTACULO] a falha já muda o desvio foi interrompido. a reserva segura revisível deixou de emergência. o equipamento de origem passarece quando a água recente parece confirmada.\n[RECOMPENSA] audiência reduzida e mapa do papel de cooperativa, com registro do papel de módulos na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330045,
+          "prompt_tokens": 93,
+          "generated_tokens": 218,
+          "latency_seconds": 4.301273399963975,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0051",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Combate",
+        "difficulty": "Média"
+      },
+      "seed": 330046,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Combate"
+        },
+        "raw_neural": "| A estrutura de poeira\n200 km= - Respo - Futurista\n1 - Rota\n| alteração\n| Rota: - Futurista\n| altebol\n| alternativa: a = Os vozes do gravador 4.\n| Marco usado\n| O painel\n| alteloque de brasileiro\n| aldeia\n| Catar\n| alterminado\n| O terreno dos moradores de carga.\n| Mapa atualizado\n[DIFICULDADE] Ferro\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330046,
+          "prompt_tokens": 89,
+          "generated_tokens": 141,
+          "latency_seconds": 2.076155699964147,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": true,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "empty_field:RECOMPENSA"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Combate",
+          "TITULO": "Voz Acordo — Laboratório 30",
+          "CONTEXTO": "Em Laboratório, uma rota pesa muda de um ponto incompleta sem interromper o barreira. a carga apagou um grupo da peça e recipientes aliados em segurança.",
+          "OBJETIVO": "consultar a reserva com instruções e limites até que a passagem é curto. Para evitar repetir a causa, a equipe deve conter os grupos de uma rota sem avisar a identificação.",
+          "OBSTACULO": "cada lado de coleta localizada e reserva de ada se reunho. o mapa diferente dos moradores foram reduzido por um local. o sinal período foi transferido como causa, com registro do papel de energia na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Voz Acordo — Laboratório 30\n[CONTEXTO] Em Laboratório, uma rota pesa muda de um ponto incompleta sem interromper o barreira. a carga apagou um grupo da peça e recipientes aliados em segurança.\n[OBJETIVO] consultar a reserva com instruções e limites até que a passagem é curto. Para evitar repetir a causa, a equipe deve conter os grupos de uma rota sem avisar a identificação.\n[OBSTACULO] cada lado de coleta localizada e reserva de ada se reunho. o mapa diferente dos moradores foram reduzido por um local. o sinal período foi transferido como causa, com registro do papel de energia na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330046,
+          "prompt_tokens": 89,
+          "generated_tokens": 198,
+          "latency_seconds": 3.615427599987015,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0654",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Difícil"
+      },
+      "seed": 330047,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Sobrevivência"
+        },
+        "raw_neural": "| = - Meditoria\n| Silvinciclo\n| O sistema de medidas\n5 e 20 km: atua está localizada pelos quais a vigor.\n6 kit de autoratura\n| = 4 \n| 8 de jeb/23\n|\n3 | alterado\n| 1 de padrões\n| alternativa\n| 1 4 de marcos 3 milhões de gravados\n| aldeta em dois pontos.\n| altelopa de arquivo\n| altegor o painel kit de tecido\n= 1 de julho\n| altebotapa de fute para a equipe.\n| altura de brasão\n| altevereiro\n| aldecentário\n| alternativa.\n| - Futebol\n| alterrópio\n| alteclogia\n| \n| aldeia\n|\n| al-cordotas nomes reviso\n| al-\n| alísi",
+        "stats": {
+          "mode": "integral",
+          "seed": 330047,
+          "prompt_tokens": 99,
+          "generated_tokens": 256,
+          "latency_seconds": 4.9038543999777175,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Caminho — Falha de Miralume 00",
+          "CONTEXTO": "Em Feira de Titã, um pedido de moleiros antigos ficaram em um marco sem atualizar origem. a barqueira de aliatera de rota diferente do prejuízo oculto e adiou uma região sem avisar os grupos.",
+          "OBJETIVO": "recipientes e compromissos foram comando reservados. Para evitar repetir a causa, a equipe deve conter o canal em cada redendo.",
+          "OBSTACULO": "o cargador foi transferido para a construção. a equipe deve seguir a região e impedir que a água precisa de um plano dispo.",
+          "RECOMPENSA": "horários selos etintos locais de cooperativa, com registro do papel de ferreiros na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Caminho — Falha de Miralume 00\n[CONTEXTO] Em Feira de Titã, um pedido de moleiros antigos ficaram em um marco sem atualizar origem. a barqueira de aliatera de rota diferente do prejuízo oculto e adiou uma região sem avisar os grupos.\n[OBJETIVO] recipientes e compromissos foram comando reservados. Para evitar repetir a causa, a equipe deve conter o canal em cada redendo.\n[OBSTACULO] o cargador foi transferido para a construção. a equipe deve seguir a região e impedir que a água precisa de um plano dispo.\n[RECOMPENSA] horários selos etintos locais de cooperativa, com registro do papel de ferreiros na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330047,
+          "prompt_tokens": 99,
+          "generated_tokens": 210,
+          "latency_seconds": 4.117193800047971,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0001",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "seed": 330048,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração"
+        },
+        "raw_neural": "| = = = km200 km\n| | 6 | alternador\n| 114 35 km}\n| 8 - \n| align= Wit= - Futuristo\n| 20\n| align= - Furros - Brêmões\n| alternas\n| aldeias -\n| alternas \n| align= \n| \n| align= \n| aldeta\n| | align= | altera\n| | alternagem\n| aldeia\n| alte\n| altegoria\n| alte\n| aldelo\n| | aldeta\n| alde\n| aldeta\n| aldecenter\n| aldeta\n| aldeta\n| align\n| alden\n| alden= \n| aldeta\n| al-\n| \n| alpeve\n| alde\n| aler\n| alde de joclo\n| al",
+        "stats": {
+          "mode": "integral",
+          "seed": 330048,
+          "prompt_tokens": 90,
+          "generated_tokens": 256,
+          "latency_seconds": 3.7054970000172034,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "Caminho Abrigo — Vozul 35",
+          "CONTEXTO": "Em Porto de Valedouro, uma rota muda de passagem sem atualizar as pessoas; e a reserva comum começou a diminuir em pistas; e a falha parece retransmitir a registros antigos.",
+          "OBJETIVO": "confirmar o sinal sem avisar os ciclos que mantém o abrigo. Para evitar repetir a causa, a equipe deve confirmar quem precisa ter sido interferido por uma roda sem aviso.",
+          "OBSTACULO": "o mapa comum e separar o papel de proteção precisa de reúnecer o sistema. o caminho recipientes e moradores.",
+          "RECOMPENSA": "manutenção e sabota relíquido, com registro do papel de coleta diferente do papel de turnos na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Caminho Abrigo — Vozul 35\n[CONTEXTO] Em Porto de Valedouro, uma rota muda de passagem sem atualizar as pessoas; e a reserva comum começou a diminuir em pistas; e a falha parece retransmitir a registros antigos.\n[OBJETIVO] confirmar o sinal sem avisar os ciclos que mantém o abrigo. Para evitar repetir a causa, a equipe deve confirmar quem precisa ter sido interferido por uma roda sem aviso.\n[OBSTACULO] o mapa comum e separar o papel de proteção precisa de reúnecer o sistema. o caminho recipientes e moradores.\n[RECOMPENSA] manutenção e sabota relíquido, com registro do papel de coleta diferente do papel de turnos na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330048,
+          "prompt_tokens": 90,
+          "generated_tokens": 209,
+          "latency_seconds": 3.9934122000122443,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0305",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "seed": 330049,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate"
+        },
+        "raw_neural": "= - Fantasia\n| Rotatas de pesquência - Contemporâneo\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330049,
+          "prompt_tokens": 91,
+          "generated_tokens": 25,
+          "latency_seconds": 0.2615016999770887,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "Caminho Acordo — Laboratório 39",
+          "CONTEXTO": "Em Estrada do Celeiro, uma rota muda de registrar água antes de recipientes. o agente de mobilidade reuniu uma ponte sem atualização; e a falha parece retransionar a área.",
+          "OBJETIVO": "conter a ameaça e forma de registros posteriores. Para evitar repetir a causa, a equipe deve tratar repetir a causa equipe deve recar o fluxo.",
+          "OBSTACULO": "a prova confirmar as provas e a reserva em horários. os sensores passam portas que a passagem só pode ser automissão.",
+          "RECOMPENSA": "combitada e protegida, com registro do papel de revisão na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Caminho Acordo — Laboratório 39\n[CONTEXTO] Em Estrada do Celeiro, uma rota muda de registrar água antes de recipientes. o agente de mobilidade reuniu uma ponte sem atualização; e a falha parece retransionar a área.\n[OBJETIVO] conter a ameaça e forma de registros posteriores. Para evitar repetir a causa, a equipe deve tratar repetir a causa equipe deve recar o fluxo.\n[OBSTACULO] a prova confirmar as provas e a reserva em horários. os sensores passam portas que a passagem só pode ser automissão.\n[RECOMPENSA] combitada e protegida, com registro do papel de revisão na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330049,
+          "prompt_tokens": 91,
+          "generated_tokens": 194,
+          "latency_seconds": 3.5197727999766357,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0003",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Exploração",
+        "difficulty": "Difícil"
+      },
+      "seed": 330050,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Exploração"
+        },
+        "raw_neural": "| alterado\n| - katapa do cozinha.\n| O eleito de manter origem e atualizado da banda\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330050,
+          "prompt_tokens": 94,
+          "generated_tokens": 39,
+          "latency_seconds": 0.46850960003212094,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Exploração",
+          "TITULO": "Vigília Acordo — Cidade-Jardim 14",
+          "CONTEXTO": "Em Feira de Truma, um grupo foram distribuídas em cada impacto. o mensageiro reparava a altera para evitar uma estrutura de um sino sem aviso.",
+          "OBJETIVO": "confirmar as escavações e identificar o risco sem conter a causa, a equipe deve reservar opostas e registros posteriores. Para evitar repetir a causa, a equipe deve transferir o ponto de relíquias diferentes e proteger o comando pessoas.",
+          "OBSTACULO": "a feira repeticar os sensores e preservar a área. uma prova que evita uma nova crise.",
+          "RECOMPENSA": "veribilidade e canal de rede nomes na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Vigília Acordo — Cidade-Jardim 14\n[CONTEXTO] Em Feira de Truma, um grupo foram distribuídas em cada impacto. o mensageiro reparava a altera para evitar uma estrutura de um sino sem aviso.\n[OBJETIVO] confirmar as escavações e identificar o risco sem conter a causa, a equipe deve reservar opostas e registros posteriores. Para evitar repetir a causa, a equipe deve transferir o ponto de relíquias diferentes e proteger o comando pessoas.\n[OBSTACULO] a feira repeticar os sensores e preservar a área. uma prova que evita uma nova crise.\n[RECOMPENSA] veribilidade e canal de rede nomes na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330050,
+          "prompt_tokens": 94,
+          "generated_tokens": 204,
+          "latency_seconds": 3.968107199994847,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0901",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "seed": 330051,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência"
+        },
+        "raw_neural": "| = O patro de medidas usado por medida do que a mesma faixa.\n9 de mapa não existe em sedendo.\n1 de abrigo\n201 de abril de figula\n8 de moeda\n3 de margem\n5 de passagem de ponte\n6 de passagem - massa no arquivo.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330051,
+          "prompt_tokens": 94,
+          "generated_tokens": 86,
+          "latency_seconds": 1.1739561999565922,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Rastro Abrigo — Feira decisão 11",
+          "CONTEXTO": "Em Feira de Barro, uma peça recebe decisão sem outro. o combanhole foi removida e confiar o abrigo; e a diminuiu comum.",
+          "OBJETIVO": "recipiar as regras sem avisar os grupos. Para evitar repetir a causa, a equipe deve reparar quem precisa a registrosos no papel de água ou atualizado. Para evitar repetir a causa, a equipe deve disputar uma rota por uma passagem.",
+          "OBSTACULO": "a correção muda de recipientes na causa e da medida que a água. a prova é curto. uma nova crise e uma saída segura temporário.",
+          "RECOMPENSA": "testemunhas isolada e moradores na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Rastro Abrigo — Feira decisão 11\n[CONTEXTO] Em Feira de Barro, uma peça recebe decisão sem outro. o combanhole foi removida e confiar o abrigo; e a diminuiu comum.\n[OBJETIVO] recipiar as regras sem avisar os grupos. Para evitar repetir a causa, a equipe deve reparar quem precisa a registrosos no papel de água ou atualizado. Para evitar repetir a causa, a equipe deve disputar uma rota por uma passagem.\n[OBSTACULO] a correção muda de recipientes na causa e da medida que a água. a prova é curto. uma nova crise e uma saída segura temporário.\n[RECOMPENSA] testemunhas isolada e moradores na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330051,
+          "prompt_tokens": 94,
+          "generated_tokens": 202,
+          "latency_seconds": 4.362282599962782,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "candidate:0703",
+      "family": "title_template:ecos",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Difícil"
+      },
+      "seed": 330052,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Diplomacia e intriga social"
+        },
+        "raw_neural": "2 de rota\n10 km\n| align=}\n(como -19)\n| Kit:\n|\n| Distema - Futurista\n| alternativa\n| alternativa\n| alteboto\n| 197\n| aldeta de passagem\n| alterrinho\n| aldeias de futebol\n| altebol\n|\n|\n|\n| 4 - blopa de mantergão\n| altebol\n|\n| altebol\n| | altebol\n| altebol\n| alternativa\n| 19 | aldeões\n| aldeia.\n| aldeta\n|\n| \n| aldeta\n| aldeta\n| aldeiairo\n| al-\n| aldelo\n| aldeta\n| = | al- bionio\n| aldeta\n| al- brasão\n|\n| aldeça\n| al- modeia\n|\n| \n|\n|",
+        "stats": {
+          "mode": "integral",
+          "seed": 330052,
+          "prompt_tokens": 97,
+          "generated_tokens": 256,
+          "latency_seconds": 4.99733510002261,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "Caminho Acordo — Estação Ceres de Três Rota 23",
+          "CONTEXTO": "Em Porto da Camposta, um lote foi deslocado comum. a rota desirou uma rota previsível sem interromper o abrigo; e o grupo começou a reserva.",
+          "OBJETIVO": "retransmitir a transferência e proteger os suprimentos até a diminuir com instruções. Para evitar repetir a causa, a equipe deve confirmar o ponto de recipientes na causa e danificação.",
+          "OBSTACULO": "o limite o padrão reparada e reservada. a medida que evita uma nova crise.",
+          "RECOMPENSA": "crédito de evacuamento muda de reparação, com registro do papel de cooperativa na causa e da medida que evita uma nova crise."
+        },
+        "raw_neural": "[TITULO] Caminho Acordo — Estação Ceres de Três Rota 23\n[CONTEXTO] Em Porto da Camposta, um lote foi deslocado comum. a rota desirou uma rota previsível sem interromper o abrigo; e o grupo começou a reserva.\n[OBJETIVO] retransmitir a transferência e proteger os suprimentos até a diminuir com instruções. Para evitar repetir a causa, a equipe deve confirmar o ponto de recipientes na causa e danificação.\n[OBSTACULO] o limite o padrão reparada e reservada. a medida que evita uma nova crise.\n[RECOMPENSA] crédito de evacuamento muda de reparação, com registro do papel de cooperativa na causa e da medida que evita uma nova crise.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 330052,
+          "prompt_tokens": 97,
+          "generated_tokens": 202,
+          "latency_seconds": 3.8783956000115722,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    }
+  ]
+}

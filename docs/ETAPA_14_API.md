@@ -1,5 +1,9 @@
 # Etapa 14 — API local do QuestForgeAI
 
+## Atualização de encerramento — Etapa 35
+
+O contrato de geração agora inclui metadados do motor, origem textual, identificador do checkpoint, modo experimental, status e motivo de rejeição. `GET /api/v1/model/info` explicita que o motor padrão usa o planejador neural V2 e realização simbólica; os checkpoints Transformer experimentais não são carregados pela API. Esta alteração de código não foi exercitada em HTTP nesta sessão porque FastAPI/Pydantic não estão instalados no Python ativo. Consulte [ETAPA_35_CONSOLIDACAO_FINAL.md](ETAPA_35_CONSOLIDACAO_FINAL.md).
+
 Data: 28/11/2026. Execução em Docker Desktop/WSL e CPU. O endpoint retornou cinco respostas reais. Os dados brutos (solicitação e resposta em UTF-8 sem BOM) estão em `../artifacts/etapa_14_2026-11-28/http_requests.json`.
 
 ## Serviço e runtime
@@ -46,3 +50,7 @@ OpenAPI JSON: `http://localhost:8000/openapi.json`. A CLI original pode ser cham
 A implantação foi verificada em Docker Desktop/WSL, ainda não em outro host Linux. A porta é limitada ao loopback da máquina; não há autenticação, CORS ou interface web nesta etapa. A geração usa uma instância compartilhada e serializa chamadas concorrentes. A adequação narrativa permanece experimental; respostas HTTP e validadores formais não garantem coerência qualitativa.
 
 As validacoes de contrato e a interface foram especializadas nas Etapas 23 e 24. A lista oficial de temas/tipos/dificuldades, os limites de validacao e as metricas finais estao em [Etapas 23 e 24](ETAPA_23_24_ENTREGA_FINAL.md). O endpoint `POST /api/v1/missions/generate` foi exercitado em Docker; o import ausente de `Annotated` nos schemas foi corrigido antes do build final.
+
+## Atualização de promoção — Etapa 28 (30/11/2026)
+
+O gerador da API continua no modo oficial. O modo combinatório não foi promovido porque a inspeção qualitativa inédita encontrou erros de gramática, objetivos insuficientemente ligados ao evento e pouca diferenciação prática entre dificuldades. Os contratos de request/response e os campos de metadados permanecem inalterados. Nesta etapa não foi possível executar a API localmente (FastAPI ausente no interpretador disponível) nem reconstruir Docker (executável não acessível); os registros de implantação da Etapa 24.1 são históricos, não uma validação da revisão atual. Ver [relatório Etapa 28](ETAPA_28_VALIDACAO_PROMOCAO.md).

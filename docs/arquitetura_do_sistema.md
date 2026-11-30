@@ -1,5 +1,9 @@
 # Arquitetura do sistema - QuestForge
 
+## Estado integrado após a Etapa 35
+
+A API/Docker continuam usando o `QuestForgeHybrid` no modo oficial: planejador neural V2 (3.850 parâmetros) para intenção, conhecimento e causalidade simbólicos, e realizador textual simbólico. O Transformer V4-A (15.970.048 parâmetros) permanece em experimentos offline, pois os checkpoints avaliados não satisfizeram coerência e aderência. A API não carrega o V4-A. O modo combinatório permanece experimental. Detalhes e limites de validação: [relatório da Etapa 35](ETAPA_35_CONSOLIDACAO_FINAL.md).
+
 ## Organização das pastas
 
 | Caminho | Responsabilidade planejada / atual |
@@ -137,3 +141,11 @@ A geração v2 continua neuro-simbólica e offline. O request preserva os valore
 ## Arquitetura de inferencia final (Etapas 23 e 24)
 
 Em producao, o checkpoint v2 e um planejador MLP de 3.850 parametros que seleciona probabilisticamente uma intencao entre as permitidas pelo tipo. Interpretador e base de conhecimento local fornecem conceitos; planejador semantico/causal combina fatos; validadores verificam formato e vinculos; realizador simbolico escreve os campos. Nao e um gerador neural de prosa. MiniGPT V3/V4 e Byte-BPE sao componentes experimentais e nao participam da inferencia v2. A API FastAPI e frontend estatico local compartilham o gerador, sem chamadas externas. Detalhes, limites e resultados: [Etapas 23 e 24](ETAPA_23_24_ENTREGA_FINAL.md).
+
+## Decisão de produção — Etapa 28
+
+O planejador combinatório não passou no gate qualitativo e não é o modo padrão. API e CLI seguem instanciando `QuestForgeHybrid` com `composition_mode="official"`; o modo combinatório permanece disponível apenas como candidato experimental no gerador Python. O frontend e o contrato HTTP não mudaram. A revisão encontrou erros de concordância, conexão causal insuficiente com o evento e uso inconsistente da dificuldade, embora os validadores automáticos aprovassem as respostas. O checkpoint v2 permanece a referência oficial e a Aurora continua fora da produção. Evidências: [Etapa 28](ETAPA_28_VALIDACAO_PROMOCAO.md).
+
+## Planejamento combinatório experimental — Etapa 28.1
+
+`QuestForgeHybrid` continua com `composition_mode="official"` por padrão. O modo `combinatorial` é opt-in e usa o mesmo planejador neural para inferir intenção; um fluxo determinístico derivado de seed/contexto/intenção/dificuldade escolhe estratégias, requisitos operacionais e alternativas de obstáculos/recompensas. A camada simbólica verifica compatibilidade tipada, entidades-fonte, interferência e dependências da rota causal. O realizador imprime etapas, recursos e risco do nível selecionado. O snapshot da Etapa 27 e o avaliador pareado estão em `experiments/baselines/` e `experiments/evaluate_stage28_1_comparison.py`. O candidato não é padrão em API, CLI ou interface e não incorpora Aurora. Relatório: [Etapa 28.1](ETAPA_28_1_QUALIDADE_COMBINATORIA.md).

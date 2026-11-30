@@ -83,7 +83,7 @@ Todos os artefatos desta execução estão em `artifacts/etapa_12_2026-11-27/`:
 - `summary_metrics.json`, `knowledge_base.json` e `paired_generations.jsonl` (900 saídas brutas).
 - `qualitative_review_samples.jsonl` e `superseded_prototype_generations_*.jsonl` (amostras anteriores preservadas, inclusive inadequadas).
 - O teste reservado permaneceu fechado. Nenhuma dependência foi instalada; nenhum commit ou push foi feito.
-- `superseded_label_leak_*_v1.*` e saídas `superseded_prototype_generations_*.jsonl` preservam os experimentos descartados; somente o v2 é candidato ativo.
+- `superseded_label_leak_*_v1.*` e saídas `superseded_prototype_generations_*.jsonl` são experimentos descartados mantidos apenas no arquivo local; foram desversionados do snapshot final do projeto. Somente o v2 é candidato ativo.
 - Suíte completa: 79 testes aprovados. A revisão qualitativa representativa está em `qualitative_assessment.md`.
 
 ## Uso

@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import random
+import re
 import time
 from pathlib import Path
 
@@ -61,6 +62,8 @@ def main():
     ap.add_argument('--parent',type=Path,default=PARENT)
     ap.add_argument('--source-filter',default=None)
     ap.add_argument('--lr',type=float,default=1e-4)
+    ap.add_argument('--report-stem',default='03_treinamento',
+                    help='prefixo dos relatórios em reports/ para evitar sobrescrever runs anteriores')
     ap.add_argument('--updates',type=int,default=300)
     ap.add_argument('--eval-every',type=int,default=50)
     ap.add_argument('--batch-size',type=int,default=1)
@@ -135,12 +138,14 @@ def main():
        'peak_cuda_memory_bytes':torch.cuda.max_memory_allocated(device) if device.type=='cuda' else 0,
        'optimizer':'AdamW','betas':[.9,.95],'weight_decay_matrix':.05,'weight_decay_other':0.0,'learning_rate':args.lr,'gradient_clip':1.0,
        'autocast':'FP16 with GradScaler' if device.type=='cuda' else 'FP32',
-       'caveat':'single short pilot; synthetic engine-generated pairs dominate; not evidence for production promotion',
+       'caveat':'single short candidate-dataset pilot; validation loss is not evidence of narrative quality or production readiness',
        'progress':log}
     (run/'training_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',args.report_stem):
+        raise ValueError('report-stem aceita apenas letras, números, hífen e sublinhado')
     (ROOT/'reports').mkdir(exist_ok=True)
-    (ROOT/'reports/03_treinamento.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
-    (ROOT/'reports/03_treinamento.md').write_text('# Fase 3 — Treinamento piloto\n\n```json\n'+json.dumps(summary,ensure_ascii=False,indent=2)+'\n```\n',encoding='utf-8')
+    (ROOT/f'reports/{args.report_stem}.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf-8')
+    (ROOT/f'reports/{args.report_stem}.md').write_text('# Fine-tuning experimental V4-A\n\n```json\n'+json.dumps(summary,ensure_ascii=False,indent=2)+'\n```\n',encoding='utf-8')
 
 
 if __name__=='__main__': main()

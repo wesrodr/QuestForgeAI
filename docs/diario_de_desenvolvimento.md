@@ -611,3 +611,30 @@ Consolidado o gerador neuro-simbolico v2 como mecanismo de inferencia do produto
 Corrigida a extração que transformava frases como “Os mágicos são bravos” em objetos narrativos. Sujeito, ação, paciente, estado e local são tratados separadamente; a descrição é desenvolvida como premissa, preservando os acentos. Comparação pareada com o checkpoint v2: 60 pedidos, 60/60 válidos pelos verificadores e descrição inteira como alvo/título reduzida de 3 para 0. O proxy de diversidade regrediu (29→24 textos únicos; 29→36 repetições exatas), portanto repetição permanece pendente. Testes focados finais: semantic_context 15/15 e hybrid selecionados 12/12 (sem teste de treino sint?tico); realization_quality 5/5. A suíte geral não foi repetida após os últimos ajustes; testes sintéticos dela usam temporários e não alteraram o checkpoint. [Relatório](ETAPA_24_1_DESCRICOES_PERSONALIZADAS.md).
 
 Docker Etapa 24.1: configuração validada, imagem `questforgeai:etapa24` reconstruída e os serviços API/gateway recriados e saudáveis. A API gerou o caso original no checkpoint v2 em CPU; a execução direta com `--network none` retornou o mesmo título/objetivo. ID final `sha256:819d45708bcf31a412fd8383d4845b4b8b5a0c29b42b90855e27f6fec76ec9e9`, tamanho 315.921.907 bytes.
+
+## Etapa 28 — validação de qualidade e promoção (30/11/2026)
+
+- Executadas 480 combinações inéditas (32 contextos × 5 tipos × 3 dificuldades), mais 60 pedidos sem contexto predefinido, com seeds a partir de 800000. Os quatro validadores passaram em todos os casos gerados; contexto preservado em 480/480.
+- 15/15 pedidos repetidos com seed manual reproduziram texto/intenção; 15/15 lotes sequenciais tiveram três textos distintos. Foram observadas nove intenções e 27 rotas simbólicas.
+- Na comparação de conteúdo com seed/contexto/tipo fixos, apenas 7/40 combinações mudaram objetivo/obstáculo/recompensa entre dificuldades. Revisão de 60 exemplos identificou concordância incorreta, alvos redundantes, desalinhamento entre acontecimento e missão, e recompensas formulaicas.
+- Decisão: não promover o modo combinatório. A taxa de texto distinto da Etapa 27 não atesta qualidade; validadores atuais deixam passar incoerências evidentes. API, CLI e frontend continuam sem promoção; modo oficial permanece padrão e Aurora não integra a produção.
+- Checkpoint oficial permaneceu idêntico (SHA-256 `a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8`). Sem treinamento ou alteração de pesos.
+- API não pôde ser exercitada neste host (FastAPI ausente e `.venv` inacessível). Docker não estava disponível no PATH e o executável anterior do Docker Desktop retornou acesso negado; não se declara rebuild ou teste de serviço nesta etapa. CLI local executado com seed/contexto.
+- Relatório e artefatos: [Etapa 28](ETAPA_28_VALIDACAO_PROMOCAO.md), `dataset/processed/etapa_28_validation/`.
+
+## Etapa 28.1 — correção da qualidade combinatória (30/11/2026)
+
+Objetivos agora são ligados às entidades do acontecimento e ao tipo; os obstáculos têm condições de interferência e dependências causais verificáveis; a escolha seed/contexto/intenção/dificuldade tem fluxo estável. O plano de dificuldade aumenta etapas, recursos, risco, obstáculos e consequência do fracasso nos cinco tipos. A realização removeu a frase de sucesso repetida no campo do objetivo e tenta evitar dois obstáculos da mesma classe.
+
+Comparação pareada com a base oficial e snapshot combinatório original: 611/640 (95,47%) textos distintos e 174 estruturas causais no candidato corrigido, ante 128/640 e 64 na oficial; seeds inéditas: 480/480 textos distintos, 458 estruturas causais; contexto aleatório: 60/60; 120/120 pares controlados de dificuldade alteraram objetivo, obstáculo e plano operacional. Seeds manuais reproduziram 15/15; lotes consecutivos ficaram únicos em 14/15. Os 38 testes focados passaram. A revisão de 60 saídas ainda encontrou prosa formulaica; validadores automáticos não são gate humano.
+
+**Decisão:** manter o combinatório opt-in e o modo oficial como padrão até decisão explícita posterior. Aurora não foi carregada. Nenhum treinamento, mudança de checkpoint, API externa, promoção, commit ou push. API e Docker não foram exercitados. [Relatório e exemplos](ETAPA_28_1_QUALIDADE_COMBINATORIA.md); avaliador em `experiments/evaluate_stage28_1_comparison.py`.
+# Etapa 35 — Encerramento (30/11/2026)
+
+O encerramento não promoveu o Transformer V4-A nem a composição combinatória. Os candidatos de fine-tuning das Etapas 32–34 produziram saídas schema-válidas com frequência crescente, mas falharam nos guards de aderência ao plano e/ou na revisão das amostras. A API continua no planejador neural V2 com realização simbólica; essa distinção agora é explicitada nos metadados e na interface.
+
+Um ensaio direto do motor oficial com 20 seeds diferentes no mesmo contexto gerou apenas dois textos distintos. A repetição para a mesma seed confirmou reprodutibilidade. O gargalo é o espaço de escolhas narrativas disponível no modo oficial, não um RNG automático fixo. O histórico e as tentativas de deduplicação do frontend/API continuam sendo proteção contra repetição, não evidência de diversidade causal.
+
+As cópias canônicas foram criadas apenas a partir de splits de treino/validação. Ressalva: a varredura UTF-8/NFC leu também os arquivos brutos completos, incluindo linhas destinadas a teste, apenas para codificação; não houve revisão semântica, geração, pontuação ou alteração desses exemplos. Nenhum caractere de substituição/mojibake foi encontrado e NFC não alterou os arquivos. Alertas gramaticais são heurísticos e não foram transformados em correções automáticas. Checkpoints foram preservados.
+
+Verificações: compileall aprovado; `node --check` aprovado; 180 testes, 179 aprovados e 1 ignorado por dependências HTTP ausentes. API real, interface em navegador, Docker e instalação limpa não foram verificados: FastAPI/Pydantic e Docker não estavam disponíveis. O relatório consolidado está em [ETAPA_35_CONSOLIDACAO_FINAL.md](ETAPA_35_CONSOLIDACAO_FINAL.md).
