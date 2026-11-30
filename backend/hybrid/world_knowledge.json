@@ -1383,6 +1383,635 @@
           "reward": "cada mala é localizada e encaminhada ao destino confirmado"
         }
       ]
+    },
+    {
+      "id": "quest_fantasy",
+      "label": "Fantasia",
+      "aliases": [
+        "fantasia",
+        "fantasioso",
+        "mundo de fantasia",
+        "fantasia mágica"
+      ],
+      "roles": [
+        "maga",
+        "guardião de ruinas",
+        "curandeira arcana",
+        "mensageiro real",
+        "druida",
+        "caçadora de criaturas"
+      ],
+      "places": [
+        "bosque encantado",
+        "torre arcana",
+        "ruinas antigas",
+        "fronteira do reino mágico"
+      ],
+      "objects": [
+        "relíquia encantada",
+        "runa de proteção",
+        "mapa de trilhas feericas",
+        "frasco de essencia",
+        "selo mágico"
+      ],
+      "events": [
+        "ritual de proteção",
+        "vigília diante das ruinas",
+        "travessia do bosque encantado",
+        "conselho entre reinos"
+      ],
+      "risks": [
+        "uma maldição se espalha pelas trilhas",
+        "uma criatura guarda a passagem",
+        "a runa de proteção perdeu seu brilho",
+        "duas relíquias foram trocadas"
+      ],
+      "story_frames": [
+        {
+          "id": "fantasy_causal_01",
+          "role": "maga",
+          "place": "torre arcana",
+          "event": "o ritual de proteção começa ao anoitecer",
+          "conflict": "a runa de proteção perdeu seu brilho antes do ritual",
+          "entity": "runa de proteção",
+          "motivation": "restabelecer o selo antes que a proteção cesse",
+          "consequence": "as aldeias vizinhas ficam expostas a criaturas da neblina",
+          "obstacle": "os símbolos da runa estão incompletos e precisam ser comparados com o arquivo arcano",
+          "reward": "a ordem arcana concede acesso ao arquivo de encantamentos",
+          "threat": "criatura da neblina",
+          "survival_target": "a rota entre as aldeias"
+        },
+        {
+          "id": "fantasy_causal_02",
+          "role": "guardião de ruinas",
+          "place": "ruinas antigas",
+          "event": "uma exploradora não retornou da câmara das fontes",
+          "conflict": "marcas recentes indicam que uma criatura fechou a passagem",
+          "entity": "trilha até a câmara das fontes",
+          "motivation": "encontrar a exploradora e confirmar uma rota segura",
+          "consequence": "a equipe perde contato com quem mapeia as ruinas",
+          "obstacle": "as marcas da criatura mudam com a luz e a entrada exige uma rota alternativa",
+          "reward": "a exploradora compartilha o mapa recuperado e a guilda reconhece o grupo",
+          "threat": "guardião de pedra",
+          "survival_target": "a trilha de retorno"
+        },
+        {
+          "id": "fantasy_causal_03",
+          "role": "curandeira arcana",
+          "place": "bosque encantado",
+          "event": "as plantas do bosque mudam de forma durante a colheita",
+          "conflict": "uma maldição altera os sinais usados para distinguir as espécies",
+          "entity": "ervas de cura identificadas",
+          "motivation": "verificar a origem do encantamento e catalogar as plantas seguras",
+          "consequence": "a comunidade pode perder sua fonte de remédios",
+          "obstacle": "as anotações do herbário contradizem os sinais encontrados no bosque",
+          "reward": "a comunidade preserva o herbário e compartilha os remédios identificados",
+          "threat": "forma encantada hostil",
+          "survival_target": "as ervas de cura"
+        },
+        {
+          "id": "fantasy_causal_04",
+          "role": "mensageiro real",
+          "place": "fronteira do reino mágico",
+          "event": "dois mensageiros chegam com lacres reais diferentes",
+          "conflict": "uma cópia encantada da ordem pode iniciar um conflito entre reinos",
+          "entity": "origem dos lacres reais",
+          "motivation": "apurar qual mensagem e autentica antes da reunião dos reinos",
+          "consequence": "uma mobilizacao equivocada ameaça a fronteira",
+          "obstacle": "o selo muda de aparencia quando fica perto de magia ativa",
+          "reward": "os reinos registram a autenticacao e concedem salvo-conduto ao grupo",
+          "threat": "mensagem encantada falsificada",
+          "survival_target": "as provisões da fronteira"
+        },
+        {
+          "id": "fantasy_causal_05",
+          "role": "druida",
+          "place": "clareira dos antigos",
+          "event": "a clareira deixa de responder ao ciclo das estacoes",
+          "conflict": "um artefato deslocado interrompe o equilíbrio do bosque",
+          "entity": "artefato do ciclo sazonal",
+          "motivation": "localizar o artefato e devolver sua energia ao ponto de origem",
+          "consequence": "as trilhas e fontes do bosque podem se tornar inacessiveis",
+          "obstacle": "criaturas evitam a clareira e os rastros terminam junto a um riacho subterraneo",
+          "reward": "os guardiões oferecem uma semente rara após confirmarem o equilíbrio",
+          "threat": "espirito da clareira",
+          "survival_target": "a fonte do bosque"
+        },
+        {
+          "id": "fantasy_causal_06",
+          "role": "caçadora de criaturas",
+          "place": "ponte das lanternas",
+          "event": "uma criatura cruza a ponte durante a feira da lua",
+          "conflict": "o rastro leva a um acampamento ocupado por viajantes",
+          "entity": "criatura que ameaça a ponte",
+          "motivation": "conter a ameaça e manter livre a rota de evacuacao",
+          "consequence": "os viajantes ficam isolados entre as duas margens",
+          "obstacle": "a criatura reage ao som e a ponte não suporta muitas pessoas ao mesmo tempo",
+          "reward": "os viajantes oferecem passagem segura e informacoes sobre a criatura",
+          "threat": "criatura da feira da lua",
+          "survival_target": "a rota de evacuação"
+        },
+        {
+          "id": "fantasy_causal_07",
+          "role": "conselheira do reino",
+          "place": "sala do conselho",
+          "event": "tres casas disputam a guarda de uma relíquia",
+          "conflict": "cada casa apresenta uma promessa diferente sobre o destino da relíquia",
+          "entity": "acordo de custodia da relíquia",
+          "motivation": "negociar uma custodia verificavel sem favorecer uma das casas",
+          "consequence": "a relíquia pode ser removida durante o impasse",
+          "obstacle": "as casas recusam qualquer termo sem uma testemunha independente",
+          "reward": "as casas registram o acordo e permitem consulta supervisionada a relíquia",
+          "threat": "custodia da relíquia em disputa",
+          "survival_target": "o abrigo dos representantes"
+        },
+        {
+          "id": "fantasy_causal_08",
+          "role": "exploradora arcana",
+          "place": "labirinto de vidro",
+          "event": "um caminho novo aparece entre duas torres",
+          "conflict": "os reflexos repetem sinais e escondem a saída correta",
+          "entity": "rota entre as torres",
+          "motivation": "mapear o caminho e registrar referencias que possam ser verificadas",
+          "consequence": "a equipe pode ficar presa quando o portal mudar",
+          "obstacle": "cada reflexo mostra uma direção diferente e o portal fecha ao amanhecer",
+          "reward": "a guilda reconhece o mapa e concede acesso a novas rotas",
+          "threat": "guardião de vidro",
+          "survival_target": "as referências do mapa"
+        }
+      ]
+    },
+    {
+      "id": "quest_medieval",
+      "label": "Medieval",
+      "aliases": [
+        "medieval",
+        "idade media",
+        "mundo medieval",
+        "feudal"
+      ],
+      "roles": [
+        "cavaleira",
+        "escrivao do castelo",
+        "mensageira da corte",
+        "mestre de oficio",
+        "capitao da guarda",
+        "representante da aldeia"
+      ],
+      "places": [
+        "castelo fronteirico",
+        "vila murada",
+        "ponte de pedra",
+        "feira do condado"
+      ],
+      "objects": [
+        "registro de impostos",
+        "carta selada",
+        "planta das muralhas",
+        "carro de graos",
+        "acordo de fronteira"
+      ],
+      "events": [
+        "reunião dos vassalos",
+        "abertura da feira do condado",
+        "troca da guarda",
+        "vistoria das muralhas"
+      ],
+      "risks": [
+        "dois senhores reivindicam a mesma ponte",
+        "um registro de tributos desapareceu",
+        "a estrada ficou bloqueada antes da colheita",
+        "uma ordem da corte chegou sem selo"
+      ],
+      "story_frames": [
+        {
+          "id": "medieval_causal_01",
+          "role": "escrivao do castelo",
+          "place": "castelo fronteirico",
+          "event": "a troca da guarda coincide com a chegada de uma carta selada",
+          "conflict": "a carta não possui o selo que confirma a ordem da corte",
+          "entity": "carta da corte autenticada",
+          "motivation": "verificar a origem da ordem antes de movimentar a guarda",
+          "consequence": "uma patrulha pode abandonar a fronteira sem autorização",
+          "obstacle": "os mensageiros chegaram por estradas diferentes e os registros de passagem estão incompletos",
+          "reward": "a corte registra a verificação e oferece apoio aos mensageiros",
+          "threat": "ordem de mobilizacao não confirmada",
+          "survival_target": "o abrigo na vila"
+        },
+        {
+          "id": "medieval_causal_02",
+          "role": "representante da aldeia",
+          "place": "ponte de pedra",
+          "event": "dois condados cobram pedagio pela mesma ponte",
+          "conflict": "cada condado apresenta um mapa de limites diferente",
+          "entity": "direito de passagem na ponte",
+          "motivation": "mediar os limites e registrar uma regra de passagem aceita",
+          "consequence": "o comercio entre as aldeias pode parar",
+          "obstacle": "os mapas foram copiados em escalas diferentes e nenhum deles marca o vau",
+          "reward": "os condados ratificam a regra e garantem passagem ao grupo",
+          "threat": "guarda de um dos condados",
+          "survival_target": "a ponte de pedra"
+        },
+        {
+          "id": "medieval_causal_03",
+          "role": "mestre de oficio",
+          "place": "feira do condado",
+          "event": "as carrocas de graos não chegam antes da feira",
+          "conflict": "o bloqueio da estrada impede confirmar onde a carga parou",
+          "entity": "carga de graos da feira",
+          "motivation": "localizar a carga e abrir uma rota segura para o transporte",
+          "consequence": "a vila pode perder o abastecimento da semana",
+          "obstacle": "a ponte secundaria suporta apenas uma carroca por vez",
+          "reward": "os comerciantes liberam suprimentos após a entrega ser confirmada",
+          "threat": "grupo armado bloqueando a estrada",
+          "survival_target": "a carga de grãos"
+        },
+        {
+          "id": "medieval_causal_04",
+          "role": "cavaleira",
+          "place": "muralha da vila",
+          "event": "um posto de vigia deixa de enviar sinais",
+          "conflict": "a muralha apresenta uma fissura e a sentinela não retornou",
+          "entity": "sentinela e trecho da muralha",
+          "motivation": "encontrar a sentinela e verificar a fissura antes da próxima ronda",
+          "consequence": "a vila fica sem alerta na fronteira",
+          "obstacle": "a escada de acesso foi danificada e os sinais de fumaça estão incompletos",
+          "reward": "a guarda registra a vistoria e fornece equipamento de manutencao",
+          "threat": "patrulha hostil na muralha",
+          "survival_target": "o posto de vigia"
+        },
+        {
+          "id": "medieval_causal_05",
+          "role": "mensageira da corte",
+          "place": "estrada real",
+          "event": "uma mensagem de paz chega depois de uma disputa territorial",
+          "conflict": "as duas cópias da carta descrevem limites diferentes",
+          "entity": "termos da carta de fronteira",
+          "motivation": "comparar os registros e identificar a versão confirmada pela corte",
+          "consequence": "os vassalos podem mobilizar seus homens por engano",
+          "obstacle": "o arquivo da corte esta fechado durante a troca dos escribas",
+          "reward": "os representantes registram a versão autentica e suspendem a disputa",
+          "threat": "guarda da fronteira em alerta",
+          "survival_target": "a estrada real"
+        },
+        {
+          "id": "medieval_causal_06",
+          "role": "capitao da guarda",
+          "place": "portao norte",
+          "event": "um grupo armado avanca em direção ao portao",
+          "conflict": "o portao esta parcialmente travado e a guarnicao esta dispersa",
+          "entity": "avanco contra o portao norte",
+          "motivation": "conter o avanco e manter uma rota de retirada aberta",
+          "consequence": "a vila fica vulneravel caso o portao ceda",
+          "obstacle": "a guarnicao não pode abandonar as muralhas sem coordenação",
+          "reward": "a vila oferece abrigo e registra a defesa bem-sucedida",
+          "threat": "grupo armado em avanco",
+          "survival_target": "a rota de retirada"
+        },
+        {
+          "id": "medieval_causal_07",
+          "role": "representante da aldeia",
+          "place": "celeiro comunal",
+          "event": "o registro da colheita indica reservas diferentes das existentes",
+          "conflict": "as medidas usadas por duas aldeias não correspondem",
+          "entity": "registro da colheita compartilhada",
+          "motivation": "investigar a divergencia e revisar o inventario com testemunhas",
+          "consequence": "a distribuição de graos pode ser interrompida",
+          "obstacle": "parte dos sacos esta lacrada e o escrivao que fez a contagem viajou",
+          "reward": "as aldeias aprovam o inventario revisto e liberam a distribuição",
+          "threat": "roubo de uma parcela da colheita",
+          "survival_target": "as reservas de grãos"
+        },
+        {
+          "id": "medieval_causal_08",
+          "role": "mestre de oficio",
+          "place": "forja do condado",
+          "event": "a forja para durante a preparacao dos reparos da ponte",
+          "conflict": "o fornecimento de carvao foi desviado para outro senhorio",
+          "entity": "fornecimento de carvao da forja",
+          "motivation": "negociar uma entrega registrada antes que a ponte fique inutilizavel",
+          "consequence": "a feira e as rotas de abastecimento permanecem bloqueadas",
+          "obstacle": "os fornecedores discordam sobre a prioridade da carga",
+          "reward": "os senhorios firmam um acordo e reabrem a rota comercial",
+          "threat": "disputa pelo fornecimento de carvao",
+          "survival_target": "o carvão da forja"
+        }
+      ]
+    },
+    {
+      "id": "quest_science_fiction",
+      "label": "Ficção científica",
+      "aliases": [
+        "ficcao científica",
+        "ficcao-científica",
+        "sci-fi",
+        "ciencia ficcao",
+        "ficcao espacial"
+      ],
+      "roles": [
+        "astrobiológica",
+        "piloto de expedição",
+        "geóloga planetaria",
+        "oficial de comunicações",
+        "diplomata de contato",
+        "técnica de suporte vital"
+      ],
+      "places": [
+        "órbita de um planeta oceanico",
+        "laboratório de xenobiologia",
+        "sonda de superfície",
+        "estação de pesquisa interplanetária"
+      ],
+      "objects": [
+        "amostra mineral",
+        "registro de transmissão",
+        "mapa de anomalia",
+        "sonda de levantamento",
+        "protocolo de contato"
+      ],
+      "events": [
+        "janela de retorno orbital",
+        "coleta de amostras",
+        "primeiro contato científico",
+        "observação de uma anomalia cosmica"
+      ],
+      "risks": [
+        "a amostra apresenta composição inesperada",
+        "a sonda perdeu contato",
+        "uma transmissão se repete com atraso variavel",
+        "a janela de retorno foi reduzida"
+      ],
+      "story_frames": [
+        {
+          "id": "scifi_causal_01",
+          "role": "astrobiológica",
+          "place": "laboratório de xenobiologia",
+          "event": "uma amostra muda de temperatura sem fonte externa identificada",
+          "conflict": "duas equipes obtiveram leituras incompatíveis da mesma amostra",
+          "entity": "origem da variação termica da amostra",
+          "motivation": "repetir as medições em condições controladas e registrar os resultados",
+          "consequence": "a equipe pode contaminar o único material disponivel",
+          "obstacle": "o sensor reserva possui calibracao diferente e o isolamento limita os testes",
+          "reward": "o instituto registra os dados validados e autoriza uma nova expedição",
+          "threat": "risco biologico desconhecido",
+          "survival_target": "o módulo de isolamento"
+        },
+        {
+          "id": "scifi_causal_02",
+          "role": "piloto de expedição",
+          "place": "órbita de um planeta oceanico",
+          "event": "a sonda de superfície deixa de responder durante o mapeamento",
+          "conflict": "o ultimo sinal indica uma corrente sob a camada de gelo",
+          "entity": "sonda de levantamento",
+          "motivation": "localizar a sonda e recuperar coordenadas verificáveis",
+          "consequence": "a equipe perde a janela segura de retorno",
+          "obstacle": "a comunicação apresenta atraso e a sonda usa uma frequência de contingencia",
+          "reward": "a equipe recebe prioridade de lancamento para a próxima coleta",
+          "threat": "drone autonomo fora de controle",
+          "survival_target": "a sonda de levantamento"
+        },
+        {
+          "id": "scifi_causal_03",
+          "role": "geóloga planetaria",
+          "place": "sonda de superfície",
+          "event": "um tremor altera a superfície na zona de coleta",
+          "conflict": "as marcações geologicas foram deslocadas pelo movimento do terreno",
+          "entity": "rota de acesso a zona de coleta",
+          "motivation": "remapear a rota e identificar uma área estavel para amostragem",
+          "consequence": "a equipe pode ficar isolada quando a sonda retornar",
+          "obstacle": "o radar e a camera produzem mapas com escalas diferentes",
+          "reward": "o centro de pesquisa compartilha os dados e garante o retorno da equipe",
+          "threat": "falha geológica em progressao",
+          "survival_target": "a rota de retorno"
+        },
+        {
+          "id": "scifi_causal_04",
+          "role": "oficial de comunicações",
+          "place": "estação de pesquisa interplanetária",
+          "event": "uma transmissão repete uma sequência que não consta no protocolo",
+          "conflict": "o sinal muda de origem quando as antenas são alternadas",
+          "entity": "origem da transmissão repetida",
+          "motivation": "comparar as capturas e determinar se o sinal vem da sonda ou do ambiente",
+          "consequence": "uma resposta enviada pode interferir na coleta científica",
+          "obstacle": "o atraso orbital impede repetir a observação no mesmo alinhamento",
+          "reward": "a equipe recebe acesso ao arquivo de sinais e apresenta um relatório verificado",
+          "threat": "interferencia de origem desconhecida",
+          "survival_target": "o canal de emergência"
+        },
+        {
+          "id": "scifi_causal_05",
+          "role": "diplomata de contato",
+          "place": "posto de observação orbital",
+          "event": "uma civilizacao envia dois protocolos de contato diferentes",
+          "conflict": "uma traducao automática altera o significado de um gesto de saudacao",
+          "entity": "protocolo de contato intercivilizacional",
+          "motivation": "verificar o significado do sinal com observações independentes",
+          "consequence": "uma resposta prematura pode encerrar a comunicação",
+          "obstacle": "o arquivo linguistico e incompleto e cada equipe interpreta um simbolo de modo distinto",
+          "reward": "as delegacoes registram um protocolo de contato revisado",
+          "threat": "resposta defensiva de uma nave desconhecida",
+          "survival_target": "o protocolo de contato"
+        },
+        {
+          "id": "scifi_causal_06",
+          "role": "técnica de suporte vital",
+          "place": "módulo de pesquisa",
+          "event": "o filtro de suporte vital perde eficiência durante a volta",
+          "conflict": "uma microfissura causa leituras diferentes nos sensores de pressão",
+          "entity": "estabilidade do suporte vital",
+          "motivation": "localizar a falha e preservar uma rota de retorno com pressão segura",
+          "consequence": "a equipe pode ficar sem tempo para concluir a manutencao",
+          "obstacle": "o filtro reserva esta fora de especificacao e a energia precisa ser racionada",
+          "reward": "a equipe de bordo restaura a margem de segurança e registra o reparo",
+          "threat": "despressurizacao progressiva",
+          "survival_target": "o suporte vital"
+        },
+        {
+          "id": "scifi_causal_07",
+          "role": "astrobiológica",
+          "place": "plataforma de coleta",
+          "event": "uma forma de vida microscopica surge em duas amostras isoladas",
+          "conflict": "um recipiente pode ter sido exposto durante o transporte",
+          "entity": "origem da contaminação das amostras",
+          "motivation": "comparar lacres e registros antes de classificar o organismo",
+          "consequence": "um descarte prematuro destruiria os dados da expedição",
+          "obstacle": "os horários de abertura foram registrados em fusos de nave diferentes",
+          "reward": "o laboratório valida a cadeia de custodia e financia nova análise",
+          "threat": "contaminação biologica possível",
+          "survival_target": "a zona de isolamento"
+        },
+        {
+          "id": "scifi_causal_08",
+          "role": "piloto de expedição",
+          "place": "doca orbital",
+          "event": "a janela de acoplamento encurta após uma anomalia magnetica",
+          "conflict": "as coordenadas enviadas pela sonda divergem do mapa estelar",
+          "entity": "rota de acoplamento",
+          "motivation": "recalcular a trajetória usando duas fontes de navegacao independentes",
+          "consequence": "a nave pode perder a janela de retorno",
+          "obstacle": "um sensor foi afetado pela anomalia e a segunda antena tem alcance limitado",
+          "reward": "o centro de controle confirma o acoplamento e concede prioridade de doca",
+          "threat": "campo magnetico instavel",
+          "survival_target": "a trajetória de retorno"
+        }
+      ]
+    },
+    {
+      "id": "quest_futurist",
+      "label": "Futurista",
+      "aliases": [
+        "futurista",
+        "cyberpunk",
+        "futuro tecnologico",
+        "sociedade cyberpunk"
+      ],
+      "roles": [
+        "analista de segurança digital",
+        "técnica de próteses",
+        "organizadora comunitária",
+        "auditora de algoritmos",
+        "mensageiro de rede",
+        "mediadora de distrito"
+      ],
+      "places": [
+        "distrito de megatorres",
+        "clinica de cibernetica",
+        "centro de dados urbano",
+        "mercado de interfaces"
+      ],
+      "objects": [
+        "registro de acesso",
+        "protocolo de identidade",
+        "mapa da rede municipal",
+        "módulo cibernetico",
+        "contrato de dados"
+      ],
+      "events": [
+        "auditoria de algoritmo urbano",
+        "apagao de um distrito",
+        "atualizacao de próteses conectadas",
+        "votacao de uma cooperativa digital"
+      ],
+      "risks": [
+        "o sistema de identidade bloqueia moradores",
+        "uma megacorporacao altera o contrato de dados",
+        "o mapa da rede foi substituido",
+        "um algoritmo distribui recursos de modo desigual"
+      ],
+      "story_frames": [
+        {
+          "id": "futurist_causal_01",
+          "role": "auditora de algoritmos",
+          "place": "centro de dados urbano",
+          "event": "a distribuição automática de energia muda antes da auditoria",
+          "conflict": "os registros de acesso foram substituidos por cópias sem assinatura",
+          "entity": "origem da alteração no algoritmo de energia",
+          "motivation": "comparar logs independentes e restaurar um histórico verificavel",
+          "consequence": "um distrito pode perder energia durante a verificação",
+          "obstacle": "a megacorporacao controla um dos servidores e exige autorização para liberar os dados",
+          "reward": "a cooperativa registra a auditoria e oferece acesso público aos resultados",
+          "threat": "bloqueio remoto de servidores",
+          "survival_target": "a energia de reserva"
+        },
+        {
+          "id": "futurist_causal_02",
+          "role": "técnica de próteses",
+          "place": "clinica de cibernetica",
+          "event": "uma atualizacao interrompe a calibracao de varias próteses",
+          "conflict": "os dispositivos foram associados a perfis de usuario incorretos",
+          "entity": "calibracao dos módulos ciberneticos",
+          "motivation": "restaurar o perfil correto e verificar cada dispositivo com seus usuarios",
+          "consequence": "as pessoas afetadas podem perder mobilidade durante a manutencao",
+          "obstacle": "a versão de segurança esta armazenada em um servidor corporativo restrito",
+          "reward": "a clinica reconhece o trabalho e disponibiliza suporte técnico comunitario",
+          "threat": "rotina automatizada de bloqueio",
+          "survival_target": "os módulos de mobilidade"
+        },
+        {
+          "id": "futurist_causal_03",
+          "role": "mensageiro de rede",
+          "place": "distrito de megatorres",
+          "event": "a identidade digital de um grupo deixa de ser reconhecida nos portões",
+          "conflict": "o sistema registra acessos em dois distritos ao mesmo tempo",
+          "entity": "origem do bloqueio de identidade",
+          "motivation": "comparar os registros e restaurar o acesso sem expor os dados pessoais",
+          "consequence": "o grupo pode ficar separado dos servicos essenciais",
+          "obstacle": "o terminal local apaga os dados após tentativas repetidas",
+          "reward": "os moradores aprovam uma chave comunitária e registram a correção",
+          "threat": "drones de vigilância privada",
+          "survival_target": "o acesso comunitário"
+        },
+        {
+          "id": "futurist_causal_04",
+          "role": "organizadora comunitária",
+          "place": "mercado de interfaces",
+          "event": "dois bairros recebem versões diferentes do contrato de dados",
+          "conflict": "uma clausula automática alterou os termos sem aviso aos usuarios",
+          "entity": "termos do contrato de dados",
+          "motivation": "negociar uma versão transparente com representantes dos dois bairros",
+          "consequence": "os servicos do mercado podem ser suspensos durante a disputa",
+          "obstacle": "a megacorporacao aceita conversar apenas com representantes autenticados",
+          "reward": "os bairros aprovam termos revisados e mantem o acesso aos servicos",
+          "threat": "bloqueio corporativo de interfaces",
+          "survival_target": "os serviços do mercado"
+        },
+        {
+          "id": "futurist_causal_05",
+          "role": "analista de segurança digital",
+          "place": "torre de comunicações",
+          "event": "o mapa da rede municipal mostra repetidores que não existem",
+          "conflict": "a camada de realidade aumentada mistura dados de duas zonas",
+          "entity": "origem do mapa de rede adulterado",
+          "motivation": "verificar as coordenadas em terminais independentes e publicar um mapa validado",
+          "consequence": "equipes de emergência podem seguir rotas inexistentes",
+          "obstacle": "os repetidores reais estão em uma zona com sinal intermitente",
+          "reward": "a cidade registra o mapa validado e libera acesso ao arquivo técnico",
+          "threat": "drone de vigilância autonomo",
+          "survival_target": "o mapa offline"
+        },
+        {
+          "id": "futurist_causal_06",
+          "role": "mediadora de distrito",
+          "place": "sala da cooperativa digital",
+          "event": "uma votacao automatizada encerra antes do horário previsto",
+          "conflict": "o registro de participação não corresponde aos comprovantes dos moradores",
+          "entity": "resultado verificavel da votacao",
+          "motivation": "apurar a divergencia com auditoria independente e publicar a contagem",
+          "consequence": "uma decisão sobre servicos pode ser aplicada sem consentimento valido",
+          "obstacle": "parte dos comprovantes esta em carteiras digitais sem acesso a rede",
+          "reward": "a cooperativa reabre a votacao e concede voz aos bairros afetados",
+          "threat": "bloqueio de rede no distrito",
+          "survival_target": "os comprovantes da votação"
+        },
+        {
+          "id": "futurist_causal_07",
+          "role": "técnica de próteses",
+          "place": "oficina de cibernetica",
+          "event": "um módulo de assistencia envia comandos fora de sequência",
+          "conflict": "a atualizacao automática não foi testada com o modelo de próteses local",
+          "entity": "rotina de segurança do módulo cibernetico",
+          "motivation": "isolar a rotina e verificar a calibracao em ambiente de teste",
+          "consequence": "os dispositivos conectados podem interromper movimentos",
+          "obstacle": "a oficina tem apenas uma bancada isolada e o fornecedor retém a chave de teste",
+          "reward": "a cooperativa financia a correção e libera uma rotina auditavel",
+          "threat": "módulo automatizado instavel",
+          "survival_target": "os módulos cibernéticos"
+        },
+        {
+          "id": "futurist_causal_08",
+          "role": "organizadora comunitária",
+          "place": "distrito de megatorres",
+          "event": "um apagao interrompe os paineis de orientacao do distrito",
+          "conflict": "as equipes de rua receberam rotas diferentes do mapa central",
+          "entity": "rota de evacuacao do distrito",
+          "motivation": "coordenar uma rota verificavel e manter os servicos comunitarios acessiveis",
+          "consequence": "moradores podem se dispersar sem informação confiavel",
+          "obstacle": "a rede principal caiu e os paineis locais possuem carga limitada",
+          "reward": "os moradores aprovam um protocolo de rede comunitária e reconhecem a equipe",
+          "threat": "drone de vigilância bloqueando a passagem",
+          "survival_target": "a rota de evacuação"
+        }
+      ]
     }
   ],
   "relation_types": [

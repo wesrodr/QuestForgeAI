@@ -17,7 +17,7 @@ class WorldKnowledgeTests(unittest.TestCase):
         self.assertIn("music", ids)
 
     def test_knowledge_counts_and_unknown_theme_fallback(self):
-        self.assertEqual(concepts_and_relations(), (316, 301))
+        self.assertEqual(concepts_and_relations(), (412, 393))
         self.assertEqual(match_domains("um assunto que não consta na base"), [])
         self.assertEqual(load_knowledge()["schema"], "questforge-world-knowledge-v1")
 

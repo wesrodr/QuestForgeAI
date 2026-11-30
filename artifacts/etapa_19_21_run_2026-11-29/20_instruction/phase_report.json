@@ -1,0 +1,103 @@
+{
+  "phase": "20_instruction",
+  "baseline_validation": {
+    "global_loss": 3.8198520076405273,
+    "groups": {
+      "general_instruction": {
+        "loss": 4.20164453456788,
+        "tokens": 5298
+      },
+      "conditioned_narrative_generation": {
+        "loss": 3.4380594807131755,
+        "tokens": 22278
+      }
+    }
+  },
+  "training_pools": {
+    "general_instruction": 7679,
+    "conditioned_narrative_generation": 342
+  },
+  "validation_pools": {
+    "general_instruction": 153,
+    "conditioned_narrative_generation": 51
+  },
+  "replay_probability": 0.05,
+  "max_tokens": 2000000,
+  "max_updates": 5676,
+  "updates": 2859,
+  "tokens_seen": 2000679,
+  "best_validation_loss": 3.396220327796782,
+  "best_step": 2800,
+  "checkpoint_paths": [
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000400.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000500.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001000.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001500.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002000.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002500.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002859.pt"
+  ],
+  "status": "approved",
+  "update_safety_factor": 2.0,
+  "hard_update_cap": 50000,
+  "schedule": {
+    "mode": "warmup_cosine",
+    "total_updates": 5676,
+    "warmup_fraction": 0.03,
+    "update_safety_factor": 2.0,
+    "hard_update_cap": 50000
+  },
+  "retention_removed": [
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000400.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000500.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000400.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001000.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001000.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001500.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001600.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001800.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002000.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00002000.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002500.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00002200.pt",
+    "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002600.pt"
+  ],
+  "best_checkpoint": "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00002800.pt",
+  "final_validation": {
+    "global_loss": 3.493078590570521,
+    "groups": {
+      "general_instruction": {
+        "loss": 3.7328777982778747,
+        "tokens": 5555
+      },
+      "conditioned_narrative_generation": {
+        "loss": 3.2532793828631674,
+        "tokens": 20045
+      }
+    }
+  },
+  "elapsed_seconds": 757.3251045999932,
+  "peak_cuda_memory_bytes": 1529951232,
+  "token_budget_complete": true,
+  "stop_reason": "token_budget_complete"
+}

@@ -22,6 +22,9 @@
     "wikipedia_pt": 0.3,
     "historinhas": 0.3
   },
+  "update_safety_factor": 2.0,
+  "hard_update_cap": 50000,
+  "keep_last_checkpoints": 2,
   "pretrain_tokens": 20000000,
   "instruction_tokens": 2000000,
   "mission_tokens": 600000,

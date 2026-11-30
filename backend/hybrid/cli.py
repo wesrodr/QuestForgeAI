@@ -15,20 +15,10 @@ from backend.hybrid.generator import MissionRequest, QuestForgeHybrid
 from backend.hybrid.neural_model import load_planner
 from backend.hybrid.realization import serialize_text
 from backend.hybrid.validation import validate_mission
+from backend.product_scope import DIFFICULTIES, MISSION_TYPES, THEMES, select_official
+from backend.hybrid.predefined_contexts import CONTEXTS_BY_THEME, context_for
 
 DEFAULT_CHECKPOINT = ROOT / "checkpoints" / "hybrid" / "narrative_planner_best_v2.pt"
-GENERATED_TYPE_BY_INTENT = {
-    "investigar": "Investigação",
-    "localizar": "Busca",
-    "recuperar": "Resgate",
-    "proteger": "Proteção",
-    "transportar": "Escolta",
-    "reparar": "Reparo",
-    "negociar": "Diplomacia",
-    "impedir": "Contenção",
-    "explorar": "Exploração",
-    "criar": "Construção",
-}
 
 
 def main(argv=None) -> int:
@@ -37,9 +27,7 @@ def main(argv=None) -> int:
     parser.add_argument("--tema")
     parser.add_argument("--tipo")
     parser.add_argument("--dificuldade")
-    parser.add_argument("--descricao", default="")
-    parser.add_argument("--universo", default="")
-    parser.add_argument("--restricoes", default="")
+    parser.add_argument("--contexto-id", help="identificador de um contexto oficial compatível com o tema")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--quantidade", type=int, default=1)
     parser.add_argument("--formato", choices=("texto", "json"), default="texto")
@@ -56,27 +44,38 @@ def main(argv=None) -> int:
         parser.error(f"Checkpoint do planejador não encontrado: {args.checkpoint}. Execute backend.hybrid.run_experiment primeiro.")
     engine = QuestForgeHybrid(planner)
     if args.interativo:
-        print("QuestForgeAI — gerador neuro-simbólico (checkpoint v2)")
+        print("QuestForgeAI — IA generativa neuro-simbólica especializada em missões de RPG")
         theme = args.tema or input("Tema: ").strip()
-        while not theme:
-            theme = input("Tema não pode ficar vazio. Tema: ").strip()
-        difficulty = args.dificuldade or input("Dificuldade [Fácil/Média/Difícil; padrão Média]: ").strip() or "Média"
-        # A categoria ampla libera o planejador para escolher a intenção; o rótulo
-        # final do tipo é derivado da intenção escolhida para cada missão.
-        request = MissionRequest(theme, "Investigação, exploração, combate, sobrevivência, diplomacia, resgate, reparo, sabotagem, construção", difficulty, args.descricao, args.universo, args.restricoes, args.seed)
+        mission_type = args.tipo or input(f"Tipo [{'/'.join(MISSION_TYPES)}]: ").strip()
+        difficulty = args.dificuldade or input("Dificuldade [Fácil/Médio/Difícil; padrão Médio]: ").strip() or "Médio"
+        selected_context_id = args.contexto_id
+        if selected_context_id is None:
+            options = CONTEXTS_BY_THEME.get(theme, ())
+            print("Contexto da missão (0 = Contexto aleatório):")
+            for index, option in enumerate(options, start=1):
+                print(f"{index}. {option['label']}")
+            choice = input("Opção [0]: ").strip() or "0"
+            if choice != "0":
+                try:
+                    selected_context_id = options[int(choice) - 1]["id"]
+                except (ValueError, IndexError):
+                    parser.error("Seleção de contexto inválida.")
     else:
-        request = MissionRequest(args.tema, args.tipo, args.dificuldade or "Média", args.descricao, args.universo, args.restricoes, args.seed)
+        theme, mission_type = args.tema, args.tipo
+        difficulty = args.dificuldade or "Médio"
+        selected_context_id = args.contexto_id
+    try:
+        theme = select_official(theme, THEMES, "Tema")
+        mission_type = select_official(mission_type, MISSION_TYPES, "Tipo de missão")
+        difficulty = select_official(difficulty, DIFFICULTIES, "Dificuldade")
+        context_for(theme, selected_context_id)
+    except ValueError as exc:
+        parser.error(str(exc))
+    request = MissionRequest(theme, mission_type, difficulty, seed=args.seed, context_id=selected_context_id)
     results = engine.generate(request, args.quantidade)
-    if args.interativo:
-        for result in results:
-            result["fields"]["TIPO"] = GENERATED_TYPE_BY_INTENT[result["plan"]["intent"]]
-            result["text"] = serialize_text(result["fields"])
-            result["validation"] = validate_mission(result["text"], requested_theme=request.theme)
-            if not result["validation"]["valid"]:
-                raise RuntimeError(f"Missão gerada reprovada na validação: {result['validation']['errors']}")
     for result in results:
         if result["context"]["unknown_terms"]:
-            print("Aviso: interpretação semântica parcial para " + ", ".join(result["context"]["unknown_terms"]) + "; os rótulos foram preservados e os demais dados fornecidos orientaram a missão.", file=sys.stderr)
+            print("Aviso: interpretação semântica parcial para " + ", ".join(result["context"]["unknown_terms"]) + "; os rótulos foram preservados.", file=sys.stderr)
     output = "\n\n".join(x["text"] for x in results) if args.formato == "texto" else json.dumps(results, ensure_ascii=False, indent=2)
     print(output)
     if args.salvar:

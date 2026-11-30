@@ -35,7 +35,7 @@ def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=No
             obstacle = obstacle[0].upper() + obstacle[1:] + "."
         if difficulty.casefold() == "difícil":
             obstacle += " O prazo exige concluir uma etapa intermediária antes da ação final."
-        elif difficulty.casefold() == "média":
+        elif difficulty.casefold() in {"média", "médio"}:
             obstacle += " Uma informação precisa ser confirmada antes de agir."
         if constraints:
             obstacle += f" Restrições: {constraints.rstrip('.')} .".replace(" .", ".")
@@ -113,7 +113,7 @@ def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=No
     obstacles=cp.get("obstacles",[plan.obstacle]); obstacle=(obstacles[0] if obstacles else plan.obstacle).strip().rstrip(".")
     obstacle += "."
     if difficulty.casefold()=="dif\u00edcil": obstacle+=" O prazo exige concluir uma etapa intermedi\u00e1ria antes da a\u00e7\u00e3o final."
-    elif difficulty.casefold()=="m\u00e9dia": obstacle+=" Uma informa\u00e7\u00e3o precisa ser confirmada antes de agir."
+    elif difficulty.casefold() in {"m\u00e9dia", "m\u00e9dio"}: obstacle+=" Uma informa\u00e7\u00e3o precisa ser confirmada antes de agir."
     if constraints: obstacle+=f" Restri\u00e7\u00f5es: {constraints.rstrip('.')} .".replace(" .",".")
     reward=cp.get("reward",plan.reward).strip().rstrip(".").replace("o alvo",raw_target)
     reward_text=f"Ap\u00f3s a conclus\u00e3o da miss\u00e3o, {reward[0].lower()+reward[1:]}"

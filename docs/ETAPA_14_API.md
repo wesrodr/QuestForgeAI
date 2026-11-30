@@ -44,3 +44,5 @@ OpenAPI JSON: `http://localhost:8000/openapi.json`. A CLI original pode ser cham
 ## Limitações
 
 A implantação foi verificada em Docker Desktop/WSL, ainda não em outro host Linux. A porta é limitada ao loopback da máquina; não há autenticação, CORS ou interface web nesta etapa. A geração usa uma instância compartilhada e serializa chamadas concorrentes. A adequação narrativa permanece experimental; respostas HTTP e validadores formais não garantem coerência qualitativa.
+
+As validacoes de contrato e a interface foram especializadas nas Etapas 23 e 24. A lista oficial de temas/tipos/dificuldades, os limites de validacao e as metricas finais estao em [Etapas 23 e 24](ETAPA_23_24_ENTREGA_FINAL.md). O endpoint `POST /api/v1/missions/generate` foi exercitado em Docker; o import ausente de `Annotated` nos schemas foi corrigido antes do build final.

@@ -24,7 +24,7 @@ def interpret(theme: str, mission_type: str, description: str = "", universe: st
     mentioned_domains = match_domains(" ".join((description, constraints)))
     # Setting selection must not be triggered by incidental words in a description
     # or restriction. Explicit universe wins; otherwise use only the theme label.
-    domain_matches = universe_matches or theme_matches
+    domain_matches = theme_matches or universe_matches
     theme_tokens = set(re.findall(r"[\wÀ-ÿ-]+", unicodedata.normalize("NFC", theme).casefold(), flags=re.UNICODE))
     theme_terms = set().union(*FEATURE_LEXICON.values())
     known_themes = {"fantasia", "medieval", "futurista", "contemporâneo", "ficção científica"}

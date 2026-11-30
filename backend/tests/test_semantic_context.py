@@ -1,5 +1,6 @@
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from backend.hybrid.generator import MissionRequest, QuestForgeHybrid
 from backend.hybrid.neural_model import load_planner
@@ -64,6 +65,45 @@ class SemanticContextTests(unittest.TestCase):
         alternatives = [self.engine.generate_one(MissionRequest("Futebol", "Investigação", seed=28001 + i)) for i in range(20)]
         self.assertEqual(first["text"], repeated["text"])
         self.assertGreater(len({item["narrative_plan"]["frame_id"] for item in alternatives}), 1)
+
+    def test_predefined_exploration_context_uses_neural_alternatives_across_seeds(self):
+        request = lambda seed: MissionRequest(
+            "Fantasia", "Explora\u00e7\u00e3o", "M\u00e9dio", seed=seed, context_id="floresta-criaturas",
+        )
+        first = self.engine.generate_one(request(0))
+        self.assertEqual(first["text"], self.engine.generate_one(request(0))["text"])
+        results = [self.engine.generate_one(request(seed)) for seed in range(10)]
+        intents = {item["plan"]["intent"] for item in results}
+        objectives = {item["fields"]["OBJETIVO"] for item in results}
+        self.assertTrue({"explorar", "localizar"}.issubset(intents))
+        self.assertGreater(len(objectives), 1)
+        for result in results:
+            self.assertTrue(result["validation"]["valid"])
+            self.assertTrue(result["causal_validation"]["valid"])
+            self.assertTrue(result["semantic_validation"]["valid"])
+
+    def test_locate_intent_targets_the_frame_entity_not_fabricated_records(self):
+        domain = {
+            "id": "fantasy_test", "label": "Fantasia", "aliases": ["fantasia"],
+            "story_frames": [{
+                "id": "fantasy_route_test", "role": "exploradora", "place": "labirinto de vidro",
+                "event": "um caminho novo aparece entre duas torres",
+                "conflict": "os reflexos escondem a saída correta",
+                "entity": "rota entre as torres", "motivation": "mapear o caminho",
+                "consequence": "a equipe pode ficar presa", "obstacle": "os reflexos indicam direções diferentes",
+                "reward": "a guilda reconhece o mapa",
+            }],
+        }
+        with patch("backend.hybrid.generator.load_knowledge", return_value={"domains": [domain]}), patch(
+            "backend.hybrid.generator.infer_intent", return_value=("localizar", []),
+        ):
+            result = self.engine.generate_one(MissionRequest("Fantasia", "Exploração", seed=525993071179382))
+        self.assertIn("rota entre as torres", result["fields"]["TITULO"].casefold())
+        self.assertIn("rota entre as torres", result["fields"]["OBJETIVO"].casefold())
+        self.assertNotIn("registros", result["text"].casefold())
+        self.assertTrue(result["validation"]["valid"])
+        self.assertTrue(result["causal_validation"]["valid"])
+        self.assertTrue(result["semantic_validation"]["valid"])
 
     def test_unknown_theme_uses_user_event_without_selecting_mentioned_profile(self):
         result = self.engine.generate_one(MissionRequest(

@@ -18,6 +18,7 @@ RUN groupadd --gid 10001 questforge \
     && useradd --uid 10001 --gid questforge --no-create-home --shell /usr/sbin/nologin questforge
 
 COPY --chown=10001:10001 backend/__init__.py ./backend/__init__.py
+COPY --chown=10001:10001 backend/product_scope.py ./backend/product_scope.py
 COPY --chown=10001:10001 backend/api/ ./backend/api/
 COPY --chown=10001:10001 frontend/ ./frontend/
 COPY --chown=10001:10001 backend/hybrid/ ./backend/hybrid/

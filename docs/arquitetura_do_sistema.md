@@ -133,3 +133,7 @@ Chrome confirmou visualmente o indicador real, formulário, geração de duas mi
 ## Etapa 15.1 — fluxo semântico contextual
 
 A geração v2 continua neuro-simbólica e offline. O request preserva os valores atuais do formulário; o interpretador seleciona perfil a partir do universo explícito ou tema, e o parser da descrição fornece âncoras para evento/alvo. Um plano semântico associa intenção, contexto, objetivo, obstáculo, sucesso e recompensa; o realizador textual não escolhe novas entidades. A validação semântica local complementa (não substitui) validação estrutural e causal. O RNG é local por chamada, e lotes excluem quadros já usados enquanto existem alternativas. O checkpoint v2 permanece imutável. Dados, métricas e limitações da comparação estão em docs/ETAPA_15_1_COERENCIA_E_DIVERSIDADE.md.
+
+## Arquitetura de inferencia final (Etapas 23 e 24)
+
+Em producao, o checkpoint v2 e um planejador MLP de 3.850 parametros que seleciona probabilisticamente uma intencao entre as permitidas pelo tipo. Interpretador e base de conhecimento local fornecem conceitos; planejador semantico/causal combina fatos; validadores verificam formato e vinculos; realizador simbolico escreve os campos. Nao e um gerador neural de prosa. MiniGPT V3/V4 e Byte-BPE sao componentes experimentais e nao participam da inferencia v2. A API FastAPI e frontend estatico local compartilham o gerador, sem chamadas externas. Detalhes, limites e resultados: [Etapas 23 e 24](ETAPA_23_24_ENTREGA_FINAL.md).

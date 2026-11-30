@@ -184,3 +184,18 @@ A preparação integrada ampliou Wikipedia PT e Historinhas para aproximadamente
 ### Etapa 19.3 — estado da retomada V4
 
 A etapa 19 havia encerrado em 17.550.743/20.000.000 tokens por um teto inadequado calculado como batch × contexto, que não considerava a contagem efetiva após padding/máscaras. O código foi corrigido para parar por tokens-alvo processados, com margem de 2x e cap de segurança independente de 50 mil updates. Retomada preserva checkpoint/optimizer/scheduler/RNG e contadores; scheduler continua da LR persistida sem reiniciar warmup. Hashes/integridade dos checkpoints foram confirmados e relatórios anteriores foram respaldados. Um teste isolado em cópia avançou fase19 e transferiu checkpoint aprovado para a fase20. A execução oficial não foi retomada ainda; comando está no relatório [Etapas 19–21](ETAPA_19_21_TREINAMENTO_V4.md). Checkpoints já existentes são protegidos da política de retenção.
+### Etapa 22 — avaliação generativa V4 (29/11/2026)
+
+O treinamento das fases 19–21 totalizou 22.601.458 tokens. Nesta etapa houve apenas avaliação de inferência: sem treino, alteração dos checkpoints ou uso do teste reservado. V4-A melhor (update 1200) reproduziu 12/12 gerações originais, das quais 8/12 eram completas (66,67%, abaixo da meta de 75%). O checkpoint final também obteve 8/12 na reprodução pareada. As quatro falhas vieram de tags [CONTEXTO] duplicadas/ausentes e campos omitidos, não de limite de tokens ou janela.
+
+Em oito pedidos inéditos com duas seeds, V4 melhor teve 2/16 estruturas completas, V4 final 0/16, V3 0/16 e neuro-simbólico v2 16/16, porém com cinco repetições e defeitos de aderência tipo/descrição. Temperatura 0,7/top-k 40 é só candidata de uma busca pequena e não generalizou. **Não integrar V4 à interface.** V2 é mais estável no formato, ainda sujeito à revisão semântica. Relatório, métricas e saídas em [Etapa 22](ETAPA_22_AVALIACAO_GENERATIVA_V4.md) e artifacts/etapa_22_2026-11-29/.
+
+## Estado atual - entrega Etapas 23 e 24
+
+O gerador de producao e o neuro-simbolico v2; o MLP de 3.850 parametros seleciona intencoes e os componentes simbolicos estruturam/realizam o texto. Frontend e API estao integrados. Quatro temas, cinco tipos e tres dificuldades formam 60 combinacoes; 180/180 sairam estruturalmente completas e aceitas pelos validadores automaticos. Esses indicadores nao substituem revisao humana: ainda ha texto formulaico, titulo truncado e casos de vinculacao narrativa fraca. A aplicacao foi construida e testada em Docker CPU, inclusive com geracao `--network none`. O relatorio com limitacoes e amostras reais esta em [Etapas 23 e 24](ETAPA_23_24_ENTREGA_FINAL.md). A etapa nao treinou nem alterou o checkpoint v2; V3/V4 seguem experimentais.
+
+## Estado atual — Etapa 24.1
+
+O parser semântico separa entidades, ações, estados e locais das descrições personalizadas; a frase inteira não é mais alvo/título. No checkpoint v2, 60/60 pedidos passaram nos validadores estruturais, causais e semânticos. A avaliação automática encontrou queda de diversidade e mais repetições; esses verificadores não substituem avaliação humana de qualidade. Testes focados finais: `test_semantic_context` 15/15, `test_realization_quality` 5/5 e 12 testes h?bridos selecionados passaram (sem o teste de treino sint?tico). Checkpoint preservado, sem novo treinamento. [Relatório](ETAPA_24_1_DESCRICOES_PERSONALIZADAS.md), artefatos em `artifacts/etapa_24_1_2026-11-29/`.
+
+Implantação Etapa 24.1: `questforgeai:etapa24` foi reconstruída; API e gateway estão saudáveis. Teste HTTP do caso informado e geração com `--network none` foram confirmados no checkpoint v2 em CPU.

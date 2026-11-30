@@ -4,18 +4,18 @@
     {
       "phase": "19_pretraining",
       "baseline_validation": {
-        "global_loss": 8.39193260695518,
+        "global_loss": 3.908623090981433,
         "groups": {
           "brazilian_literature": {
-            "loss": 8.393077394966976,
+            "loss": 4.536009476096196,
             "tokens": 40880
           },
           "wikipedia_pt": {
-            "loss": 8.391026053362026,
+            "loss": 3.857778759429925,
             "tokens": 36072
           },
           "historinhas": {
-            "loss": 8.391312776532608,
+            "loss": 3.122952242379923,
             "tokens": 25822
           }
         }
@@ -32,95 +32,693 @@
       },
       "replay_probability": 0.0,
       "max_tokens": 20000000,
-      "max_updates": 9766,
-      "updates": 9766,
-      "tokens_seen": 17550743,
-      "best_validation_loss": 3.908623090981433,
-      "best_step": 9766,
+      "max_updates": 12158,
+      "updates": 11126,
+      "tokens_seen": 20000388,
+      "best_validation_loss": 3.8753271411044925,
+      "best_step": 11126,
       "checkpoint_paths": [
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00000800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00001800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00002800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00003800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00004800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00005800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00006800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00007800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00008800.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009000.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009200.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009400.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009500.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009600.pt",
-        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00009766.pt"
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00011000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00011126.pt"
       ],
-      "status": "not_approved",
-      "best_checkpoint": "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00009766.pt",
+      "status": "approved",
+      "update_safety_factor": 2.0,
+      "hard_update_cap": 50000,
+      "schedule": {
+        "mode": "resume_cosine_continuation",
+        "start_step": 9766,
+        "total_updates": 12158,
+        "start_lr": 2.9999999999999997e-05,
+        "end_lr": 2.9999999999999997e-06,
+        "warmup_repeated": false,
+        "update_safety_factor": 2.0,
+        "hard_update_cap": 50000
+      },
+      "retention_removed": [
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00010000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00010200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00010400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00010600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_step_00010800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00010800.pt"
+      ],
+      "best_checkpoint": "artifacts/etapa_19_21_run_2026-11-29/19_pretraining/checkpoints/19_pretraining_best_00011126.pt",
       "final_validation": {
-        "global_loss": 3.874455206927189,
+        "global_loss": 3.8416518249325997,
         "groups": {
           "brazilian_literature": {
-            "loss": 4.4948202892859355,
+            "loss": 4.467753705545066,
             "tokens": 40385
           },
           "wikipedia_pt": {
-            "loss": 3.87035857282273,
+            "loss": 3.8404336973441544,
             "tokens": 37481
           },
           "historinhas": {
-            "loss": 3.0513983978866537,
+            "loss": 3.008067445037757,
             "tokens": 28720
           }
         }
       },
-      "elapsed_seconds": 3095.4490298000164,
-      "peak_cuda_memory_bytes": 1386827776,
-      "token_budget_complete": false,
-      "stop_reason": "max_updates_per_phase"
+      "elapsed_seconds": 417.47880219999934,
+      "peak_cuda_memory_bytes": 1381579776,
+      "token_budget_complete": true,
+      "stop_reason": "token_budget_complete"
+    },
+    {
+      "phase": "20_instruction",
+      "baseline_validation": {
+        "global_loss": 3.8198520076405273,
+        "groups": {
+          "general_instruction": {
+            "loss": 4.20164453456788,
+            "tokens": 5298
+          },
+          "conditioned_narrative_generation": {
+            "loss": 3.4380594807131755,
+            "tokens": 22278
+          }
+        }
+      },
+      "training_pools": {
+        "general_instruction": 7679,
+        "conditioned_narrative_generation": 342
+      },
+      "validation_pools": {
+        "general_instruction": 153,
+        "conditioned_narrative_generation": 51
+      },
+      "replay_probability": 0.05,
+      "max_tokens": 2000000,
+      "max_updates": 5676,
+      "updates": 2859,
+      "tokens_seen": 2000679,
+      "best_validation_loss": 3.396220327796782,
+      "best_step": 2800,
+      "checkpoint_paths": [
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002859.pt"
+      ],
+      "status": "approved",
+      "update_safety_factor": 2.0,
+      "hard_update_cap": 50000,
+      "schedule": {
+        "mode": "warmup_cosine",
+        "total_updates": 5676,
+        "warmup_fraction": 0.03,
+        "update_safety_factor": 2.0,
+        "hard_update_cap": 50000
+      },
+      "retention_removed": [
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00001800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00001800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00002000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00002200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_step_00002600.pt"
+      ],
+      "best_checkpoint": "artifacts/etapa_19_21_run_2026-11-29/20_instruction/checkpoints/20_instruction_best_00002800.pt",
+      "final_validation": {
+        "global_loss": 3.493078590570521,
+        "groups": {
+          "general_instruction": {
+            "loss": 3.7328777982778747,
+            "tokens": 5555
+          },
+          "conditioned_narrative_generation": {
+            "loss": 3.2532793828631674,
+            "tokens": 20045
+          }
+        }
+      },
+      "elapsed_seconds": 757.3251045999932,
+      "peak_cuda_memory_bytes": 1529951232,
+      "token_budget_complete": true,
+      "stop_reason": "token_budget_complete",
+      "preprocessing": {
+        "train": {
+          "aya": {
+            "records": 7637,
+            "accepted": 7598,
+            "segments": 7679,
+            "sentence_segmented_records": 63,
+            "rejected_explicitly": {
+              "prompt_exceeds_context": 36,
+              "sentence_exceeds_context": 3
+            },
+            "rejected_examples": [
+              {
+                "source_record": 58,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 121,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 217,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 218,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 246,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 429,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 1246,
+                "reason": "sentence_exceeds_context"
+              },
+              {
+                "source_record": 1278,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 1606,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 1662,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 1665,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 1980,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 1993,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 2024,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 2200,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 2702,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 2709,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 2869,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 2892,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 3106,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 3327,
+                "reason": "sentence_exceeds_context"
+              },
+              {
+                "source_record": 3625,
+                "reason": "sentence_exceeds_context"
+              },
+              {
+                "source_record": 4298,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 4347,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 4477,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 4562,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 5476,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 5684,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 5967,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 6190,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 6446,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 6663,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 6727,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 6754,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 7136,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 7304,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 7693,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 7794,
+                "reason": "prompt_exceeds_context"
+              },
+              {
+                "source_record": 8944,
+                "reason": "prompt_exceeds_context"
+              }
+            ]
+          },
+          "historinhas": {
+            "records": 173,
+            "accepted": 173,
+            "segments": 342,
+            "sentence_segmented_records": 166,
+            "rejected_explicitly": {},
+            "rejected_examples": []
+          }
+        },
+        "validation": {
+          "aya": {
+            "records": 153,
+            "accepted": 152,
+            "segments": 153,
+            "sentence_segmented_records": 1,
+            "rejected_explicitly": {
+              "prompt_exceeds_context": 1
+            },
+            "rejected_examples": [
+              {
+                "source_record": 1449,
+                "reason": "prompt_exceeds_context"
+              }
+            ]
+          },
+          "historinhas": {
+            "records": 26,
+            "accepted": 26,
+            "segments": 51,
+            "sentence_segmented_records": 25,
+            "rejected_explicitly": {},
+            "rejected_examples": []
+          }
+        },
+        "loss_mask": "all instruction/prompt tokens masked; response tokens supervised",
+        "test_splits_opened": 0
+      }
+    },
+    {
+      "phase": "21_missions",
+      "baseline_validation": {
+        "global_loss": 6.15892590443096,
+        "groups": {
+          "authored_mission_generation": {
+            "loss": 6.15892590443096,
+            "tokens": 9672
+          }
+        }
+      },
+      "training_pools": {
+        "authored_mission_generation": 400
+      },
+      "validation_pools": {
+        "authored_mission_generation": 50
+      },
+      "replay_probability": 0.05,
+      "max_tokens": 600000,
+      "max_updates": 2422,
+      "updates": 1269,
+      "tokens_seen": 600391,
+      "best_validation_loss": 2.8322405314228574,
+      "best_step": 1200,
+      "checkpoint_paths": [
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00001000.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00001200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00001269.pt"
+      ],
+      "status": "not_approved_generation_gate",
+      "update_safety_factor": 2.0,
+      "hard_update_cap": 50000,
+      "schedule": {
+        "mode": "warmup_cosine",
+        "total_updates": 2422,
+        "warmup_fraction": 0.03,
+        "update_safety_factor": 2.0,
+        "hard_update_cap": 50000
+      },
+      "retention_removed": [
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_best_00000200.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000500.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_best_00000400.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_best_00000600.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_best_00000800.pt",
+        "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_step_00001000.pt"
+      ],
+      "best_checkpoint": "artifacts/etapa_19_21_run_2026-11-29/21_missions/checkpoints/21_missions_best_00001200.pt",
+      "final_validation": {
+        "global_loss": 2.8447773824890095,
+        "groups": {
+          "authored_mission_generation": {
+            "loss": 2.8447773824890095,
+            "tokens": 9781
+          }
+        }
+      },
+      "elapsed_seconds": 193.0361715000181,
+      "peak_cuda_memory_bytes": 1389562880,
+      "token_budget_complete": true,
+      "stop_reason": "token_budget_complete",
+      "mission_generation_evaluation": {
+        "samples": 12,
+        "complete_structural": 8,
+        "complete_rate": 0.6666666666666666,
+        "theme_match_rate": 1.0,
+        "type_match_rate": 0.9166666666666666,
+        "difficulty_match_rate": 1.0,
+        "mean_max_training_trigram_jaccard": 0.07782453183118478,
+        "distinct_raw_outputs": 12,
+        "generation_quality_gate_passed": false,
+        "manual_coherence_review_required": true,
+        "raw_outputs_path": "artifacts/etapa_19_21_run_2026-11-29/21_missions/evaluation/generations_raw.jsonl"
+      },
+      "preprocessing": {
+        "mission_train": {
+          "records": 400,
+          "accepted": 400,
+          "segments": 400,
+          "sentence_segmented_records": 0,
+          "rejected_explicitly": {},
+          "rejected_examples": []
+        },
+        "mission_validation": {
+          "records": 50,
+          "accepted": 50,
+          "segments": 50,
+          "sentence_segmented_records": 0,
+          "rejected_explicitly": {},
+          "rejected_examples": []
+        },
+        "instruction_replay": {
+          "train": {
+            "aya": {
+              "records": 7637,
+              "accepted": 7598,
+              "segments": 7679,
+              "sentence_segmented_records": 63,
+              "rejected_explicitly": {
+                "prompt_exceeds_context": 36,
+                "sentence_exceeds_context": 3
+              },
+              "rejected_examples": [
+                {
+                  "source_record": 58,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 121,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 217,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 218,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 246,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 429,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 1246,
+                  "reason": "sentence_exceeds_context"
+                },
+                {
+                  "source_record": 1278,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 1606,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 1662,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 1665,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 1980,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 1993,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 2024,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 2200,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 2702,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 2709,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 2869,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 2892,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 3106,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 3327,
+                  "reason": "sentence_exceeds_context"
+                },
+                {
+                  "source_record": 3625,
+                  "reason": "sentence_exceeds_context"
+                },
+                {
+                  "source_record": 4298,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 4347,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 4477,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 4562,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 5476,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 5684,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 5967,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 6190,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 6446,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 6663,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 6727,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 6754,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 7136,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 7304,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 7693,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 7794,
+                  "reason": "prompt_exceeds_context"
+                },
+                {
+                  "source_record": 8944,
+                  "reason": "prompt_exceeds_context"
+                }
+              ]
+            },
+            "historinhas": {
+              "records": 173,
+              "accepted": 173,
+              "segments": 342,
+              "sentence_segmented_records": 166,
+              "rejected_explicitly": {},
+              "rejected_examples": []
+            }
+          },
+          "validation": {
+            "aya": {
+              "records": 153,
+              "accepted": 152,
+              "segments": 153,
+              "sentence_segmented_records": 1,
+              "rejected_explicitly": {
+                "prompt_exceeds_context": 1
+              },
+              "rejected_examples": [
+                {
+                  "source_record": 1449,
+                  "reason": "prompt_exceeds_context"
+                }
+              ]
+            },
+            "historinhas": {
+              "records": 26,
+              "accepted": 26,
+              "segments": 51,
+              "sentence_segmented_records": 25,
+              "rejected_explicitly": {},
+              "rejected_examples": []
+            }
+          },
+          "loss_mask": "all instruction/prompt tokens masked; response tokens supervised",
+          "test_splits_opened": 0
+        },
+        "mission_splits": {
+          "train": 400,
+          "validation": 50,
+          "reserved_test_records_opened": 0
+        }
+      }
     }
   ]
 }

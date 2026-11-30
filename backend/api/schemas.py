@@ -2,34 +2,36 @@
 
 from __future__ import annotations
 
-import unicodedata
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator, model_validator
 
+from backend.product_scope import (
+    DIFFICULTIES as OFFICIAL_DIFFICULTIES,
+    MISSION_TYPES as OFFICIAL_TYPES,
+    THEMES as OFFICIAL_THEMES,
+    select_official,
+)
+from backend.hybrid.predefined_contexts import CONTEXT_BY_ID
+
 MAX_SEED = (1 << 63) - 1
-Difficulty = Literal["Fácil", "Média", "Difícil"]
-
-
-def _difficulty(value: object) -> object:
-    if not isinstance(value, str):
-        return value
-    normalized = unicodedata.normalize("NFD", value.strip().casefold())
-    normalized = "".join(char for char in normalized if unicodedata.category(char) != "Mn")
-    return {"facil": "Fácil", "media": "Média", "dificil": "Difícil"}.get(normalized, value)
+Theme = Literal["Fantasia", "Medieval", "Ficção científica", "Futurista"]
+MissionType = Literal["Exploração", "Combate", "Investigação", "Sobrevivência", "Diplomacia e intriga social"]
+Difficulty = Literal["Fácil", "Médio", "Difícil"]
+Intent = Literal["investigar", "localizar", "recuperar", "proteger", "transportar", "reparar", "negociar", "impedir", "explorar", "criar"]
 
 
 class MissionGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    tema: Annotated[str, Field(min_length=1, max_length=120)]
-    tipo: Annotated[str, Field(min_length=1, max_length=120)]
+    tema: Theme
+    tipo: MissionType
     dificuldade: Difficulty
-    descricao: Annotated[str | None, Field(max_length=2000)] = None
-    universo: Annotated[str | None, Field(max_length=500)] = None
-    restricoes: Annotated[str | None, Field(max_length=1000)] = None
+    contexto_id: str | None = Field(default=None, max_length=80)
     seed: Annotated[StrictInt | None, Field(ge=0, le=MAX_SEED)] = None
     quantidade: Annotated[StrictInt, Field(ge=1, le=5)] = 1
+    evitar_assinatura: str | None = Field(default=None, max_length=4096)
+    evitar_intencao: Intent | None = None
 
     @field_validator("tema", "tipo")
     @classmethod
@@ -39,15 +41,31 @@ class MissionGenerateRequest(BaseModel):
             raise ValueError("Este campo não pode ficar vazio.")
         return value
 
+    @field_validator("tema", mode="before")
+    @classmethod
+    def official_theme(cls, value: object) -> object:
+        return select_official(value, OFFICIAL_THEMES, "Tema")
+
+    @field_validator("tipo", mode="before")
+    @classmethod
+    def official_type(cls, value: object) -> object:
+        return select_official(value, OFFICIAL_TYPES, "Tipo de missão")
+
     @field_validator("dificuldade", mode="before")
     @classmethod
     def normalize_difficulty(cls, value: object) -> object:
-        return _difficulty(value)
+        return select_official(value, OFFICIAL_DIFFICULTIES, "Dificuldade")
 
     @model_validator(mode="after")
     def seed_range_covers_batch(self) -> "MissionGenerateRequest":
         if self.seed is not None and self.seed + self.quantidade - 1 > MAX_SEED:
             raise ValueError("A seed excede o limite permitido para a quantidade solicitada.")
+        if self.contexto_id is not None:
+            resolved = CONTEXT_BY_ID.get(self.contexto_id)
+            if resolved is None:
+                raise ValueError("Identificador de contexto inexistente.")
+            if resolved[0] != self.tema:
+                raise ValueError("O contexto selecionado não é compatível com o tema.")
         return self
 
 
@@ -66,6 +84,7 @@ class MissionResponse(BaseModel):
     obstaculo: str
     recompensa: str
     seed: int
+    contexto_id: str | None
     estrategia: str
     avisos: list[str]
     validacao: MissionValidation
@@ -95,3 +114,7 @@ class ModelInfoResponse(BaseModel):
     estrategia_geracao: str
     base_conhecimento_disponivel: bool
     checkpoint_carregado: bool
+    temas_oficiais: list[str]
+    tipos_oficiais: list[str]
+    dificuldades_oficiais: list[str]
+    contextos_por_tema: dict[str, list[dict[str, str]]]

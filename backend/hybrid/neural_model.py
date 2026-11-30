@@ -34,13 +34,17 @@ VERB_MAP = {
 }
 
 
-def encode_request(theme: str, mission_type: str, difficulty: str, description: str = "", universe: str = "", constraints: str = "", feature_lexicon=None) -> torch.Tensor:
-    ctx = interpret(theme, mission_type, description, universe, constraints, feature_lexicon=feature_lexicon)
-    values = [theme.casefold(), mission_type.casefold(), difficulty.casefold()]
+def encode_request(theme: str, mission_type: str, difficulty: str, description: str = "", universe: str = "", constraints: str = "", feature_lexicon=None, context_features: tuple[str, ...] = ()) -> torch.Tensor:
+    # Inference retains the frozen feature vocabulary and input layout used by
+    # the official checkpoint. UI label "Médio" maps to training label "Média".
+    ctx = interpret(theme, mission_type, description, universe, constraints,
+                    feature_lexicon=feature_lexicon or TRAINING_FEATURE_LEXICON)
+    difficulty_value = "média" if difficulty.casefold() == "médio" else difficulty.casefold()
+    values = [theme.casefold(), mission_type.casefold(), difficulty_value]
     vector = [float(values[0] == x) for x in THEMES]
     vector += [float(values[1] == x) for x in TYPES]
     vector += [float(values[2] == x) for x in DIFFICULTIES]
-    feature_set = set(ctx["features"])
+    feature_set = set(ctx["features"]) | set(context_features)
     vector += [float(x in feature_set) for x in FEATURES]
     # Tipos/temas livres continuam representados semanticamente em vez de rejeitados.
     vector[5 + len(TYPES) + len(DIFFICULTIES):] = [float(x in feature_set) for x in FEATURES]
@@ -66,6 +70,7 @@ def intent_groups_for_type(mission_type: str) -> list[list[str]]:
         ("combate", ["impedir", "proteger"]),
         ("sobreviv", ["proteger", "transportar", "recuperar"]),
         ("diplom", ["negociar", "criar"]), ("resgat", ["localizar", "recuperar", "transportar"]),
+        ("intriga", ["investigar", "negociar", "criar"]),
         ("escolta", ["transportar", "proteger"]), ("sabot", ["impedir"]),
         ("organiz", ["criar"]), ("analise tatica", ["investigar"]),
         ("negocia", ["negociar", "criar"]), ("fuga", ["transportar", "proteger"]),
@@ -88,17 +93,32 @@ def allowed_intents_for_type(mission_type: str) -> list[str]:
     return list(dict.fromkeys(intent for group in intent_groups_for_type(mission_type) for intent in group))
 
 
-def infer_intent(model: NarrativePlanner, theme: str, mission_type: str, difficulty: str, description: str = "", universe: str = "", constraints: str = "", generator: torch.Generator | None = None, use_neural: bool = True) -> tuple[str, list[float]]:
+def infer_intent(model: NarrativePlanner, theme: str, mission_type: str, difficulty: str, description: str = "", universe: str = "", constraints: str = "", generator: torch.Generator | random.Random | None = None, use_neural: bool = True, context_features: tuple[str, ...] = (), temperature: float = 1.35, top_k: int = 3, avoid_intent: str | None = None) -> tuple[str, list[float]]:
     allowed = allowed_intents_for_type(mission_type)
+    if avoid_intent and len(allowed) > 1 and avoid_intent in allowed:
+        allowed = [intent for intent in allowed if intent != avoid_intent]
     if not use_neural:
         choices = allowed
+        if isinstance(generator, random.Random):
+            return generator.choice(choices), []
         index = int(torch.randint(len(choices), (1,), generator=generator).item())
         return choices[index], []
+    if temperature <= 0 or top_k < 1:
+        raise ValueError("temperature deve ser positiva e top_k deve ser maior que zero.")
     with torch.inference_mode():
-        logits = model(encode_request(theme, mission_type, difficulty, description, universe, constraints))
+        logits = model(encode_request(theme, mission_type, difficulty, description, universe, constraints, context_features=context_features))
         mask = torch.tensor([label not in allowed for label in INTENT_LABELS], dtype=torch.bool, device=logits.device)
         probs = torch.softmax(logits.masked_fill(mask, float("-inf")), dim=-1)
-    idx = int(torch.multinomial(probs, 1, generator=generator).item())
+    candidates = torch.where(probs > 0)[0].tolist()
+    candidates.sort(key=lambda index: float(probs[index]), reverse=True)
+    candidates = candidates[:min(top_k, len(candidates))]
+    weights = [float(probs[index]) ** (1.0 / temperature) for index in candidates]
+    if isinstance(generator, random.Random):
+        idx = generator.choices(candidates, weights=weights, k=1)[0]
+    else:
+        sampling_weights = probs.new_zeros(probs.shape)
+        sampling_weights[candidates] = probs.new_tensor(weights)
+        idx = int(torch.multinomial(sampling_weights, 1, generator=generator).item())
     return INTENT_LABELS[idx], probs.tolist()
 
 

@@ -1,0 +1,123 @@
+{
+  "phase": "baseline",
+  "checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "trained_planner_eval_mode": true,
+  "samples": 180,
+  "seeds": [
+    23001,
+    23002,
+    23003
+  ],
+  "themes": [
+    "Fantasia",
+    "Medieval",
+    "Ficção científica",
+    "Futurista"
+  ],
+  "types": [
+    "Exploração",
+    "Combate",
+    "Investigação",
+    "Sobrevivência",
+    "Diplomacia e intriga social"
+  ],
+  "difficulties": [
+    "Fácil",
+    "Médio",
+    "Difícil"
+  ],
+  "by_mode": {
+    "neural": {
+      "n": 180,
+      "structural_complete": 120,
+      "structural_rate": 0.6666666666666666,
+      "causal_valid": 120,
+      "semantic_valid": 120,
+      "generation_failures": 60,
+      "distinct_texts": 49,
+      "distinct_skeletons": 7,
+      "repeated_text_count": 71,
+      "intent_distribution": {
+        "explorar": 24,
+        "proteger": 16,
+        "impedir": 8,
+        "investigar": 24,
+        "transportar": 23,
+        "recuperar": 1,
+        "negociar": 24
+      },
+      "mean_latency_seconds": 0.0020854377777949494,
+      "by_theme": {
+        "Fantasia": {
+          "n": 45,
+          "valid": 30,
+          "causal": 30,
+          "semantic": 30
+        },
+        "Medieval": {
+          "n": 45,
+          "valid": 30,
+          "causal": 30,
+          "semantic": 30
+        },
+        "Ficção científica": {
+          "n": 45,
+          "valid": 30,
+          "causal": 30,
+          "semantic": 30
+        },
+        "Futurista": {
+          "n": 45,
+          "valid": 30,
+          "causal": 30,
+          "semantic": 30
+        }
+      },
+      "by_type": {
+        "Exploração": {
+          "n": 36,
+          "valid": 24,
+          "causal": 24
+        },
+        "Combate": {
+          "n": 36,
+          "valid": 24,
+          "causal": 24
+        },
+        "Investigação": {
+          "n": 36,
+          "valid": 24,
+          "causal": 24
+        },
+        "Sobrevivência": {
+          "n": 36,
+          "valid": 24,
+          "causal": 24
+        },
+        "Diplomacia e intriga social": {
+          "n": 36,
+          "valid": 24,
+          "causal": 24
+        }
+      },
+      "by_difficulty": {
+        "Fácil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Médio": {
+          "n": 60,
+          "valid": 0,
+          "causal": 0
+        },
+        "Difícil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        }
+      },
+      "probability_rows": 120
+    }
+  }
+}

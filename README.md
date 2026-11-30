@@ -1,5 +1,12 @@
 ﻿# QuestForge
 
+## Estado de entrega - Etapas 23 e 24
+
+A aplicacao final usa o gerador neuro-simbolico v2, com frontend e API locais. A matriz oficial passou em 180/180 validacoes automaticas; a revisao qualitativa ainda encontrou formulas repetidas e ligacoes narrativas fracas em alguns casos. A prontidao e de MVP offline com revisao humana, nao de publicacao automatica. A V4 permanece experimental. Relatorio, amostras, artefatos e comandos: [Etapas 23 e 24](docs/ETAPA_23_24_ENTREGA_FINAL.md).
+
+Para executar: `docker compose up --build -d` e abra `http://localhost:8000`. Encerre com `docker compose down`.
+
+
 ## Descrição
 
 QuestForge é um projeto acadêmico de Inteligência Artificial Generativa para criar missões de jogos com base nas escolhas fornecidas pelo usuário.
@@ -72,6 +79,10 @@ python -m backend.generation.bpe_cli --checkpoint checkpoints/etapa_11_4_2026-11
 
 
 ## QuestForgeAI V3 — Etapa 12
+
+### Estado V4 — Etapa 22
+
+A avaliação dos checkpoints V4-A está em [Etapa 22 — avaliação generativa](docs/ETAPA_22_AVALIACAO_GENERATIVA_V4.md). V4 ainda não está pronto para integração: a completude foi 8/12 na avaliação original e 2/16 (melhor checkpoint) em pedidos inéditos. A etapa foi somente inferência, sem alterar pesos; o conjunto de teste continua reservado.
 
 Foi acrescentado um gerador neuro-simbólico offline; os MiniGPTs por caracteres e BPE permanecem como modos experimentais. A CLI aceita tema e tipo livres, dificuldade, descrição, universo, restrições, seed, quantidade e JSON. O planejador MLP usou 400 missões de treino e 50 de validação; o teste não foi acessado. A estrutura é válida, mas a narrativa ainda é formulaica. Use como integração experimental, não como gerador padrão sem revisão humana. Consulte [resultados completos](docs/etapa_12_resultados.md).
 
@@ -184,3 +195,7 @@ Foram adicionados presets configuráveis sobre o MiniGPT existente: V3 (5.857.28
 ## QuestForgeAI V4 — Etapas 19–21
 
 A preparação incremental e o pipeline de treino sequencial V4 estão implementados. O comando de treinamento longo ainda não foi iniciado; foi executado apenas um smoke test de quatro updates em CUDA com dados liberados. A V4-A (15.970.048 parâmetros, contexto 512) é a configuração recomendada para a GTX 1650. Consulte [o relatório das Etapas 19–21](docs/ETAPA_19_21_TREINAMENTO_V4.md) para os manifests, métricas, limitações, comando retomável e status dos dados reservados.
+
+## Etapa 24.1 — descrições personalizadas
+
+Correção, comparação pareada, amostras e limitações: [docs/ETAPA_24_1_DESCRICOES_PERSONALIZADAS.md](docs/ETAPA_24_1_DESCRICOES_PERSONALIZADAS.md). A avaliação passou de 58/60 para 60/60 nos validadores; a repetição subiu, então a diversidade permanece pendente.

@@ -9,13 +9,15 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from backend.api.routes.health import router as health_router
 from backend.api.routes.missions import router as missions_router
 from backend.api.routes.model import router as model_router
 from backend.api.schemas import HealthResponse, MissionGenerateRequest
 from backend.api.service import QuestForgeService
-from backend.api.settings import DEFAULT_KNOWLEDGE, configured_checkpoint
+from backend.api.settings import DEFAULT_KNOWLEDGE, PROJECT_ROOT, configured_checkpoint
 
 logger = logging.getLogger(__name__)
 
@@ -46,9 +48,9 @@ def create_app(checkpoint_path: Path | None = None, knowledge_path: Path = DEFAU
         app.state.questforge_service = None
 
     app = FastAPI(
-        title="QuestForgeAI API",
-        description="API local do gerador neuro-simbólico autoral QuestForgeAI.",
-        version="1.0.0",
+        title="QuestForgeAI — missões de RPG",
+        description="Inteligência artificial generativa neuro-simbólica autoral, especializada em quatro temas de RPG e executada localmente.",
+        version="24.2",
         docs_url=None,
         redoc_url=None,
         openapi_url="/openapi.json",
@@ -57,6 +59,7 @@ def create_app(checkpoint_path: Path | None = None, knowledge_path: Path = DEFAU
     app.include_router(health_router)
     app.include_router(model_router)
     app.include_router(missions_router)
+    app.mount("/assets", StaticFiles(directory=PROJECT_ROOT / "frontend" / "assets"), name="frontend-assets")
 
     @app.exception_handler(RequestValidationError)
     async def request_validation_error(request: Request, exc: RequestValidationError):
@@ -68,7 +71,7 @@ def create_app(checkpoint_path: Path | None = None, knowledge_path: Path = DEFAU
 
     @app.get("/", include_in_schema=False)
     def root():
-        return {"servico": "QuestForgeAI API", "openapi": "/openapi.json", "health": "/health"}
+        return FileResponse(PROJECT_ROOT / "frontend" / "index.html")
 
     return app
 

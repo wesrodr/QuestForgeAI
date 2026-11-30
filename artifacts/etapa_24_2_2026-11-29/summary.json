@@ -1,0 +1,19 @@
+{
+  "checkpoint": "C:\\Users\\wesle\\OneDrive\\Desktop\\QuestForgeAI\\checkpoints\\hybrid\\narrative_planner_best_v2.pt",
+  "checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "device": "cpu",
+  "planner_eval_mode": true,
+  "planner_parameters": 3850,
+  "predefined_context_count": 32,
+  "predefined_generations": 160,
+  "predefined_structural_causal_semantic_valid": 160,
+  "predefined_context_anchor_proxy_pass": 160,
+  "description_label_leaks_into_target_or_title": 0,
+  "predefined_distinct_titles": 155,
+  "predefined_exact_repeats": 0,
+  "random_basic_generations": 60,
+  "random_basic_structural_causal_semantic_valid": 60,
+  "same_seed_reproducible": true,
+  "generation_data_source": "32 contextos da fonte local x 5 tipos; sem contexto: 4 temas x 5 tipos x 3 dificuldades",
+  "reserved_test_set_opened": false
+}

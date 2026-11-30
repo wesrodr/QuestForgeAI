@@ -1,0 +1,72 @@
+{
+  "phase": "before",
+  "checkpoint": "checkpoints/hybrid/narrative_planner_best_v2.pt",
+  "checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "model_eval_mode": true,
+  "parameters": 3850,
+  "cases": 20,
+  "seeds_per_case": 3,
+  "requests": 60,
+  "attended": 58,
+  "rejected": 2,
+  "structural_valid": 58,
+  "causal_valid": 58,
+  "semantic_valid": 58,
+  "description_in_context": 58,
+  "description_as_target": 3,
+  "description_in_title": 3,
+  "distinct_texts": 29,
+  "distinct_titles": 18,
+  "distinct_skeletons": 29,
+  "exact_repeats": 29,
+  "mean_latency_seconds": 0.004276834998745471,
+  "intent_distribution": {
+    "criar": 4,
+    "negociar": 8,
+    "proteger": 17,
+    "investigar": 12,
+    "explorar": 12,
+    "recuperar": 2,
+    "transportar": 3
+  },
+  "by_theme": {
+    "Fantasia": {
+      "n": 15,
+      "valid": 15
+    },
+    "Medieval": {
+      "n": 15,
+      "valid": 15
+    },
+    "Ficção científica": {
+      "n": 15,
+      "valid": 13
+    },
+    "Futurista": {
+      "n": 15,
+      "valid": 15
+    }
+  },
+  "by_type": {
+    "Diplomacia e intriga social": {
+      "n": 12,
+      "valid": 12
+    },
+    "Combate": {
+      "n": 12,
+      "valid": 12
+    },
+    "Investigação": {
+      "n": 12,
+      "valid": 12
+    },
+    "Exploração": {
+      "n": 12,
+      "valid": 12
+    },
+    "Sobrevivência": {
+      "n": 12,
+      "valid": 10
+    }
+  }
+}

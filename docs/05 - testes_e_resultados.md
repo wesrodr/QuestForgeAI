@@ -264,3 +264,11 @@ Suíte final: 107 executados, 106 aprovados, 1 ignorado; os seis testes de API d
 Comparação com mesmo checkpoint e mesmos 200 pedidos/seeds em cada versão: os detalhes, critérios de esqueleto e avaliação lexical estão em docs/ETAPA_15_1_COERENCIA_E_DIVERSIDADE.md e artifacts/etapa_15_1_2026-11-28/comparison_metrics.json. Futebol melhora claramente; a métrica de repetição geral piora. As métricas são automáticas e limitadas, não uma aprovação humana de qualidade. Dez sondagens inéditas foram aprovadas pelos validadores, mas a revisão manual ainda encontrou limite de perfil amplo para subtemas esportivos.
 
 Docker: configuração/build final aprovados; API/gateway saudáveis; seis testes API passaram; CLI retornou exit 0; cinco pedidos tiveram paridade local/container 5/5; checkpoint preservou SHA-256; conectividade externa bloqueada. HTML/app.js/styles.css serviram HTTP 200. O CUA/browser host estava indisponível, portanto não foi possível confirmar interação visual, mobile, exportações/cópia por clique ou console. A pendência está explicitada no relatório da etapa.
+
+## Etapas 23 e 24
+
+Suite host: 154 testes executados, 153 aprovados e um teste de API ignorado por falta de FastAPI/Pydantic no Python global. Docker Compose validado, imagem reconstruida, API/frontend saudaveis, checkpoint v2 em CPU, endpoints de health/model-info/home/generate verificados, tema fora do escopo retornou 422. Os oito testes de API tambem passaram dentro da imagem. Reproducao por seed confirmada e geracao real com rede desativada. A matriz oficial teve 180/180 aprovacoes estruturais/causais/semanticas dos validadores; isso nao e nota de qualidade humana. Relatorio, amostras e comparacao pareada: [Etapas 23 e 24](ETAPA_23_24_ENTREGA_FINAL.md).
+
+## Etapa 24.1 — descrições personalizadas
+
+No mesmo checkpoint e entradas/seeds, 60 solicitações passaram de 58/60 para 60/60 estrutural/causal/semanticamente. Descrição inteira como alvo/título: 3→0. O proxy de diversidade regrediu: textos distintos 29→24, repetições exatas 29→36. [Relatório e ressalvas](ETAPA_24_1_DESCRICOES_PERSONALIZADAS.md). Testes focados: `test_semantic_context` 15/15, `test_realization_quality` 5/5 e 12 testes h?bridos selecionados (sem o teste de treino sint?tico).

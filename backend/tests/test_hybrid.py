@@ -92,7 +92,59 @@ class HybridTests(unittest.TestCase):
 [FIM]"""
         self.assertTrue(validate_generated_quest(quest)["valid"])
         req = MissionRequest("Faroeste com máquinas a vapor", "Sabotagem", seed=1)
-        self.assertEqual(QuestForgeHybrid().generate_one(req, mode="neural")["strategy"], "QuestForge neuro-simbólico")
+        self.assertEqual(QuestForgeHybrid().generate_one(req, mode="neural")["strategy"], "QuestForgeAI v24 neuro-simbólico")
+
+    def test_custom_description_is_parsed_into_causal_facts_with_accents(self):
+        from backend.hybrid.semantic_planner import extract_description_facts
+        facts = extract_description_facts("Os m\u00e1gicos s\u00e3o bravos")
+        self.assertEqual(facts["event_kind"], "state")
+        self.assertEqual(facts["subject"], "Os m\u00e1gicos")
+        self.assertEqual(facts["state"], "bravos")
+        self.assertNotEqual(facts["object"], facts["raw"])
+        result = QuestForgeHybrid().generate_one(MissionRequest(
+            "Fantasia", "Diplomacia e intriga social", "M\u00e9dio",
+            description="Os m\u00e1gicos s\u00e3o bravos", seed=1938090099059097787), mode="neural")
+        self.assertTrue(result["validation"]["valid"])
+        self.assertIn("Os m\u00e1gicos s\u00e3o bravos", result["fields"]["CONTEXTO"])
+        self.assertNotIn("Os m\u00e1gicos s\u00e3o bravos", result["plan"]["target"])
+        self.assertNotIn("plano de resposta para", result["text"].casefold())
+
+    def test_description_integration_across_themes_and_mission_types(self):
+        cases = (
+            ("Fantasia", "Combate", "Um drag\u00e3o destruiu uma aldeia."),
+            ("Fantasia", "Investiga\u00e7\u00e3o", "O medalh\u00e3o da rainha apareceu rachado."),
+            ("Fantasia", "Explora\u00e7\u00e3o", "Um portal surgiu atr\u00e1s da cachoeira."),
+            ("Fantasia", "Sobreviv\u00eancia", "A geada m\u00e1gica cobriu a trilha."),
+            ("Medieval", "Diplomacia", "Dois cavaleiros disputam o trono."),
+            ("Medieval", "Combate", "Salteadores bloquearam a estrada."),
+            ("Medieval", "Investiga\u00e7\u00e3o", "O rei desapareceu misteriosamente."),
+            ("Medieval", "Explora\u00e7\u00e3o", "Um mapa antigo revelou uma passagem."),
+            ("Medieval", "Sobreviv\u00eancia", "A enchente isolou a aldeia."),
+            ("Fic\u00e7\u00e3o cient\u00edfica", "Explora\u00e7\u00e3o", "Uma nave perdeu contato com a Terra."),
+            ("Fic\u00e7\u00e3o cient\u00edfica", "Investiga\u00e7\u00e3o", "Uma criatura desconhecida foi encontrada em Marte."),
+            ("Fic\u00e7\u00e3o cient\u00edfica", "Combate", "Uma sonda alien\u00edgena atacou o habitat orbital."),
+            ("Fic\u00e7\u00e3o cient\u00edfica", "Sobreviv\u00eancia", "O sistema de oxig\u00eanio falhou na esta\u00e7\u00e3o."),
+            ("Fic\u00e7\u00e3o cient\u00edfica", "Diplomacia", "Duas col\u00f4nias disputam uma fonte de \u00e1gua."),
+            ("Futurista", "Combate", "Os rob\u00f4s se rebelaram contra seus criadores."),
+            ("Futurista", "Sobreviv\u00eancia", "Uma intelig\u00eancia artificial controla a cidade."),
+            ("Futurista", "Investiga\u00e7\u00e3o", "O c\u00f3digo de acesso foi alterado no servidor."),
+            ("Futurista", "Explora\u00e7\u00e3o", "Um drone mapeou um distrito abandonado."),
+            ("Futurista", "Diplomacia", "Duas empresas disputam direitos sobre dados."),
+            ("Universo submarino", "Resgate", "Uma corrente isolou os mergulhadores numa caverna."),
+        )
+        for index, (theme, mission_type, description) in enumerate(cases):
+            with self.subTest(theme=theme, mission_type=mission_type):
+                result = QuestForgeHybrid().generate_one(MissionRequest(
+                    theme, mission_type, "M\u00e9dio", description=description, seed=1938090099059097787 + index), mode="neural")
+                self.assertTrue(result["validation"]["valid"])
+                self.assertTrue(result["causal_validation"]["valid"])
+                self.assertIn(description.rstrip(" ."), result["fields"]["CONTEXTO"])
+                self.assertNotIn(description.rstrip(" ."), result["plan"]["target"])
+
+    def test_description_free_generation_remains_supported(self):
+        result = QuestForgeHybrid().generate_one(MissionRequest("Fantasia", "Explora\u00e7\u00e3o", "M\u00e9dio", seed=1938090099059097787), mode="neural")
+        self.assertTrue(result["validation"]["valid"])
+        self.assertFalse(result["context"]["event_facts"].get("raw"))
 
 
 if __name__ == "__main__":

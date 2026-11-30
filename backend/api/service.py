@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import logging
+import random
 import secrets
 from pathlib import Path
 from threading import RLock
@@ -10,14 +12,15 @@ from threading import RLock
 import torch
 
 from backend.hybrid.generator import MissionRequest, QuestForgeHybrid
-from backend.hybrid.neural_model import load_planner
+from backend.hybrid.neural_model import allowed_intents_for_type, load_planner
 from backend.hybrid.world_knowledge import concepts_and_relations, load_knowledge
+from backend.hybrid.predefined_contexts import public_contexts
 
 from .schemas import MAX_SEED, MissionGenerateRequest
 
 logger = logging.getLogger(__name__)
-GENERATOR_VERSION = "12.3"
-STRATEGY = "planejador neural v2 + planejamento causal + realização simbólica"
+GENERATOR_VERSION = "24.2"
+STRATEGY = "planejador neural v2 (seleção probabilística de intenção) + base temática composicional + plano causal + realização simbólica"
 
 
 class ServiceUnavailableError(RuntimeError):
@@ -92,26 +95,48 @@ class QuestForgeService:
             "estrategia_geracao": STRATEGY,
             "base_conhecimento_disponivel": self.knowledge_loaded,
             "checkpoint_carregado": self.checkpoint_loaded,
+            "temas_oficiais": ["Fantasia", "Medieval", "Ficção científica", "Futurista"],
+            "tipos_oficiais": ["Exploração", "Combate", "Investigação", "Sobrevivência", "Diplomacia e intriga social"],
+            "dificuldades_oficiais": ["Fácil", "Médio", "Difícil"],
+            "contextos_por_tema": public_contexts(),
         }
+
+    @staticmethod
+    def _signature(fields: dict[str, str]) -> str:
+        ordered = ("TEMA", "DIFICULDADE", "TIPO", "TITULO", "CONTEXTO", "OBJETIVO", "OBSTACULO", "RECOMPENSA")
+        return json.dumps([str(fields.get(key, "")).strip() for key in ordered], ensure_ascii=False, separators=(",", ":"))
 
     def generate(self, request: MissionGenerateRequest) -> list[dict]:
         if not self.generator_available:
-            raise ServiceUnavailableError("O gerador local não está disponível.")
+            raise ServiceUnavailableError("Local generator is unavailable.")
 
-        actual_seed = request.seed if request.seed is not None else secrets.randbelow(MAX_SEED - request.quantidade + 2)
-        mission_request = MissionRequest(
-            theme=request.tema,
-            mission_type=request.tipo,
-            difficulty=request.dificuldade,
-            description=request.descricao or "",
-            universe=request.universo or "",
-            constraints=request.restricoes or "",
-            seed=actual_seed,
-        )
-        # RNGs por chamada/seed e lock protegem o modelo compartilhado de corridas.
+        base_seed = request.seed if request.seed is not None else secrets.randbelow(MAX_SEED - request.quantidade + 2)
+        retry_rng = random.Random(base_seed)
+        results = None
+        compatible_intents = allowed_intents_for_type(request.tipo)
+        avoid_intent = request.evitar_intencao if len(compatible_intents) > 1 and request.evitar_intencao in compatible_intents else None
+        attempts = 64 if request.evitar_assinatura or avoid_intent else 1
         with self._lock, torch.inference_mode():
-            results = self.engine.generate(mission_request, request.quantidade)
-
+            for attempt in range(attempts):
+                seed = base_seed if attempt == 0 else retry_rng.randrange(MAX_SEED - request.quantidade + 2)
+                mission_request = MissionRequest(
+                    theme=request.tema,
+                    mission_type=request.tipo,
+                    difficulty=request.dificuldade,
+                    context_id=request.contexto_id,
+                    seed=seed,
+                    avoid_intent=avoid_intent if attempt > 0 else None,
+                )
+                candidate = self.engine.generate(mission_request, request.quantidade)
+                signatures = [self._signature(result["fields"]) for result in candidate]
+                intents = [result.get("plan", {}).get("intent") for result in candidate]
+                batch_is_acceptable = request.quantidade > 1 or len(signatures) == len(set(signatures))
+                intent_is_acceptable = not avoid_intent or not intents or intents[0] != avoid_intent
+                if request.evitar_assinatura not in signatures and batch_is_acceptable and intent_is_acceptable:
+                    results = candidate
+                    break
+        if results is None:
+            raise GeneratedMissionRejectedError("No distinct mission was found within the retry limit.")
         response = []
         for result in results:
             validation = result.get("validation") or {}
@@ -134,6 +159,7 @@ class QuestForgeService:
                 "obstaculo": fields["OBSTACULO"],
                 "recompensa": fields["RECOMPENSA"],
                 "seed": result["seed"],
+                "contexto_id": result.get("context_id"),
                 "estrategia": result["strategy"],
                 "avisos": warnings,
                 "validacao": {"valid": True, "errors": []},

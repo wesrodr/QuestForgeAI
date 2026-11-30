@@ -15,6 +15,7 @@ from backend.hybrid.realization import realize, serialize_text
 from backend.hybrid.validation import validate_mission
 from backend.hybrid.world_knowledge import load_knowledge
 from backend.hybrid.causal_planner import build_causal_plan, validate_causal_plan
+from backend.hybrid.predefined_contexts import context_for
 
 
 @dataclass
@@ -26,6 +27,8 @@ class MissionRequest:
     universe: str = ""
     constraints: str = ""
     seed: int | None = None
+    context_id: str | None = None
+    avoid_intent: str | None = None
 
 
 class QuestForgeHybrid:
@@ -43,19 +46,20 @@ class QuestForgeHybrid:
         required = {"theme": request.theme, "mission_type": request.mission_type, "difficulty": request.difficulty}
         if any(not isinstance(value, str) or not value.strip() for value in required.values()):
             raise ValueError("Tema, tipo e dificuldade são obrigatórios e não podem estar vazios.")
-        if request.difficulty.casefold() not in {"fácil", "média", "difícil"}:
-            raise ValueError("Dificuldade deve ser Fácil, Média ou Difícil.")
+        if request.difficulty.casefold() not in {"fácil", "médio", "média", "difícil"}:
+            raise ValueError("Dificuldade deve ser Fácil, Médio ou Difícil.")
         if mode not in {"neural", "random_weights", "uniform"}:
             raise ValueError("mode deve ser neural, random_weights ou uniform.")
+        predefined_context = context_for(request.theme, request.context_id)
         rng = random.Random(request.seed)
-        torch_seed = request.seed if request.seed is not None else random.SystemRandom().randrange(2**63)
-        torch_gen = torch.Generator().manual_seed(torch_seed)
         context = interpret(request.theme, request.mission_type, request.description, request.universe, request.constraints)
         active_model = self.random_planner if mode == "random_weights" else self.planner
         intent, probabilities = infer_intent(
             active_model, request.theme, request.mission_type, request.difficulty,
-            request.description, request.universe, request.constraints, torch_gen,
+            request.description, request.universe, request.constraints, rng,
             use_neural=mode != "uniform",
+            context_features=tuple(predefined_context["features"]) if predefined_context else (),
+            avoid_intent=request.avoid_intent,
         )
         knowledge = load_knowledge()
         excluded = set(exclude_frame_ids or ())
@@ -66,10 +70,12 @@ class QuestForgeHybrid:
                 description=request.description, universe=request.universe, constraints=request.constraints,
                 intent=intent, rng=rng, knowledge=knowledge, features=tuple(context["features"]),
                 excluded_frame_ids=excluded,
+                predefined_context=predefined_context,
             )
             plan, narrative = bundle["plan"], bundle["narrative"]
             request_intents = allowed_intents_for_type(request.mission_type)
-            is_compound = any(marker in request.mission_type.casefold() for marker in (" e ", "+", "composta"))
+            is_official_intrigue = request.mission_type.casefold() == "diplomacia e intriga social"
+            is_compound = not is_official_intrigue and any(marker in request.mission_type.casefold() for marker in (" e ", "+", "composta"))
             if is_compound and len(request_intents) > 1:
                 groups = intent_groups_for_type(request.mission_type)
                 distinct = [group for group in reversed(groups) if plan.intent not in group and any(x != plan.intent for x in group)]
@@ -115,11 +121,15 @@ class QuestForgeHybrid:
             context["selected_frame"] = narrative.get("frame_id")
             context["event_facts"] = narrative.get("facts", {})
             context["contextual_policy"] = "descrição do usuário" if request.description.strip() else ("universo explícito" if request.universe.strip() else "tema")
+            if predefined_context:
+                context["predefined_context_id"] = predefined_context["id"]
+                context["contextual_policy"] = "contexto temático estruturado"
             return {
-                "strategy": "QuestForge neuro-simbólico",
+                "strategy": "QuestForgeAI v24 neuro-simbólico",
                 "text": serialize_text(fields), "fields": fields, "plan": plan.to_dict(),
                 "causal_plan": causal_plan.to_dict(), "context": context,
                 "narrative_plan": narrative, "neural_intent_probabilities": probabilities,
+                "context_id": predefined_context["id"] if predefined_context else None,
                 "validation": validation, "causal_validation": {"valid": True, "errors": []},
                 "semantic_validation": {"valid": True, "errors": []}, "seed": request.seed,
             }
@@ -133,7 +143,7 @@ class QuestForgeHybrid:
         base_seed = request.seed
         for i in range(count):
             seed = None if base_seed is None else base_seed + i
-            current = MissionRequest(request.theme, request.mission_type, request.difficulty, request.description, request.universe, request.constraints, seed)
+            current = MissionRequest(request.theme, request.mission_type, request.difficulty, request.description, request.universe, request.constraints, seed, request.context_id)
             result = self.generate_one(current, exclude_frame_ids=used_frame_ids)
             results.append(result)
             frame_id = result.get("narrative_plan", {}).get("frame_id")

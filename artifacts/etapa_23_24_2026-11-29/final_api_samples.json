@@ -1,0 +1,138 @@
+[
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Fantasia",
+                            "tipo":  "Investigação",
+                            "dificuldade":  "Médio",
+                            "titulo":  "Investigar circunstâncias da descoberta dos símbolos novos junto à…",
+                            "contexto":  "A curandeira encontrou símbolos novos junto à fonte encantada. Cenário informado: Bosque de um reino mágico",
+                            "objetivo":  "Investigar circunstâncias da descoberta dos símbolos novos junto à fonte encantada e registrar evidências que permitam verificar o que ocorreu. A missão termina quando as evidências sobre circunstâncias da descoberta dos símbolos novos junto à fonte encantada forem registradas e a sequência do acontecimento puder ser verificada.",
+                            "obstaculo":  "Os registros sobre os símbolos novos junto à fonte encantada estão incompletos e ainda precisam ser confrontados. Uma informação precisa ser confirmada antes de agir. Restrições: Não danificar a fonte e confirmar as marcas com duas testemunhas.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, as evidências verificadas sobre os símbolos novos junto à fonte encantada são registradas e disponibilizadas às partes envolvidas.",
+                            "seed":  24001,
+                            "estrategia":  "QuestForgeAI v24 neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "investigar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "lexicon_partial",
+                                              "perfil_contextual":  "quest_fantasy",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Medieval",
+                            "tipo":  "Diplomacia e intriga social",
+                            "dificuldade":  "Difícil",
+                            "titulo":  "Negociar um acordo sobre duas cartas com selos diferentes sobre o…",
+                            "contexto":  "A mensageira descobriu duas cartas com selos diferentes sobre o limite da vila. Cenário informado: Condado feudal",
+                            "objetivo":  "Negociar um acordo sobre duas cartas com selos diferentes sobre o limite da vila e obter a aceitação registrada dos representantes. A missão termina quando os representantes aceitarem e registrarem os termos de um acordo sobre duas cartas com selos diferentes sobre o limite da vila.",
+                            "obstaculo":  "As partes envolvidas discordam sobre as duas cartas com selos diferentes sobre o limite da vila e ainda não aceitaram uma proposta comum. O prazo exige concluir uma etapa intermediária antes da ação final. Restrições: Não declarar culpado sem comparar os registros da corte.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, as partes registram o acordo sobre as duas cartas com selos diferentes sobre o limite da vila e convidam o grupo a acompanhar sua execução.",
+                            "seed":  24002,
+                            "estrategia":  "QuestForgeAI v24 neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "negociar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "lexicon_partial",
+                                              "perfil_contextual":  "quest_medieval",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Ficção científica",
+                            "tipo":  "Exploração",
+                            "dificuldade":  "Fácil",
+                            "titulo":  "Explorar o local relacionado a uma fissura sob o gelo",
+                            "contexto":  "A geóloga encontrou uma fissura sob o gelo e registrou as coordenadas. Cenário informado: Lua oceânica sob uma crosta de gelo",
+                            "objetivo":  "Explorar o local relacionado a uma fissura sob o gelo, mapear o percurso e registrar os pontos verificados. A missão termina quando a equipe tiver mapeado o local relacionado a uma fissura sob o gelo e registrado os pontos de referência.",
+                            "obstaculo":  "O acesso ao local relacionado à fissura sob o gelo não foi verificado por completo. Restrições: Conservar oxigênio suficiente para retornar à sonda.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, a equipe recebe crédito pela rota documentada até uma fissura sob o gelo e pode compartilhar a descoberta.",
+                            "seed":  24003,
+                            "estrategia":  "QuestForgeAI v24 neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "explorar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "lexicon_partial",
+                                              "perfil_contextual":  "quest_science_fiction",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    },
+    {
+        "quantidade":  1,
+        "missoes":  [
+                        {
+                            "tema":  "Futurista",
+                            "tipo":  "Sobrevivência",
+                            "dificuldade":  "Médio",
+                            "titulo":  "Sobreviver em local seguro",
+                            "contexto":  "A técnica encontrou o módulo de energia desligado durante o bloqueio do distrito. Cenário informado: Uma megacidade cyberpunk",
+                            "objetivo":  "Recuperar o módulo de energia e registrar que os recursos permitem manter o grupo em segurança. A missão termina quando a equipe recuperar o módulo de energia e confirmar que os recursos essenciais continuam disponíveis.",
+                            "obstaculo":  "O acesso ao módulo de energia está restrito e a retirada precisa evitar danos. Uma informação precisa ser confirmada antes de agir. Restrições: Manter a rota de evacuação aberta e não expor os dados dos moradores.",
+                            "recompensa":  "Após a condição de sucesso ser confirmada, a entrega segura do módulo de energia é registrada e o grupo recebe apoio para a próxima etapa.",
+                            "seed":  24004,
+                            "estrategia":  "QuestForgeAI v24 neuro-simbólico",
+                            "avisos":  [
+
+                                       ],
+                            "validacao":  {
+                                              "valid":  true,
+                                              "errors":  [
+
+                                                         ]
+                                          },
+                            "metadados":  {
+                                              "intencao":  "recuperar",
+                                              "causal_valid":  true,
+                                              "semantic_valid":  true,
+                                              "entendimento_contextual":  "lexicon_partial",
+                                              "perfil_contextual":  "quest_futurist",
+                                              "estrutura_contextual":  null
+                                          }
+                        }
+                    ]
+    }
+]

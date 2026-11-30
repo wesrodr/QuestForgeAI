@@ -1,0 +1,334 @@
+{
+  "phase": "final",
+  "checkpoint_sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+  "trained_planner_eval_mode": true,
+  "samples": 540,
+  "seeds": [
+    23001,
+    23002,
+    23003
+  ],
+  "themes": [
+    "Fantasia",
+    "Medieval",
+    "Ficção científica",
+    "Futurista"
+  ],
+  "types": [
+    "Exploração",
+    "Combate",
+    "Investigação",
+    "Sobrevivência",
+    "Diplomacia e intriga social"
+  ],
+  "difficulties": [
+    "Fácil",
+    "Médio",
+    "Difícil"
+  ],
+  "by_mode": {
+    "neural": {
+      "n": 180,
+      "structural_complete": 180,
+      "structural_rate": 1.0,
+      "causal_valid": 180,
+      "semantic_valid": 180,
+      "generation_failures": 0,
+      "distinct_texts": 140,
+      "distinct_skeletons": 48,
+      "repeated_text_count": 40,
+      "intent_distribution": {
+        "explorar": 36,
+        "proteger": 27,
+        "impedir": 12,
+        "investigar": 36,
+        "transportar": 25,
+        "recuperar": 8,
+        "criar": 12,
+        "negociar": 24
+      },
+      "mean_latency_seconds": 0.0027527683343376136,
+      "by_theme": {
+        "Fantasia": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Medieval": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Ficção científica": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Futurista": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        }
+      },
+      "by_type": {
+        "Exploração": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Combate": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Investigação": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Sobrevivência": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Diplomacia e intriga social": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        }
+      },
+      "by_difficulty": {
+        "Fácil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Médio": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Difícil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        }
+      },
+      "probability_rows": 180
+    },
+    "random_weights": {
+      "n": 180,
+      "structural_complete": 180,
+      "structural_rate": 1.0,
+      "causal_valid": 180,
+      "semantic_valid": 180,
+      "generation_failures": 0,
+      "distinct_texts": 144,
+      "distinct_skeletons": 43,
+      "repeated_text_count": 36,
+      "intent_distribution": {
+        "explorar": 36,
+        "proteger": 36,
+        "impedir": 12,
+        "investigar": 40,
+        "recuperar": 12,
+        "transportar": 12,
+        "criar": 20,
+        "negociar": 12
+      },
+      "mean_latency_seconds": 0.0028108450003653867,
+      "by_theme": {
+        "Fantasia": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Medieval": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Ficção científica": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Futurista": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        }
+      },
+      "by_type": {
+        "Exploração": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Combate": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Investigação": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Sobrevivência": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Diplomacia e intriga social": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        }
+      },
+      "by_difficulty": {
+        "Fácil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Médio": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Difícil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        }
+      },
+      "probability_rows": 180
+    },
+    "uniform": {
+      "n": 180,
+      "structural_complete": 180,
+      "structural_rate": 1.0,
+      "causal_valid": 180,
+      "semantic_valid": 180,
+      "generation_failures": 0,
+      "distinct_texts": 120,
+      "distinct_skeletons": 32,
+      "repeated_text_count": 60,
+      "intent_distribution": {
+        "explorar": 36,
+        "proteger": 60,
+        "investigar": 48,
+        "recuperar": 12,
+        "negociar": 24
+      },
+      "mean_latency_seconds": 0.0016803866667841148,
+      "by_theme": {
+        "Fantasia": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Medieval": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Ficção científica": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        },
+        "Futurista": {
+          "n": 45,
+          "valid": 45,
+          "causal": 45,
+          "semantic": 45
+        }
+      },
+      "by_type": {
+        "Exploração": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Combate": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Investigação": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Sobrevivência": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        },
+        "Diplomacia e intriga social": {
+          "n": 36,
+          "valid": 36,
+          "causal": 36
+        }
+      },
+      "by_difficulty": {
+        "Fácil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Médio": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        },
+        "Difícil": {
+          "n": 60,
+          "valid": 60,
+          "causal": 60
+        }
+      },
+      "probability_rows": 0
+    }
+  },
+  "paired_intent_comparison": {
+    "random_weights": {
+      "n": 180,
+      "intent_agreement_with_trained": 155,
+      "intent_differences_from_trained": 25
+    },
+    "uniform": {
+      "n": 180,
+      "intent_agreement_with_trained": 111,
+      "intent_differences_from_trained": 69
+    }
+  },
+  "reproducibility_same_seed": {
+    "n": 60,
+    "identical": 60
+  },
+  "different_seed_variation": {
+    "request_combinations": 60,
+    "combinations_with_multiple_texts": 60
+  },
+  "personalized_context": {
+    "n": 4,
+    "structural_valid": 4,
+    "causal_valid": 4,
+    "semantic_valid": 4,
+    "failures": []
+  }
+}
