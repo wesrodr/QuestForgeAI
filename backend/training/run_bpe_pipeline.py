@@ -77,7 +77,7 @@ def sample_batch(documents, batch_size, block_size, generator, device, mission=F
                 raise ValueError("Registro de missão sem [TITULO] estrutural.")
             # Targets up to and including [TITULO] are prompt fields; supervise
             # only title/content/reward/FIM. The first title value is next token.
-            masked = max(0, min(count, title_tag - start + 1))
+            masked = max(0, min(count, title_tag - start - 1))
             y[:masked] = -100
         xs.append(x); ys.append(y); valid += count
     return torch.stack(xs).to(device), torch.stack(ys).to(device), valid
@@ -95,7 +95,7 @@ def evaluate_documents(model, documents, block_size, batch_size, device, max_doc
             x = doc[start:start+count].long()
             y = doc[start+1:start+count+1].long()
             if mission:
-                masked = max(0, min(count, title_tag - start + 1))
+                masked = max(0, min(count, title_tag - start - 1))
                 y[:masked] = -100
                 if int((y != -100).sum()) == 0: continue
             chunks.append((x, y, count))

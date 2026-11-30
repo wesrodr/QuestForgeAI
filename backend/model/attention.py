@@ -54,7 +54,7 @@ class MultiHeadAttention(nn.Module):
             torch.tril(torch.ones(block_size, block_size)),
         )
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, attention_mask: torch.Tensor = None) -> torch.Tensor:
         """
         Args:
             x: Tensor de entrada com shape (B, T, C), onde C == n_embd.
@@ -67,6 +67,11 @@ class MultiHeadAttention(nn.Module):
             raise ValueError(
                 f"Comprimento da sequência ({T}) excede block_size ({self.block_size})."
             )
+        if attention_mask is not None:
+            if attention_mask.shape != (B, T) or attention_mask.dtype != torch.bool:
+                raise ValueError("attention_mask deve ser bool com shape (B, T), True para tokens válidos.")
+            if attention_mask.device != x.device or not bool(attention_mask.any(dim=1).all()):
+                raise ValueError("attention_mask deve estar no dispositivo de x e cada sequência precisa de token válido.")
 
         # 1. Projeções lineares Q, K, V -> (B, T, C)
         q = self.q_proj(x)
@@ -82,7 +87,17 @@ class MultiHeadAttention(nn.Module):
         att = (q @ k.transpose(-2, -1)) * (1.0 / math.sqrt(self.head_size))
 
         # 4. Aplicação da máscara causal (posições futuras recebem -inf antes do softmax)
-        att = att.masked_fill(self.tril[:T, :T] == 0, float("-inf"))
+        allowed = self.tril[:T, :T].to(torch.bool).view(1, 1, T, T)
+        if attention_mask is not None:
+            key_valid = attention_mask[:, None, None, :]
+            allowed = allowed & key_valid
+            # A padded query has no valid causal key. Permit only its own
+            # masked position to keep softmax finite; valid queries cannot
+            # attend to padding because the key mask remains in force.
+            padded_queries = ~attention_mask[:, None, :, None]
+            diagonal = torch.eye(T, dtype=torch.bool, device=x.device).view(1, 1, T, T)
+            allowed = allowed | (padded_queries & diagonal)
+        att = att.masked_fill(~allowed, float("-inf"))
 
         # 5. Softmax para obter pesos de probabilidade + Dropout
         att = F.softmax(att, dim=-1)

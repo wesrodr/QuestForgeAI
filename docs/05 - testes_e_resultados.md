@@ -1,5 +1,9 @@
 ﻿# 05 — Testes e resultados
 
+## Encerramento da Etapa 35 (30/11/2026)
+
+Na validação local: `compileall` e `node --check` passaram; a suíte unittest executou 180 testes, com 179 aprovados e um ignorado por dependências HTTP. API/Frontend no navegador e Docker não foram verificados porque faltavam FastAPI/Pydantic, servidor local e Docker Desktop. O ensaio direto de 20 seeds no mesmo contexto encontrou 2 textos distintos e 18 repetições, enquanto a mesma seed foi reproduzível. Não há promoção do Transformer ou do modo combinatório. Relatório completo: [Etapa 35](ETAPA_35_CONSOLIDACAO_FINAL.md).
+
 ## Situação
 
 Etapa 3 concluída com sucesso: o módulo de tokenização por caracteres (`backend/training/tokenizer.py`) e sua bateria de 9 testes unitários (`backend/training/test_tokenizer.py`) foram implementados e validados no dataset oficial (`dataset/quests.txt`).
@@ -272,3 +276,15 @@ Suite host: 154 testes executados, 153 aprovados e um teste de API ignorado por 
 ## Etapa 24.1 — descrições personalizadas
 
 No mesmo checkpoint e entradas/seeds, 60 solicitações passaram de 58/60 para 60/60 estrutural/causal/semanticamente. Descrição inteira como alvo/título: 3→0. O proxy de diversidade regrediu: textos distintos 29→24, repetições exatas 29→36. [Relatório e ressalvas](ETAPA_24_1_DESCRICOES_PERSONALIZADAS.md). Testes focados: `test_semantic_context` 15/15, `test_realization_quality` 5/5 e 12 testes h?bridos selecionados (sem o teste de treino sint?tico).
+
+## Etapa 28 — matriz inédita e gate qualitativo (30/11/2026)
+
+`experiments/evaluate_stage28_validation.py` gerou 480 solicitações (32 contextos × 5 tipos × 3 dificuldades) com seeds inéditas a partir de 800000: 480/480 concluídas, contexto preservado em 480/480 e validadores estrutural, causal, semântico e combinatório aprovados em 480/480. Caminho sem contexto predefinido: 60/60. Em 15 repetições de pedido/seed, texto e intenção reproduziram em 15/15; em 15 lotes sequenciais, três textos foram distintos em 15/15. A matriz observou 9 intenções e 27 rotas.
+
+A validação qualitativa reprovou o candidato: em 33/40 comparações controladas, os campos de objetivo/obstáculo/recompensa não mudaram com a dificuldade; a amostra de 60 exemplos contém erros de concordância, redundâncias e desconexão entre evento e objetivo. Os validadores passaram falsamente esses casos; portanto, 100% de aprovação automática não é gate de promoção. API e Docker não foram exercitados nesta máquina (dependências/Executável inacessíveis); CLI local foi executado. Nenhuma alteração de checkpoint ocorreu. [Relatório, evidências e decisão](ETAPA_28_VALIDACAO_PROMOCAO.md); resumo e amostras em `dataset/processed/etapa_28_validation/`.
+
+## Etapa 28.1 — validação comparativa do candidato corrigido
+
+Foram executados 38 testes focados (combinatório, causal, semântico, realização e contextos predefinidos). Os testes negativos cobrem artigo/concordância, redundância, objetivo desconectado, obstáculo sem interferência, recompensa, contradição entre estrutura e texto e progressão ausente de dificuldade.
+
+A avaliação pareada registra base oficial, snapshot combinatório da Etapa 27 e candidato corrigido. No protocolo de 640 pedidos, as taxas de textos distintos foram 20%, 100% e 95,47%; as estruturas causais foram 64, 188 e 174. Em 480 seeds inéditas, o corrigido gerou 480 textos distintos, 458 estruturas causais e 100% de aderência de contexto. Os 120 pares de dificuldade mudaram objetivo, obstáculo e plano operacional em 120/120 no candidato. 15/15 seeds manuais reproduziram a saída; 14/15 lotes consecutivos foram integralmente únicos. As métricas não certificam qualidade literária. Consulte [relatório, amostras e limitações](ETAPA_28_1_QUALIDADE_COMBINATORIA.md) e `dataset/processed/etapa_28_1_quality/comparison_summary.json`.

@@ -26,16 +26,18 @@ def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=No
         context = narrative["context"].strip()
         title = narrative["title"].strip()
         objective = narrative["objective"].strip()
+        is_combinatorial = str(narrative.get("composition_version", "")).startswith("combinatorial-")
         if plan.secondary_intent:
             secondary_target = plan.secondary_target.strip()
             objective += f"; depois, {INTENTS[plan.secondary_intent]['verb']} {secondary_target}."
-        objective += f" A missão termina quando {narrative['success'].strip().rstrip('.')} .".replace(" .", ".")
+        if not is_combinatorial:
+            objective += f" A missão termina quando {narrative['success'].strip().rstrip('.')} .".replace(" .", ".")
         obstacle = narrative["obstacle"].strip().rstrip(".")
         if obstacle:
             obstacle = obstacle[0].upper() + obstacle[1:] + "."
-        if difficulty.casefold() == "difícil" and narrative.get("composition_version") != "combinatorial-v1":
+        if difficulty.casefold() == "difícil" and not is_combinatorial:
             obstacle += " O prazo exige concluir uma etapa intermediária antes da ação final."
-        elif difficulty.casefold() in {"média", "médio"} and narrative.get("composition_version") != "combinatorial-v1":
+        elif difficulty.casefold() in {"média", "médio"} and not is_combinatorial:
             obstacle += " Uma informação precisa ser confirmada antes de agir."
         if constraints:
             obstacle += f" Restrições: {constraints.rstrip('.')} .".replace(" .", ".")
@@ -47,11 +49,13 @@ def realize(request: dict, plan: NarrativePlan, variant: int = 0, causal_plan=No
         for key in ("TITULO", "CONTEXTO", "OBJETIVO", "OBSTACULO", "RECOMPENSA"):
             value = fields[key]
             for pattern, replacement in ((r"\bde o\b", "do"), (r"\bde a\b", "da"), (r"\bde os\b", "dos"),
-                                         (r"\bde as\b", "das"), (r"\ba o\b", "ao"), (r"\ba a\b", "à"),
-                                         (r"\bpor o\b", "pelo"), (r"\bpor a\b", "pela")):
+                                         (r"\bde as\b", "das"), (r"\bem o\b", "no"), (r"\bem a\b", "na"),
+                                         (r"\bem os\b", "nos"), (r"\bem as\b", "nas"),
+                                         (r"\ba o\b", "ao"), (r"\ba a\b", "à"), (r"\ba os\b", "aos"), (r"\ba as\b", "às"),
+                                         (r"\bpor o\b", "pelo"), (r"\bpor a\b", "pela"), (r"\bpor os\b", "pelos"), (r"\bpor as\b", "pelas")):
                 value = re.sub(pattern, replacement, value)
             fields[key] = value
-        if narrative.get("composition_version") == "combinatorial-v1":
+        if is_combinatorial:
             fields["CONTEXTO"] = fields["CONTEXTO"].rstrip(" .") + "."
         return fields
     cp=causal_plan.to_dict() if hasattr(causal_plan, "to_dict") else (causal_plan or {})

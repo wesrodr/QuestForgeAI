@@ -1,0 +1,1747 @@
+{
+  "n": 20,
+  "paired_seed_base": 340035,
+  "decode": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "top_p": 0.9,
+    "repetition": 1.08
+  },
+  "validation_source": "artifacts\\etapa34\\dataset2_pairs_balanced\\validation.jsonl",
+  "candidate_test_split_and_project_authored_test_opened": false,
+  "base_checkpoint_sha256": "876cbd65191b7cdb473e090e4e98158c1033427925fdd9bc91c8f3568970846e",
+  "candidate_checkpoint_sha256": "dd29789fd63cd13410db69eabbf3c7bdbf290a4ecd1fdd1b40c977d80d9fada0",
+  "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+  "elapsed_seconds": 106.15300440002466,
+  "summaries": {
+    "official_parent": {
+      "n": 20,
+      "schema_valid": 0,
+      "accepted_after_plan_anchor_guard": 0,
+      "exact_distinct_fields": 8,
+      "exact_repeats": 12,
+      "mean_latency_seconds": 2.7737721149984282,
+      "fallbacks": 0,
+      "source_counts": {
+        "transformer": 20
+      }
+    },
+    "candidate": {
+      "n": 20,
+      "schema_valid": 20,
+      "accepted_after_plan_anchor_guard": 0,
+      "exact_distinct_fields": 20,
+      "exact_repeats": 0,
+      "mean_latency_seconds": 2.496649244998116,
+      "fallbacks": 0,
+      "source_counts": {
+        "transformer": 20
+      }
+    }
+  },
+  "records": [
+    {
+      "source_record": "dataset2:0162",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Investigação",
+        "difficulty": "Média"
+      },
+      "seed": 340035,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação"
+        },
+        "raw_neural": "= - - - Pontempit\n| alterado no campo bloqueial\n(2190 km 20 -831949)\n| A última carga de 5991 - O marco\n61 - Mapa - Moinho\n| alterante\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340035,
+          "prompt_tokens": 101,
+          "generated_tokens": 80,
+          "latency_seconds": 1.5348708999808878,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "O Móical de Aurilha de Fermoração",
+          "CONTEXTO": "Um bioco de energia está destruindo uma ponte do bloqueou em direção do bairro até a chegada da montanha.",
+          "OBJETIVO": "Explorar os maiores equipe, guiar o portão que executerar os corredores de térmica e identificar os ataques antes que as plantas.",
+          "OBSTACULO": "Os mapas magnéticos iniectam o fluxo de descarrentam os três e o núneis externo de peso.",
+          "RECOMPENSA": "Um módulo de comunicação e créditos inundados no alto do setor de prata."
+        },
+        "raw_neural": "[TITULO] O Móical de Aurilha de Fermoração\n[CONTEXTO] Um bioco de energia está destruindo uma ponte do bloqueou em direção do bairro até a chegada da montanha.\n[OBJETIVO] Explorar os maiores equipe, guiar o portão que executerar os corredores de térmica e identificar os ataques antes que as plantas.\n[OBSTACULO] Os mapas magnéticos iniectam o fluxo de descarrentam os três e o núneis externo de peso.\n[RECOMPENSA] Um módulo de comunicação e créditos inundados no alto do setor de prata.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340035,
+          "prompt_tokens": 101,
+          "generated_tokens": 166,
+          "latency_seconds": 3.0083334000082687,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0111",
+      "family": "title_template:os",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Resgate",
+        "difficulty": "Média"
+      },
+      "seed": 340036,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:OBJETIVO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Resgate",
+          "CONTEXTO": "Um centro cultural",
+          "OBSTACULO": "Acorda da praça de controle"
+        },
+        "raw_neural": "| Descobrirâneo.\n[OBSTACULO] Acorda da praça de controle\n[CONTEXTO] Um centro cultural\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340036,
+          "prompt_tokens": 96,
+          "generated_tokens": 29,
+          "latency_seconds": 0.3089818999869749,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Resgate",
+          "TITULO": "O Pirata da Brra da Forta da Montanha",
+          "CONTEXTO": "Um pântano subiu os piscores de prata para o cristal até a chegada do escuro.",
+          "OBJETIVO": "Infiltrar as três passagens da noite, guiar os machos por madeira e atravessar o castelo até o eixo até a marcada dos mondos.",
+          "OBSTACULO": "Os estoques cortam no vale e os corredores separam nos guardas das árvores e uma batalhada ao centro.",
+          "RECOMPENSA": "Uma faísca de ouro e um ventos de blinda e uma sala de luz do sol."
+        },
+        "raw_neural": "[TITULO] O Pirata da Brra da Forta da Montanha\n[CONTEXTO] Um pântano subiu os piscores de prata para o cristal até a chegada do escuro.\n[OBJETIVO] Infiltrar as três passagens da noite, guiar os machos por madeira e atravessar o castelo até o eixo até a marcada dos mondos.\n[OBSTACULO] Os estoques cortam no vale e os corredores separam nos guardas das árvores e uma batalhada ao centro.\n[RECOMPENSA] Uma faísca de ouro e um ventos de blinda e uma sala de luz do sol.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340036,
+          "prompt_tokens": 96,
+          "generated_tokens": 148,
+          "latency_seconds": 2.6056822999962606,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0156",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Resgate",
+        "difficulty": "Difícil"
+      },
+      "seed": 340037,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Resgate"
+        },
+        "raw_neural": "| -lombolo\n| - = O sistema de minera\n2 ke - Rota\n| alteve\n| km:\n415.\n| aldetera de pesquisa.\n| Acessão dados\n068 9 km\n| 93 de mantert de brasão\n| Acorda de uma faixa principal usada na mesma melodia da rota\n0 de carrinho de pedra.\n| A praça de gravada\n6 de 6 de abril\n4 de cobre\n3 de poeira\n6 de saída\n6 de margem do laboratório\n3 de área\n7 a cada de marca de padrões de reserva no artes\n\n1 de reduz que o girador - sai para o curamento\n\n\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340037,
+          "prompt_tokens": 85,
+          "generated_tokens": 205,
+          "latency_seconds": 3.385462899983395,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Resgate",
+          "TITULO": "O Pão da Alegria do Plane de Cristal",
+          "CONTEXTO": "Uma tempestade precisa terminado o fluxo de vidro em uma cateada navente.",
+          "OBJETIVO": "Reconstruir os corredores de ervas comida e transportar os cristais antes que as abelhas estão destruindo os animais de prata.",
+          "OBSTACULO": "Os colegas gigantes atraem térmicos para manter o módulo de luz e enviar o invaso de retornar.",
+          "RECOMPENSA": "Um blindador e créditos digitais e cinco moedas de prata."
+        },
+        "raw_neural": "[TITULO] O Pão da Alegria do Plane de Cristal\n[CONTEXTO] Uma tempestade precisa terminado o fluxo de vidro em uma cateada navente.\n[OBJETIVO] Reconstruir os corredores de ervas comida e transportar os cristais antes que as abelhas estão destruindo os animais de prata.\n[OBSTACULO] Os colegas gigantes atraem térmicos para manter o módulo de luz e enviar o invaso de retornar.\n[RECOMPENSA] Um blindador e créditos digitais e cinco moedas de prata.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340037,
+          "prompt_tokens": 85,
+          "generated_tokens": 149,
+          "latency_seconds": 2.536511500016786,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0273",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Ficção científica",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "seed": 340038,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação"
+        },
+        "raw_neural": "| Definir e clulturais - Fantas de túne, mas uma área para atualização da comunidade.\n34 km:\n900206 Kits:\n105 Witht\n192\n3 xigênio\n19 (2)\n| 19939 km\n| alternativa na última chamadara (195)\n|\n= Kit (290)\n| align= Wit_29)\n|\n= Witwittt\n{ wit: | align= = 9 99 \n| alternativa\n| 19 Wittttto\n= = + 243\n| alignolo\n| 20 - bio de ating\"right\" | align= Kit\"right\"right\" \n| | 1993 \n| align=",
+        "stats": {
+          "mode": "integral",
+          "seed": 340038,
+          "prompt_tokens": 98,
+          "generated_tokens": 256,
+          "latency_seconds": 4.544005699979607,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "O Plane de Cervivência",
+          "CONTEXTO": "Um mapa antigo remoto de câmetroma para um cantano atingiu uma sala de energia externante.",
+          "OBJETIVO": "Abrir as estações de carga da torre e transportá-lo até o grupo do topo da maré e está-lo portátil.",
+          "OBSTACULO": "Os sinais de térmica o laboratório permanectico e os animais são desficadores na estação.",
+          "RECOMPENSA": "Um biológico central de férmica de méditos e créditos."
+        },
+        "raw_neural": "[TITULO] O Plane de Cervivência\n[CONTEXTO] Um mapa antigo remoto de câmetroma para um cantano atingiu uma sala de energia externante.\n[OBJETIVO] Abrir as estações de carga da torre e transportá-lo até o grupo do topo da maré e está-lo portátil.\n[OBSTACULO] Os sinais de térmica o laboratório permanectico e os animais são desficadores na estação.\n[RECOMPENSA] Um biológico central de férmica de méditos e créditos.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340038,
+          "prompt_tokens": 98,
+          "generated_tokens": 143,
+          "latency_seconds": 2.3949179999763146,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0255",
+      "family": "title_template:a",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Infiltração",
+        "difficulty": "Difícil"
+      },
+      "seed": 340039,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Infiltração"
+        },
+        "raw_neural": " Luzes de Gondas - Rota das Lanternas - Conteiros - Futuristo no alto da Boreal.\n6 de maio - Moradores de trilhantes\n1540 - Fourum\n2 de um título do bairro\n| alte de futebol\n| pista\n| alternativa na cúpula.\n5 de padrão de futebol\n| - Trancesas de colares para o que estádio para a noite.\n899 de carrãos\n3 de abril\n 19 de gravada para a passagem do catário\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340039,
+          "prompt_tokens": 101,
+          "generated_tokens": 156,
+          "latency_seconds": 2.6316251999814995,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Infiltração",
+          "TITULO": "O Cristal de Vigília",
+          "CONTEXTO": "Uma tempestade enxaram a colina no alto da montanha, destruindo as pedras de pedra do sol e invasar o soltando as penas marinhas.",
+          "OBJETIVO": "Coletar os madeira e apontar a margem do mar de ouro antes que o flutuário.",
+          "OBSTACULO": "Os panques de magia do farol salo e dois moedas de prata.",
+          "RECOMPENSA": "Um mapa de bronze e cinco moedas de ouro."
+        },
+        "raw_neural": "[TITULO] O Cristal de Vigília\n[CONTEXTO] Uma tempestade enxaram a colina no alto da montanha, destruindo as pedras de pedra do sol e invasar o soltando as penas marinhas.\n[OBJETIVO] Coletar os madeira e apontar a margem do mar de ouro antes que o flutuário.\n[OBSTACULO] Os panques de magia do farol salo e dois moedas de prata.\n[RECOMPENSA] Um mapa de bronze e cinco moedas de ouro.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340039,
+          "prompt_tokens": 101,
+          "generated_tokens": 119,
+          "latency_seconds": 2.028514500008896,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0196",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Escolta",
+        "difficulty": "Média"
+      },
+      "seed": 340040,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Escolta"
+        },
+        "raw_neural": "| Acordo ao nível dos dois sinais.\n| A equipe de bloqueia\n6050 km\n4 - Meditoria\n| Distória\n| alterado\n| 2000 - Futelo\n| altebol\n= - 8 de maio | aldeia\n|\n| 2091 km\n| alternativa\n| aldeta\n| altelitar no central do carrinho\n|\n| 19 de mapa de manter.\n| aldendo a uma bala de autora\n|\n| altegor da caixa de padro\n| alte\n\n| alde\n| 20 \n| aldeia\n| \n| alde de cl\n| altelot\n| aldelo\n| aldeia\n| al-\n| altente\n| aldeiada\n| al-\n|\n\n| al-\n| aldeiança\n\n| aldeia\n| aldelo\n| al-\n|\n| al-\n",
+        "stats": {
+          "mode": "integral",
+          "seed": 340040,
+          "prompt_tokens": 92,
+          "generated_tokens": 256,
+          "latency_seconds": 4.508546199998818,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Escolta",
+          "TITULO": "O Armazém de Vigília",
+          "CONTEXTO": "Uma caverna anelina de bloqueadores perdeu o centro da estação de um atalho iniciador e destruiu a caverna com o remoto.",
+          "OBJETIVO": "Infiltrar a noite, retornar-se em terreito de moedas de pratamento e recuperar os dois moradores até a chegada do castelo.",
+          "OBSTACULO": "Os cristalres precisam comerciais até a chegada e o traje moedas da radiagem de ouro.",
+          "RECOMPENSA": "Um magnético real de prata e créditos de paga."
+        },
+        "raw_neural": "[TITULO] O Armazém de Vigília\n[CONTEXTO] Uma caverna anelina de bloqueadores perdeu o centro da estação de um atalho iniciador e destruiu a caverna com o remoto.\n[OBJETIVO] Infiltrar a noite, retornar-se em terreito de moedas de pratamento e recuperar os dois moradores até a chegada do castelo.\n[OBSTACULO] Os cristalres precisam comerciais até a chegada e o traje moedas da radiagem de ouro.\n[RECOMPENSA] Um magnético real de prata e créditos de paga.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340040,
+          "prompt_tokens": 92,
+          "generated_tokens": 150,
+          "latency_seconds": 2.472179699980188,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0237",
+      "family": "title_template:resistência",
+      "request": {
+        "theme": "Ficção científica",
+        "mission_type": "Defesa",
+        "difficulty": "Difícil"
+      },
+      "seed": 340041,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Defesa",
+          "RECOMPENSA": "O localizador está em reserva da equipe exitária."
+        },
+        "raw_neural": "5.\n| alteradores usam\n70,86 km:\n| alignditoria de autora\n6 kmert de matembro\n995\n| Retensível\n6 - Luzes de matemunhado\n= aldeia elevador de futebol\n= - Rota:\n| Descons de treina de pesquência\n| alternativa com um produto de sistema.\n[RECOMPENSA] O localizador está em reserva da equipe exitária.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340041,
+          "prompt_tokens": 94,
+          "generated_tokens": 135,
+          "latency_seconds": 1.9812454999773763,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Defesa",
+          "TITULO": "A Forta das Fantas de Cria",
+          "CONTEXTO": "Um dromador de vibir uma armadura presa de energia para reparar os destrutos nave espacial.",
+          "OBJETIVO": "Protectar a rodagem de prata equilicar as estações antes que a estação da temperaturada.",
+          "OBSTACULO": "Os guardas de sal em de proteção os tentam qualquer capacidade de proação ou descerga.",
+          "RECOMPENSA": "Um armazonel de cargo e créditos para alcançar os bloqueiros de fumaça."
+        },
+        "raw_neural": "[TITULO] A Forta das Fantas de Cria\n[CONTEXTO] Um dromador de vibir uma armadura presa de energia para reparar os destrutos nave espacial.\n[OBJETIVO] Protectar a rodagem de prata equilicar as estações antes que a estação da temperaturada.\n[OBSTACULO] Os guardas de sal em de proteção os tentam qualquer capacidade de proação ou descerga.\n[RECOMPENSA] Um armazonel de cargo e créditos para alcançar os bloqueiros de fumaça.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340041,
+          "prompt_tokens": 94,
+          "generated_tokens": 134,
+          "latency_seconds": 2.2951886000228114,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0149",
+      "family": "title_template:cristais",
+      "request": {
+        "theme": "Ficção científica",
+        "mission_type": "Coleta",
+        "difficulty": "Média"
+      },
+      "seed": 340042,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Coleta"
+        },
+        "raw_neural": "| alterado no mundo\n| Abrigada da água de meditoria.\n20 km:\n|Compitoria\n| Sistória\n| 19632\n|- O minentário do arquivo do marco\n| 201250.\n| align= Kts - Spedição de 8820.\n| alternativa\n| O e abreira na mesma aldeia do gelo dos mundos\n700 - brasão\n| 2025 de abrigo de maio\n| 104 - Ranquetas -10000 -15\n44 - 20 -30 de júdio\n| alterazou - e 1.\n4.\n| altera que a 20190.\n| aldeia\n| aldeta na coleção\n| 202,\n| 1 - 000 de novembro 81 - França\n| alteração do curato de fute\n",
+        "stats": {
+          "mode": "integral",
+          "seed": 340042,
+          "prompt_tokens": 92,
+          "generated_tokens": 256,
+          "latency_seconds": 4.718547499971464,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Coleta",
+          "TITULO": "Abrigada do Planeta de Plateargem",
+          "CONTEXTO": "Uma família de transmisstituir os mapas de módulo precisam usando a resigentes de transporte para o pântano antes do dispo de transportário.",
+          "OBJETIVO": "Infiltrar as três câmara gigantes e inergia, permitir que a aldeia e está nomesso em uma final.",
+          "OBSTACULO": "O túcnico de carga éltrada por uma falha de água e um bloqueado armazelo energiado de prata.",
+          "RECOMPENSA": "Um traje de cartão módulo e créditos comunitários."
+        },
+        "raw_neural": "[TITULO] Abrigada do Planeta de Plateargem\n[CONTEXTO] Uma família de transmisstituir os mapas de módulo precisam usando a resigentes de transporte para o pântano antes do dispo de transportário.\n[OBJETIVO] Infiltrar as três câmara gigantes e inergia, permitir que a aldeia e está nomesso em uma final.\n[OBSTACULO] O túcnico de carga éltrada por uma falha de água e um bloqueado armazelo energiado de prata.\n[RECOMPENSA] Um traje de cartão módulo e créditos comunitários.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340042,
+          "prompt_tokens": 92,
+          "generated_tokens": 162,
+          "latency_seconds": 2.8171648000134155,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0183",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Reparo",
+        "difficulty": "Fácil"
+      },
+      "seed": 340043,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Reparo"
+        },
+        "raw_neural": "3 kit Karee - Fantasia\n= Kuts.\n9 de matemunicação\n7000\n65 - Grotas de ponte\n14 - Meditoria\n| Rascolorgas - Suldimps\n| aldeias -nas - gravadas e usam a água da chuva.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340043,
+          "prompt_tokens": 91,
+          "generated_tokens": 96,
+          "latency_seconds": 1.4195673000067472,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Reparo",
+          "TITULO": "O Merco de Mermanha",
+          "CONTEXTO": "Um saqueteado de tesouros perdidos na colônia de uma estação de um bloqueador se aproximaram a colmeia de um magnético.",
+          "OBJETIVO": "Ser os quatro guardas da ilha e recuperar os animais e retornar-se a colônia antes do inverno.",
+          "OBSTACULO": "Os corredores precisam irritados por tálpes de manutenção e cinco moedas de ouro da tempestade.",
+          "RECOMPENSA": "Um armadidor de corrutura exige e o caído de prata."
+        },
+        "raw_neural": "[TITULO] O Merco de Mermanha\n[CONTEXTO] Um saqueteado de tesouros perdidos na colônia de uma estação de um bloqueador se aproximaram a colmeia de um magnético.\n[OBJETIVO] Ser os quatro guardas da ilha e recuperar os animais e retornar-se a colônia antes do inverno.\n[OBSTACULO] Os corredores precisam irritados por tálpes de manutenção e cinco moedas de ouro da tempestade.\n[RECOMPENSA] Um armadidor de corrutura exige e o caído de prata.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340043,
+          "prompt_tokens": 91,
+          "generated_tokens": 140,
+          "latency_seconds": 2.3073234000476077,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0266",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Investigação",
+        "difficulty": "Média"
+      },
+      "seed": 340044,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação"
+        },
+        "raw_neural": "| = \n700 kms:\n| alterno\n| alternativa:\n| | km}\n| 2 kn= align= = | 1.\n| aldeta data\n| = 6 de marque de feira\n| alteração\n| 0 kit:\n|- auditoria\n| alerchour\n| altegor com o primeiro arquivo xigênio\n| alternativo\n| altera\n| = = = = t\"right \n| align= | align= = 20 3 \n| alterrl\n| align= | al- bio\n| aldeto\n| aldeia para atualização\n| \n| aldeia\n| alternativa\n| aldecenter\"rigida\n| alde\n| aldenter\"rigida\n| 10 \n| aldetas\n| aldeias\n| alden= \n| alde\n",
+        "stats": {
+          "mode": "integral",
+          "seed": 340044,
+          "prompt_tokens": 97,
+          "generated_tokens": 256,
+          "latency_seconds": 4.185182499990333,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "O Merco da Grande",
+          "CONTEXTO": "Uma tempestade de moradores de pesquisa, e a roda principal está tocada com o trajeto para tentar os três.",
+          "OBJETIVO": "Criar oritório dos campos de energia sem bloquear os guardas de prata e reparar as pedras soldadas.",
+          "OBSTACULO": "Os cavalos oficiais caçam térmicos de câmara que se reparam os fultrais.",
+          "RECOMPENSA": "Um sistema de couro e móduras de energia externativa."
+        },
+        "raw_neural": "[TITULO] O Merco da Grande\n[CONTEXTO] Uma tempestade de moradores de pesquisa, e a roda principal está tocada com o trajeto para tentar os três.\n[OBJETIVO] Criar oritório dos campos de energia sem bloquear os guardas de prata e reparar as pedras soldadas.\n[OBSTACULO] Os cavalos oficiais caçam térmicos de câmara que se reparam os fultrais.\n[RECOMPENSA] Um sistema de couro e móduras de energia externativa.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340044,
+          "prompt_tokens": 97,
+          "generated_tokens": 132,
+          "latency_seconds": 2.1245995999779552,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0293",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Ficção científica",
+        "mission_type": "Escolta",
+        "difficulty": "Fácil"
+      },
+      "seed": 340045,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Escolta"
+        },
+        "raw_neural": "| \n| Acordar -se\n| O mesmo time dados\n| Terce de túneis\n| altereto:\n= Os gnomos de pista e os sensores antigos.\n| Um evento tem um retrato de pautenção no laboratório.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340045,
+          "prompt_tokens": 102,
+          "generated_tokens": 74,
+          "latency_seconds": 1.037873999972362,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Ficção científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Escolta",
+          "TITULO": "O Rastre da Rede da Areia do Terrador",
+          "CONTEXTO": "Uma enxagem de térmica é a mesma ferramenta danificada na escondente e tempestade de retornar.",
+          "OBJETIVO": "Infiltrar-se nomes de patrulha com a torre de transporte que origem do moinho e exigir os animais da cidade do sistema.",
+          "OBSTACULO": "O solo de cântico e um poço acesso portátil magnética da navegação está a cada vez.",
+          "RECOMPENSA": "Um drongo e as crédicas de ouro da trilha."
+        },
+        "raw_neural": "[TITULO] O Rastre da Rede da Areia do Terrador\n[CONTEXTO] Uma enxagem de térmica é a mesma ferramenta danificada na escondente e tempestade de retornar.\n[OBJETIVO] Infiltrar-se nomes de patrulha com a torre de transporte que origem do moinho e exigir os animais da cidade do sistema.\n[OBSTACULO] O solo de cântico e um poço acesso portátil magnética da navegação está a cada vez.\n[RECOMPENSA] Um drongo e as crédicas de ouro da trilha.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340045,
+          "prompt_tokens": 102,
+          "generated_tokens": 146,
+          "latency_seconds": 2.446522200014442,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0171",
+      "family": "title_template:cogumelos",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Coleta",
+        "difficulty": "Fácil"
+      },
+      "seed": 340046,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta"
+        },
+        "raw_neural": "(stituto)\n| Os manteriores - Futurista:\n| O nome do móveis kit de mapa usado por 5, massam os grupos da equipes.\n8 de abrigo\n1020 km\n| alternativa\n| Catar em duas duas margens do artesão\n4.\n2 de marca de mónio\n7 de gravada\n| Acordo com revisão\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340046,
+          "prompt_tokens": 86,
+          "generated_tokens": 114,
+          "latency_seconds": 1.7044823000323959,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta",
+          "TITULO": "O Trsal da Floresta",
+          "CONTEXTO": "Uma frota roda gigante tem uma montanha atingiu o portão para dentro do rei e está tocada ao longo do estádio.",
+          "OBJETIVO": "Insperar os corredores de colheita até a noite, descarrentar os moradores quebrados com carga.",
+          "OBSTACULO": "Os cavalos blindam a lua de cobreiros para os saqueiros da aldeia.",
+          "RECOMPENSA": "Um escudo de madeira e um revisado de energia exigera e dez minutos e dois moedas de ouro."
+        },
+        "raw_neural": "[TITULO] O Trsal da Floresta\n[CONTEXTO] Uma frota roda gigante tem uma montanha atingiu o portão para dentro do rei e está tocada ao longo do estádio.\n[OBJETIVO] Insperar os corredores de colheita até a noite, descarrentar os moradores quebrados com carga.\n[OBSTACULO] Os cavalos blindam a lua de cobreiros para os saqueiros da aldeia.\n[RECOMPENSA] Um escudo de madeira e um revisado de energia exigera e dez minutos e dois moedas de ouro.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340046,
+          "prompt_tokens": 86,
+          "generated_tokens": 138,
+          "latency_seconds": 2.319035199994687,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0089",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Exploração",
+        "difficulty": "Média"
+      },
+      "seed": 340047,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:TITULO",
+          "line_count:10:expected:9",
+          "missing_or_misplaced_fim",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing",
+          "unexpected_line:10",
+          "unexpected_line:8"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "OBSTACULO": "A ordem da comunitária - Mediário - Meditoria\n[DIFICULDADE] A cidade está sendo as letras e as duas marcas da região de um terreno e um dos maiores padrões.",
+          "RECOMPENSA": "Crêmenstruto no laboratório de Pedra."
+        },
+        "raw_neural": " Um centro de reservação, a aldeia de um anoite e o que sexto localiza a pontos.\n[OBSTACULO] A ordem da comunitária - Mediário - Meditoria\n[DIFICULDADE] A cidade está sendo as letras e as duas marcas da região de um terreno e um dos maiores padrões.\n[RECOMPENSA] Crêmenstruto no laboratório de Pedra.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340047,
+          "prompt_tokens": 86,
+          "generated_tokens": 98,
+          "latency_seconds": 1.4078308999887668,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "O Cerco da Rede de Brã",
+          "CONTEXTO": "Uma carga pesadora de peixes gigantes para os peixes de ouro",
+          "OBJETIVO": "Escoltar o sol, feridores de prata equilizar o mapa das barras e atravessar o fogo de prata.",
+          "OBSTACULO": "Os guardas de colheitam os estos do vento e a luz do sol forte do valenta abre as plantas.",
+          "RECOMPENSA": "Um brasco de algodão e créditos comunitários."
+        },
+        "raw_neural": "[TITULO] O Cerco da Rede de Brã\n[CONTEXTO] Uma carga pesadora de peixes gigantes para os peixes de ouro\n[CONTEXTO] Um blindalinha de enchedores de cães vitais de água resgadas e uma tempestade de pedra que se passam nave.\n[OBJETIVO] Escoltar o sol, feridores de prata equilizar o mapa das barras e atravessar o fogo de prata.\n[OBSTACULO] Os guardas de colheitam os estos do vento e a luz do sol forte do valenta abre as plantas.\n[RECOMPENSA] Um brasco de algodão e créditos comunitários.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340047,
+          "prompt_tokens": 86,
+          "generated_tokens": 157,
+          "latency_seconds": 2.746244099980686,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0256",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Investigação",
+        "difficulty": "Média"
+      },
+      "seed": 340048,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação"
+        },
+        "raw_neural": "| = Silô kit de sinais\n= Distema - Março - Futurista\n(n. 150)\n| alte\n83 = - | altera\n| | aldeia\n| Abririnho\n| - fil\n| alternativa\n| Indário\n| altera\n| alte\n| altebotos\n| aldeto\n\n| 192 - 196\n| aldeta\n| aldeta\n| alteta\n| aldeta\n| alternativa do catálo\n| alterato\n| alternador\n| altebota\n| altenter-\n| aldeia\n| 20 \n| aldetos\n| alde\n| \n| aldeta\n| alte\n| aldeta\n| aldencono\n| aldegor\n|\n\n| al-\n| al-\n\n| alde\n| aldeça\n|\n| aldecenter\n| alde\n\n| alde",
+        "stats": {
+          "mode": "integral",
+          "seed": 340048,
+          "prompt_tokens": 89,
+          "generated_tokens": 256,
+          "latency_seconds": 5.692719599988777,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "O Sulcleto na Falha de Pedra Forço",
+          "CONTEXTO": "A frota do sol eixo de girar os tanques de patrulhados nos guardas da biblioteca do local.",
+          "OBJETIVO": "Esquear o arreminado e recuperar as lãsões antes do jardim do centro.",
+          "OBSTACULO": "O casco de lago está desaparecido por ruínas altas de madeira e a capelança da colina.",
+          "RECOMPENSA": "Um bloqueador de couro e cinco moedas de prata."
+        },
+        "raw_neural": "[TITULO] O Sulcleto na Falha de Pedra Forço\n[CONTEXTO] A frota do sol eixo de girar os tanques de patrulhados nos guardas da biblioteca do local.\n[OBJETIVO] Esquear o arreminado e recuperar as lãsões antes do jardim do centro.\n[OBSTACULO] O casco de lago está desaparecido por ruínas altas de madeira e a capelança da colina.\n[RECOMPENSA] Um bloqueador de couro e cinco moedas de prata.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340048,
+          "prompt_tokens": 89,
+          "generated_tokens": 129,
+          "latency_seconds": 2.0962269000010565,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0064",
+      "family": "title_template:baterias",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Coleta",
+        "difficulty": "Fácil"
+      },
+      "seed": 340049,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:TITULO",
+          "line_count:11:expected:9",
+          "missing_or_misplaced_fim",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing",
+          "unexpected_line:10",
+          "unexpected_line:11",
+          "unexpected_line:8"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta",
+          "OBSTACULO": "Uma perdeu de usar os dois móveis e o fundou de pedra dos curacos.\nUm gravado de um distmoto para o sol.\nKakit:"
+        },
+        "raw_neural": "\"Defindicte\nKatd -akatwad\" -akareal)\n| Diplomazidade de \"Emite a uma feira de artesão.\n\"Vatôme\" usado no dia 190 - Rotaforme da cozinha de -\"Bografia\" - Meditoria\nWatht\" -Bador\" - Robyav\" - Brazit\".\nWithn Sturey, mas usada pelo laboratório do laboratório de Lonetmo - Fantas.\nWityad - Frankay e o brasão dos músicos sem tocar a cada pessoa.\n[OBSTACULO] Uma perdeu de usar os dois móveis e o fundou de pedra dos curacos.\nUm gravado de um distmoto para o sol.\nKakit:\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340049,
+          "prompt_tokens": 99,
+          "generated_tokens": 232,
+          "latency_seconds": 4.410047500045039,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": true,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta",
+          "TITULO": "O Atrito de Mineração da Guerra do Sul",
+          "CONTEXTO": "Uma tempestade de controle atingiu o cristal e o módulo de proteção e retornar-lo.",
+          "OBJETIVO": "Substituir os três pontos de climinuos na ilha dos moradores e recuperar as lães comunicações antes do final.",
+          "OBSTACULO": "Os anões de carga e uma coleta de energia cristal e a cidade manter a câmara de climes permitem os painéis de créditos.",
+          "RECOMPENSA": "Um magnético de módulo de manutenção digita de mineração e créditos de energia."
+        },
+        "raw_neural": "[TITULO] O Atrito de Mineração da Guerra do Sul\n[CONTEXTO] Uma tempestade de controle atingiu o cristal e o módulo de proteção e retornar-lo.\n[OBJETIVO] Substituir os três pontos de climinuos na ilha dos moradores e recuperar as lães comunicações antes do final.\n[OBSTACULO] Os anões de carga e uma coleta de energia cristal e a cidade manter a câmara de climes permitem os painéis de créditos.\n[RECOMPENSA] Um magnético de módulo de manutenção digita de mineração e créditos de energia.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340049,
+          "prompt_tokens": 99,
+          "generated_tokens": 170,
+          "latency_seconds": 3.0231834999867715,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0114",
+      "family": "title_template:sensores",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Coleta",
+        "difficulty": "Fácil"
+      },
+      "seed": 340050,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta"
+        },
+        "raw_neural": "| Diplomadas:\n30 kmeros de 200 e 1 km de setembro de junho de 18.\n8052.\n9 de abrigo de metevereiro\n1 de medalha de medidas - Manternas\nKit - Duass.\n4 de julho - Futurista\n1 de tentação\n5 de - Fupa do que setoria\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340050,
+          "prompt_tokens": 98,
+          "generated_tokens": 106,
+          "latency_seconds": 1.5606770000304095,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta",
+          "TITULO": "O Atôno da Caverna",
+          "CONTEXTO": "Um grupo de laboratório setorizava as duas técnicas com o sistema de um programa de energia e a rota não está em qualquer física.",
+          "OBJETIVO": "Estrear a torre para os foscos de gigantes e inigerar os clibitais para usar defender os corredores comunitários.",
+          "OBSTACULO": "Uma tempestade de energia moedas de prata é de manutenção de ferramentas e cinco moedas de passagem.",
+          "RECOMPENSA": "Um mantor do blvo e um arco de blindagem com cartão de carga."
+        },
+        "raw_neural": "[TITULO] O Atôno da Caverna\n[CONTEXTO] Um grupo de laboratório setorizava as duas técnicas com o sistema de um programa de energia e a rota não está em qualquer física.\n[OBJETIVO] Estrear a torre para os foscos de gigantes e inigerar os clibitais para usar defender os corredores comunitários.\n[OBSTACULO] Uma tempestade de energia moedas de prata é de manutenção de ferramentas e cinco moedas de passagem.\n[RECOMPENSA] Um mantor do blvo e um arco de blindagem com cartão de carga.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340050,
+          "prompt_tokens": 98,
+          "generated_tokens": 161,
+          "latency_seconds": 2.888655499962624,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0116",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Entrega",
+        "difficulty": "Média"
+      },
+      "seed": 340051,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:OBSTACULO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Entrega"
+        },
+        "raw_neural": "888.\n101 kms - Conternas usadas em três saúde com a ordem de umidade.\n904 kit de futebol\n1500 - Plamengo\nKit - Bubest - Modeiros\n8000200580\n7945 - Vericlog\n| 19300 - Rashtles\n808959 - Lit de 2004151000006.\n14 km 20 -205601945 - Marcom 1919,09004908149841 -19992.\n 19559 -0007990002.\n496 - 2010 - M4800019600004 -1199978-19257504 -5790",
+        "stats": {
+          "mode": "integral",
+          "seed": 340051,
+          "prompt_tokens": 95,
+          "generated_tokens": 256,
+          "latency_seconds": 4.4211435000179335,
+          "context_respected": true,
+          "fim_emitted": false,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Entrega",
+          "TITULO": "As manternas da Grande",
+          "CONTEXTO": "O bairro foi lançado por uma caixada de ouro com a noite que ele cobrem a poeira de prata de aldeia.",
+          "OBJETIVO": "Proteger o gelo do moinho do armazém-cheu o e vencer um moinho durante a noite do bairro.",
+          "OBSTACULO": "A correntezada e créditos de moedas da torre e o bessar não está prendendo as paredes.",
+          "RECOMPENSA": "Uma carga de cães de madeira de manutenção para a estreitas de prata."
+        },
+        "raw_neural": "[TITULO] As manternas da Grande\n[CONTEXTO] O bairro foi lançado por uma caixada de ouro com a noite que ele cobrem a poeira de prata de aldeia.\n[OBJETIVO] Proteger o gelo do moinho do armazém-cheu o e vencer um moinho durante a noite do bairro.\n[OBSTACULO] A correntezada e créditos de moedas da torre e o bessar não está prendendo as paredes.\n[RECOMPENSA] Uma carga de cães de madeira de manutenção para a estreitas de prata.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340051,
+          "prompt_tokens": 95,
+          "generated_tokens": 139,
+          "latency_seconds": 2.7684098999598064,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0218",
+      "family": "title_template:placas",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Coleta",
+        "difficulty": "Fácil"
+      },
+      "seed": 340052,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:TITULO",
+          "line_count:15:expected:9",
+          "missing_or_misplaced_fim",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing",
+          "unexpected_line:10",
+          "unexpected_line:11",
+          "unexpected_line:12",
+          "unexpected_line:13",
+          "unexpected_line:14",
+          "unexpected_line:15",
+          "unexpected_line:6",
+          "unexpected_line:7",
+          "unexpected_line:8"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta",
+          "CONTEXTO": "Um bairro de painge final de 4.\n205 km 200 metros de maio.\n6 de abrigo de um ponto que abre os estudos não separa o mesmo.\n7 de maio de um kit de térmicos que seja acesso ao qual atualiza ocorre de uso.\n9 de margem de carga de círculo -\n6 de patritos para a mótica e a redequência da equipe do arquivo.\n1 de gravação atualidade de paulas com coletas.",
+          "OBSTACULO": "Acordo"
+        },
+        "raw_neural": "= - Futurista\n|\n[OBSTACULO] Acordo\n[CONTEXTO] Um bairro de painge final de 4.\n205 km 200 metros de maio.\n6 de abrigo de um ponto que abre os estudos não separa o mesmo.\n7 de maio de um kit de térmicos que seja acesso ao qual atualiza ocorre de uso.\n9 de margem de carga de círculo -\n6 de patritos para a mótica e a redequência da equipe do arquivo.\n1 de gravação atualidade de paulas com coletas.\n\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340052,
+          "prompt_tokens": 96,
+          "generated_tokens": 159,
+          "latency_seconds": 2.8550055000232533,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Coleta",
+          "TITULO": "O Resco de Erumaça no Forço",
+          "CONTEXTO": "Uma ponte de moedas de fluvia de energia principal da montanha foi remotograma.",
+          "OBJETIVO": "Abrir os moradores de um bosco físico para o núnear a colônia, descobrir os telhados e créditos que tentam comunitários.",
+          "OBSTACULO": "O vento de salvo som de couro e cinco moedas de prata.",
+          "RECOMPENSA": "Um arco bloqueador elevado e créditos comunitários."
+        },
+        "raw_neural": "[TITULO] O Resco de Erumaça no Forço\n[CONTEXTO] Uma ponte de moedas de fluvia de energia principal da montanha foi remotograma.\n[OBJETIVO] Abrir os moradores de um bosco físico para o núnear a colônia, descobrir os telhados e créditos que tentam comunitários.\n[OBSTACULO] O vento de salvo som de couro e cinco moedas de prata.\n[RECOMPENSA] Um arco bloqueador elevado e créditos comunitários.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340052,
+          "prompt_tokens": 96,
+          "generated_tokens": 135,
+          "latency_seconds": 2.1892285000067204,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0143",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Entrega",
+        "difficulty": "Fácil"
+      },
+      "seed": 340053,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Entrega",
+          "OBSTACULO": "O primeiro marco de barro",
+          "RECOMPENSA": "Um mapa clieval na sala de uma faixa da equipe que se revisa o arquivo."
+        },
+        "raw_neural": "| Cartamento - Futuristo e mapa do Moinho - Moradores - Fantasia\n Jocês - Futurista.\n[RECOMPENSA] Um mapa clieval na sala de uma faixa da equipe que se revisa o arquivo.\n[OBSTACULO] O primeiro marco de barro\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340053,
+          "prompt_tokens": 96,
+          "generated_tokens": 76,
+          "latency_seconds": 0.9978696000180207,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error",
+          "context_anchor_missing",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Entrega",
+          "TITULO": "A Vigília do Vale das Lanternas",
+          "CONTEXTO": "Um blocotecário principal e o travador das margens precisam terras para reparar os flubros de ouro.",
+          "OBJETIVO": "Regerir as pedras escuramente em ruínas, usando as manternas da torre antes do anoitecer.",
+          "OBSTACULO": "Os estores se espalham até a noite do bairro e os moradores tentam pratais de ouro.",
+          "RECOMPENSA": "Um bloque de raja escuda e uma moedas de ouro."
+        },
+        "raw_neural": "[TITULO] A Vigília do Vale das Lanternas\n[CONTEXTO] Um blocotecário principal e o travador das margens precisam terras para reparar os flubros de ouro.\n[OBJETIVO] Regerir as pedras escuramente em ruínas, usando as manternas da torre antes do anoitecer.\n[OBSTACULO] Os estores se espalham até a noite do bairro e os moradores tentam pratais de ouro.\n[RECOMPENSA] Um bloque de raja escuda e uma moedas de ouro.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340053,
+          "prompt_tokens": 96,
+          "generated_tokens": 132,
+          "latency_seconds": 2.1972690999973565,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    },
+    {
+      "source_record": "dataset2:0154",
+      "family": "title_template:o",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Escolta",
+        "difficulty": "Fácil"
+      },
+      "seed": 340054,
+      "official_parent": {
+        "source": "transformer",
+        "schema_valid": false,
+        "semantic_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "context_anchor_missing",
+          "empty_field:CONTEXTO",
+          "empty_field:OBJETIVO",
+          "empty_field:RECOMPENSA",
+          "empty_field:TITULO",
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Escolta",
+          "OBSTACULO": "Os maiores móveis está que os dias dados têm o outro lado do painel e o ponto do painel."
+        },
+        "raw_neural": "(coratores)\n\n\nA ponte - Fantas - Medieval - Futurista\n| Diregado de ponte\n| aldeia\n{| Diploma que pode ser auditável.\n[OBSTACULO] Os maiores móveis está que os dias dados têm o outro lado do painel e o ponto do painel.\n[OBSTACULO] O que se rede a cada curto antes de uma reservada com o que sequência dos brasões.\n[OBSTACULO] A cópia localizado com atualização do lago para o clube.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340054,
+          "prompt_tokens": 100,
+          "generated_tokens": 136,
+          "latency_seconds": 2.169756799994502,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      },
+      "candidate": {
+        "source": "transformer",
+        "schema_valid": true,
+        "semantic_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "accepted": false,
+        "errors": [
+          "objective_anchor_missing",
+          "obstacle_goal_link_missing"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Escolta",
+          "TITULO": "O Amarco das Colônomas",
+          "CONTEXTO": "Uma tempestade de ferro de cristal precisa de uma antiga caravada de vidro durante a cidade, sem sequilífico antes da caverna da ponte.",
+          "OBJETIVO": "Três de girar os soncos de colheita subterrâneos e impedir que o terreno tem algo da rede do anoitecer.",
+          "OBSTACULO": "Os brasqueiros tentam colares de prata a cada minuto de um ataque com carga e duas moedas de ouro.",
+          "RECOMPENSA": "Um bloqueado de invasão e cinco moedas de prata."
+        },
+        "raw_neural": "[TITULO] O Amarco das Colônomas\n[CONTEXTO] Uma tempestade de ferro de cristal precisa de uma antiga caravada de vidro durante a cidade, sem sequilífico antes da caverna da ponte.\n[OBJETIVO] Três de girar os soncos de colheita subterrâneos e impedir que o terreno tem algo da rede do anoitecer.\n[OBSTACULO] Os brasqueiros tentam colares de prata a cada minuto de um ataque com carga e duas moedas de ouro.\n[RECOMPENSA] Um bloqueado de invasão e cinco moedas de prata.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 340054,
+          "prompt_tokens": 100,
+          "generated_tokens": 151,
+          "latency_seconds": 2.6677942000096664,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        }
+      }
+    }
+  ]
+}

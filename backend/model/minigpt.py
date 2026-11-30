@@ -51,7 +51,7 @@ class MiniGPT(nn.Module):
             nn.init.normal_(self.token_embedding.embedding.weight, mean=0.0, std=0.02)
             nn.init.normal_(self.position_embedding.embedding.weight, mean=0.0, std=0.02)
 
-    def forward(self, idx: torch.Tensor, targets: torch.Tensor = None):
+    def forward(self, idx: torch.Tensor, targets: torch.Tensor = None, attention_mask: torch.Tensor = None):
         if not isinstance(idx, torch.Tensor) or idx.dim() != 2:
             raise ValueError("idx deve ser um tensor de tokens com formato (B, T).")
         if idx.dtype not in _INTEGER_DTYPES:
@@ -63,6 +63,11 @@ class MiniGPT(nn.Module):
             raise ValueError(f"Sequência ({seq_len}) excede block_size ({self.block_size}).")
         # Reutiliza a validação de faixa já implementada pelo TokenEmbedding.
         x = self.token_embedding(idx)
+        if attention_mask is not None:
+            if attention_mask.shape != (batch, seq_len) or attention_mask.dtype != torch.bool:
+                raise ValueError("attention_mask deve ser bool com shape (B, T), True para tokens válidos.")
+            if attention_mask.device != idx.device or not bool(attention_mask.any(dim=1).all()):
+                raise ValueError("attention_mask deve estar no dispositivo de idx e cada sequência precisa de token válido.")
         if targets is not None:
             if not isinstance(targets, torch.Tensor) or targets.dim() != 2:
                 raise ValueError("targets deve ser um tensor com formato (B, T).")
@@ -81,9 +86,14 @@ class MiniGPT(nn.Module):
             ):
                 raise ValueError(f"targets deve estar no intervalo [0, {self.vocab_size - 1}] ou usar ignore_index=-100.")
 
-        x = self.dropout(x + self.position_embedding(seq_len, device=idx.device))
+        if attention_mask is not None:
+            positions = (attention_mask.long().cumsum(dim=1) - 1).clamp_min(0)
+            positional = self.position_embedding.embedding(positions)
+        else:
+            positional = self.position_embedding(seq_len, device=idx.device)
+        x = self.dropout(x + positional)
         for block in self.blocks:
-            x = block(x)
+            x = block(x, attention_mask=attention_mask)
         logits = self.lm_head(self.ln_f(x))
         loss = None
         if targets is not None:

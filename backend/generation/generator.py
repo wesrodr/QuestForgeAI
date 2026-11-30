@@ -140,3 +140,84 @@ def generate_text(
 
     return tokenizer.decode(sequence[0].tolist())
 
+
+def generate_text_batch(
+    model: torch.nn.Module,
+    tokenizer,
+    prompts: List[str],
+    max_new_tokens: int,
+    temperature: float = 1.0,
+    top_k: int = None,
+    stop_marker: str = None,
+    greedy: bool = False,
+    seed: int = None,
+) -> List[str]:
+    """Generate a batch using left padding and each row's last valid logit.
+
+    The existing single-prompt public API remains unchanged. MiniGPT models
+    receive an explicit boolean attention mask so padding does not participate
+    in causal attention or consume learned positions.
+    """
+    if not isinstance(prompts, list) or not prompts:
+        raise ValueError("prompts deve ser uma lista não vazia.")
+    if any(not isinstance(prompt, str) for prompt in prompts):
+        raise TypeError("Cada prompt deve ser uma string.")
+    if isinstance(max_new_tokens, bool) or not isinstance(max_new_tokens, int) or max_new_tokens < 0:
+        raise ValueError("max_new_tokens deve ser um inteiro não negativo.")
+    if isinstance(temperature, bool) or not isinstance(temperature, (int, float)) or not torch.isfinite(torch.tensor(float(temperature))) or temperature <= 0:
+        raise ValueError("temperature deve ser finita e maior que zero.")
+    if top_k is not None and (isinstance(top_k, bool) or not isinstance(top_k, int) or top_k <= 0):
+        raise ValueError("top_k deve ser um inteiro positivo ou None.")
+    if not isinstance(greedy, bool):
+        raise TypeError("greedy deve ser booleano.")
+    stop_ids = tokenizer.encode(stop_marker) if stop_marker is not None else None
+    if stop_ids is not None and not stop_ids:
+        raise ValueError("stop_marker não pode ser vazio.")
+    sequences = [tokenizer.encode(prompt) for prompt in prompts]
+    if any(not seq for seq in sequences):
+        raise ValueError("Nenhum prompt pode ser vazio após tokenização.")
+    try:
+        device = next(model.parameters()).device
+    except StopIteration:
+        device = torch.device("cpu")
+    block_size = int(getattr(model, "block_size", max(map(len, sequences))))
+    generated = [list(seq) for seq in sequences]
+    finished = [False] * len(sequences)
+    generators = None
+    if seed is not None:
+        generators = [torch.Generator(device=device).manual_seed(int(seed) + i)
+                      for i in range(len(sequences))]
+    with torch.inference_mode():
+        for _ in range(max_new_tokens):
+            contexts = [seq[-block_size:] for seq in generated]
+            width = max(len(seq) for seq in contexts)
+            input_ids = torch.zeros((len(contexts), width), dtype=torch.long, device=device)
+            attention_mask = torch.zeros((len(contexts), width), dtype=torch.bool, device=device)
+            for row, seq in enumerate(contexts):
+                input_ids[row, width-len(seq):] = torch.tensor(seq, dtype=torch.long, device=device)
+                attention_mask[row, width-len(seq):] = True
+            output = model(input_ids, attention_mask=attention_mask)
+            logits = output[0] if isinstance(output, (tuple, list)) else output
+            positions = torch.arange(width, device=device).expand_as(attention_mask)
+            last_valid = positions.masked_fill(~attention_mask, -1).amax(dim=1)
+            next_logits = logits[torch.arange(len(contexts), device=device), last_valid] / float(temperature)
+            for row in range(len(contexts)):
+                if finished[row]:
+                    continue
+                row_logits = next_logits[row]
+                if top_k is not None:
+                    threshold = torch.topk(row_logits, min(top_k, row_logits.numel())).values[-1]
+                    row_logits = row_logits.masked_fill(row_logits < threshold, float("-inf"))
+                if greedy:
+                    token = int(torch.argmax(row_logits).item())
+                else:
+                    probs = torch.softmax(row_logits, dim=-1)
+                    generator = generators[row] if generators is not None else None
+                    token = int(torch.multinomial(probs, 1, generator=generator).item())
+                generated[row].append(token)
+                if stop_ids is not None and len(generated[row]) >= len(stop_ids):
+                    finished[row] = generated[row][-len(stop_ids):] == stop_ids
+            if all(finished):
+                break
+    return [tokenizer.decode(sequence) for sequence in generated]
+

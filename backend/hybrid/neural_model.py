@@ -93,8 +93,11 @@ def allowed_intents_for_type(mission_type: str) -> list[str]:
     return list(dict.fromkeys(intent for group in intent_groups_for_type(mission_type) for intent in group))
 
 
-def infer_intent(model: NarrativePlanner, theme: str, mission_type: str, difficulty: str, description: str = "", universe: str = "", constraints: str = "", generator: torch.Generator | random.Random | None = None, use_neural: bool = True, context_features: tuple[str, ...] = (), temperature: float = 1.35, top_k: int = 3, avoid_intent: str | None = None) -> tuple[str, list[float]]:
-    allowed = allowed_intents_for_type(mission_type)
+def infer_intent(model: NarrativePlanner, theme: str, mission_type: str, difficulty: str, description: str = "", universe: str = "", constraints: str = "", generator: torch.Generator | random.Random | None = None, use_neural: bool = True, context_features: tuple[str, ...] = (), temperature: float = 1.35, top_k: int = 3, avoid_intent: str | None = None, allowed_intents_override: list[str] | None = None) -> tuple[str, list[float]]:
+    typed_allowed = allowed_intents_for_type(mission_type)
+    allowed = [intent for intent in typed_allowed if intent in allowed_intents_override] if allowed_intents_override is not None else typed_allowed
+    if not allowed:
+        raise ValueError("Nenhuma intenção neural permitida para o tipo e contexto solicitados.")
     if avoid_intent and len(allowed) > 1 and avoid_intent in allowed:
         allowed = [intent for intent in allowed if intent != avoid_intent]
     if not use_neural:

@@ -29,11 +29,11 @@ class TransformerBlock(nn.Module):
         self.ln2 = nn.LayerNorm(n_embd)
         self.feedforward = FeedForward(n_embd, dropout)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, attention_mask: torch.Tensor = None) -> torch.Tensor:
         if x.dim() != 3 or x.size(-1) != self.n_embd:
             raise ValueError(f"Esperado tensor (B, T, {self.n_embd}), recebido {tuple(x.shape)}.")
         if x.size(1) == 0 or x.size(1) > self.block_size:
             raise ValueError(f"T deve estar entre 1 e block_size ({self.block_size}).")
-        x = x + self.attention(self.ln1(x))
+        x = x + self.attention(self.ln1(x), attention_mask=attention_mask)
         x = x + self.feedforward(self.ln2(x))
         return x

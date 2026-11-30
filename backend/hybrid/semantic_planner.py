@@ -480,7 +480,8 @@ def build_semantic_plan(*, theme: str, mission_type: str, difficulty: str, descr
                         universe: str, constraints: str, intent: str, rng: random.Random,
                         knowledge: dict, features: tuple[str, ...] = (),
                         excluded_frame_ids: set[str] | None = None,
-                        predefined_context: dict | None = None) -> dict:
+                        predefined_context: dict | None = None,
+                        allow_related_frame: bool = True) -> dict:
     """Compose a plan from user facts or one coherent knowledge-base frame."""
     if predefined_context:
         # Context options arrive as typed facts, never as a free-text description.
@@ -502,7 +503,7 @@ def build_semantic_plan(*, theme: str, mission_type: str, difficulty: str, descr
     excluded = excluded_frame_ids or set()
     available = [frame for frame in frames if frame["id"] not in excluded]
     frame = rng.choice(available) if available and not facts["raw"] else None
-    if predefined_context and not description.strip() and not universe.strip():
+    if allow_related_frame and predefined_context and not description.strip() and not universe.strip():
         related = _context_frame_candidates(predefined_context, available)
         if related:
             frame = rng.choice(related)
@@ -662,8 +663,12 @@ def validate_semantic_realization(request: dict, plan: NarrativePlan, narrative:
             elif fold(anchor) not in fold(fields.get("CONTEXTO", "")):
                 errors.append("entidade_fornecida_ausente_do_contexto")
     if narrative.get("facts", {}).get("object"):
-        core = {token for token in re.findall(r"[a-z0-9]+", fold(narrative["facts"]["object"]))
-                if len(token) > 3 and token not in {"para", "sobre", "entre", "onde", "quando"}}
+        if str(narrative.get("composition_version", "")).startswith("combinatorial-"):
+            relevant_entity = plan.target if hasattr(plan, "target") else plan.get("target", "")
+        else:
+            relevant_entity = narrative["facts"]["object"]
+        core = {token for token in re.findall(r"[a-z0-9]+", fold(relevant_entity))
+                if len(token) > 3 and token not in {"para", "sobre", "entre", "onde", "quando", "equipe", "resposta"}}
         obstacle_tokens = set(re.findall(r"[a-z0-9]+", fold(fields.get("OBSTACULO", ""))))
         if core and not core.intersection(obstacle_tokens) and narrative.get("action_mode") != "sabotagem":
             errors.append("obstaculo_sem_relacao_com_entidade_afetada")

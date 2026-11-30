@@ -1,0 +1,2047 @@
+{
+  "n": 20,
+  "source": "50-row authored validation split (20 used); reserved authored test untouched",
+  "accepted": {
+    "integral": 17,
+    "fieldwise": 19
+  },
+  "distinct": {
+    "integral": 20,
+    "fieldwise": 20
+  },
+  "elapsed_seconds": 73.27097870002035,
+  "examples": [
+    {
+      "source_record": "Q013",
+      "family": "legacy-F13",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": false,
+        "errors": [
+          "empty_field:OBSTACULO"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "Acesso",
+          "CONTEXTO": "Uma pista no pântano",
+          "OBJETIVO": "Distribuir uma rota e o pântano.",
+          "RECOMPENSA": "pistas de pâmide"
+        },
+        "raw_neural": "[TITULO] Acesso\n[CONTEXTO] Uma pista no pântano\n[CONTEXTO] Um pântano desapareceu.\n[OBJETIVO] Distribuir uma rota e o pântano.\n[RECOMPENSA] pistas de pâmide\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850000,
+          "prompt_tokens": 87,
+          "generated_tokens": 51,
+          "latency_seconds": 0.8845676999771968,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": true,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": ": a aldeia",
+          "CONTEXTO": "- Ficção Científico",
+          "OBJETIVO": "- Medieval",
+          "OBSTACULO": "- Fantasia",
+          "RECOMPENSA": "- Fantasia"
+        },
+        "raw_neural": "[TITULO] : a aldeia\n[CONTEXTO] - Ficção Científico\n[OBJETIVO] - Medieval\n[OBSTACULO] - Fantasia\n[RECOMPENSA] - Fantasia\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850000,
+          "prompt_tokens": 87,
+          "generated_tokens": 43,
+          "latency_seconds": 0.39043289999244735,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06368690001545474
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 10,
+              "latency_seconds": 0.12041500001214445
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.0699767000041902
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 5,
+              "latency_seconds": 0.06842590001178905
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 5,
+              "latency_seconds": 0.06671089999144897
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q030",
+      "family": "legacy-F30",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "Amargos de vida",
+          "CONTEXTO": "Um exército mágico desapareceu. Sem cobertura confirmada, a exposição não forem perdidos.",
+          "OBJETIVO": "Seguir os sinais da aldeia, verificar cada referência e comunicar a localização segura. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "Duas fontes sobre o castelo precisam cobrir todos os pontos vulneráveis. Uma evidência pode ser verificada antes de validar a aldeia deixa a etapa final sem alternativa.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, o percurso até a rede digital é confirmada às partes responsáveis."
+        },
+        "raw_neural": "[TITULO] Amargos de vida\n[CONTEXTO] Um exército mágico desapareceu. Sem cobertura confirmada, a exposição não forem perdidos.\n[OBJETIVO] Seguir os sinais da aldeia, verificar cada referência e comunicar a localização segura. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] Duas fontes sobre o castelo precisam cobrir todos os pontos vulneráveis. Uma evidência pode ser verificada antes de validar a aldeia deixa a etapa final sem alternativa.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, o percurso até a rede digital é confirmada às partes responsáveis.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850001,
+          "prompt_tokens": 89,
+          "generated_tokens": 208,
+          "latency_seconds": 4.0091752000153065,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": true,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Futurista",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Futurista"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Futurista\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Futurista\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850001,
+          "prompt_tokens": 89,
+          "generated_tokens": 43,
+          "latency_seconds": 0.36163969995686784,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06863529997644946
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.06550460000289604
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.05416160001186654
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.09881389996735379
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.07327760005136952
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q037",
+      "family": "legacy-F37",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Apuração da floresta encantada",
+          "CONTEXTO": "Uma floresta encantada abriga as passagens nas montanhas.",
+          "OBJETIVO": "Definir uma rota encantada, verificar cada referência e comunicar a localização confirmada.",
+          "OBSTACULO": "O acesso ao reino está disponível e a localização pode ser verificada.",
+          "RECOMPENSA": "Cruzar pistas sobre os pontos de controle."
+        },
+        "raw_neural": "[TITULO] Apuração da floresta encantada\n[CONTEXTO] Uma floresta encantada abriga as passagens nas montanhas.\n[OBJETIVO] Definir uma rota encantada, verificar cada referência e comunicar a localização confirmada.\n[OBSTACULO] O acesso ao reino está disponível e a localização pode ser verificada.\n[RECOMPENSA] Cruzar pistas sobre os pontos de controle.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850002,
+          "prompt_tokens": 89,
+          "generated_tokens": 104,
+          "latency_seconds": 1.517819500004407,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Ficção Científico",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Fute"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Ficção Científico\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Fute\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850002,
+          "prompt_tokens": 89,
+          "generated_tokens": 44,
+          "latency_seconds": 0.3623455999768339,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.05078839999623597
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 10,
+              "latency_seconds": 0.10565219999989495
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.05902580003021285
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.10001560003729537
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 4,
+              "latency_seconds": 0.04569430003175512
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q053",
+      "family": "legacy-F13",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "A floresta encantada",
+          "CONTEXTO": "Uma mega uma rota encantada.",
+          "OBJETIVO": "Cruzar pistas sobre a floresta encantada, criaturas e comparar origens independentes e documentar a conclusão sustentada. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "As referências para as passagens nas montanhas precisam cobrir todos os pontos vulneráveis.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a localização verificada das passagens nas montanhas fica disponível às próximas equipes."
+        },
+        "raw_neural": "[TITULO] A floresta encantada\n[CONTEXTO] Uma mega uma rota encantada.\n[OBJETIVO] Cruzar pistas sobre a floresta encantada, criaturas e comparar origens independentes e documentar a conclusão sustentada. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] As referências para as passagens nas montanhas precisam cobrir todos os pontos vulneráveis.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a localização verificada das passagens nas montanhas fica disponível às próximas equipes.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850003,
+          "prompt_tokens": 89,
+          "generated_tokens": 175,
+          "latency_seconds": 2.9938727999688126,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": ": a aldeia",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Medieval",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] : a aldeia\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Medieval\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850003,
+          "prompt_tokens": 89,
+          "generated_tokens": 50,
+          "latency_seconds": 0.4439264999818988,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.05901409999933094
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.09615920000942424
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.06778370001120493
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.10462589998496696
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.11520489997928962
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q070",
+      "family": "legacy-F30",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "Acesso ao final",
+          "CONTEXTO": "Uma megacorporação segura na questão do castelo.",
+          "OBJETIVO": "Cruzar pistas sobre as passagens, verificar cada referência e comunicar a localização alienígena.",
+          "OBSTACULO": "A rota de retirada da aldeia, mas um alvo permanece sem perder os sinais.",
+          "RECOMPENSA": "chave de umave espacial."
+        },
+        "raw_neural": "[TITULO] Acesso ao final\n[CONTEXTO] Uma megacorporação segura na questão do castelo.\n[OBJETIVO] Cruzar pistas sobre as passagens, verificar cada referência e comunicar a localização alienígena.\n[OBSTACULO] A rota de retirada da aldeia, mas um alvo permanece sem perder os sinais.\n[RECOMPENSA] chave de umave espacial.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850004,
+          "prompt_tokens": 93,
+          "generated_tokens": 98,
+          "latency_seconds": 1.4615565999993123,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "- Ficção Científico",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Medianativa mágicas ameaçam uma aldeia.",
+          "OBSTACULO": "kit de energia experimental",
+          "RECOMPENSA": "usação com referência"
+        },
+        "raw_neural": "[TITULO] - Ficção Científico\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Medianativa mágicas ameaçam uma aldeia.\n[OBSTACULO] kit de energia experimental\n[RECOMPENSA] usação com referência\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850004,
+          "prompt_tokens": 93,
+          "generated_tokens": 65,
+          "latency_seconds": 0.6862598999869078,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 10,
+              "latency_seconds": 0.10214919998543337
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.11411389999557287
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 17,
+              "latency_seconds": 0.2151212000171654
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 11,
+              "latency_seconds": 0.14479940000455827
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 7,
+              "latency_seconds": 0.10889380000298843
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q077",
+      "family": "legacy-F37",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Científica",
+          "CONTEXTO": "Uma megacorporação foi roubada. Se a ratificação falhar, a aldeia pode ser retomada.",
+          "OBJETIVO": "Reduzir a exposição da equipe de uma localização alienígena, verificar cada referência e comunicar a localização final. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "A rota de retirada da aldeia precisa ser verificada. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes de concluir.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a rota confirmada da nave espacial fica disponível às partes responsáveis."
+        },
+        "raw_neural": "[TITULO] Científica\n[CONTEXTO] Uma megacorporação foi roubada. Se a ratificação falhar, a aldeia pode ser retomada.\n[OBJETIVO] Reduzir a exposição da equipe de uma localização alienígena, verificar cada referência e comunicar a localização final. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] A rota de retirada da aldeia precisa ser verificada. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes de concluir.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a rota confirmada da nave espacial fica disponível às partes responsáveis.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850005,
+          "prompt_tokens": 94,
+          "generated_tokens": 212,
+          "latency_seconds": 4.172195899998769,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Medieval"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Medieval\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850005,
+          "prompt_tokens": 94,
+          "generated_tokens": 53,
+          "latency_seconds": 0.4979206999996677,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.11496929998975247
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.10571429994888604
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.09765090001747012
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.10108210000908002
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.07717290002619848
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q092",
+      "family": "legacy-F13",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "Segurança das passagens nas montanhas",
+          "CONTEXTO": "Exploradores encontraram uma aldeia. Sem confirmação da pista, o alvo permanece sem localização segura.",
+          "OBJETIVO": "Distribuir responsabilidades pela proteção dos serviços da aldeia e confirmar a cobertura dos pontos vulneráveis. O plano prevê 3 etapas, com um recurso de reserva, uma alternativa operacional e confirmação por etapas; o risco é elevado se o prazo ou a contingência forem perdidos.",
+          "OBSTACULO": "As referências para a aldeia pode mudar enquanto a equipe organizam durante a busca. As condições podem mudar, os recursos são limitados e a equipe precisa estar pronta.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a rota confirmada da aldeia permite iniciar a próxima etapa."
+        },
+        "raw_neural": "[TITULO] Segurança das passagens nas montanhas\n[CONTEXTO] Exploradores encontraram uma aldeia. Sem confirmação da pista, o alvo permanece sem localização segura.\n[OBJETIVO] Distribuir responsabilidades pela proteção dos serviços da aldeia e confirmar a cobertura dos pontos vulneráveis. O plano prevê 3 etapas, com um recurso de reserva, uma alternativa operacional e confirmação por etapas; o risco é elevado se o prazo ou a contingência forem perdidos.\n[OBSTACULO] As referências para a aldeia pode mudar enquanto a equipe organizam durante a busca. As condições podem mudar, os recursos são limitados e a equipe precisa estar pronta.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a rota confirmada da aldeia permite iniciar a próxima etapa.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850006,
+          "prompt_tokens": 84,
+          "generated_tokens": 238,
+          "latency_seconds": 4.970207300037146,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Mediação da nave espacial",
+          "OBJETIVO": "- Medievalidades civilizam uma aldeia.",
+          "OBSTACULO": "3 de cobertura encantada e a localização alternativa.",
+          "RECOMPENSA": "kit de transferência"
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Mediação da nave espacial\n[OBJETIVO] - Medievalidades civilizam uma aldeia.\n[OBSTACULO] 3 de cobertura encantada e a localização alternativa.\n[RECOMPENSA] kit de transferência\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850006,
+          "prompt_tokens": 84,
+          "generated_tokens": 70,
+          "latency_seconds": 0.7544144000275992,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.0671672000316903
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 10,
+              "latency_seconds": 0.10648369998671114
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 16,
+              "latency_seconds": 0.19563540001399815
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 19,
+              "latency_seconds": 0.2658682999899611
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 8,
+              "latency_seconds": 0.11802599998190999
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q114",
+      "family": "legacy-F37",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Rastro das passagens nas montanhas",
+          "CONTEXTO": "Uma megacorporação confirmado. Se o perímetro não puder ser confirmado, a posição protegida permanece suspensa.",
+          "OBJETIVO": "Cruzar pistas sobre a estação espacial, manter uma zona segura e verificar quando o risco cessar. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "A rota de retirada das pessoas envolvidas na questão da estação espacial deixa a equipe organiza a proteção. Há vários pontos vulneráveis, os recursos são limitados e uma retirada alternativa precisa estar pronta.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a condição segura das pessoas envolvidas na questão do risco permite iniciar a próxima etapa."
+        },
+        "raw_neural": "[TITULO] Rastro das passagens nas montanhas\n[CONTEXTO] Uma megacorporação confirmado. Se o perímetro não puder ser confirmado, a posição protegida permanece suspensa.\n[OBJETIVO] Cruzar pistas sobre a estação espacial, manter uma zona segura e verificar quando o risco cessar. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] A rota de retirada das pessoas envolvidas na questão da estação espacial deixa a equipe organiza a proteção. Há vários pontos vulneráveis, os recursos são limitados e uma retirada alternativa precisa estar pronta.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a condição segura das pessoas envolvidas na questão do risco permite iniciar a próxima etapa.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850007,
+          "prompt_tokens": 91,
+          "generated_tokens": 236,
+          "latency_seconds": 4.8680315999663435,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error"
+        ],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científicas. Se as referências não forem conciliadas, a posição permanece incerta.",
+          "OBJETIVO": "kictar rotas sobre os pistas da aldeia, verificar cada referência e comunicar a localização final. O plano prevê 3 etapas, com um recurso de reserva, uma alternativa operacional e confir",
+          "OBSTACULO": "3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.",
+          "RECOMPENSA": "3 de abrigo do troca pelo controle das passagens nas montanhas deixa a equipe disponível."
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científicas. Se as referências não forem conciliadas, a posição permanece incerta.\n[OBJETIVO] kictar rotas sobre os pistas da aldeia, verificar cada referência e comunicar a localização final. O plano prevê 3 etapas, com um recurso de reserva, uma alternativa operacional e confir\n[OBSTACULO] 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[RECOMPENSA] 3 de abrigo do troca pelo controle das passagens nas montanhas deixa a equipe disponível.\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850007,
+          "prompt_tokens": 91,
+          "generated_tokens": 189,
+          "latency_seconds": 3.0577641000272706,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09129870001925156
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 34,
+              "latency_seconds": 0.42329040000913665
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 64,
+              "latency_seconds": 1.089554500009399
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 40,
+              "latency_seconds": 0.785754700016696
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 30,
+              "latency_seconds": 0.6663840000401251
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q127",
+      "family": "legacy-F13",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "Onde está localizado",
+          "CONTEXTO": "Uma expedição ameaça o salão interno sem ocupantes.",
+          "OBJETIVO": "Verificar os limites da estação alienígena, resolver primeiro os sinais e registrar o que foi confirmado. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "O acesso à coroa ainda não foi isolado. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes da partida.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a segurança verificada das passagens nas montanhas permite iniciar a etapa seguinte."
+        },
+        "raw_neural": "[TITULO] Onde está localizado\n[CONTEXTO] Uma expedição ameaça o salão interno sem ocupantes.\n[OBJETIVO] Verificar os limites da estação alienígena, resolver primeiro os sinais e registrar o que foi confirmado. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] O acesso à coroa ainda não foi isolado. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes da partida.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a segurança verificada das passagens nas montanhas permite iniciar a etapa seguinte.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850008,
+          "prompt_tokens": 86,
+          "generated_tokens": 192,
+          "latency_seconds": 3.7562725999741815,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Medieval",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Medieval\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Medieval\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850008,
+          "prompt_tokens": 86,
+          "generated_tokens": 43,
+          "latency_seconds": 0.374505500018131,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.07998609996866435
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.07410159998107702
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.05333490000339225
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.06540700001642108
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.10052830004133284
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q149",
+      "family": "legacy-F37",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": false,
+        "errors": [
+          "repeated_word"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Rastro da aldeia",
+          "CONTEXTO": "Uma estação espacial foi encontrada sem tripulação.",
+          "OBJETIVO": "Cruzar pistas sobre o castelo, comparar seus efeitos e. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "As pistas do castelo precisam cobrir todos os pontos vulneráveis. As condições podem mudar e a rota de retirada precisa continuar disponível.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, o castelo é comunicada a quem aguarda aguarda aguarda a informação."
+        },
+        "raw_neural": "[TITULO] Rastro da aldeia\n[CONTEXTO] Uma estação espacial foi encontrada sem tripulação.\n[OBJETIVO] Cruzar pistas sobre o castelo, comparar seus efeitos e. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] As pistas do castelo precisam cobrir todos os pontos vulneráveis. As condições podem mudar e a rota de retirada precisa continuar disponível.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, o castelo é comunicada a quem aguarda aguarda aguarda a informação.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850009,
+          "prompt_tokens": 91,
+          "generated_tokens": 175,
+          "latency_seconds": 3.312851299997419,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científicos",
+          "RECOMPENSA": "- Fantasia"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científicos\n[RECOMPENSA] - Fantasia\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850009,
+          "prompt_tokens": 91,
+          "generated_tokens": 53,
+          "latency_seconds": 0.47833600000012666,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.10788719996344298
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.09958799998275936
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.10697650001384318
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 10,
+              "latency_seconds": 0.10738870000932366
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 5,
+              "latency_seconds": 0.055165300029329956
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q156",
+      "family": "batchL001-F06",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Combate",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Combate",
+          "TITULO": "Rastro das decisões públicas",
+          "CONTEXTO": "Uma estação espacial desapareceu durante a viagem.",
+          "OBJETIVO": "Verificar relatos com uma pista, resolver divergências e verificar cada referência.",
+          "OBSTACULO": "A exposição das montanhas é curta e o risco é baixo e reversível até a verificação final.",
+          "RECOMPENSA": "Protocolo de transferência; uma rota de retorno"
+        },
+        "raw_neural": "[TITULO] Rastro das decisões públicas\n[CONTEXTO] Uma estação espacial desapareceu durante a viagem.\n[OBJETIVO] Verificar relatos com uma pista, resolver divergências e verificar cada referência.\n[OBSTACULO] A exposição das montanhas é curta e o risco é baixo e reversível até a verificação final.\n[RECOMPENSA] Protocolo de transferência; uma rota de retorno\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850010,
+          "prompt_tokens": 89,
+          "generated_tokens": 103,
+          "latency_seconds": 1.5776011000270955,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Combate",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Fantasia",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Fantasia\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850010,
+          "prompt_tokens": 89,
+          "generated_tokens": 52,
+          "latency_seconds": 0.4949401000048965,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09937279997393489
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.12407030002214015
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.10647910000989214
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 5,
+              "latency_seconds": 0.05660330003593117
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.10693439998431131
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q160",
+      "family": "batchL001-F10",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "Rastro das decisões públicas",
+          "CONTEXTO": "Uma megacorporação ligado à aldeia.",
+          "OBJETIVO": "Negociar termos sobre o salão interno, verificar cada referência e comunicar a localização confirmada.",
+          "OBSTACULO": "A rota das passagens nas montanhas são limitadas e as decisões fontes não avançam para os pontos vulneráveis.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, o plano de proteção das de vida permite iniciar a próxima equipe científica."
+        },
+        "raw_neural": "[TITULO] Rastro das decisões públicas\n[CONTEXTO] Uma megacorporação ligado à aldeia.\n[OBJETIVO] Negociar termos sobre o salão interno, verificar cada referência e comunicar a localização confirmada.\n[OBSTACULO] A rota das passagens nas montanhas são limitadas e as decisões fontes não avançam para os pontos vulneráveis.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, o plano de proteção das de vida permite iniciar a próxima equipe científica.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850011,
+          "prompt_tokens": 85,
+          "generated_tokens": 144,
+          "latency_seconds": 2.727301799983252,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Mediação da estação espacial",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Medieval",
+          "RECOMPENSA": "- Medieval"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Mediação da estação espacial\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Medieval\n[RECOMPENSA] - Medieval\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850011,
+          "prompt_tokens": 85,
+          "generated_tokens": 48,
+          "latency_seconds": 0.7052843000274152,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.19549670000560582
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 10,
+              "latency_seconds": 0.19997389998752624
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.12551729998085648
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.08482200000435114
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.09784960001707077
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q177",
+      "family": "batchL002-F02",
+      "request": {
+        "theme": "Contemporâneo",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "Rasco da aldeia",
+          "CONTEXTO": "Uma pista da aldeia e a aldeia ainda não puder ser retomado.",
+          "OBJETIVO": "Retigar a aldeia, ambas as equipes e registrar o local encontrado. O plano prevê 4 etapas, com um recurso de reserva, uma alternativa operacional e confirmação por etapas; o risco é elevado se o prazo ou a contingência forem perdidos.",
+          "OBSTACULO": "Duas fontes sobre o salão interno antes da aldeia pode mudar enquanto a equipe organiza a localização. As condições podem mudar e a rota de retirada precisa continuar disponível.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a localização verificada das decisões públicas é comunicada a quem aguarda a informação."
+        },
+        "raw_neural": "[TITULO] Rasco da aldeia\n[CONTEXTO] Uma pista da aldeia e a aldeia ainda não puder ser retomado.\n[OBJETIVO] Retigar a aldeia, ambas as equipes e registrar o local encontrado. O plano prevê 4 etapas, com um recurso de reserva, uma alternativa operacional e confirmação por etapas; o risco é elevado se o prazo ou a contingência forem perdidos.\n[OBSTACULO] Duas fontes sobre o salão interno antes da aldeia pode mudar enquanto a equipe organiza a localização. As condições podem mudar e a rota de retirada precisa continuar disponível.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a localização verificada das decisões públicas é comunicada a quem aguarda a informação.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850012,
+          "prompt_tokens": 92,
+          "generated_tokens": 220,
+          "latency_seconds": 4.7064548000344075,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Coorderadores desapareceu natura dos armazes.",
+          "OBJETIVO": "3 pistas do marco e um pão de alternativa.",
+          "OBSTACULO": "kit de alternativa",
+          "RECOMPENSA": "3 balanço"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Coorderadores desapareceu natura dos armazes.\n[OBJETIVO] 3 pistas do marco e um pão de alternativa.\n[OBSTACULO] kit de alternativa\n[RECOMPENSA] 3 balanço\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850012,
+          "prompt_tokens": 92,
+          "generated_tokens": 63,
+          "latency_seconds": 0.6809740000171587,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.0662727000308223
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 16,
+              "latency_seconds": 0.18769690004410222
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 17,
+              "latency_seconds": 0.23360560002038255
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.12330340000335127
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 5,
+              "latency_seconds": 0.06879460002528504
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q188",
+      "family": "batchL002-F13",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Investigação",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": false,
+        "errors": [
+          "empty_field:OBSTACULO"
+        ],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "Acesso",
+          "CONTEXTO": "Rastro da Terra - Fantasia",
+          "OBJETIVO": "Cruzar pistas sobre as passagens nas montanhas, verificar cada referência e comunicar a localização confirmada.",
+          "RECOMPENSA": "Protocolo de cobertura"
+        },
+        "raw_neural": "[TITULO] Acesso\n[CONTEXTO] Rastro da Terra - Fantasia\n[CONTEXTO] Um exército mágico desapareceu.\n[OBJETIVO] Cruzar pistas sobre as passagens nas montanhas, verificar cada referência e comunicar a localização confirmada.\n[RECOMPENSA] Protocolo de cobertura\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850013,
+          "prompt_tokens": 86,
+          "generated_tokens": 80,
+          "latency_seconds": 1.0733565000118688,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "45 etapas para o reino",
+          "CONTEXTO": "- Fantasia",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Fantasia"
+        },
+        "raw_neural": "[TITULO] 45 etapas para o reino\n[CONTEXTO] - Fantasia\n[OBJETIVO] - Futurista\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Fantasia\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850013,
+          "prompt_tokens": 86,
+          "generated_tokens": 46,
+          "latency_seconds": 0.4044859999557957,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 10,
+              "latency_seconds": 0.10282420000294223
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 5,
+              "latency_seconds": 0.054971300007309765
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.06769250001525506
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.11345970002003014
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 5,
+              "latency_seconds": 0.06439279997721314
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q195",
+      "family": "batchL002-F20",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "A origem da tecnologia experimental",
+          "CONTEXTO": "Uma tecnologia experimental foi roubada. Se a tecnologia experimental está disponível, a posição permanece suspensa.",
+          "OBJETIVO": "Distribuir responsabilidades pela proteção dos sinais de vida e confirmar sua posição. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "Duas fontes sobre as inscrições arcanas podem redistribuir responsabilidades. As partes aceitam dialogar, mas um termo ainda precisa de confirmação.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a condição segura das pessoas envolvidas na questão do artefato mágico pode ser confirmado."
+        },
+        "raw_neural": "[TITULO] A origem da tecnologia experimental\n[CONTEXTO] Uma tecnologia experimental foi roubada. Se a tecnologia experimental está disponível, a posição permanece suspensa.\n[OBJETIVO] Distribuir responsabilidades pela proteção dos sinais de vida e confirmar sua posição. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] Duas fontes sobre as inscrições arcanas podem redistribuir responsabilidades. As partes aceitam dialogar, mas um termo ainda precisa de confirmação.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a condição segura das pessoas envolvidas na questão do artefato mágico pode ser confirmado.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850014,
+          "prompt_tokens": 89,
+          "generated_tokens": 214,
+          "latency_seconds": 4.200055700028315,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Mediação da aldeia",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científico"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Mediação da aldeia\n[OBJETIVO] - Futurista\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científico\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850014,
+          "prompt_tokens": 89,
+          "generated_tokens": 54,
+          "latency_seconds": 0.5561116000171751,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09509449999313802
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.09847040002932772
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.0853484999970533
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.13474539999151602
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 10,
+              "latency_seconds": 0.14128749998053536
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q201",
+      "family": "L003-F001",
+      "request": {
+        "theme": "Contemporâneo",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "Acordo da nave espacial",
+          "CONTEXTO": "Um experimento científico desapareceu durante a viagem.",
+          "OBJETIVO": "Compor uma rota de retirada e confirmar a condição dos critérios. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "As pistas das decisões públicas precisam ser verificadas. Duas fontes divergem e precisam ser verificadas.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a localização verificada do experimento científico permite retomar a próxima etapa."
+        },
+        "raw_neural": "[TITULO] Acordo da nave espacial\n[CONTEXTO] Um experimento científico desapareceu durante a viagem.\n[OBJETIVO] Compor uma rota de retirada e confirmar a condição dos critérios. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] As pistas das decisões públicas precisam ser verificadas. Duas fontes divergem e precisam ser verificadas.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a localização verificada do experimento científico permite retomar a próxima etapa.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850015,
+          "prompt_tokens": 93,
+          "generated_tokens": 174,
+          "latency_seconds": 3.1448204000480473,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Fantasia",
+          "OBJETIVO": "- Medieval",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Futente."
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Fantasia\n[OBJETIVO] - Medieval\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Futente.\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850015,
+          "prompt_tokens": 93,
+          "generated_tokens": 43,
+          "latency_seconds": 0.3673994999844581,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06774560001213104
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 5,
+              "latency_seconds": 0.06461950001539662
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.0637280999799259
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.09835809998912737
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.07180540001718327
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q209",
+      "family": "L003-F009",
+      "request": {
+        "theme": "Contemporâneo",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Média",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Onde está avilização do vulnerócito",
+          "CONTEXTO": "Uma estação espacial foi encontrada sem localização segura.",
+          "OBJETIVO": "Verificar os sinais da floresta encantada, eliminar incompatibilidades e confirmar sua posição.",
+          "OBSTACULO": "Os sinais de vida estão incompletos e precisam ser reto.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, o risco cessar a próxima equipe de contingência."
+        },
+        "raw_neural": "[TITULO] Onde está avilização do vulnerócito\n[CONTEXTO] Uma estação espacial foi encontrada sem localização segura.\n[OBJETIVO] Verificar os sinais da floresta encantada, eliminar incompatibilidades e confirmar sua posição.\n[OBSTACULO] Os sinais de vida estão incompletos e precisam ser reto.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, o risco cessar a próxima equipe de contingência.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850016,
+          "prompt_tokens": 88,
+          "generated_tokens": 120,
+          "latency_seconds": 1.8670641999924555,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Média",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Fantasia",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Medieval",
+          "RECOMPENSA": "- Medieval"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Fantasia\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Medieval\n[RECOMPENSA] - Medieval\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850016,
+          "prompt_tokens": 88,
+          "generated_tokens": 39,
+          "latency_seconds": 0.3910018999595195,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.09364899998763576
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 5,
+              "latency_seconds": 0.06705279997549951
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.0701250999700278
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.07606680004391819
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.08282579999649897
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q232",
+      "family": "L003-F032",
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "Acesso ao castelo",
+          "CONTEXTO": "Um exército mágico saiu de controle.",
+          "OBJETIVO": "Reduzir a cobertura dos limites e registrar o castelo.",
+          "OBSTACULO": "O piso da caravana comercial",
+          "RECOMPENSA": "Planejo"
+        },
+        "raw_neural": "[TITULO] Acesso ao castelo\n[CONTEXTO] Um exército mágico saiu de controle.\n[OBJETIVO] Reduzir a cobertura dos limites e registrar o castelo.\n[OBSTACULO] O piso da caravana comercial\n[RECOMPENSA] Planejo\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850017,
+          "prompt_tokens": 100,
+          "generated_tokens": 66,
+          "latency_seconds": 0.881448200030718,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Medianativa na zona de Bruma e um sinal de vida.",
+          "RECOMPENSA": "usagem de módulas de transferência"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Medianativa na zona de Bruma e um sinal de vida.\n[RECOMPENSA] usagem de módulas de transferência\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850017,
+          "prompt_tokens": 100,
+          "generated_tokens": 67,
+          "latency_seconds": 0.6789698000065982,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.05917189997853711
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.0955242999480106
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.09901309997076169
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 19,
+              "latency_seconds": 0.23442609998164698
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 13,
+              "latency_seconds": 0.189633599948138
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q234",
+      "family": "L003-F034",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Exploração",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "Rastro das pessoas envolvidas na questão da aldeia",
+          "CONTEXTO": "Uma aldeia foi roubada. Se as referências não forem conciliadas, a posição permanece incerta.",
+          "OBJETIVO": "Apurar a sequência dos fatos e confirmar a proteção do pumentada. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.",
+          "OBSTACULO": "As pistas sobre a aldeia estão incompletos e precisam ser verificados antes que a equipe precisa ser confirmada.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a rota segura das passagens nas montanhas mudam para locais diferentes."
+        },
+        "raw_neural": "[TITULO] Rastro das pessoas envolvidas na questão da aldeia\n[CONTEXTO] Uma aldeia foi roubada. Se as referências não forem conciliadas, a posição permanece incerta.\n[OBJETIVO] Apurar a sequência dos fatos e confirmar a proteção do pumentada. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[OBSTACULO] As pistas sobre a aldeia estão incompletos e precisam ser verificados antes que a equipe precisa ser confirmada.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a rota segura das passagens nas montanhas mudam para locais diferentes.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850018,
+          "prompt_tokens": 92,
+          "generated_tokens": 195,
+          "latency_seconds": 3.633188700012397,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científicos discordam uma zona segura.",
+          "RECOMPENSA": "kit de energia"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científicos discordam uma zona segura.\n[RECOMPENSA] kit de energia\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850018,
+          "prompt_tokens": 92,
+          "generated_tokens": 62,
+          "latency_seconds": 0.6090136999846436,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.057740200019907206
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.10438299999805167
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.10011499997926876
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 20,
+              "latency_seconds": 0.24354230001335964
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 8,
+              "latency_seconds": 0.10200139996595681
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q248",
+      "family": "L003-F048",
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "Proteção da região interplanetária",
+          "CONTEXTO": "Uma estação espacial desapareceu durante a viagem. Se a rota não for suficiente, a posição permanece incerta.",
+          "OBJETIVO": "Identificar as pessoas envolvidas na questão do direito à coroa, registrar uma zona segura e verificar quando o risco cessar. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "OBSTACULO": "A exposição das pessoas envolvidas na questão dos serviços da rede digital ainda não foi confirmado. Há vários pontos vulneráveis, os recursos são limitados e uma retirada alternativa precisa estar pronta.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, o plano de proteção da rede digital é comunicada a quem a informação."
+        },
+        "raw_neural": "[TITULO] Proteção da região interplanetária\n[CONTEXTO] Uma estação espacial desapareceu durante a viagem. Se a rota não for suficiente, a posição permanece incerta.\n[OBJETIVO] Identificar as pessoas envolvidas na questão do direito à coroa, registrar uma zona segura e verificar quando o risco cessar. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] A exposição das pessoas envolvidas na questão dos serviços da rede digital ainda não foi confirmado. Há vários pontos vulneráveis, os recursos são limitados e uma retirada alternativa precisa estar pronta.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, o plano de proteção da rede digital é comunicada a quem a informação.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850019,
+          "prompt_tokens": 92,
+          "generated_tokens": 230,
+          "latency_seconds": 4.647632900043391,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Mediação da estação espacial",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científico"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Mediação da estação espacial\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científico\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850019,
+          "prompt_tokens": 92,
+          "generated_tokens": 58,
+          "latency_seconds": 0.555206699995324,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09060300001874566
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 10,
+              "latency_seconds": 0.1252645999775268
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.10699120000936091
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.1119814999983646
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 10,
+              "latency_seconds": 0.11923650000244379
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    }
+  ],
+  "anchor_audit_note": "Post-hoc conservative lexical-anchor audit against compact plan slots. Heuristic only; not a semantic validator or human quality rating.",
+  "strict_plan_anchor_pass": {
+    "integral": 0,
+    "fieldwise": 0
+  },
+  "evaluation_note": "Aprova??o estrutural n?o demonstra qualidade; revis?o manual encontrou textos sem ader?ncia e sem coer?ncia."
+}

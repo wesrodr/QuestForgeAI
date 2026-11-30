@@ -191,3 +191,7 @@ corrigir a importação ausente de `Annotated` em `backend/api/schemas.py`.
 ## Parecer
 
 A integração técnica local está pronta para demonstração e continuação: frontend/API/gerador/checkpoint funcionam no Docker offline, e a matriz automatizada passa. A prontidão é de MVP controlado, não de publicação autônoma de missões sem revisão. O próximo trabalho de qualidade deve fortalecer a validação semântica e revisar os moldes para reduzir genericidade, truncamento de títulos e desalinhamento entre tipo, evento e objetivo. Treinamento adicional não é indicado para corrigir esses defeitos imediatos; a etapa usou o checkpoint existente e não treinou.
+
+## Fechamento de validação do MVP — Etapa 28
+
+A Etapa 28 avaliou a candidata combinatória com 480 combinações predefinidas inéditas e 60 pedidos sem contexto predefinido. Reprodutibilidade por seed e variação em lotes foram confirmadas, mas a qualidade foi reprovada: amostras apresentaram erros de concordância, ligação causal insuficiente e alvos redundantes; a dificuldade não se refletiu de modo consistente nos campos narrativos. Portanto, o modo combinatório **não foi promovido**. O gerador oficial, a API, a CLI e o frontend permanecem como antes, e Aurora continua experimental. O gate automático foi insuficiente e precisa ser fortalecido antes de qualquer promoção. API/Docker não puderam ser revalidados neste host; não se declara uma implantação nova. O checkpoint oficial foi preservado. Veja [relatório consolidado da Etapa 28](ETAPA_28_VALIDACAO_PROMOCAO.md).

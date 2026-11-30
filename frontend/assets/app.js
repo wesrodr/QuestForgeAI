@@ -29,7 +29,6 @@
   let lastRequest = null;
   let busy = false;
   let toastTimer;
-  let contextsByTheme = {};
   let randomFramesByTheme = {};
   let previousMissionSignature = null;
   try { previousMissionSignature = window.sessionStorage.getItem("questforgeai.last-mission-signature"); } catch { /* storage can be disabled */ }
@@ -132,9 +131,8 @@
   async function loadModelInfo() {
     try {
       const info = await requestJson("/api/v1/model/info", {}, 6000);
-      contextsByTheme = info.contextos_por_tema || {};
       randomFramesByTheme = info.quadros_aleatorios_por_tema || {};
-      updateContextOptions(form.elements.tema.value, form.elements.contexto_id.value);
+      updateContextOptions(form.elements.tema.value);
       document.querySelector("#about-parameters").textContent = info.parametros_neurais?.toLocaleString("pt-BR") ?? "Não informado";
       document.querySelector("#about-strategy").textContent = info.estrategia_geracao || "Não informado";
       document.querySelector("#about-version").textContent = info.versao_gerador || "Não informado";
@@ -150,19 +148,13 @@
     }
   }
 
-  function updateContextOptions(theme, selectedId = "") {
+  function updateContextOptions(theme) {
     const select = form.elements.contexto_id;
     select.replaceChildren();
     select.append(element("option", "", "Contexto aleatório"));
     select.options[0].value = "";
-    const options = contextsByTheme[theme] || [];
-    for (const context of options) {
-      const option = element("option", "", context.label);
-      option.value = context.id;
-      select.append(option);
-    }
-    select.disabled = !OFFICIAL_THEMES.includes(theme) || options.length === 0;
-    select.value = options.some((item) => item.id === selectedId) ? selectedId : "";
+    select.value = "";
+    select.disabled = true;
     updateRandomContextPreview(theme);
   }
 
@@ -178,14 +170,13 @@
       const item = element("li", "", `${event.charAt(0).toLocaleUpperCase("pt-BR")}${event.slice(1)} — ${conflict}`);
       list.append(item);
     }
-    preview.hidden = !OFFICIAL_THEMES.includes(theme) || Boolean(form.elements.contexto_id.value) || list.children.length === 0;
+    preview.hidden = !OFFICIAL_THEMES.includes(theme) || list.children.length === 0;
   }
 
   function readRequest() {
     const theme = form.elements.tema.value.trim();
     const type = form.elements.tipo.value.trim();
     const difficulty = form.elements.dificuldade.value;
-    const contextId = form.elements.contexto_id.value || null;
     const quantityRaw = form.elements.quantidade.value;
     const seedRaw = form.elements.seed.value.trim();
     if (!theme) throw new Error("Informe o tema da missão.");
@@ -200,7 +191,7 @@
       if (seedValue > MAX_SEED) throw new Error("A seed deve ser menor ou igual a 9.223.372.036.854.775.807.");
       if (seedValue + BigInt(quantityRaw) - 1n > MAX_SEED) throw new Error("A seed não cobre toda a quantidade de missões solicitada.");
     }
-    return { tema: theme, tipo: type, dificuldade: difficulty, contexto_id: contextId, quantidade: Number(quantityRaw), seed: seedRaw || null };
+    return { tema: theme, tipo: type, dificuldade: difficulty, contexto_id: null, quantidade: Number(quantityRaw), seed: seedRaw || null };
   }
 
   function requestBody(request) {
@@ -251,6 +242,7 @@
       tag.append(copy); meta.append(tag);
     });
     meta.append(element("span", "meta-tag meta-seed", `Seed ${mission.seed}`));
+    if (mission.metadados?.motor) meta.append(element("span", "meta-tag", `Motor: ${mission.metadados.motor}`));
     const fieldList = element("div", "mission-fields");
     for (const [key, label] of fields.slice(4)) {
       const field = element("section", "mission-field");
@@ -483,12 +475,12 @@
       form.elements.tema.value = supported ? archived.tema : "";
       form.elements.tipo.value = supported ? archived.tipo : "";
       form.elements.dificuldade.value = supported ? difficulty : "M\u00e9dio";
-      updateContextOptions(supported ? archived.tema : "", typeof archived.contexto_id === "string" ? archived.contexto_id : "");
+      updateContextOptions(supported ? archived.tema : "");
       form.elements.quantidade.value = "1";
       form.elements.seed.value = String(entry.mission.seed);
       lastRequest = supported ? {
         tema: archived.tema, tipo: archived.tipo, dificuldade: difficulty,
-        contexto_id: form.elements.contexto_id.value || null, quantidade: 1, seed: entry.mission.seed,
+        contexto_id: null, quantidade: 1, seed: entry.mission.seed,
       } : null;
       if (!supported) {
         rerunActions.hidden = true;
@@ -524,22 +516,21 @@
   document.querySelector("#example-button").addEventListener("click", () => {
     showFormError("");
     const examples = {
-      "Fantasia": ["Explora\u00e7\u00e3o", "Dif\u00edcil", "floresta-criaturas", "15023"],
-      "Medieval": ["Diplomacia e intriga social", "M\u00e9dio", "sucessao-trono", "15024"],
-      "Fic\u00e7\u00e3o cient\u00edfica": ["Investiga\u00e7\u00e3o", "Dif\u00edcil", "anomalia-cosmica", "15025"],
-      "Futurista": ["Combate", "M\u00e9dio", "ia-descontrolada", "15026"],
+      "Fantasia": ["Explora\u00e7\u00e3o", "Dif\u00edcil", "15023"],
+      "Medieval": ["Diplomacia e intriga social", "M\u00e9dio", "15024"],
+      "Fic\u00e7\u00e3o cient\u00edfica": ["Investiga\u00e7\u00e3o", "Dif\u00edcil", "15025"],
+      "Futurista": ["Combate", "M\u00e9dio", "15026"],
     };
     const theme = OFFICIAL_THEMES.includes(form.elements.tema.value) ? form.elements.tema.value : "Fantasia";
-    const [type, difficulty, contextId, seed] = examples[theme];
+    const [type, difficulty, seed] = examples[theme];
     form.elements.tema.value = theme;
-    updateContextOptions(theme, contextId);
+    updateContextOptions(theme);
     form.elements.tipo.value = type;
     form.elements.dificuldade.value = difficulty;
     form.elements.seed.value = seed;
     form.elements.tema.focus();
   });
-  form.elements.tema.addEventListener("change", () => updateContextOptions(form.elements.tema.value, ""));
-  form.elements.contexto_id.addEventListener("change", () => updateRandomContextPreview(form.elements.tema.value));
+  form.elements.tema.addEventListener("change", () => updateContextOptions(form.elements.tema.value));
   document.querySelector("#quantity").addEventListener("input", updateGenerateLabel);
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
   resultsList.addEventListener("click", handleAction);

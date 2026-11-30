@@ -89,12 +89,19 @@ class QuestForgeHybrid:
         rng = random.Random(request.seed)
         context = interpret(request.theme, request.mission_type, request.description, request.universe, request.constraints)
         active_model = self.random_planner if mode == "random_weights" else self.planner
+        intent_override = None
+        if self.composition_mode == "combinatorial" and predefined_context and request.mission_type.casefold() == "sobrevivência":
+            # Recovery is reserved for a missing/lost entity; for other event
+            # kinds the neural selector chooses between safeguarding and escort.
+            if predefined_context.get("event_kind") != "missing":
+                intent_override = ["proteger", "transportar"]
         intent, probabilities = infer_intent(
             active_model, request.theme, request.mission_type, request.difficulty,
             request.description, request.universe, request.constraints, rng,
             use_neural=mode != "uniform",
             context_features=tuple(predefined_context["features"]) if predefined_context else (),
             avoid_intent=request.avoid_intent,
+            allowed_intents_override=intent_override,
         )
         knowledge = self.knowledge if self.knowledge is not None else load_knowledge()
         excluded = set(exclude_frame_ids or ())
@@ -106,11 +113,30 @@ class QuestForgeHybrid:
                 intent=intent, rng=rng, knowledge=knowledge, features=tuple(context["features"]),
                 excluded_frame_ids=excluded,
                 predefined_context=predefined_context,
+                allow_related_frame=self.composition_mode != "combinatorial",
             )
+            if (self.composition_mode == "combinatorial" and predefined_context
+                    and request.mission_type.casefold() == "sobrevivência"
+                    and bundle["plan"].intent == "transportar"
+                    and predefined_context.get("event_kind") != "missing"):
+                subject = str(predefined_context.get("subject", "")).casefold()
+                transportable_subject = any(role in subject for role in (
+                    "equipe", "grupo", "pessoa", "explorador", "tripula", "morador", "colono",
+                    "caravana", "mensageiro", "viajante", "representante", "sobrevivente"))
+                if not transportable_subject:
+                    # Transportation needs a person or group grounded in the
+                    # selected event; otherwise survival protection is the
+                    # compatible response the semantic layer can support.
+                    bundle["plan"].intent = "proteger"
+            # Type-level safeguards inside the semantic planner can narrow the
+            # neural proposal (for example, diplomacy excludes an investigation).
+            # The composer must follow the realized plan intent, never the rejected
+            # pre-safeguard proposal.
+            intent = bundle["plan"].intent
             composition = None
             if self.composition_mode == "combinatorial":
                 bundle, composition = compose_narrative(bundle, intent=intent, rng=rng,
-                    context=predefined_context, difficulty=request.difficulty)
+                    context=predefined_context, difficulty=request.difficulty, seed=request.seed)
             plan, narrative = bundle["plan"], bundle["narrative"]
             request_intents = allowed_intents_for_type(request.mission_type)
             is_official_intrigue = request.mission_type.casefold() == "diplomacia e intriga social"
@@ -143,6 +169,7 @@ class QuestForgeHybrid:
                 motivation=narrative.get("motivation","") if composition else "",
                 consequence=narrative.get("consequence","") if composition else "",
                 purpose=composition["strategy"] if composition else "",
+                obstacles=tuple(narrative.get("difficulty_plan", {}).get("obstacles", ())) if composition else None,
             )
             causal_errors = validate_causal_plan(causal_plan)
             fields = realize(

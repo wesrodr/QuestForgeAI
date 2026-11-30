@@ -62,16 +62,16 @@
                     <option value="Fácil">Fácil</option><option value="Médio" selected>Médio</option><option value="Difícil">Difícil</option>
                   </select>
                 </div>
-                <div class="field field-wide">
-                  <label for="mission-context">Contexto da missão <span class="optional-label">(opcional)</span></label>
-                  <select id="mission-context" name="contexto_id" disabled>
+                <div class="field field-wide context-field" id="context-field" tabindex="0" aria-describedby="random-context-preview">
+                  <label for="mission-context">Contexto da missão</label>
+                  <select id="mission-context" name="contexto_id" disabled aria-label="Contexto aleatório, definido automaticamente">
                     <option value="" selected>Contexto aleatório</option>
                   </select>
-                  <details class="random-context-preview" id="random-context-preview" hidden>
-                    <summary>Ver cenários que podem sair no modo aleatório</summary>
-                    <p>Com “Contexto aleatório”, a IA pode escolher um destes acontecimentos e conflitos do tema:</p>
+                  <div class="random-context-preview" id="random-context-preview" role="tooltip" hidden>
+                    <strong>Cenários possíveis neste tema</strong>
+                    <p>O contexto será escolhido automaticamente ao gerar a missão:</p>
                     <ul id="random-context-list"></ul>
-                  </details>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="quantity">Quantidade (1 a 5)</label>
