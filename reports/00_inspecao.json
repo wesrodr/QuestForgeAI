@@ -1,0 +1,39 @@
+{
+  "phase": 0,
+  "date": "2026-11-30",
+  "mode": "read_only_inspection",
+  "branch": "etapa32-integridade-transformer",
+  "model": {
+    "preset": "V4-A",
+    "layers": 8,
+    "heads": 8,
+    "embedding_dim": 384,
+    "context": 512,
+    "vocab": 4096,
+    "parameters": 15970048,
+    "position_embedding": "learned absolute; same 0..T-1 positions per batch",
+    "causal_mask": "lower-triangular attention buffer",
+    "padding_mask": false,
+    "kv_cache": false,
+    "loss": "causal cross entropy; ignore_index=-100"
+  },
+  "tokenizer": {
+    "type": "byte-level BPE",
+    "byte_fallback": true,
+    "unicode_normalization": "none",
+    "special_ids": {"TEMA": 256, "DIFICULDADE": 257, "TIPO": 258, "TITULO": 259, "CONTEXTO": 260, "OBJETIVO": 261, "OBSTACULO": 262, "RECOMPENSA": 263, "FIM": 264},
+    "unknown_token": false
+  },
+  "mission_data_counts": {"train": 400, "validation": 50, "reserved_test": 50, "test_text_opened": false},
+  "confirmed_issues": [
+    "mission target mask excludes the [TITULO] token due to off-by-one",
+    "no left-padding mask/position_ids; no batch generation",
+    "public sampling API has no explicit seed",
+    "Stage 31 prompt leaks the current CONTEXTO target into its plan input",
+    "Stage 31 integral target repeats prompt metadata and includes the full mission",
+    "no KV-cache",
+    "existing V4 training uses FP32 and has no GradScaler"
+  ],
+  "training_started": false,
+  "checkpoint_modified": false
+}
