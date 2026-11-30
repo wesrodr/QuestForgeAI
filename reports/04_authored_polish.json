@@ -1,0 +1,2074 @@
+{
+  "n": 20,
+  "checkpoint": "checkpoints\\etapa32\\authored_polish_2026-11-30\\best.pt",
+  "checkpoint_sha256": "4fd7209e715523afa52282aef8b7115b8e3237e174b254b24d913cbbaa41ac9d",
+  "validation_source": "authored 50-row validation split; 20 examples; reserved authored test never opened",
+  "seed_base": 850000,
+  "decode": {
+    "temperature": 0.7,
+    "top_k": 40,
+    "top_p": 0.9,
+    "repetition": 1.08
+  },
+  "distinct_field_sets": {
+    "integral": 20,
+    "fieldwise": 20
+  },
+  "elapsed_seconds": 36.75359859998571,
+  "records": [
+    {
+      "source_record": "Q013",
+      "family": "legacy-F13",
+      "seed": 850000,
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "A magia dos suprimentos",
+          "CONTEXTO": "Uma nave espacial se esconde ao final.",
+          "OBJETIVO": "Seguir os sinais e evidências querem perdidos.",
+          "OBSTACULO": "O grupo inimigo foi roubada e a cidade pode mudar quando o fino pode ser aberto.",
+          "RECOMPENSA": "Calenso."
+        },
+        "raw_neural": "[TITULO] A magia dos suprimentos\n[CONTEXTO] Uma nave espacial se esconde ao final.\n[OBJETIVO] Seguir os sinais e evidências querem perdidos.\n[OBSTACULO] O grupo inimigo foi roubada e a cidade pode mudar quando o fino pode ser aberto.\n[RECOMPENSA] Calenso.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850000,
+          "prompt_tokens": 87,
+          "generated_tokens": 74,
+          "latency_seconds": 1.4038507000077516,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Fantasia",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "- Futurista"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Fantasia\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Futurista\n[RECOMPENSA] - Futurista\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850000,
+          "prompt_tokens": 87,
+          "generated_tokens": 38,
+          "latency_seconds": 0.28174920001765713,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.04950490000192076
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 5,
+              "latency_seconds": 0.054876399983186275
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.05143990000942722
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.061528899997938424
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.06323710002470762
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q030",
+      "family": "legacy-F30",
+      "seed": 850001,
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "O trajeto mágico",
+          "CONTEXTO": "Uma armada de carros de carrões de uma margem exige em decisões.",
+          "OBJETIVO": "Comparar os sinais por entregas e manter a equipe tático.",
+          "OBSTACULO": "A floresta pode ser verificada, mas a posição permanece incerta.",
+          "RECOMPENSA": "Calendário reservado."
+        },
+        "raw_neural": "[TITULO] O trajeto mágico\n[CONTEXTO] Uma armada de carros de carrões de uma margem exige em decisões.\n[OBJETIVO] Comparar os sinais por entregas e manter a equipe tático.\n[OBSTACULO] A floresta pode ser verificada, mas a posição permanece incerta.\n[RECOMPENSA] Calendário reservado.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850001,
+          "prompt_tokens": 89,
+          "generated_tokens": 91,
+          "latency_seconds": 1.2922510999487713,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": true,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Futurista",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Futurista encantada",
+          "RECOMPENSA": "kit de três saqueiros"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Futurista\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Futurista encantada\n[RECOMPENSA] kit de três saqueiros\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850001,
+          "prompt_tokens": 89,
+          "generated_tokens": 45,
+          "latency_seconds": 0.37859079998452216,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06023750000167638
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.06063010002253577
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.052236299961805344
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 8,
+              "latency_seconds": 0.09286390000488609
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.11146639997605234
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q037",
+      "family": "legacy-F37",
+      "seed": 850002,
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "A floresta encantada",
+          "CONTEXTO": "Uma estação espacial desapareceu durante a viagem.",
+          "OBJETIVO": "Retirar a ponte equipe com o sinal de vigor e registrar sua posição.",
+          "OBSTACULO": "O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+          "RECOMPENSA": "Acesso ao castelo do painel de peixes de água cantam comunitária."
+        },
+        "raw_neural": "[TITULO] A floresta encantada\n[CONTEXTO] Uma estação espacial desapareceu durante a viagem.\n[OBJETIVO] Retirar a ponte equipe com o sinal de vigor e registrar sua posição.\n[OBSTACULO] O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[RECOMPENSA] Acesso ao castelo do painel de peixes de água cantam comunitária.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850002,
+          "prompt_tokens": 89,
+          "generated_tokens": 116,
+          "latency_seconds": 2.704591999994591,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "kitchit de uma escola de nave."
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Medieval\n[OBJETIVO] - Futurista\n[OBSTACULO] - Futurista\n[RECOMPENSA] kitchit de uma escola de nave.\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850002,
+          "prompt_tokens": 89,
+          "generated_tokens": 49,
+          "latency_seconds": 0.49099500000011176,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.0672535999910906
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.08554900001036003
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.0726707000285387
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.06779880000976846
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 15,
+              "latency_seconds": 0.19645590003347024
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q053",
+      "family": "legacy-F13",
+      "seed": 850003,
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "A coleta de camba",
+          "CONTEXTO": "Uma coruja salvo foi encontrado na rota dos moradores.",
+          "OBJETIVO": "Recuperar os sinais de vida e registrar cada grupo.",
+          "OBSTACULO": "O vento apaga as plantas mudam a cada ruído.",
+          "RECOMPENSA": "módulo de coleta"
+        },
+        "raw_neural": "[TITULO] A coleta de camba\n[CONTEXTO] Uma coruja salvo foi encontrado na rota dos moradores.\n[OBJETIVO] Recuperar os sinais de vida e registrar cada grupo.\n[OBSTACULO] O vento apaga as plantas mudam a cada ruído.\n[RECOMPENSA] módulo de coleta\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850003,
+          "prompt_tokens": 89,
+          "generated_tokens": 73,
+          "latency_seconds": 1.1731519000022672,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": true,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850003,
+          "prompt_tokens": 89,
+          "generated_tokens": 56,
+          "latency_seconds": 0.5512138999765739,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.11696269997628406
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.11099119996652007
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.09385780000593513
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.10730340000009164
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.12086179998004809
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q070",
+      "family": "legacy-F30",
+      "seed": 850004,
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "A praça detes",
+          "CONTEXTO": "Um exército inimigo cerca o calor de uma fortaleza.",
+          "OBJETIVO": "Definir uma rota verificada e reversíveis comunitários de transferência.",
+          "OBSTACULO": "O grupo foi removida a quem foi interrompido.",
+          "RECOMPENSA": "Registro do reino"
+        },
+        "raw_neural": "[TITULO] A praça detes\n[CONTEXTO] Um exército inimigo cerca o calor de uma fortaleza.\n[OBJETIVO] Definir uma rota verificada e reversíveis comunitários de transferência.\n[OBSTACULO] O grupo foi removida a quem foi interrompido.\n[RECOMPENSA] Registro do reino\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850004,
+          "prompt_tokens": 93,
+          "generated_tokens": 77,
+          "latency_seconds": 1.0598123999661766,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850004,
+          "prompt_tokens": 93,
+          "generated_tokens": 56,
+          "latency_seconds": 0.5091135000111535,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09168130002217367
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.0961018999805674
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.09831390000181273
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.1240747999981977
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.09783039998728782
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q077",
+      "family": "legacy-F37",
+      "seed": 850005,
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "A ponte do Norte - Ficção Científica",
+          "CONTEXTO": "Uma ponte tem uma ponte de ponte manipula antes que a coroa altera em localização.",
+          "OBJETIVO": "Retirar a rota e a rota segura a segura em segurança.",
+          "OBSTACULO": "A rota confirmada da comunidade de pedra a redada por dentro.",
+          "RECOMPENSA": "Mapa de reserva"
+        },
+        "raw_neural": "[TITULO] A ponte do Norte - Ficção Científica\n[CONTEXTO] Uma ponte tem uma ponte de ponte manipula antes que a coroa altera em localização.\n[OBJETIVO] Retirar a rota e a rota segura a segura em segurança.\n[OBSTACULO] A rota confirmada da comunidade de pedra a redada por dentro.\n[RECOMPENSA] Mapa de reserva\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850005,
+          "prompt_tokens": 94,
+          "generated_tokens": 97,
+          "latency_seconds": 1.561433999973815,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "kitôme de uma chave de cestos."
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] kitôme de uma chave de cestos.\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850005,
+          "prompt_tokens": 94,
+          "generated_tokens": 62,
+          "latency_seconds": 0.5704837000230327,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09666139999171719
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.09613009996246547
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.10099619999527931
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.10395459999563172
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 15,
+              "latency_seconds": 0.17157000000588596
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q092",
+      "family": "legacy-F13",
+      "seed": 850006,
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "A ponte de Evacuação das Lanternas - Medieval",
+          "CONTEXTO": "Uma nave espacial desapareceu antes da serra equipe separar antes do local.",
+          "OBJETIVO": "Retirar o sinal e registrar a rota de continuidade.",
+          "OBSTACULO": "O percurso foi mapa por três pontos da aldeia.",
+          "RECOMPENSA": "bloqueial de reserva."
+        },
+        "raw_neural": "[TITULO] A ponte de Evacuação das Lanternas - Medieval\n[CONTEXTO] Uma nave espacial desapareceu antes da serra equipe separar antes do local.\n[OBJETIVO] Retirar o sinal e registrar a rota de continuidade.\n[OBSTACULO] O percurso foi mapa por três pontos da aldeia.\n[RECOMPENSA] bloqueial de reserva.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850006,
+          "prompt_tokens": 84,
+          "generated_tokens": 92,
+          "latency_seconds": 1.3096376999747008,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": true,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Medieval",
+          "RECOMPENSA": "- Medieval"
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Medieval\n[OBJETIVO] - Futurista\n[OBSTACULO] - Medieval\n[RECOMPENSA] - Medieval\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850006,
+          "prompt_tokens": 84,
+          "generated_tokens": 41,
+          "latency_seconds": 0.3473012000322342,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.060019200027454644
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.0616440000012517
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.07869759999448434
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.07620949996635318
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.06947590003255755
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q114",
+      "family": "legacy-F37",
+      "seed": 850007,
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "A água para omes",
+          "CONTEXTO": "Uma tempestade de passagens de carga.",
+          "OBJETIVO": "Comparar rotas e registrar a caixa.",
+          "OBSTACULO": "O terreno pesadores, que há prazo e a posição permanece uma alternativa.",
+          "RECOMPENSA": "Mapa de energia para o mapa verificado."
+        },
+        "raw_neural": "[TITULO] A água para omes\n[CONTEXTO] Uma tempestade de passagens de carga.\n[OBJETIVO] Comparar rotas e registrar a caixa.\n[OBSTACULO] O terreno pesadores, que há prazo e a posição permanece uma alternativa.\n[RECOMPENSA] Mapa de energia para o mapa verificado.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850007,
+          "prompt_tokens": 91,
+          "generated_tokens": 78,
+          "latency_seconds": 1.127578999963589,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Medieval",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "- Medieval"
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Medieval\n[OBJETIVO] - Medieval\n[OBSTACULO] - Futurista\n[RECOMPENSA] - Medieval\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850007,
+          "prompt_tokens": 91,
+          "generated_tokens": 41,
+          "latency_seconds": 0.35747769998852164,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06443779997061938
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.07389090000651777
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.08573960000649095
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.06611730001168326
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.06604050000896677
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q127",
+      "family": "legacy-F13",
+      "seed": 850008,
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error"
+        ],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "O museuta da pista do Cedro - Futurista",
+          "CONTEXTO": "Um enxame de água apaga os sinais de uma roda abandonada.",
+          "OBJETIVO": "Reperar a caravana segura e abrigo.",
+          "OBSTACULO": "A floresta está em equipe seca e as portas que muda de a lua.",
+          "RECOMPENSA": "Mapa revisado."
+        },
+        "raw_neural": "[TITULO] O museuta da pista do Cedro - Futurista\n[CONTEXTO] Um enxame de água apaga os sinais de uma roda abandonada.\n[OBJETIVO] Reperar a caravana segura e abrigo.\n[OBSTACULO] A floresta está em equipe seca e as portas que muda de a lua.\n[RECOMPENSA] Mapa revisado.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850008,
+          "prompt_tokens": 86,
+          "generated_tokens": 87,
+          "latency_seconds": 1.2782709999592043,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "- Futurista"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Medieval\n[OBJETIVO] - Futurista\n[OBSTACULO] - Futurista\n[RECOMPENSA] - Futurista\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850008,
+          "prompt_tokens": 86,
+          "generated_tokens": 41,
+          "latency_seconds": 0.32599819998722523,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06679730000905693
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.06843129999469966
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.06295250001130626
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.06309609999880195
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.06363350001629442
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q149",
+      "family": "legacy-F37",
+      "seed": 850009,
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "Rota de Arven - Futurista",
+          "CONTEXTO": "Uma tempestade atende o grupo por baseadas do arquivo.",
+          "OBJETIVO": "Definir uma rota conforme o grupo.",
+          "OBSTACULO": "O vento muda de vigor e a mineração precisa ser moderado.",
+          "RECOMPENSA": "Acesso para a rota do artesão."
+        },
+        "raw_neural": "[TITULO] Rota de Arven - Futurista\n[CONTEXTO] Uma tempestade atende o grupo por baseadas do arquivo.\n[OBJETIVO] Definir uma rota conforme o grupo.\n[OBSTACULO] O vento muda de vigor e a mineração precisa ser moderado.\n[RECOMPENSA] Acesso para a rota do artesão.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850009,
+          "prompt_tokens": 91,
+          "generated_tokens": 82,
+          "latency_seconds": 1.1162516999756917,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Futurista",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "- Futurista"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Futurista\n[OBJETIVO] - Futurista\n[OBSTACULO] - Futurista\n[RECOMPENSA] - Futurista\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850009,
+          "prompt_tokens": 91,
+          "generated_tokens": 41,
+          "latency_seconds": 0.33367720001842827,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.060205699992366135
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.06611869996413589
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.07149070000741631
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.0664087999612093
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.06818150001345202
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q156",
+      "family": "batchL001-F06",
+      "seed": 850010,
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Combate",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Combate",
+          "TITULO": "O relógio de uma aldeia",
+          "CONTEXTO": "Uma rede digital foi encontrada e o reino não pode ser retomada.",
+          "OBJETIVO": "Reduzir a rota e registrar o portão.",
+          "OBSTACULO": "O vento apaga as árvores mudam para o final.",
+          "RECOMPENSA": "mapa reversão do reino."
+        },
+        "raw_neural": "[TITULO] O relógio de uma aldeia\n[CONTEXTO] Uma rede digital foi encontrada e o reino não pode ser retomada.\n[OBJETIVO] Reduzir a rota e registrar o portão.\n[OBSTACULO] O vento apaga as árvores mudam para o final.\n[RECOMPENSA] mapa reversão do reino.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850010,
+          "prompt_tokens": 89,
+          "generated_tokens": 76,
+          "latency_seconds": 1.213878599985037,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Combate",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850010,
+          "prompt_tokens": 89,
+          "generated_tokens": 56,
+          "latency_seconds": 0.6120430000009947,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.11569529998814687
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.19176870002411306
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.11002179997740313
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.09676019998732954
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.09637549996841699
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q160",
+      "family": "batchL001-F10",
+      "seed": 850011,
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "A caravana de carga",
+          "CONTEXTO": "Uma caravana de poeira limperadores e a caixa de pedra.",
+          "OBJETIVO": "Derrotar o portão e a caixa deixa a fumaça.",
+          "OBSTACULO": "O portão prevê usa operacional e a caixa do centro.",
+          "RECOMPENSA": "mapa para a caixa."
+        },
+        "raw_neural": "[TITULO] A caravana de carga\n[CONTEXTO] Uma caravana de poeira limperadores e a caixa de pedra.\n[OBJETIVO] Derrotar o portão e a caixa deixa a fumaça.\n[OBSTACULO] O portão prevê usa operacional e a caixa do centro.\n[RECOMPENSA] mapa para a caixa.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850011,
+          "prompt_tokens": 85,
+          "generated_tokens": 78,
+          "latency_seconds": 1.0159932999522425,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Combate",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Medieval",
+          "OBSTACULO": "- Medieval de todos dizem o mesmo dia.",
+          "RECOMPENSA": "kit de filtro"
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Medieval\n[OBJETIVO] - Medieval\n[OBSTACULO] - Medieval de todos dizem o mesmo dia.\n[RECOMPENSA] kit de filtro\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850011,
+          "prompt_tokens": 85,
+          "generated_tokens": 51,
+          "latency_seconds": 0.47885780001524836,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06586599996080622
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.0654462999664247
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.062017599993851036
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 14,
+              "latency_seconds": 0.1777898999862373
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 8,
+              "latency_seconds": 0.10653049999382347
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q177",
+      "family": "batchL002-F02",
+      "seed": 850012,
+      "request": {
+        "theme": "Contemporâneo",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "A pedra decora",
+          "CONTEXTO": "Uma nave espacial foi roubada e manter uma rota de março.",
+          "OBJETIVO": "Apurar a roda que continua ao grupo e a janela que viu a rota encantada.",
+          "OBSTACULO": "O coral principal está dispo e a roda precisa o que mantém um ponto de carrinhos.",
+          "RECOMPENSA": "Calendário de incerto para o coral e localizar a roda."
+        },
+        "raw_neural": "[TITULO] A pedra decora\n[CONTEXTO] Uma nave espacial foi roubada e manter uma rota de março.\n[OBJETIVO] Apurar a roda que continua ao grupo e a janela que viu a rota encantada.\n[OBSTACULO] O coral principal está dispo e a roda precisa o que mantém um ponto de carrinhos.\n[RECOMPENSA] Calendário de incerto para o coral e localizar a roda.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850012,
+          "prompt_tokens": 92,
+          "generated_tokens": 105,
+          "latency_seconds": 1.5139902000082657,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Cobrevimentos de horários móveis",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Fantasia",
+          "RECOMPENSA": "- Futurista do vilarejo"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Cobrevimentos de horários móveis\n[OBJETIVO] - Futurista\n[OBSTACULO] - Fantasia\n[RECOMPENSA] - Futurista do vilarejo\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850012,
+          "prompt_tokens": 92,
+          "generated_tokens": 50,
+          "latency_seconds": 0.48830710002221167,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.05581509997136891
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 12,
+              "latency_seconds": 0.13813029997982085
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.08311559999128804
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 5,
+              "latency_seconds": 0.06618039996828884
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 11,
+              "latency_seconds": 0.14370959997177124
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q188",
+      "family": "batchL002-F13",
+      "seed": 850013,
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Investigação",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "A cópia",
+          "CONTEXTO": "Uma sala de curação bloqueia o portão da colônia e dos jardins.",
+          "OBJETIVO": "Cruzar os sinais da torre.",
+          "OBSTACULO": "A água de salvo permanece a melodia.",
+          "RECOMPENSA": "Vensola de pedra"
+        },
+        "raw_neural": "[TITULO] A cópia\n[CONTEXTO] Uma sala de curação bloqueia o portão da colônia e dos jardins.\n[OBJETIVO] Cruzar os sinais da torre.\n[OBSTACULO] A água de salvo permanece a melodia.\n[RECOMPENSA] Vensola de pedra\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850013,
+          "prompt_tokens": 86,
+          "generated_tokens": 67,
+          "latency_seconds": 0.9333067999687046,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Fantasia",
+          "DIFICULDADE": "Média",
+          "TIPO": "Investigação",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Fantasia",
+          "RECOMPENSA": "- Fantasia"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Medieval\n[OBJETIVO] - Futurista\n[OBSTACULO] - Fantasia\n[RECOMPENSA] - Fantasia\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850013,
+          "prompt_tokens": 86,
+          "generated_tokens": 38,
+          "latency_seconds": 0.36160210001980886,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.0520558999851346
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.06682950002141297
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.07601720001548529
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 5,
+              "latency_seconds": 0.08150279999244958
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 5,
+              "latency_seconds": 0.08398339996347204
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q195",
+      "family": "batchL002-F20",
+      "seed": 850014,
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "O reino de uma tecnologia experimental",
+          "CONTEXTO": "Uma tenta está emobras sem separar concumentos, mas a copção não foi encontrada.",
+          "OBJETIVO": "Comparar um ponto de transferência e registrar o que separar.",
+          "OBSTACULO": "A rota continua muda o castelo e a cada curta pode avançar a próxima sem responder antes da próxima.",
+          "RECOMPENSA": "Acordo de controle de reserva para o reino."
+        },
+        "raw_neural": "[TITULO] O reino de uma tecnologia experimental\n[CONTEXTO] Uma tenta está emobras sem separar concumentos, mas a copção não foi encontrada.\n[OBJETIVO] Comparar um ponto de transferência e registrar o que separar.\n[OBSTACULO] A rota continua muda o castelo e a cada curta pode avançar a próxima sem responder antes da próxima.\n[RECOMPENSA] Acordo de controle de reserva para o reino.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850014,
+          "prompt_tokens": 89,
+          "generated_tokens": 111,
+          "latency_seconds": 1.6880270999972709,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": true,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Difícil",
+          "TIPO": "Investigação",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Futurista",
+          "OBJETIVO": "- Medievalidades rebelaram no final.",
+          "OBSTACULO": "kit de símbolos",
+          "RECOMPENSA": "kit de transferência"
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Futurista\n[OBJETIVO] - Medievalidades rebelaram no final.\n[OBSTACULO] kit de símbolos\n[RECOMPENSA] kit de transferência\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850014,
+          "prompt_tokens": 89,
+          "generated_tokens": 54,
+          "latency_seconds": 0.6947483000112697,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.06204819999402389
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.07301220000954345
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 15,
+              "latency_seconds": 0.22552410000935197
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 8,
+              "latency_seconds": 0.22840560000622645
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 8,
+              "latency_seconds": 0.10453539999434724
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q201",
+      "family": "L003-F001",
+      "seed": 850015,
+      "request": {
+        "theme": "Contemporâneo",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "A cidade",
+          "CONTEXTO": "Um curso de taperação experimental com montanhas",
+          "OBJETIVO": "Criar a trilha até a chegada do castelo e manter a rota segura o viltro.",
+          "OBSTACULO": "As pistas da cidade apontam para roblizar os grupos diferentes.",
+          "RECOMPENSA": "Após a condição de sucesso ser confirmada, a localização protegida."
+        },
+        "raw_neural": "[TITULO] A cidade\n[CONTEXTO] Um curso de taperação experimental com montanhas\n[CONTEXTO] Uma ponte conjunta cobre uma rota de carga para o grupo.\n[OBJETIVO] Criar a trilha até a chegada do castelo e manter a rota segura o viltro.\n[OBSTACULO] As pistas da cidade apontam para roblizar os grupos diferentes.\n[RECOMPENSA] Após a condição de sucesso ser confirmada, a localização protegida.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850015,
+          "prompt_tokens": 93,
+          "generated_tokens": 121,
+          "latency_seconds": 1.8301612000213936,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Fácil",
+          "TIPO": "Exploração",
+          "TITULO": "- Medieval",
+          "CONTEXTO": "- Fantasia",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Futeão ronda"
+        },
+        "raw_neural": "[TITULO] - Medieval\n[CONTEXTO] - Fantasia\n[OBJETIVO] - Futurista\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Futeão ronda\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850015,
+          "prompt_tokens": 93,
+          "generated_tokens": 44,
+          "latency_seconds": 0.39043430000310764,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.061958500009495765
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 5,
+              "latency_seconds": 0.05237450002459809
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.06789639999624342
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.12280429998645559
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 7,
+              "latency_seconds": 0.08403379999799654
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q209",
+      "family": "L003-F009",
+      "seed": 850016,
+      "request": {
+        "theme": "Contemporâneo",
+        "mission_type": "Sobrevivência",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": false,
+        "errors": [
+          "agreement_or_interpolation_error"
+        ],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Média",
+          "TIPO": "Sobrevivência",
+          "TITULO": "O elevador de um planeta",
+          "CONTEXTO": "Um símbolo de cores vibram uma lua comunitária.",
+          "OBJETIVO": "Distribuir os pistas e traçar as passagens.",
+          "OBSTACULO": "A janela se aproximou e o grupo não entra a cada janela.",
+          "RECOMPENSA": "Isolanetária com os campostas e a posição do final."
+        },
+        "raw_neural": "[TITULO] O elevador de um planeta\n[CONTEXTO] Um símbolo de cores vibram uma lua comunitária.\n[OBJETIVO] Distribuir os pistas e traçar as passagens.\n[OBSTACULO] A janela se aproximou e o grupo não entra a cada janela.\n[RECOMPENSA] Isolanetária com os campostas e a posição do final.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850016,
+          "prompt_tokens": 88,
+          "generated_tokens": 85,
+          "latency_seconds": 1.1951140000019222,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Contemporâneo",
+          "DIFICULDADE": "Média",
+          "TIPO": "Sobrevivência",
+          "TITULO": "- Futurista",
+          "CONTEXTO": "- Fantasia",
+          "OBJETIVO": "- Fantasia",
+          "OBSTACULO": "- Futurista do Norte - Medieval",
+          "RECOMPENSA": "- Fantasia"
+        },
+        "raw_neural": "[TITULO] - Futurista\n[CONTEXTO] - Fantasia\n[OBJETIVO] - Fantasia\n[OBSTACULO] - Futurista do Norte - Medieval\n[RECOMPENSA] - Fantasia\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850016,
+          "prompt_tokens": 88,
+          "generated_tokens": 47,
+          "latency_seconds": 0.39922720001777634,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 6,
+              "latency_seconds": 0.05977870000060648
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 5,
+              "latency_seconds": 0.052499799989163876
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 5,
+              "latency_seconds": 0.05311119998805225
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 15,
+              "latency_seconds": 0.17485329997725785
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 5,
+              "latency_seconds": 0.05785049998667091
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q232",
+      "family": "L003-F032",
+      "seed": 850017,
+      "request": {
+        "theme": "Ficção Científica",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "O sistema de vida",
+          "CONTEXTO": "Uma nave espacial desapareceu na caravana do final.",
+          "OBJETIVO": "Registrar a sequência dos sinais da caixa, o vento e mantém um arco de luz.",
+          "OBSTACULO": "A praça muda o castelo e o vento só pode ser encerrado.",
+          "RECOMPENSA": "Titômetro de uso com atualizado."
+        },
+        "raw_neural": "[TITULO] O sistema de vida\n[CONTEXTO] Uma nave espacial desapareceu na caravana do final.\n[OBJETIVO] Registrar a sequência dos sinais da caixa, o vento e mantém um arco de luz.\n[OBSTACULO] A praça muda o castelo e o vento só pode ser encerrado.\n[RECOMPENSA] Titômetro de uso com atualizado.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850017,
+          "prompt_tokens": 100,
+          "generated_tokens": 93,
+          "latency_seconds": 1.357736100035254,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Ficção Científica",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Ficção Científica",
+          "OBJETIVO": "- Ficção Científica",
+          "OBSTACULO": "- Ficção Científica",
+          "RECOMPENSA": "- Ficção Científica"
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Ficção Científica\n[OBJETIVO] - Ficção Científica\n[OBSTACULO] - Ficção Científica\n[RECOMPENSA] - Ficção Científica\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850017,
+          "prompt_tokens": 100,
+          "generated_tokens": 56,
+          "latency_seconds": 0.5784500999725424,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09819739998783916
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 9,
+              "latency_seconds": 0.12355349998688325
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 9,
+              "latency_seconds": 0.12536659999750555
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 9,
+              "latency_seconds": 0.11096800002269447
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 9,
+              "latency_seconds": 0.11892259999876842
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q234",
+      "family": "L003-F034",
+      "seed": 850018,
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Exploração",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "A rota do celeiro",
+          "CONTEXTO": "Uma caravana comercial desapareceu na rota.",
+          "OBJETIVO": "Identificar as referências da caravana comercial, mas uma roda precisa ser encerrada.",
+          "OBSTACULO": "O sistema foi retomada por baixo e a alternativa pode ser revê-lo.",
+          "RECOMPENSA": "Mapa de passagem"
+        },
+        "raw_neural": "[TITULO] A rota do celeiro\n[CONTEXTO] Uma caravana comercial desapareceu na rota.\n[OBJETIVO] Identificar as referências da caravana comercial, mas uma roda precisa ser encerrada.\n[OBSTACULO] O sistema foi retomada por baixo e a alternativa pode ser revê-lo.\n[RECOMPENSA] Mapa de passagem\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850018,
+          "prompt_tokens": 92,
+          "generated_tokens": 83,
+          "latency_seconds": 1.203547500015702,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Futurista",
+          "DIFICULDADE": "Média",
+          "TIPO": "Exploração",
+          "TITULO": "- Fantasia",
+          "CONTEXTO": "- Futurista",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "- Futurista"
+        },
+        "raw_neural": "[TITULO] - Fantasia\n[CONTEXTO] - Futurista\n[OBJETIVO] - Futurista\n[OBSTACULO] - Futurista\n[RECOMPENSA] - Futurista\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850018,
+          "prompt_tokens": 92,
+          "generated_tokens": 40,
+          "latency_seconds": 0.30603809998137876,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 5,
+              "latency_seconds": 0.05008840002119541
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.06330219999654219
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.06591609999304637
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.06240929994964972
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 6,
+              "latency_seconds": 0.06317520001903176
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": true
+        },
+        "strict_plan_anchor_pass": false
+      }
+    },
+    {
+      "source_record": "Q248",
+      "family": "L003-F048",
+      "seed": 850019,
+      "request": {
+        "theme": "Medieval",
+        "mission_type": "Diplomacia e intriga social",
+        "difficulty": "Média"
+      },
+      "integral": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "A rota de trilhas",
+          "CONTEXTO": "Uma rede divide diferentes de limites em grinhos e localizar o que se aproxima a cobração.",
+          "OBJETIVO": "Criar termos sobre os ciclos e responsabilidades, estabelecer uma alternativa.",
+          "OBSTACULO": "A rota fica pendente e as prioridades não permite iniciar a linha.",
+          "RECOMPENSA": "Acesso para a aldeia."
+        },
+        "raw_neural": "[TITULO] A rota de trilhas\n[CONTEXTO] Uma rede divide diferentes de limites em grinhos e localizar o que se aproxima a cobração.\n[OBJETIVO] Criar termos sobre os ciclos e responsabilidades, estabelecer uma alternativa.\n[OBSTACULO] A rota fica pendente e as prioridades não permite iniciar a linha.\n[RECOMPENSA] Acesso para a aldeia.\n[FIM]",
+        "stats": {
+          "mode": "integral",
+          "seed": 850019,
+          "prompt_tokens": 92,
+          "generated_tokens": 105,
+          "latency_seconds": 1.6158775000367314,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": []
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": false,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      },
+      "fieldwise": {
+        "source": "transformer",
+        "accepted": true,
+        "errors": [],
+        "fields": {
+          "TEMA": "Medieval",
+          "DIFICULDADE": "Média",
+          "TIPO": "Diplomacia e intriga social",
+          "TITULO": "- Ficção Científica",
+          "CONTEXTO": "- Medieval",
+          "OBJETIVO": "- Futurista",
+          "OBSTACULO": "- Futurista",
+          "RECOMPENSA": "kit de habita de uma escola."
+        },
+        "raw_neural": "[TITULO] - Ficção Científica\n[CONTEXTO] - Medieval\n[OBJETIVO] - Futurista\n[OBSTACULO] - Futurista\n[RECOMPENSA] kit de habita de uma escola.\n[FIM]",
+        "stats": {
+          "mode": "fieldwise",
+          "seed": 850019,
+          "prompt_tokens": 92,
+          "generated_tokens": 51,
+          "latency_seconds": 0.4948947000084445,
+          "context_respected": true,
+          "fim_emitted": true,
+          "field_stats": [
+            {
+              "field": "TITULO",
+              "tokens": 9,
+              "latency_seconds": 0.09441089996835217
+            },
+            {
+              "field": "CONTEXTO",
+              "tokens": 6,
+              "latency_seconds": 0.07961189997149631
+            },
+            {
+              "field": "OBJETIVO",
+              "tokens": 6,
+              "latency_seconds": 0.0763332000351511
+            },
+            {
+              "field": "OBSTACULO",
+              "tokens": 6,
+              "latency_seconds": 0.07696279999800026
+            },
+            {
+              "field": "RECOMPENSA",
+              "tokens": 13,
+              "latency_seconds": 0.16628200002014637
+            }
+          ]
+        },
+        "strict_plan_anchor_checks": {
+          "context_anchor": false,
+          "objective_anchor": false,
+          "obstacle_goal_link": true,
+          "reward_goal_lexical_link": false
+        },
+        "strict_plan_anchor_pass": false
+      }
+    }
+  ],
+  "anchor_audit_note": "Post-hoc conservative lexical-anchor audit against compact plan slots. Heuristic only; not a semantic validator or human quality rating.",
+  "schema_lint_acceptance_before_strict_anchor_guard": {
+    "integral": 18,
+    "fieldwise": 20
+  },
+  "strict_plan_anchor_pass": {
+    "integral": 0,
+    "fieldwise": 0
+  },
+  "evaluation_note": "Aprova??o estrutural n?o demonstra qualidade; revis?o manual encontrou textos sem ader?ncia e sem coer?ncia."
+}

@@ -1,0 +1,435 @@
+{
+  "decision": "DO NOT PROMOTE; production/default API remains unchanged",
+  "reason": "Neural generation is structurally expressive but fails plan adherence and qualitative coherence. Fieldwise mode is especially poor; schema checks falsely accept many malformed or irrelevant texts.",
+  "baseline_and_candidate": {
+    "official": {
+      "n": 45,
+      "valid": 45,
+      "causal_valid": 45,
+      "semantic_valid": 45,
+      "distinct_texts": 45,
+      "exact_repeats": 0,
+      "errors": 0
+    },
+    "combinatorial": {
+      "n": 45,
+      "valid": 45,
+      "causal_valid": 45,
+      "semantic_valid": 45,
+      "distinct_texts": 45,
+      "exact_repeats": 0,
+      "errors": 0
+    },
+    "integral": {
+      "n": 45,
+      "distinct_field_sets": 45,
+      "exact_repeats": 0,
+      "latency_mean_seconds": 1.3584159799993762,
+      "generated_tokens_mean": 91.91111111111111,
+      "raw_model_outputs": 45,
+      "fallbacks": 0,
+      "schema_lint_pass_before_strict_anchor_guard": 41,
+      "schema_lint_rejected_before_strict_anchor_guard": 4,
+      "strict_plan_anchor_pass": 0,
+      "strict_plan_anchor_rejected": 45
+    },
+    "fieldwise": {
+      "n": 45,
+      "distinct_field_sets": 45,
+      "exact_repeats": 0,
+      "latency_mean_seconds": 0.43642311111196047,
+      "generated_tokens_mean": 46.71111111111111,
+      "raw_model_outputs": 45,
+      "fallbacks": 0,
+      "schema_lint_pass_before_strict_anchor_guard": 44,
+      "schema_lint_rejected_before_strict_anchor_guard": 1,
+      "strict_plan_anchor_pass": 5,
+      "strict_plan_anchor_rejected": 40
+    }
+  },
+  "authored_validation": {
+    "n": 20,
+    "schema_lint_pass_before_guard": {
+      "integral": 18,
+      "fieldwise": 20
+    },
+    "strict_plan_anchor_pass": {
+      "integral": 0,
+      "fieldwise": 0
+    },
+    "distinct_field_sets": {
+      "integral": 20,
+      "fieldwise": 20
+    }
+  },
+  "strict_anchor_audit": [
+    {
+      "source_file": "04_evaluation.json",
+      "n": 32,
+      "anchor_audit": {
+        "integral": {
+          "context_anchor": 1,
+          "objective_anchor": 4,
+          "obstacle_goal_link": 21,
+          "reward_goal_lexical_link": 10,
+          "strict_all_three": 0,
+          "n": 32
+        },
+        "fieldwise": {
+          "context_anchor": 11,
+          "objective_anchor": 12,
+          "obstacle_goal_link": 15,
+          "reward_goal_lexical_link": 9,
+          "strict_all_three": 6,
+          "n": 32
+        }
+      }
+    },
+    {
+      "source_file": "04_evaluation_polished.json",
+      "n": 45,
+      "anchor_audit": {
+        "integral": {
+          "context_anchor": 3,
+          "objective_anchor": 0,
+          "obstacle_goal_link": 12,
+          "reward_goal_lexical_link": 3,
+          "strict_all_three": 0,
+          "n": 45
+        },
+        "fieldwise": {
+          "context_anchor": 21,
+          "objective_anchor": 19,
+          "obstacle_goal_link": 17,
+          "reward_goal_lexical_link": 12,
+          "strict_all_three": 5,
+          "n": 45
+        }
+      }
+    },
+    {
+      "source_file": "04_authored_validation.json",
+      "n": 20,
+      "anchor_audit": {
+        "integral": {
+          "context_anchor": 3,
+          "objective_anchor": 2,
+          "obstacle_goal_link": 10,
+          "reward_goal_lexical_link": 7,
+          "strict_all_three": 0,
+          "n": 20
+        },
+        "fieldwise": {
+          "context_anchor": 0,
+          "objective_anchor": 0,
+          "obstacle_goal_link": 6,
+          "reward_goal_lexical_link": 2,
+          "strict_all_three": 0,
+          "n": 20
+        }
+      }
+    },
+    {
+      "source_file": "04_authored_polish.json",
+      "n": 20,
+      "anchor_audit": {
+        "integral": {
+          "context_anchor": 1,
+          "objective_anchor": 3,
+          "obstacle_goal_link": 5,
+          "reward_goal_lexical_link": 3,
+          "strict_all_three": 0,
+          "n": 20
+        },
+        "fieldwise": {
+          "context_anchor": 0,
+          "objective_anchor": 0,
+          "obstacle_goal_link": 11,
+          "reward_goal_lexical_link": 10,
+          "strict_all_three": 0,
+          "n": 20
+        }
+      }
+    }
+  ],
+  "training": {
+    "volume_updates": 300,
+    "volume_loss": {
+      "before": 3.7413681764155626,
+      "best": 2.0318465982563794
+    },
+    "authored_polish_updates": 200,
+    "authored_loss": {
+      "before": 3.885239324569702,
+      "best": 3.414365291595459
+    },
+    "peak_training_vram_bytes": 502592512,
+    "device": "NVIDIA GeForce GTX 1650",
+    "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+    "parent_checkpoints_unchanged": true
+  },
+  "reproducibility": {
+    "same_prompt_seed_version_device_same_raw_text": true,
+    "seed": 991173,
+    "source": "transformer",
+    "fallbacks_during_evaluation": 0
+  },
+  "dataset": {
+    "seed": 322026,
+    "tokenizer_sha256": "70c1b9c2c6cc73205498b1e0479f963a23ec6bbebc227a329d4a0b1b7da8ae72",
+    "planner_checkpoint": "C:\\Users\\wesle\\OneDrive\\Desktop\\QuestForgeAI\\checkpoints\\hybrid\\narrative_planner_best_v2.pt",
+    "output_dir": "artifacts\\etapa32\\plan_pairs_2026-11-30",
+    "prompt_version": "plan2mission-prompt-v1",
+    "source_manifest_sha256": "20dfc7d5eada0df2fe5b9c271f4a22e2b48441af2b1d176dba881000afca674f",
+    "authored_missions": {
+      "train": 400,
+      "validation": 50,
+      "reserved_test_text_opened": false,
+      "authored_family_overlap_train_validation": 0
+    },
+    "motor": {
+      "attempts": 6141,
+      "attempt_limit": 60000,
+      "accepted": 5000,
+      "counts_by_split": {
+        "train": 4059,
+        "validation": 476,
+        "test": 465
+      },
+      "counts_by_context_family": {
+        "train": 26,
+        "validation": 3,
+        "test": 3
+      },
+      "plan_signatures_with_multiple_realizations": 1249,
+      "max_realizations_for_a_plan": 8,
+      "filter_counts": {
+        "accepted": 5000,
+        "exact_duplicate": 303,
+        "superficial_duplicate": 794,
+        "plan_realization_cap": 44
+      },
+      "family_splits": {
+        "train": [
+          "Fantasia:aldeia-dragoes",
+          "Fantasia:artefato-desaparecido",
+          "Fantasia:conflito-magos",
+          "Fantasia:floresta-criaturas",
+          "Fantasia:montanhas-anoes",
+          "Fantasia:reino-maldicao",
+          "Fantasia:ruinas-magicas",
+          "Ficção científica:colonia-ameacada",
+          "Ficção científica:contato-alienigena",
+          "Ficção científica:estacao-abandonada",
+          "Ficção científica:experimento-descontrole",
+          "Ficção científica:nave-desaparecida",
+          "Ficção científica:planeta-desconhecido",
+          "Futurista:humanos-androides",
+          "Futurista:ia-descontrolada",
+          "Futurista:megacorporacao-corrupta",
+          "Futurista:rebeliao-robos",
+          "Futurista:rede-comprometida",
+          "Futurista:tecnologia-roubada",
+          "Medieval:caravana-desaparecida",
+          "Medieval:castelo-cercado",
+          "Medieval:conflito-reinos",
+          "Medieval:conspiracao-nobres",
+          "Medieval:fortaleza-abandonada",
+          "Medieval:sucessao-trono",
+          "Medieval:vilarejo-saqueadores"
+        ],
+        "validation": [
+          "Ficção científica:lua-distante",
+          "Futurista:distrito-abandonado",
+          "Medieval:corte-desaparecimento"
+        ],
+        "test": [
+          "Fantasia:portal-dimensional",
+          "Ficção científica:anomalia-cosmica",
+          "Futurista:cidade-cyberpunk"
+        ]
+      }
+    },
+    "counts_by_split_and_source": {
+      "train": {
+        "autoral": 400,
+        "motor_sintetico_proprio": 4059,
+        "replay_geral:train": 495
+      },
+      "validation": {
+        "autoral": 50,
+        "motor_sintetico_proprio": 476
+      },
+      "test": {
+        "motor_sintetico_proprio": 465
+      }
+    },
+    "motor_families_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "plan_signature_overlap": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "eightgram_overlap": {
+      "train_validation": 2355,
+      "train_test": 2234,
+      "validation_test": 1912
+    },
+    "replay": {
+      "requested_examples": 495,
+      "accepted_examples": 495,
+      "sampling_fraction_target": 0.1,
+      "slot_dropout_probability_train_only": 0.15
+    },
+    "tokens": {
+      "train": {
+        "input": 1514084,
+        "mean_sequence": 305.63,
+        "over_512": 0,
+        "supervised_target": 1122677
+      },
+      "validation": {
+        "input": 170685,
+        "mean_sequence": 324.5,
+        "over_512": 0,
+        "supervised_target": 124960
+      },
+      "test": {
+        "input": 166094,
+        "mean_sequence": 357.19,
+        "over_512": 0,
+        "supervised_target": 126646
+      }
+    },
+    "complete_mission_hardcoded": false,
+    "synthetic_source_notice": "motor examples are generated by this repository's own QuestForgeHybrid combinatorial engine; not human-authored/external",
+    "elapsed_seconds": 48.53347120000399
+  },
+  "reserved_authored_test_opened": false,
+  "api_docker": {
+    "production_api_modified": false,
+    "docker_rebuilt_or_validated": false,
+    "reason": "candidate rejected before integration; API/Docker claims would be unsupported"
+  },
+  "tests": {
+    "phase0_t1_t7": "passed as recorded in reports/01_integridade.json",
+    "phase32": "9 unittest tests passed (2 new anchor tests + 7 existing integrity tests)",
+    "pytest": "unavailable in selected Python and broken .venv interpreter; unittest used"
+  },
+  "limitations": [
+    "Only 400 human-authored training missions; 5,000 synthetic pairs originate in the same symbolic engine and are not independent human supervision.",
+    "Synthetic family split is disjoint but common 8-grams overlap substantially across splits due repeated engine language.",
+    "Training runs were short (300 volume updates, then 200 author-only polish updates); volume pass did not complete 1?2 full corpus epochs.",
+    "Plan-anchor checks are lexical heuristics and cannot establish semantic causality.",
+    "No full 640-request comparison was run for the neural candidate; 45 stratified synthetic cases plus 20 author-validation cases exposed severe failures, so the reserved authored test remained sealed.",
+    "No API or Docker integration was attempted after quality gate failure."
+  ],
+  "raw_examples_unedited": [
+    {
+      "origin": "synthetic held-out prompt, raw integral output",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "prompt": "[TEMA] Fantasia [DIFICULDADE] Fácil [TIPO] Exploração [FONTE] motor\n[PLANO] intenção: localizar | evento: descoberta | alvo: passagem instável | local: Fantasia | obstáculo: pistas passagem | risco: baixo reversível\n",
+      "fields": {
+        "TEMA": "Fantasia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "A origem das margens",
+        "CONTEXTO": "Uma estação espacial apresenta um laboratório de sementes.",
+        "OBJETIVO": "Recuperar a rota de retirada e manter uma saída.",
+        "OBSTACULO": "O terreno cobre a ponte com três pontos vulneráveis.",
+        "RECOMPENSA": "Auta de coletar"
+      }
+    },
+    {
+      "origin": "synthetic held-out prompt, raw integral output",
+      "request": {
+        "theme": "Ficção científica",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "prompt": "[TEMA] Ficção científica [DIFICULDADE] Fácil [TIPO] Exploração [FONTE] motor\n[PLANO] intenção: explorar | evento: alteração | alvo: região cósmica | local: Ficção científica | obstáculo: acesso região | risco: baixo reversível\n",
+      "fields": {
+        "TEMA": "Ficção científica",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "O grupo decisões públicas",
+        "CONTEXTO": "Uma nave espacial desapareceu durante a viagem.",
+        "OBJETIVO": "Reconstruir a rota e registrar o ponto do direito à rota.",
+        "OBSTACULO": "O plano prevê 3 etapas, com referências e uma roda segura por causa.",
+        "RECOMPENSA": "kit de sucesso de coleta"
+      }
+    },
+    {
+      "origin": "synthetic held-out prompt, raw integral output",
+      "request": {
+        "theme": "Futurista",
+        "mission_type": "Exploração",
+        "difficulty": "Fácil"
+      },
+      "prompt": "[TEMA] Futurista [DIFICULDADE] Fácil [TIPO] Exploração [FONTE] motor\n[PLANO] intenção: localizar | evento: disputa | alvo: influência bairros | local: Futurista | obstáculo: referências influência | risco: baixo reversível\n",
+      "fields": {
+        "TEMA": "Futurista",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Exploração",
+        "TITULO": "A praça decisão",
+        "CONTEXTO": "Uma redenativa passagem alternativa no alto de uma região.",
+        "OBJETIVO": "Descobrir que a cobertura principal está incompleto e manter o direito à gruta.",
+        "OBSTACULO": "A rota principal está dispo e a retornativa precisa acionar a retorno.",
+        "RECOMPENSA": "Calenso de robótico"
+      }
+    },
+    {
+      "origin": "authored validation prompt, raw fieldwise output",
+      "source_record": "Q013",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Combate",
+        "difficulty": "Fácil"
+      },
+      "fields": {
+        "TEMA": "Fantasia",
+        "DIFICULDADE": "Fácil",
+        "TIPO": "Combate",
+        "TITULO": "- Fantasia",
+        "CONTEXTO": "- Fantasia",
+        "OBJETIVO": "- Fantasia",
+        "OBSTACULO": "- Futurista",
+        "RECOMPENSA": "- Futurista"
+      }
+    },
+    {
+      "origin": "authored validation prompt, raw fieldwise output",
+      "source_record": "Q030",
+      "request": {
+        "theme": "Fantasia",
+        "mission_type": "Investigação",
+        "difficulty": "Difícil"
+      },
+      "fields": {
+        "TEMA": "Fantasia",
+        "DIFICULDADE": "Difícil",
+        "TIPO": "Investigação",
+        "TITULO": "- Futurista",
+        "CONTEXTO": "- Futurista",
+        "OBJETIVO": "- Fantasia",
+        "OBSTACULO": "- Futurista encantada",
+        "RECOMPENSA": "kit de três saqueiros"
+      }
+    }
+  ],
+  "commits": [
+    "14eed21 phase 0 inspection",
+    "d7a44b5 phase 1 integrity/padding",
+    "5de7344 phase 2 data construction"
+  ],
+  "uncommitted_previous_work_preserved": true,
+  "push_or_commit_automatic": false
+}
