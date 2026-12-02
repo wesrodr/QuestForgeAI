@@ -2,7 +2,11 @@ import logging
 
 from fastapi import APIRouter, HTTPException, Request
 
-from backend.api.schemas import GenerateMissionsResponse, MissionGenerateRequest
+from backend.api.schemas import (
+    GenerateMissionsResponse,
+    MissionGenerateRequest,
+    V5ExperimentalGenerateResponse,
+)
 from backend.api.service import GeneratedMissionRejectedError, ServiceUnavailableError
 
 logger = logging.getLogger(__name__)
@@ -44,7 +48,7 @@ def generate_transformer_experimental(payload: MissionGenerateRequest, request: 
         raise HTTPException(status_code=500, detail="Falha na geração Transformer experimental.") from None
 
 
-@router.post("/generate/transformer-v5-experimental", response_model=GenerateMissionsResponse)
+@router.post("/generate/transformer-v5-experimental", response_model=V5ExperimentalGenerateResponse)
 def generate_transformer_v5_experimental(payload: MissionGenerateRequest, request: Request):
     """V5 neural-only experimental route. It never falls back to symbolic prose."""
     if payload.quantidade != 1:

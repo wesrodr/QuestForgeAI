@@ -3,3 +3,7 @@
 /v5_transformer_smoke.json
 /v5_precision_benchmark.json
 /v56_dataset2_audit.json
+/v58_combinatorial_inventory.json
+/v58_combinatorial_quality_leakage_tokens.json
+/v58_combinatorial_distribution_audit.json
+/v58_distillation_comparison.json

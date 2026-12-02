@@ -26,7 +26,8 @@ from backend.neural_generate import generate_plan_mission
 from backend.hybrid.plan_prompt import render_plan_prompt
 from .settings import DEFAULT_V4A_TOKENIZER
 from backend.training.v5_tokenizer import V5ByteBPETokenizer
-from backend.v5_mission_runtime import generate_raw as generate_v5_raw, parse_and_validate as validate_v5_raw, prompt_for as v5_prompt
+from backend.v5_mission_runtime import (generate_structured_detailed as generate_v5_detailed,
+    parse_and_validate as validate_v5_raw, prompt_for as v5_prompt)
 from scripts.v5_checkpoint import load as load_v5_checkpoint
 
 logger = logging.getLogger(__name__)
@@ -335,15 +336,18 @@ class QuestForgeService:
             context = choices[seed % len(choices)]
         prompt = v5_prompt(request.tema, request.tipo, request.dificuldade, context["event"])
         with self._lock, torch.inference_mode():
-            raw, generated_tokens = generate_v5_raw(self.v5_model, self.v5_tokenizer, prompt, seed=seed)
-        checked = validate_v5_raw(raw, request.tema, request.tipo, request.dificuldade)
+            decoded = generate_v5_detailed(self.v5_model, self.v5_tokenizer, prompt, seed=seed)
+        raw, generated_tokens = decoded["raw"], decoded["tokens"]
+        checked = validate_v5_raw(raw, request.tema, request.tipo, request.dificuldade,
+                                   termination_reason=decoded["termination_reason"],
+                                   context_in=context["event"])
         f = checked["fields"]
         valid = bool(checked["accepted"])
         return {"quantidade": 1, "missoes": [{
             "tema": f["TEMA"], "tipo": f["TIPO"], "dificuldade": f["DIFICULDADE"],
             "titulo": f.get("TITULO", ""), "contexto": f.get("CONTEXTO", ""),
             "objetivo": f.get("OBJETIVO", ""), "obstaculo": f.get("OBSTACULO", ""),
-            "recompensa": f.get("RECOMPENSA", ""), "seed": seed,
+            "recompensa": f.get("RECOMPENSA", ""), "saida_neural_bruta": raw, "seed": seed,
             "contexto_id": context["id"], "estrategia": "MiniGPT V5 neural-only experimental",
             "avisos": ["Texto produzido pelo Transformer V5; sem fallback simbólico.", checked["warning"], *checked["errors"]],
             "validacao": {"valid": valid, "errors": checked["errors"]},
@@ -351,5 +355,8 @@ class QuestForgeService:
                 "checkpoint": self.v5_checkpoint_identifier, "modo_experimental": True,
                 "status_geracao": "aceita_validadores_automaticos" if valid else "rejeitada_ou_incompleta",
                 "fallback": False, "fallbacks": "0", "gerados_tokens": str(generated_tokens),
-                "diagnosticos_semanticos": json.dumps(checked["lexical_anchor_diagnostics"], ensure_ascii=False)}
+                "motivo_termino": decoded["termination_reason"],
+                "diagnosticos_semanticos": json.dumps({
+                    "anchors": checked["lexical_anchor_diagnostics"],
+                    "warnings": checked["semantic_warnings"]}, ensure_ascii=False)}
         }]}

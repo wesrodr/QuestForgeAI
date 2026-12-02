@@ -129,3 +129,54 @@ stages:
       - artifacts/v5/narrative_specialization
     outs:
       - artifacts/v5/narrative_evaluation
+  combinatorial_supervision_generate:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py generate
+    deps:
+      - scripts/v58.py
+      - scripts/prepare_combinatorial_supervision.py
+      - backend/hybrid/generator.py
+      - backend/hybrid/combinatorial_planner.py
+      - backend/hybrid/semantic_planner.py
+      - backend/hybrid/causal_planner.py
+      - backend/hybrid/realization.py
+      - backend/hybrid/validation.py
+      - backend/hybrid/predefined_contexts.py
+      - backend/hybrid/context_interpreter.py
+      - backend/hybrid/constraints.py
+      - backend/hybrid/knowledge_base.py
+      - backend/hybrid/world_knowledge.py
+      - backend/hybrid/neural_model.py
+      - checkpoints/hybrid/narrative_planner_best_v2.pt
+    params:
+      - params_v58_combinatorial.yaml:
+          - combinatorial_supervision
+    outs:
+      - dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      - dataset/bronze_combinatorial/missions/provenance.json
+      - reports/v58_combinatorial_inventory.json
+  combinatorial_supervision_prepare:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py prepare
+    deps:
+      - scripts/v58.py
+      - scripts/prepare_combinatorial_supervision.py
+      - dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      - configs/v58_tokenizer.sha256
+    params:
+      - params_v58_combinatorial.yaml:
+          - combinatorial_supervision
+    outs:
+      - dataset/silver/combinatorial/approved.jsonl
+      - dataset/gold/combinatorial/supervised_pairs.jsonl
+      - reports/v58_combinatorial_quality_leakage_tokens.json
+  combinatorial_supervision_audit:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py audit
+    deps:
+      - scripts/v58.py
+      - scripts/audit_combinatorial_supervision.py
+      - dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      - dataset/silver/combinatorial/approved.jsonl
+      - dataset/gold/combinatorial/supervised_pairs.jsonl
+      - reports/v58_combinatorial_inventory.json
+      - reports/v58_combinatorial_quality_leakage_tokens.json
+    outs:
+      - reports/v58_combinatorial_distribution_audit.json

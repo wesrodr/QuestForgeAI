@@ -1,0 +1,185 @@
+{
+  "phase": "4.1_preservation",
+  "branch": "v5-development",
+  "generated_at_local": "2026-12-02",
+  "note": "Hashes are provenance/integrity evidence. Gold JSONL was hashed bytewise only; no test rows were deserialized.",
+  "checkpoints": [
+    {
+      "path": "artifacts/v5/mission_distillation/checkpoint_candidate_best.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90239815,
+      "sha256": "9efd5238d3067e216aacc8c8a50d635a68d32b4192b35312f407614d7368526a",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/mission_distillation/run01_lr1e4_epoch05_snapshot/checkpoint_epoch_05.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237767,
+      "sha256": "451a6fd6bd41f76c09e6717bfa9aac8297f5e703ee61164e8774ec53e3db2bad",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90235079,
+      "sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+      "git_tracked": false,
+      "dvc_managed": true,
+      "role": "Run02 epoch 1 candidate"
+    },
+    {
+      "path": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_epoch_05.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237767,
+      "sha256": "451a6fd6bd41f76c09e6717bfa9aac8297f5e703ee61164e8774ec53e3db2bad",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_latest.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237767,
+      "sha256": "451a6fd6bd41f76c09e6717bfa9aac8297f5e703ee61164e8774ec53e3db2bad",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/mission_distillation/v58_distillation_lr3e4_run03/checkpoint_best.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90239815,
+      "sha256": "9efd5238d3067e216aacc8c8a50d635a68d32b4192b35312f407614d7368526a",
+      "git_tracked": false,
+      "dvc_managed": true,
+      "role": "Run03 epoch 8 comparison candidate"
+    },
+    {
+      "path": "artifacts/v5/mission_distillation/v58_distillation_lr3e4_run03/checkpoint_latest.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90241159,
+      "sha256": "8b4ca82e436fbc78dd91dd34df3270eb7b7d0f83533205d4262ed7f86d92c260",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/mission_finetuning/checkpoint_best.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237895,
+      "sha256": "afdf4be49c3a41ab9778a451daa4a2184a436f484b7b937f8020f63c09074f64",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/mission_finetuning/checkpoint_frozen.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237895,
+      "sha256": "afdf4be49c3a41ab9778a451daa4a2184a436f484b7b937f8020f63c09074f64",
+      "git_tracked": false,
+      "dvc_managed": true,
+      "role": "current frozen V5.6 application candidate; not modified"
+    },
+    {
+      "path": "artifacts/v5/mission_finetuning/checkpoint_latest.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237895,
+      "sha256": "fecb7419fca1d019801d15543621bd509c51cb8a2ea7af31f5500d655b7317b8",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/narrative_specialization/checkpoint_best.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237383,
+      "sha256": "0ebc5187f224e478dee3f00ff20af210fba6ea1dc75ad8c3227ce8363480716b",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/narrative_specialization/checkpoint_latest.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90237383,
+      "sha256": "32051078e134d7f98f3c6d6d1e54b0ad41f1fa4fd229fa82496844a36aa5c19a",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/pretraining/checkpoint_best.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90242695,
+      "sha256": "b4f62305ba60be8357598a29123a6e4e6711419e153cf0aca94b5114f84ea384",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "artifacts/v5/pretraining/checkpoint_latest.pt",
+      "kind": "checkpoint",
+      "size_bytes": 90244743,
+      "sha256": "4f3b192e2dc9d980e6f459e255f811e4095069325a89ef17f7fe5e410c9ab835",
+      "git_tracked": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "checkpoints/hybrid/narrative_planner_best_v2.pt",
+      "kind": "planner_checkpoint",
+      "size_bytes": 20141,
+      "sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8",
+      "git_tracked": true,
+      "dvc_managed": true
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "artifacts/v5/tokenizer/tokenizer.json",
+      "kind": "tokenizer",
+      "size_bytes": 98950,
+      "sha256": "d2fa247634292863cb49af03471655dca4205409eba02585110138d73969307b",
+      "git_tracked": false,
+      "integrity_only_no_split_deserialization": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "dataset/bronze_combinatorial/missions/generated_raw.jsonl",
+      "kind": "bronze_source",
+      "size_bytes": 81915809,
+      "sha256": "bcfd9e2b2b225987e4878fa67ace6ec30cfbefb2a58eedcc41f5d2b8d989c8bf",
+      "git_tracked": false,
+      "integrity_only_no_split_deserialization": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "dataset/bronze_combinatorial/missions/provenance.json",
+      "kind": "provenance",
+      "size_bytes": 1372,
+      "sha256": "3025f88cb900b8798fd0d766414f16be29332674d9603a65d46f200696098e69",
+      "git_tracked": false,
+      "integrity_only_no_split_deserialization": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "dataset/silver/combinatorial/approved.jsonl",
+      "kind": "silver_derived",
+      "size_bytes": 50662471,
+      "sha256": "a70706cca616406a2130c22c092bfcf86bb4f15d21bfee00cde7fb7c4c6b8f0d",
+      "git_tracked": false,
+      "integrity_only_no_split_deserialization": false,
+      "dvc_managed": true
+    },
+    {
+      "path": "dataset/gold/combinatorial/supervised_pairs.jsonl",
+      "kind": "gold_supervised_pairs",
+      "size_bytes": 9980563,
+      "sha256": "086b127be92c52b0536d10a9a31d31995d7ce676c28f2d80336ece66f1896c7d",
+      "git_tracked": false,
+      "integrity_only_no_split_deserialization": true,
+      "dvc_managed": true
+    }
+  ],
+  "dvc_verification": {
+    "version": "3.67.1",
+    "remote": "v5_local (local filesystem outside repository)",
+    "status": "cache and remote in sync",
+    "status_command": "dvc status -c",
+    "note": "Checkpoint and protected data artifacts are DVC outputs or covered by DVC directory pointers; weights and data are excluded from Git."
+  }
+}

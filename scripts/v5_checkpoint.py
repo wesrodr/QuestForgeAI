@@ -9,7 +9,8 @@ from backend.training.v5_tokenizer import V5ByteBPETokenizer
 
 
 def save(path: Path, model: MiniGPTV5, optimizer, *, step: int, config: dict,
-         tokenizer: V5ByteBPETokenizer, history: list, scaler=None, elapsed_seconds: float = 0.0):
+         tokenizer: V5ByteBPETokenizer, history: list, scaler=None, elapsed_seconds: float = 0.0,
+         training_state: dict | None = None):
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"format": "questforge_v5_minigpt", "format_version": 1,
         "model_config": {"vocab_size": model.vocab_size, "block_size": model.block_size,
@@ -19,7 +20,8 @@ def save(path: Path, model: MiniGPTV5, optimizer, *, step: int, config: dict,
         "elapsed_seconds": elapsed_seconds,
         "config": config, "tokenizer": tokenizer.to_state(), "history": history,
         "torch_rng": torch.get_rng_state(), "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
-        "scaler": scaler.state_dict() if scaler else None}
+        "scaler": scaler.state_dict() if scaler else None,
+        "training_state": training_state or {}}
     tmp = None
     try:
         with tempfile.NamedTemporaryFile(mode="w+b", prefix=f".{path.name}.", suffix=".tmp", dir=path.parent, delete=False) as f:

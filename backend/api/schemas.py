@@ -97,6 +97,16 @@ class GenerateMissionsResponse(BaseModel):
     missoes: list[MissionResponse]
 
 
+class V5ExperimentalMissionResponse(MissionResponse):
+    """V5-only response retains the neural serialization for audit."""
+    saida_neural_bruta: str
+
+
+class V5ExperimentalGenerateResponse(BaseModel):
+    quantidade: int
+    missoes: list[V5ExperimentalMissionResponse]
+
+
 class HealthResponse(BaseModel):
     status: Literal["ok", "degraded"]
     backend_disponivel: bool

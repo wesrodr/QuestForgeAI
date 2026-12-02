@@ -412,3 +412,165 @@ stages:
       md5: 33794542be26b49351f261c14730bf63.dir
       size: 1816
       nfiles: 3
+  combinatorial_supervision_generate:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py generate
+    deps:
+    - path: backend/hybrid/causal_planner.py
+      hash: md5
+      md5: afde1d23a4e7e49af8c5444fe2af2bb5
+      size: 6444
+    - path: backend/hybrid/combinatorial_planner.py
+      hash: md5
+      md5: 0900156ce33bb48c891be583e50fe858
+      size: 45804
+    - path: backend/hybrid/constraints.py
+      hash: md5
+      md5: 3223127be0c73b67d93cc8726175a8e1
+      size: 2182
+    - path: backend/hybrid/context_interpreter.py
+      hash: md5
+      md5: 43383d20c46709da75308d6ead194e7b
+      size: 3088
+    - path: backend/hybrid/generator.py
+      hash: md5
+      md5: 289710ddf89011a68979d6de802c7831
+      size: 17365
+    - path: backend/hybrid/knowledge_base.py
+      hash: md5
+      md5: 628c62aae4eeae8b401efa32c86da419
+      size: 8281
+    - path: backend/hybrid/neural_model.py
+      hash: md5
+      md5: bdb9453a974e0ea88a5c1922b009a8da
+      size: 13887
+    - path: backend/hybrid/predefined_contexts.py
+      hash: md5
+      md5: c02fac95d23e8b34d2d7dacbef807160
+      size: 9423
+    - path: backend/hybrid/realization.py
+      hash: md5
+      md5: 83053c72db9cb9a50d1588e0900a21e3
+      size: 10481
+    - path: backend/hybrid/semantic_planner.py
+      hash: md5
+      md5: fa9b863ec5334c0c2ebd127d1e7b2475
+      size: 55330
+    - path: backend/hybrid/validation.py
+      hash: md5
+      md5: 713857dc2f151ffacfcc764224f6cc2c
+      size: 1316
+    - path: backend/hybrid/world_knowledge.py
+      hash: md5
+      md5: 99270029ac635294df16fa24d815b8ab
+      size: 2839
+    - path: checkpoints/hybrid/narrative_planner_best_v2.pt
+      hash: md5
+      md5: eb551d6848af9e92ebe0d5ba8faca21f
+      size: 20141
+    - path: scripts/prepare_combinatorial_supervision.py
+      hash: md5
+      md5: 23491273689c770753b5cecba4481c41
+      size: 32428
+    - path: scripts/v58.py
+      hash: md5
+      md5: 9863324c29de15b2482de518d072d8d1
+      size: 459
+    params:
+      params_v58_combinatorial.yaml:
+        combinatorial_supervision:
+          target_pairs: 4500
+          max_pairs: 8000
+          max_attempts: 30000
+          max_realizations_per_plan: 2
+          base_seed: 2028120200
+          near_duplicate_jaccard: 0.9
+    outs:
+    - path: dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      hash: md5
+      md5: 3539f60b1e4e754e935d3bcfead8e583
+      size: 81915809
+    - path: dataset/bronze_combinatorial/missions/provenance.json
+      hash: md5
+      md5: 291aead743b4c5e6a355242f0d954524
+      size: 1372
+    - path: reports/v58_combinatorial_inventory.json
+      hash: md5
+      md5: f28a2f7cb5590ddb552287b012bd2e5e
+      size: 9517
+  combinatorial_supervision_prepare:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py prepare
+    deps:
+    - path: configs/v58_tokenizer.sha256
+      hash: md5
+      md5: 612e674de7cbddb7bdfb14ce486274e5
+      size: 65
+    - path: dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      hash: md5
+      md5: 3539f60b1e4e754e935d3bcfead8e583
+      size: 81915809
+    - path: scripts/prepare_combinatorial_supervision.py
+      hash: md5
+      md5: 23491273689c770753b5cecba4481c41
+      size: 32428
+    - path: scripts/v58.py
+      hash: md5
+      md5: 9863324c29de15b2482de518d072d8d1
+      size: 459
+    params:
+      params_v58_combinatorial.yaml:
+        combinatorial_supervision:
+          target_pairs: 4500
+          max_pairs: 8000
+          max_attempts: 30000
+          max_realizations_per_plan: 2
+          base_seed: 2028120200
+          near_duplicate_jaccard: 0.9
+    outs:
+    - path: dataset/gold/combinatorial/supervised_pairs.jsonl
+      hash: md5
+      md5: 511cb46960b9827ebee63e53e274d386
+      size: 9980563
+    - path: dataset/silver/combinatorial/approved.jsonl
+      hash: md5
+      md5: 0f41a32b2999bbdacff5d9d6a6969f25
+      size: 50662471
+    - path: reports/v58_combinatorial_quality_leakage_tokens.json
+      hash: md5
+      md5: 8f82e721da08ef8b63b109090b085f12
+      size: 4662
+  combinatorial_supervision_audit:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py audit
+    deps:
+    - path: dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      hash: md5
+      md5: 3539f60b1e4e754e935d3bcfead8e583
+      size: 81915809
+    - path: dataset/gold/combinatorial/supervised_pairs.jsonl
+      hash: md5
+      md5: 511cb46960b9827ebee63e53e274d386
+      size: 9980563
+    - path: dataset/silver/combinatorial/approved.jsonl
+      hash: md5
+      md5: 0f41a32b2999bbdacff5d9d6a6969f25
+      size: 50662471
+    - path: reports/v58_combinatorial_inventory.json
+      hash: md5
+      md5: f28a2f7cb5590ddb552287b012bd2e5e
+      size: 9517
+    - path: reports/v58_combinatorial_quality_leakage_tokens.json
+      hash: md5
+      md5: 8f82e721da08ef8b63b109090b085f12
+      size: 4662
+    - path: scripts/audit_combinatorial_supervision.py
+      hash: md5
+      md5: 77cec2719e855b0605f847b29eaf684a
+      size: 5203
+    - path: scripts/v58.py
+      hash: md5
+      md5: 9863324c29de15b2482de518d072d8d1
+      size: 459
+    outs:
+    - path: reports/v58_combinatorial_distribution_audit.json
+      hash: md5
+      md5: 129a0142a6ff0d1cda24b655c10d52c3
+      size: 35458

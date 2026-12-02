@@ -1,0 +1,856 @@
+{
+  "stage": "QuestForgeAI Etapa 1 neural pipeline diagnostic",
+  "date": "2026-12-02",
+  "scope": {
+    "training_or_finetuning_run": false,
+    "checkpoint_or_tokenizer_modified": false,
+    "new_test_generation": false,
+    "gold_dataset_created_or_changed": false
+  },
+  "checkpoint": {
+    "path": "artifacts/v5/mission_finetuning/checkpoint_frozen.pt",
+    "sha256": "afdf4be49c3a41ab9778a451daa4a2184a436f484b7b937f8020f63c09074f64",
+    "reported_test_step": 135,
+    "reported_test_generation_accepts": 0,
+    "reported_test_generations": 14
+  },
+  "frozen_test_retrospective_diagnosis_only": {
+    "generations": 14,
+    "rule_counts": {
+      "missing:TITULO": 12,
+      "duplicate_tag_generations": 12,
+      "wrong_order_or_extra_control_generations": 14,
+      "empty_field_lines": 4,
+      "missing_or_repeated_fim_generations": 7,
+      "PAD_generations": 0,
+      "BOS_generations": 6,
+      "EOS_generations": 6,
+      "unicode_replacement_characters": 0,
+      "missing:OBJETIVO": 2,
+      "missing:CONTEXTO": 3,
+      "missing:OBSTACULO": 3,
+      "missing:RECOMPENSA": 3
+    },
+    "special_token_ids_emitted": {
+      "[PAD]": 0,
+      "[BOS]": 7,
+      "[EOS]": 7
+    },
+    "baseline_saved_validator_error_counts": {
+      "fim_missing_or_truncated": 7,
+      "missing_fields:TITULO": 5,
+      "agreement_heuristic_flag": 5,
+      "missing_fields:TITULO,OBJETIVO": 2,
+      "missing_fields:TITULO,CONTEXTO": 2,
+      "missing_fields:OBSTACULO": 2,
+      "missing_fields:TITULO,RECOMPENSA": 1,
+      "missing_fields:TITULO,CONTEXTO,RECOMPENSA": 1,
+      "missing_fields:TITULO,OBSTACULO,RECOMPENSA": 1
+    },
+    "per_generation": [
+      {
+        "example_id": "dataset2:0087",
+        "seed": 59000,
+        "missing_fields": [
+          "TITULO"
+        ],
+        "duplicate_fields": [
+          "OBSTACULO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [
+          "OBSTACULO"
+        ],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "RECOMPENSA",
+          "OBSTACULO",
+          "OBJETIVO",
+          "RECOMPENSA",
+          "OBSTACULO"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 2,
+          "[EOS]": 2,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "fim_missing_or_truncated",
+          "missing_fields:TITULO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0094",
+        "seed": 59001,
+        "missing_fields": [
+          "TITULO"
+        ],
+        "duplicate_fields": [],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "OBJETIVO",
+          "CONTEXTO",
+          "RECOMPENSA",
+          "OBSTACULO",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "agreement_heuristic_flag",
+          "missing_fields:TITULO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0109",
+        "seed": 59002,
+        "missing_fields": [
+          "TITULO",
+          "OBJETIVO"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO",
+          "OBSTACULO"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "CONTEXTO",
+          "OBSTACULO",
+          "OBSTACULO",
+          "RECOMPENSA",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "missing_fields:TITULO,OBJETIVO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0124",
+        "seed": 59003,
+        "missing_fields": [
+          "TITULO"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "CONTEXTO",
+          "OBJETIVO",
+          "OBSTACULO",
+          "RECOMPENSA",
+          "RECOMPENSA"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 1,
+          "[EOS]": 1,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "agreement_heuristic_flag",
+          "fim_missing_or_truncated",
+          "missing_fields:TITULO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0148",
+        "seed": 59004,
+        "missing_fields": [
+          "TITULO"
+        ],
+        "duplicate_fields": [],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "OBSTACULO",
+          "OBJETIVO",
+          "RECOMPENSA",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "agreement_heuristic_flag",
+          "missing_fields:TITULO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0152",
+        "seed": 59005,
+        "missing_fields": [
+          "TITULO",
+          "CONTEXTO"
+        ],
+        "duplicate_fields": [
+          "OBSTACULO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "OBJETIVO",
+          "OBSTACULO",
+          "RECOMPENSA",
+          "OBSTACULO",
+          "RECOMPENSA"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 1,
+          "[EOS]": 1,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "fim_missing_or_truncated",
+          "missing_fields:TITULO,CONTEXTO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0182",
+        "seed": 59006,
+        "missing_fields": [
+          "OBSTACULO"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "TITULO",
+          "CONTEXTO",
+          "OBJETIVO",
+          "RECOMPENSA",
+          "RECOMPENSA",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "missing_fields:OBSTACULO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0183",
+        "seed": 59007,
+        "missing_fields": [
+          "TITULO",
+          "RECOMPENSA"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "CONTEXTO",
+          "OBJETIVO",
+          "OBSTACULO",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "missing_fields:TITULO,RECOMPENSA"
+        ]
+      },
+      {
+        "example_id": "dataset2:0224",
+        "seed": 59008,
+        "missing_fields": [
+          "TITULO",
+          "CONTEXTO",
+          "RECOMPENSA"
+        ],
+        "duplicate_fields": [
+          "OBJETIVO",
+          "OBSTACULO"
+        ],
+        "empty_fields": [
+          "OBSTACULO"
+        ],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "OBJETIVO",
+          "OBJETIVO",
+          "OBJETIVO",
+          "OBSTACULO",
+          "OBSTACULO",
+          "OBSTACULO"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 1,
+          "[EOS]": 1,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "fim_missing_or_truncated",
+          "missing_fields:TITULO,CONTEXTO,RECOMPENSA"
+        ]
+      },
+      {
+        "example_id": "dataset2:0225",
+        "seed": 59009,
+        "missing_fields": [
+          "TITULO",
+          "CONTEXTO"
+        ],
+        "duplicate_fields": [
+          "OBSTACULO"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "OBSTACULO",
+          "OBSTACULO",
+          "OBSTACULO",
+          "OBJETIVO",
+          "RECOMPENSA"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 1,
+          "[EOS]": 1,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "agreement_heuristic_flag",
+          "fim_missing_or_truncated",
+          "missing_fields:TITULO,CONTEXTO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0258",
+        "seed": 59010,
+        "missing_fields": [
+          "TITULO",
+          "OBJETIVO"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO",
+          "OBSTACULO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [
+          "OBSTACULO"
+        ],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "CONTEXTO",
+          "OBSTACULO",
+          "RECOMPENSA",
+          "RECOMPENSA",
+          "OBSTACULO",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "missing_fields:TITULO,OBJETIVO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0264",
+        "seed": 59011,
+        "missing_fields": [
+          "TITULO"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [
+          "RECOMPENSA"
+        ],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "CONTEXTO",
+          "OBJETIVO",
+          "OBSTACULO",
+          "RECOMPENSA",
+          "RECOMPENSA"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 1,
+          "[EOS]": 1,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "agreement_heuristic_flag",
+          "fim_missing_or_truncated",
+          "missing_fields:TITULO"
+        ]
+      },
+      {
+        "example_id": "dataset2:0266",
+        "seed": 59012,
+        "missing_fields": [
+          "TITULO",
+          "OBSTACULO",
+          "RECOMPENSA"
+        ],
+        "duplicate_fields": [
+          "CONTEXTO"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "CONTEXTO",
+          "OBJETIVO",
+          "FIM"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 1
+        },
+        "baseline_validator_errors": [
+          "missing_fields:TITULO,OBSTACULO,RECOMPENSA"
+        ]
+      },
+      {
+        "example_id": "dataset2:0294",
+        "seed": 59013,
+        "missing_fields": [
+          "OBSTACULO"
+        ],
+        "duplicate_fields": [
+          "TITULO",
+          "CONTEXTO",
+          "RECOMPENSA"
+        ],
+        "empty_fields": [],
+        "wrong_order_or_extra_control": true,
+        "field_tag_sequence": [
+          "CONTEXTO",
+          "TITULO",
+          "TITULO",
+          "OBJETIVO",
+          "RECOMPENSA",
+          "RECOMPENSA",
+          "RECOMPENSA",
+          "CONTEXTO"
+        ],
+        "special_token_counts": {
+          "[PAD]": 0,
+          "[BOS]": 0,
+          "[EOS]": 0,
+          "[FIM]": 0
+        },
+        "baseline_validator_errors": [
+          "fim_missing_or_truncated",
+          "missing_fields:OBSTACULO"
+        ]
+      }
+    ]
+  },
+  "reference_validator_results": {
+    "held_out_reference_records": 14,
+    "structurally_valid_references": 14,
+    "not_used_to_change_validation_rules_or_inference_settings": true,
+    "human_semantic_or_grammar_labels_available": false
+  },
+  "validator_development_calibration": {
+    "source": "existing Silver/Gold development examples, train and validation only",
+    "positive_labels": "Gold admission/structure labels are weak pipeline labels; source missions are AI-assisted, not human-only and not independently human-graded",
+    "splits": {
+      "train": {
+        "records": 107,
+        "schema_valid": 107,
+        "old_suffix_heuristic_flagged_records": 29,
+        "old_suffix_heuristic_flagged_fields": 35,
+        "calibrated_heuristic_flagged_records": 0,
+        "calibrated_heuristic_flagged_fields": 0
+      },
+      "validation": {
+        "records": 11,
+        "schema_valid": 11,
+        "old_suffix_heuristic_flagged_records": 2,
+        "old_suffix_heuristic_flagged_fields": 4,
+        "calibrated_heuristic_flagged_records": 0,
+        "calibrated_heuristic_flagged_fields": 0
+      },
+      "prior_heuristic_flags_seen_in_development": [
+        {
+          "example_id": "dataset2:0008",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0048",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0049",
+          "fields_flagged_before": [
+            "CONTEXTO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0050",
+          "fields_flagged_before": [
+            "CONTEXTO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0053",
+          "fields_flagged_before": [
+            "CONTEXTO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0061",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0067",
+          "fields_flagged_before": [
+            "TITULO",
+            "OBSTACULO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0070",
+          "fields_flagged_before": [
+            "CONTEXTO",
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0076",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0084",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0107",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        },
+        {
+          "example_id": "dataset2:0115",
+          "fields_flagged_before": [
+            "OBJETIVO"
+          ]
+        }
+      ]
+    },
+    "agreement_negative_controls": {
+      "mismatches": [
+        "o equipe",
+        "a mapa",
+        "as equipe"
+      ],
+      "valid_cases": [
+        "os quatro cientistas",
+        "o sistema",
+        "uma moto"
+      ],
+      "new_rule_detects_all_mismatches": true,
+      "new_rule_accepts_all_valid_cases": true,
+      "known_recall_limit": "Only noun gender explicitly listed in the small project lexicon is checked; this is a conservative heuristic, not a Portuguese grammar checker."
+    },
+    "negative_tests": [
+      "missing fields",
+      "duplicate fields",
+      "incorrect order",
+      "premature EOS",
+      "visible BOS/PAD",
+      "empty fields",
+      "missing/nonfinal FIM",
+      "replacement character",
+      "known article/noun mismatches",
+      "causal validator negatives"
+    ]
+  },
+  "token_and_training_contract": {
+    "tokenizer_version": "questforge-v5-byte-bpe-v1",
+    "tokenizer_sha256": "d2fa247634292863cb49af03471655dca4205409eba02585110138d73969307b",
+    "special_token_ids": {
+      "[PAD]": 256,
+      "[BOS]": 257,
+      "[EOS]": 258,
+      "[TEMA]": 259,
+      "[TIPO]": 260,
+      "[DIFICULDADE]": 261,
+      "[CONTEXTO_IN]": 262,
+      "[TITULO]": 263,
+      "[CONTEXTO]": 264,
+      "[OBJETIVO]": 265,
+      "[OBSTACULO]": 266,
+      "[RECOMPENSA]": 267,
+      "[FIM]": 268
+    },
+    "example": {
+      "example_id": "dataset2:0001",
+      "prompt_text": "[BOS][TEMA] Fantasia\n[TIPO] Sobrevivência\n[DIFICULDADE] Fácil\n[CONTEXTO_IN] O boticário local perdeu seu estoque de mel translúcido após uma tempestade que derrubou as colmeias suspensas no Bosque Espelhado.\n",
+      "target_text_without_terminal_eos": "[TITULO] O Mel das Abelhas de Vidro\n[CONTEXTO] O boticário local perdeu seu estoque de mel translúcido após uma tempestade que derrubou as colmeias suspensas no Bosque Espelhado.\n[OBJETIVO] Coletar três frascos de mel intactos das colmeias caídas antes do anoitecer.\n[OBSTACULO] As abelhas de vidro estão agitadas e suas picadas causam dormência temporária nos braços.\n[RECOMPENSA] Duas poções de cura menor e cinquenta moedas de prata.\n[FIM]",
+      "prompt_token_count": 62,
+      "target_token_count_including_terminal_eos": 131,
+      "combined_token_count": 193,
+      "prompt_special_ids": {
+        "[BOS]": 1,
+        "[TEMA]": 1,
+        "[TIPO]": 1,
+        "[DIFICULDADE]": 1,
+        "[CONTEXTO_IN]": 1
+      },
+      "target_special_ids": {
+        "[EOS]": 1,
+        "[TITULO]": 1,
+        "[CONTEXTO]": 1,
+        "[OBJETIVO]": 1,
+        "[OBSTACULO]": 1,
+        "[RECOMPENSA]": 1,
+        "[FIM]": 1
+      },
+      "shifted_next_token_loss": {
+        "input_length": 192,
+        "masked_prompt_targets": 61,
+        "supervised_response_targets": 131,
+        "first_supervised_target_index": 61
+      }
+    },
+    "sequence_stats_by_split": {
+      "train": {
+        "prompt": 70,
+        "target": 184,
+        "combined": 254,
+        "truncated_or_over_context": 0,
+        "prompt_matches_training_serialization": 107
+      },
+      "validation": {
+        "prompt": 65,
+        "target": 167,
+        "combined": 231,
+        "truncated_or_over_context": 0,
+        "prompt_matches_training_serialization": 11
+      },
+      "test": {
+        "prompt": 60,
+        "target": 156,
+        "combined": 216,
+        "truncated_or_over_context": 0,
+        "prompt_matches_training_serialization": 14
+      }
+    },
+    "mission_targets": "Each Gold target is encoded separately and terminated with newline+[EOS]; there is no concatenation of mission records.",
+    "batch_padding": "[PAD] id 256 fills shorter rows; the Boolean attention mask excludes padding and target positions use -100.",
+    "pretraining_document_concatenation": "Stage 1 stream prepends [BOS] and appends [EOS] per document, then concatenates those framed documents in an int32 stream. That stream is not used as mission SFT target concatenation.",
+    "target_shift": "x=sequence[:-1], y=sequence[1:]. The first response target is at y index prompt_length-1; only y indexes below prompt_length-1 are masked.",
+    "truncation": "Mission SFT raises on any prompt+target above 512; all currently prepared train/validation/test records fit.",
+    "conditioning_match": "The mission inference prompt serializes the same fields/order as CONTEXTO_IN plus the leading [BOS]; verified for each current split record."
+  },
+  "causes_proven": [
+    "The old mission sampler applied temperature/top-k but did not mask [PAD], [BOS], or [EOS] IDs.",
+    "The old sampler stopped only on [FIM]; an emitted [EOS] therefore did not terminate decoding.",
+    "The model was trained to predict [FIM][EOS] at the end of every mission target, while serving treated only [FIM] as a stop condition; the EOS token was consequently a high-probability continuation.",
+    "The old sampler had no field-order state machine, allowing duplicate/missing tags and a changed field order.",
+    "The saved 14 outputs show 7 [BOS] and 7 [EOS] special-token occurrences; all 14 violate canonical field order; 12 omit TITULO; 12 contain duplicate field tags; 7 omit or repeat FIM.",
+    "The old agreement heuristic inferred gender from suffixes; the development sample includes valid numerals/common-gender nouns that triggered it. No human-labeled grammar set exists, so the measured change is reduced false alarms on weak positive examples, not a validated error rate.",
+    "The inference utility did not enforce eval mode. A same-seed development call made before this correction returned 147 tokens, while a repeat returned 121; the V5 API already loads its model in eval mode, and the runtime now enforces eval mode and restores the caller's prior mode."
+  ],
+  "inference_corrections": {
+    "structural_state": "The serving sampler forces only the five required field markers in order and [FIM] at the end; mission field prose is sampled by the Transformer. It has finite per-field budgets and no symbolic field fallback.",
+    "blocked_content_tokens": [
+      "[PAD]",
+      "[BOS]",
+      "[EOS]",
+      "other field tags",
+      "[FIM]"
+    ],
+    "unicode": "Candidate byte-BPE tokens are masked unless they preserve a valid UTF-8 prefix; U+FFFD is blocked. This prevents decoder replacement from invalid byte sequences but does not prevent validly encoded pseudowords.",
+    "termination": "[FIM] closes the mission and terminal [EOS] closes the serialized sequence. EOS is blocked inside field content; any EOS before FIM is explicitly rejected.",
+    "audit": "The API still returns raw neural output and rejects invalid outputs; it does not fill missing fields from the symbolic generator.",
+    "seed": "All probabilistic content tokens use a torch.Generator initialized from the requested seed; structural delimiters are deterministic. Same prompt/model/seed/runtime is reproducible.",
+    "model_mode": "Sampling temporarily switches to eval mode (dropout off) and restores the incoming training/eval state."
+  },
+  "development_inference_smoke": {
+    "artifact": "reports/v5_development_generation_smoke.json",
+    "split": "train",
+    "test_set_used": false,
+    "seed": 981202,
+    "same_seed_same_raw_output": true,
+    "automatic_checks_accepted": true,
+    "latency_seconds_first_repeat": 3.458416200010106,
+    "latency_seconds_second_repeat": 3.023422700003721,
+    "raw_output_has_canonical_field_tags_and_terminal_fim_eos": true,
+    "quality_caveat": "The automatic validator accepted malformed/nonstandard prose in the raw sample (including apparent pseudowords and bracket/ellipsis artifacts). Acceptance proves schema/control-token compliance only, not narrative or grammatical quality."
+  },
+  "combinatorial_motor_inventory": {
+    "motor_present": true,
+    "context_counts_by_theme": {
+      "Fantasia": 8,
+      "Medieval": 8,
+      "Ficção científica": 8,
+      "Futurista": 8
+    },
+    "context_total": 32,
+    "coverage": {
+      "themes": 4,
+      "official_mission_types": 5,
+      "difficulties": 3,
+      "validated_context_type_difficulty_smoke": "160/160 (historical Etapa 27/28 report)"
+    },
+    "code_authored_component_choices_per_intent": {
+      "investigar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "localizar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "recuperar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "proteger": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "transportar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "reparar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "negociar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "impedir": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "explorar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      },
+      "criar": {
+        "strategies": 3,
+        "titles": 6,
+        "obstacle_bases": 3,
+        "rewards": 3,
+        "naive_component_product_before_compatibility_filter": 162
+      }
+    },
+    "naive_cartesian_product_is_not_unique_or_validated_plan_count": true,
+    "historical_plan_sample": {
+      "source": "docs/ETAPA_28_1_QUALIDADE_COMBINATORIA.md; already completed before this task",
+      "generated_records": 480,
+      "unique_texts": 480,
+      "distinct_causal_structures": 458,
+      "distinct_obstacles": 454,
+      "distinct_causal_structures_by_theme": {
+        "Fantasia": 112,
+        "Medieval": 115,
+        "Ficção científica": 115,
+        "Futurista": 116
+      },
+      "per_context": "32 contexts, 15/15 distinct texts each, 12-15 causal signatures per context",
+      "same_manual_seed_reproduced": "15/15"
+    },
+    "distillation_capacity_assessment": {
+      "maximum_two_realizations_per_plan": true,
+      "plans_needed_for_3000_pairs": 1500,
+      "plans_needed_for_8000_pairs": 4000,
+      "verified_distinct_causal_signatures_in_prior_sample": 458,
+      "current_evidence_sufficient_for_3000_to_8000_pairs": false,
+      "reason": "The existing 480-record sample has 458 causal signatures. The naive component product is not an exhaustive count of compatible plans; producing the main distillation corpus requires a separately authorized, deduplicated plan inventory."
+    },
+    "component_provenance": "Code-authored component phrases/rules plus official predefined contexts and the official knowledge base; neural planner chooses compatible intent. No Aurora and no external model."
+  },
+  "remaining_uncertainties": [
+    "No reliable Portuguese spellchecker/lexicon or human pseudoword labels are installed; pseudoword rate is not quantified.",
+    "Causal coherence, grammar, difficulty adequacy and theme/type adherence of the 14 model outputs require human evaluation; lexical overlap is only a diagnostic.",
+    "The frozen checkpoint's quality after the inference correction is intentionally not re-evaluated on the protected 14 test prompts.",
+    "Seed-level reproducibility across different PyTorch/CUDA/device versions is not guaranteed by the runtime contract; only fixed environment/model/tokenizer is intended."
+  ]
+}

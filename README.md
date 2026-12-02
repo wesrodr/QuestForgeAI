@@ -22,6 +22,14 @@ Projeto acadêmico local para planejar e gerar missões de RPG. A versão 5 reú
 
 O V5 foi ajustado em cinco épocas com 107 exemplos de treino e 11 de validação. Carolina final foi escolhido entre os três checkpoints comparados. A loss de validação caiu de 5,2139 para 3,3729, mas houve 0/3 saídas aprovadas na validação e 0/14 no teste interno congelado. A avaliação e exemplos brutos estão em [V5.6_FINE_TUNING_MISSOES.md](docs/V5.6_FINE_TUNING_MISSOES.md). Os 14 exemplos não foram usados para ajuste.
 
+## Etapa V5.8 — treinamento supervisionado ampliado
+
+Foram usados 3.455 exemplos de treino e 525 de validação. Run02 parou em cinco épocas por early stopping; Run03 completou dez. A Etapa 4.1 corrigiu o corte fixo de 160 tokens, a finalização artificial de campos e os validadores. Na amostra pareada de 64 solicitações, passaram 15/64 (Run02 livre), 16/64 (Run03 livre), 2/64 (Run02 estruturado) e 3/64 (Run03 estruturado); 0/256 saídas foram truncadas pelo limite de contexto. A alta divergência do contexto de entrada e nove cópias normalizadas de alvos de treino no Run03 livre mantêm ambos os checkpoints experimentais. O gerador oficial continua como padrão e os 520 exemplos de teste seguem reservados.
+
+Consulte o [relatório de treinamento](docs/V5.8_ETAPA_3_TREINAMENTO.md) e o [diagnóstico pós-destilação](docs/V5.8_ETAPA_4_DIAGNOSTICO.md).
+
+A correção do decodificador, a comparação dos checkpoints, a análise de condicionamento e os exemplos brutos estão em [Etapa 4.1](docs/V5.8_ETAPA_4_1_CORRECAO_DECODIFICADOR.md). Os validadores automáticos são sinais estruturais/lexicais, não prova de coerência narrativa.
+
 ## Requisitos
 
 - Python 3.12 recomendado para uma instalação limpa.
@@ -116,18 +124,16 @@ O caminho local do remote está configurado em `.dvc/config`; ele precisa existi
 
 O MLflow guarda runs e artefatos localmente em `mlflow_data/`. Os runs da V5.6 são `2da44c52b728459ba7793b86616d034f` (fine-tuning) e `8a7647a28a2c44b2aaa20c2dd76529b9` (teste interno congelado). Veja [Etapa 37](docs/ETAPA_37_MLFLOW.md).
 
-## Testes e estado de validação
+## Testes e estado de valida\u00e7\u00e3o
 
-Ap?s a limpeza V5.8, 65 testes direcionados passaram e 1 foi ignorado porque o corpus antigo de treino do planejador V2 foi arquivado. Os 45 testes hist?ricos dependentes de implementa??es V4 removidas foram ignorados, sem falha de importa??o. A su?te integral n?o foi executada porque cont?m testes que treinam/atualizam modelos; nenhum treino novo foi iniciado. O smoke Uvicorn confirmou health/model-info, frontend 200, gera??o padr?o v?lida e modo V5 dispon?vel em CUDA; a resposta experimental foi marcada como inv?lida e sem fallback. O pull DVC isolado recuperou 58 arquivos sem diverg?ncias SHA-256. Docker n?o foi validado porque seu CLI n?o est? dispon?vel.
+Na V5 Etapa 1, 86 testes focados passaram e 1 foi ignorado por depender de um corpus antigo arquivado. A su\u00edte total n\u00e3o foi executada porque cont\u00e9m testes de treinamento. O teste interno congelado do V5 permanece com 0/14 aprova\u00e7\u00f5es; n\u00e3o foi regenerado ap\u00f3s a corre\u00e7\u00e3o. Um smoke com exemplo de treino e seed fixa foi reproduzido duas vezes, passou no formato e ainda produziu prosa de baixa qualidade. A aprova\u00e7\u00e3o estrutural n\u00e3o representa aprova\u00e7\u00e3o narrativa. Docker n\u00e3o foi validado porque o CLI n\u00e3o est\u00e1 dispon\u00edvel neste ambiente.
 
-Comandos de smoke test:
+Comandos de verifica\u00e7\u00e3o:
 
-```powershell
-.venv-mlflow\Scripts\python.exe -m unittest backend.tests.test_api -v
-.venv-mlflow\Scripts\python.exe scripts\validate_v5_api.py
-node --check frontend\assets\app.js
-.venv-dvc\Scripts\python.exe scripts\test_dvc_pipeline_pull.py
-```
+    .venv-mlflow\Scripts\python.exe -m unittest backend.tests.test_v5_mission_runtime backend.tests.test_combinatorial_planner backend.tests.test_causal_planner -v
+    .venv-mlflow\Scripts\python.exe scripts\diagnose_v5_neural.py
+    node --check frontend\assets\app.js
+    .venv-dvc\Scripts\python.exe scripts\test_dvc_pipeline_pull.py
 
 ## Histórico resumido
 
@@ -141,10 +147,14 @@ node --check frontend\assets\app.js
 | V5.4–V5.5 | MiniGPT V5 autoral, tokenizer BPE congelado e pré-treinamento linguístico/especialização avaliados. |
 | V5.6 | Fine-tuning de missões; qualidade generativa insuficiente, V5 fica experimental. |
 | V5.8 | Preparação da versão e publicação; sem commit, push, merge ou tag automático. |
+| V5 Etapa 1 | Infer\u00eancia neural diagnosticada e serializa\u00e7\u00e3o corrigida; V5 permanece experimental, 0/14 no teste original. |
 
 ## Documentação técnica
 
 - [Fine-tuning e resultados V5.6](docs/V5.6_FINE_TUNING_MISSOES.md)
+- [Diagn\u00f3stico neural V5 - Etapa 1](docs/V5_DIAGNOSTICO_NEURAL.md)
+- [Relat\u00f3rio estruturado da Etapa 1](reports/v5_neural_diagnostic.json)
+- [Smoke neural no split de treino](reports/v5_development_generation_smoke.json)
 - [Preparação para publicação V5.8](docs/V5.8_PUBLICACAO.md)
 - [Pipeline de dados V5.2–V5.3](docs/V5.2_V5.3_PIPELINE_DADOS.md)
 - [Transformer V5.4–V5.5](docs/V5.4_V5.5_TRANSFORMER_TREINAMENTO.md)
@@ -153,3 +163,9 @@ node --check frontend\assets\app.js
 - [Arquitetura](docs/arquitetura_do_sistema.md)
 - [API](docs/ETAPA_14_API.md)
 - [Diário de desenvolvimento](docs/diario_de_desenvolvimento.md)
+## V5.8 ? Etapa 2: dados supervisionados combinatórios
+
+O motor local produziu 4.500 pares sintéticos, com 4.500 alvos distintos, 4.396 planos e até duas realizações por plano. Os contextos foram separados por famílias; validação/teste somam 8 famílias reservadas. Contagem de alvos com o BPE congelado: 810.884 tokens. Os dados e relatórios estão no DVC local. Nenhum treinamento foi iniciado. As validações são heurísticas e o teste compartilha padrões lexicais do motor; não equivale a validação humana independente.
+
+- [Relatório da Etapa 2](docs/V5.8_ETAPA_2_DADOS_COMBINATORIAIS.md)
+- [Inventário de planos e distribuições](reports/v58_combinatorial_distribution_audit.json)
