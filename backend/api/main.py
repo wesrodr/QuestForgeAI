@@ -17,7 +17,8 @@ from backend.api.routes.missions import router as missions_router
 from backend.api.routes.model import router as model_router
 from backend.api.schemas import HealthResponse, MissionGenerateRequest
 from backend.api.service import QuestForgeService
-from backend.api.settings import DEFAULT_KNOWLEDGE, PROJECT_ROOT, configured_checkpoint
+from backend.api.settings import (DEFAULT_KNOWLEDGE, PROJECT_ROOT, configured_checkpoint,
+                                  configured_transformer_experimental, configured_v5_mission_checkpoint)
 
 logger = logging.getLogger(__name__)
 
@@ -43,14 +44,15 @@ def create_app(checkpoint_path: Path | None = None, knowledge_path: Path = DEFAU
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.questforge_service = QuestForgeService(checkpoint, knowledge_path)
+        app.state.questforge_service = QuestForgeService(
+            checkpoint, knowledge_path, configured_transformer_experimental(), configured_v5_mission_checkpoint())
         yield
         app.state.questforge_service = None
 
     app = FastAPI(
         title="QuestForgeAI — missões de RPG",
         description="Inteligência artificial generativa neuro-simbólica autoral, especializada em quatro temas de RPG e executada localmente.",
-        version="24.2",
+        version="5.0.0",
         docs_url=None,
         redoc_url=None,
         openapi_url="/openapi.json",

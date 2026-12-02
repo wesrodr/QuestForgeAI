@@ -1,0 +1,6 @@
+outs:
+- md5: 213259206f53b0aca6d33376bd44322a.dir
+  size: 270730751
+  nfiles: 4
+  hash: md5
+  path: mission_finetuning

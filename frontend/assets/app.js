@@ -184,6 +184,8 @@
     if (!type) throw new Error("Informe o tipo de missão.");
     if (!OFFICIAL_TYPES.includes(type)) throw new Error("Selecione um dos cinco tipos oficiais de missão.");
     if (!OFFICIAL_DIFFICULTIES.includes(difficulty)) throw new Error("Selecione Fácil, Médio ou Difícil.");
+    const useV5 = document.querySelector("#v5-experimental").checked;
+    if (useV5 && quantityRaw !== "1") throw new Error("O modo experimental V5 gera uma missão por vez.");
     if (!/^[1-5]$/.test(quantityRaw)) throw new Error("A quantidade deve ser um número inteiro entre 1 e 5.");
     if (seedRaw && !/^[0-9]{1,19}$/.test(seedRaw)) throw new Error("A seed deve conter somente dígitos inteiros positivos.");
     if (seedRaw) {
@@ -191,11 +193,12 @@
       if (seedValue > MAX_SEED) throw new Error("A seed deve ser menor ou igual a 9.223.372.036.854.775.807.");
       if (seedValue + BigInt(quantityRaw) - 1n > MAX_SEED) throw new Error("A seed não cobre toda a quantidade de missões solicitada.");
     }
-    return { tema: theme, tipo: type, dificuldade: difficulty, contexto_id: null, quantidade: Number(quantityRaw), seed: seedRaw || null };
+    return { tema: theme, tipo: type, dificuldade: difficulty, contexto_id: null, quantidade: Number(quantityRaw), seed: seedRaw || null, modo_v5: useV5 };
   }
 
   function requestBody(request) {
-    const body = JSON.stringify({ ...request, seed: null });
+    const { modo_v5, ...apiRequest } = request;
+    const body = JSON.stringify({ ...apiRequest, seed: null });
     return request.seed === null ? body : body.replace('"seed":null', `"seed":${request.seed}`);
   }
 
@@ -304,6 +307,7 @@
     lastRequest = null;
     form.reset();
     form.elements.quantidade.value = "1";
+    form.elements.quantidade.disabled = false;
     updateContextOptions("", "");
     showFormError("");
     renderResults([]);
@@ -321,20 +325,23 @@
       const automaticSeed = request.seed === null;
       const maxAttempts = 1;
       let activeRequest = { ...request, seed: automaticSeed ? randomSeed() : request.seed };
-      const avoidedSignatures = automaticSeed
+      const useV5 = Boolean(request.modo_v5);
+      const avoidedSignatures = automaticSeed && !useV5
         ? [...new Set([previousMissionSignature, ...recentMissionSignatures()].filter(Boolean))].slice(0, 20)
         : [];
       if (avoidedSignatures.length) activeRequest.evitar_assinaturas = avoidedSignatures;
-      if (automaticSeed && previousMissionIntent) activeRequest.evitar_intencao = previousMissionIntent;
+      if (automaticSeed && previousMissionIntent && !useV5) activeRequest.evitar_intencao = previousMissionIntent;
       let data;
       let unique = false;
       for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-        data = await requestJson("/api/v1/missions/generate", {
+        const route = useV5 ? "/api/v1/missions/generate/transformer-v5-experimental" : "/api/v1/missions/generate";
+        data = await requestJson(route, {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8", Accept: "application/json" },
           body: requestBody(activeRequest),
         });
         if (!Array.isArray(data.missoes) || data.missoes.length !== data.quantidade) throw new Error("A resposta do backend n\u00e3o corresponde \u00e0 quantidade solicitada.");
+        if (useV5) { unique = true; break; }
         const signatures = data.missoes.map(missionSignature);
         const avoided = new Set(avoidedSignatures);
         unique = !automaticSeed || signatures.every((signature, index) => !avoided.has(signature) && signatures.indexOf(signature) === index);
@@ -345,7 +352,7 @@
       lastRequest = { ...activeRequest, seed: data.missoes[0]?.seed ?? activeRequest.seed };
       renderResults(data.missoes);
       const historySaved = addHistory(data.missoes, { ...activeRequest, seed: data.missoes[0]?.seed ?? activeRequest.seed });
-      showToast(historySaved
+      showToast(useV5 ? (data.missoes[0]?.validacao?.valid ? "Saída neural V5 gerada; revise a coerência narrativa." : "Saída neural V5 rejeitada pelos validadores; sem fallback simbólico.") : historySaved
         ? `${data.quantidade} ${data.quantidade === 1 ? "miss\u00e3o gerada" : "miss\u00f5es geradas"} pelo QuestForgeAI.`
         : "Miss\u00e3o gerada, mas o navegador n\u00e3o conseguiu salvar o hist\u00f3rico local.");
     } catch (error) {
@@ -507,6 +514,7 @@
   });
   document.querySelector("#clear-button").addEventListener("click", () => {
     form.reset();
+    form.elements.quantidade.disabled = false;
     updateContextOptions("", "");
     document.querySelector("#quantity").value = "1";
     showFormError("");
@@ -532,6 +540,12 @@
   });
   form.elements.tema.addEventListener("change", () => updateContextOptions(form.elements.tema.value));
   document.querySelector("#quantity").addEventListener("input", updateGenerateLabel);
+  document.querySelector("#v5-experimental").addEventListener("change", (event) => {
+    const quantity = document.querySelector("#quantity");
+    quantity.disabled = event.target.checked;
+    if (event.target.checked) quantity.value = "1";
+    updateGenerateLabel();
+  });
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
   resultsList.addEventListener("click", handleAction);
   resultActions.addEventListener("click", handleAction);

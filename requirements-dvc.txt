@@ -1,0 +1,2 @@
+# Isolated data versioning environment. No MLflow, torch, or CUDA dependencies.
+dvc==3.67.1

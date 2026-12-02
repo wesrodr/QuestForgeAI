@@ -1,0 +1,131 @@
+stages:
+  silver:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/process_v5_datasets.py silver --params params.yaml
+    deps:
+      - scripts/process_v5_datasets.py
+      - params.yaml
+      - dataset/bronze
+    params:
+      - params.yaml:
+          - quality
+          - dedup
+          - split_ratios
+          - missions
+    outs:
+      - dataset/silver/processed
+      - dataset/silver/samples/worldpt_representative_30.jsonl
+      - reports/v52_silver_audit.json
+      - reports/v56_dataset2_audit.json
+  gold:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/process_v5_datasets.py gold --params params.yaml
+    deps:
+      - scripts/process_v5_datasets.py
+      - params.yaml
+      - dataset/silver/processed
+    params:
+      - params.yaml:
+          - split_ratios
+          - missions
+          - tokenizer_sample
+    outs:
+      - dataset/gold/processed
+      - reports/v53_gold_leakage.json
+  v5_tokenizer:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/train_v5_tokenizer.py --output artifacts/v5/tokenizer
+    deps:
+      - scripts/train_v5_tokenizer.py
+      - backend/training/v5_tokenizer.py
+      - dataset/gold/processed/stage1_carolina.jsonl
+      - dataset/gold/processed/stage2_worldpt.jsonl
+    params:
+      - params.yaml:
+          - v5_tokenizer
+    outs:
+      - artifacts/v5/tokenizer
+  v5_lm_data:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/prepare_v5_lm_data.py
+    deps:
+      - scripts/prepare_v5_lm_data.py
+      - backend/training/v5_tokenizer.py
+      - artifacts/v5/tokenizer/tokenizer.json
+      - dataset/gold/processed/stage1_carolina.jsonl
+    outs:
+      - artifacts/v5/lm_data
+  v5_model_smoke:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/test_v5_transformer.py
+    deps:
+      - scripts/test_v5_transformer.py
+      - scripts/v5_checkpoint.py
+      - backend/model/v5_minigpt.py
+      - backend/training/v5_tokenizer.py
+    outs:
+      - reports/v5_transformer_smoke.json
+  v5_pretraining:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/train_v5.py --config configs/v5_pretraining.yaml
+    deps:
+      - scripts/train_v5.py
+      - scripts/v5_checkpoint.py
+      - backend/model/v5_minigpt.py
+      - backend/training/v5_tokenizer.py
+      - artifacts/v5/lm_data
+      - configs/v5_pretraining.yaml
+      - reports/v5_transformer_smoke.json
+    params:
+      - configs/v5_pretraining.yaml:
+          - architecture
+          - training
+    outs:
+      - artifacts/v5/pretraining
+  v5_validation:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/evaluate_v5.py
+    deps:
+      - scripts/evaluate_v5.py
+      - scripts/train_v5.py
+      - scripts/v5_checkpoint.py
+      - backend/model/v5_minigpt.py
+      - backend/training/v5_tokenizer.py
+      - artifacts/v5/pretraining
+      - artifacts/v5/lm_data/carolina_validation.i32
+      - artifacts/v5/lm_data/metadata.json
+    outs:
+      - artifacts/v5/evaluation
+  v5_narrative_data:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/prepare_v5_narrative_data.py
+    deps:
+      - scripts/prepare_v5_narrative_data.py
+      - backend/training/v5_tokenizer.py
+      - dataset/gold/processed/stage2_worldpt.jsonl
+      - artifacts/v5/tokenizer/tokenizer.json
+    outs:
+      - artifacts/v5/narrative_data
+  v5_narrative_specialization:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/train_v5_narrative.py
+    deps:
+      - scripts/train_v5_narrative.py
+      - scripts/v5_checkpoint.py
+      - scripts/train_v5.py
+      - backend/model/v5_minigpt.py
+      - backend/training/v5_tokenizer.py
+      - configs/v5_narrative_specialization.yaml
+      - artifacts/v5/narrative_data
+      - artifacts/v5/pretraining/checkpoint_latest.pt
+    params:
+      - configs/v5_narrative_specialization.yaml:
+          - learning_rate
+          - time_budget_minutes
+          - block_size
+          - micro_batch_size
+          - gradient_accumulation_steps
+    outs:
+      - artifacts/v5/narrative_specialization
+  v5_narrative_validation:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/evaluate_v5_narrative.py
+    deps:
+      - scripts/evaluate_v5_narrative.py
+      - scripts/v5_checkpoint.py
+      - backend/model/v5_minigpt.py
+      - backend/training/v5_tokenizer.py
+      - artifacts/v5/narrative_data
+      - artifacts/v5/narrative_specialization
+    outs:
+      - artifacts/v5/narrative_evaluation

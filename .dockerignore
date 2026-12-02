@@ -1,6 +1,16 @@
 .git
 .venv
+.venv-*/
 venv
+.dvc
+.env
+.env.*
+.aws
+.ssh
+mlflow_data/
+mlruns/
+archive/
+QuestForgeAI_DVC_Remote/
 __pycache__
 *.py[cod]
 *.log

@@ -117,6 +117,12 @@ class ModelInfoResponse(BaseModel):
     origem_do_texto: str
     checkpoint_identificador: str
     transformer_v4a_status: str
+    transformer_v4a_experimental_disponivel: bool
+    transformer_v4a_checkpoint: str | None
+    transformer_v5_experimental_status: str
+    transformer_v5_experimental_disponivel: bool
+    transformer_v5_checkpoint: str | None
+    transformer_v5_dispositivo: str | None
     base_conhecimento_disponivel: bool
     checkpoint_carregado: bool
     temas_oficiais: list[str]

@@ -1,0 +1,30 @@
+quality:
+  min_characters: 200
+  min_words: 40
+  min_alpha_ratio: 0.65
+  max_one_letter_token_ratio: 0.35
+dedup:
+  near_min_words: 60
+  minhash_min_similarity: 0.90
+  min_length_ratio: 0.90
+split_ratios:
+  train: 0.80
+  validation: 0.10
+  test: 0.10
+missions:
+  split_ratios:
+    train: 0.80
+    validation: 0.10
+    test: 0.10
+  near_duplicate_jaccard: 0.85
+  family_jaccard: 0.55
+  leakage_jaccard: 0.55
+tokenizer_sample:
+  max_records: 100
+v5_tokenizer:
+  vocab_size: 8192
+  normalization: NFC
+  byte_fallback: true
+  training_splits:
+    - Carolina/train
+    - WorldPT/train

@@ -41,7 +41,7 @@ def main(argv=None) -> int:
     if args.checkpoint.exists():
         planner = load_planner(args.checkpoint)
     else:
-        parser.error(f"Checkpoint do planejador não encontrado: {args.checkpoint}. Execute backend.hybrid.run_experiment primeiro.")
+        parser.error(f"Checkpoint do planejador não encontrado: {args.checkpoint}. Restaure um checkpoint compatível ou indique outro caminho com --checkpoint.")
     engine = QuestForgeHybrid(planner)
     if args.interativo:
         print("QuestForgeAI — IA generativa neuro-simbólica especializada em missões de RPG")

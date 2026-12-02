@@ -1,0 +1,10 @@
+# Opt-in overlay. First retrieve the DVC-tracked frozen checkpoint locally.
+services:
+  questforge-api:
+    volumes:
+      - type: bind
+        source: ./artifacts/v5/mission_finetuning
+        target: /app/artifacts/v5/mission_finetuning
+        read_only: true
+        bind:
+          create_host_path: false

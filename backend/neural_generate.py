@@ -27,11 +27,17 @@ def _words(value: str) -> set[str]:
 def _plan_values(prompt: str) -> dict[str,str]:
     match=re.search(r"\[PLANO\]\s*(.*)",prompt,re.S)
     text=match.group(1) if match else ""
+    def canonical(value: str) -> str:
+        decomposed=unicodedata.normalize("NFD",value.casefold())
+        return "".join(ch for ch in decomposed if unicodedata.category(ch)!="Mn").strip()
+    labels={"intencao":"intent","intent":"intent","evento":"event","event":"event",
+            "alvo":"target","target":"target","local":"location","location":"location",
+            "obstaculo":"obstacle","obstacle":"obstacle","risco":"risk","risk":"risk"}
     result={}
-    for label,key in (("intencao","intent"),("intenção","intent"),("evento","event"),("alvo","target"),
-                      ("local","location"),("obstaculo","obstacle"),("obstáculo","obstacle"),("risco","risk")):
-        found=re.search(rf"{label}\s*:\s*([^|\n]+)",text,re.I)
-        if found: result[key]=found.group(1).strip()
+    for part in text.split("|"):
+        label,separator,value=part.partition(":")
+        key=labels.get(canonical(label)) if separator else None
+        if key and value.strip(): result[key]=value.strip()
     return result
 
 
@@ -49,7 +55,7 @@ def semantic_anchor_checks(prompt: str, fields: dict[str,str]) -> dict[str,bool]
 
 
 def _next(model, seq, emitted, rng, *, temperature=.7, top_k=40, top_p=.9,
-          repetition=1.08, ban_special=False):
+          repetition=1.08, ban_special=False, greedy=False):
     logits, _ = model(seq[:, -model.block_size:])
     logits = logits[0, -1].float() / max(float(temperature), 1e-5)
     if repetition != 1.0:
@@ -58,6 +64,8 @@ def _next(model, seq, emitted, rng, *, temperature=.7, top_k=40, top_p=.9,
                 logits[token] = logits[token] * repetition if logits[token] < 0 else logits[token] / repetition
     if ban_special:
         logits[list(SPECIAL_IDS)] = -torch.inf
+    if greedy:
+        return int(torch.argmax(logits).item())
     if top_k:
         threshold = torch.topk(logits, min(int(top_k), logits.numel())).values[-1]
         logits[logits < threshold] = -torch.inf
@@ -71,7 +79,8 @@ def _next(model, seq, emitted, rng, *, temperature=.7, top_k=40, top_p=.9,
 
 def generate_plan_mission(model, tokenizer, prompt: str, request: dict, *, seed: int,
                           mode: str = "integral", temperature=.7, top_k=40,
-                          top_p=.9, repetition=1.08, max_new_tokens=256) -> dict:
+                          top_p=.9, repetition=1.08, max_new_tokens=256,
+                          greedy: bool = False) -> dict:
     """Generate only neural output. No symbolic fallback is performed here."""
     if mode not in {"integral", "fieldwise"}:
         raise ValueError("mode must be integral or fieldwise")
@@ -85,7 +94,8 @@ def generate_plan_mission(model, tokenizer, prompt: str, request: dict, *, seed:
     if mode == "integral":
         cap=min(max_new_tokens, 512-len(prompt_ids))
         for _ in range(cap):
-            token=_next(model,seq,output,rng,temperature=temperature,top_k=top_k,top_p=top_p,repetition=repetition)
+            token=_next(model,seq,output,rng,temperature=temperature,top_k=top_k,top_p=top_p,
+                        repetition=repetition,greedy=greedy)
             output.append(token); seq=torch.cat((seq,torch.tensor([[token]],device=device)),1)
             if token == FIM: break
         raw=tokenizer.decode(output)
@@ -97,7 +107,7 @@ def generate_plan_mission(model, tokenizer, prompt: str, request: dict, *, seed:
             t0=time.perf_counter(); count=0
             while count < 64 and seq.size(1) < 511:
                 token=_next(model,seq,output,rng,temperature=temperature,top_k=top_k,top_p=top_p,
-                            repetition=repetition,ban_special=True)
+                            repetition=repetition,ban_special=True,greedy=greedy)
                 output.append(token); seq=torch.cat((seq,torch.tensor([[token]],device=device)),1); count+=1
                 if token == 10: break
             if not output or output[-1] != 10:
@@ -133,4 +143,4 @@ def generate_plan_mission(model, tokenizer, prompt: str, request: dict, *, seed:
        "accepted":bool(checked["valid"] and not errors),"errors":errors,
        "fields":fields,"raw_neural":raw,"stats":{"mode":mode,"seed":int(seed),"prompt_tokens":len(prompt_ids),
        "generated_tokens":len(output),"latency_seconds":time.perf_counter()-start,"context_respected":len(prompt_ids)+len(output)<=512,
-       "fim_emitted":FIM in output,"field_stats":field_stats}}
+       "fim_emitted":FIM in output,"greedy":bool(greedy),"field_stats":field_stats}}

@@ -638,3 +638,21 @@ Um ensaio direto do motor oficial com 20 seeds diferentes no mesmo contexto gero
 As cópias canônicas foram criadas apenas a partir de splits de treino/validação. Ressalva: a varredura UTF-8/NFC leu também os arquivos brutos completos, incluindo linhas destinadas a teste, apenas para codificação; não houve revisão semântica, geração, pontuação ou alteração desses exemplos. Nenhum caractere de substituição/mojibake foi encontrado e NFC não alterou os arquivos. Alertas gramaticais são heurísticos e não foram transformados em correções automáticas. Checkpoints foram preservados.
 
 Verificações: compileall aprovado; `node --check` aprovado; 180 testes, 179 aprovados e 1 ignorado por dependências HTTP ausentes. API real, interface em navegador, Docker e instalação limpa não foram verificados: FastAPI/Pydantic e Docker não estavam disponíveis. O relatório consolidado está em [ETAPA_35_CONSOLIDACAO_FINAL.md](ETAPA_35_CONSOLIDACAO_FINAL.md).
+
+## Etapa 36 — fine-tuning emergencial do V4-A (01/12/2026)
+
+Foi corrigida a leitura de rótulos acentuados do prompt e alinhado o formato de treino/inferência por campos. A consolidação conservadora usou somente os splits autorais existentes de treino/validação: 274/32 exemplos aceitos, 144 em quarentena; os datasets das Etapas 33/34 e dados sintéticos não entraram como referência positiva. O teste reservado não foi usado.
+
+O fine-tuning fieldwise final (400 atualizações) reduziu a loss de validação de 3,47774 para 3,32464, com aproximadamente 402 MB de pico VRAM na GTX 1650; esse sinal não se traduziu em aceitação narrativa. Na avaliação pareada de 32 prompts/seeds, base e candidato tiveram 32/32 schemas válidos, 0/32 aceitações pelos guards semânticos, 32/32 textos distintos e zero fallback. O candidato melhorou alguns anchors e regrediu outros; a revisão dos exemplos confirmou erros gramaticais e causais. Decisão: não promover.
+
+Foi adicionada rota API opt-in `/api/v1/missions/generate/transformer-experimental`, explicitamente sem fallback, habilitada somente por `QUESTFORGE_V4A_EXPERIMENTAL_CHECKPOINT` e com checkpoint/tokenizador locais compatíveis. A rota padrão e os pesos oficiais não mudaram. A suíte HTTP e Docker não puderam ser executados neste ambiente (FastAPI ausente; Docker CLI indisponível). Ver [relatório Etapa 36](../reports/etapa36_recuperacao_v4a.md) e artefatos locais `artifacts/etapa36/`.
+
+## Etapa 37 — MLflow Tracking (01/12/2026)
+
+Implementado tracking local opcional em ambiente Python isolado (`mlflow==3.18.0`), preservando o PyTorch/CUDA do ambiente principal. SQLite e artefatos locais persistem em `mlflow_data/`; a UI local foi validada em `http://127.0.0.1:5000`. Foram importados retrospectivamente 18 runs em oito grupos (Etapa 11.4 pré-V4-A e Etapas 19–21, 30–34 e 36), com protocolos separados, fingerprints/hash, curvas e artefatos disponíveis. Reimportação reconheceu os 18 e criou zero duplicatas. Smoke HTTP recuperou métrica e artefato, e confirmou dois runs Etapa 36 comparáveis. Integrações dos pipelines 30–32 e 36 permanecem opt-in (`--mlflow`); nenhum treinamento foi iniciado. MLflow não foi adicionado às dependências obrigatórias. Ver [documentação da Etapa 37](ETAPA_37_MLFLOW.md).
+
+## V5.6 — fine-tuning de missões (01/12/2026)
+
+O autor declarou que as 298 missões de `dataset2.txt` foram produzidas por ele com apoio do Gemini; declarou também que o professor permite esse uso acadêmico. Procedência e autorização foram registradas como declarações do usuário, sem alegar documento comprobatório. Os 107 exemplos de treino e 11 de validação foram usados; 14 ficaram reservados para teste interno.
+
+Carolina final foi escolhido frente aos checkpoints intermediário/final WorldPT por menor loss de validação. Fine-tuning FP32 na GTX 1650: 5 épocas/135 updates em 56,1 s. A loss de validação foi de 5,2139 para 3,3729, mas os validadores aceitaram 0/3 gerações. O candidato foi congelado antes da avaliação única dos 14 testes; 0/14 foram aceitos, sem fallback e com 14 estruturas distintas. A amostra bruta confirma texto de baixa qualidade. O V5 permanece experimental, com o gerador oficial anterior como padrão. MLflow e DVC receberam os registros/artefatos; não houve commit/push Git nem reconstrução Docker. Ver [relatório V5.6](V5.6_FINE_TUNING_MISSOES.md).

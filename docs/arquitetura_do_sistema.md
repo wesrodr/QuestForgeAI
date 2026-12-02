@@ -4,6 +4,10 @@
 
 A API/Docker continuam usando o `QuestForgeHybrid` no modo oficial: planejador neural V2 (3.850 parâmetros) para intenção, conhecimento e causalidade simbólicos, e realizador textual simbólico. O Transformer V4-A (15.970.048 parâmetros) permanece em experimentos offline, pois os checkpoints avaliados não satisfizeram coerência e aderência. A API não carrega o V4-A. O modo combinatório permanece experimental. Detalhes e limites de validação: [relatório da Etapa 35](ETAPA_35_CONSOLIDACAO_FINAL.md).
 
+## Atualização V5.6 (01/12/2026)
+
+O gerador anterior segue sendo o padrão. O MiniGPT V5 (6.975.488 parâmetros, tokenizer BPE autoral congelado de 8.192 IDs) agora pode realizar texto de missão somente pelo endpoint experimental `/api/v1/missions/generate/transformer-v5-experimental` e pela opção explícita no frontend. O serviço carrega o checkpoint supervisionado congelado, decodifica os campos e retorna erros de validação sem substituir a saída por prosa simbólica. A verificação de reprodutibilidade com seed manual passou. Como 0/14 saídas do teste interno passaram os verificadores automáticos e a amostra apresentou texto incoerente, o V5 não foi promovido. Evidências e limites: [relatório V5.6](V5.6_FINE_TUNING_MISSOES.md).
+
 ## Organização das pastas
 
 | Caminho | Responsabilidade planejada / atual |
