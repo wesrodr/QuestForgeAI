@@ -90,7 +90,7 @@ Dados e checkpoints são rastreados pelo DVC, não versionados como conteúdo no
 - DVC pull em projeto isolado recuperou os artefatos e confirmou o SHA-256 do checkpoint.
 - `node --check frontend/assets/app.js` passou.
 - Docker indisponível; geração acionada pela interface visual não foi validada.
-- O treinamento opcional não foi iniciado para evitar conflito com outro processo usando CUDA; nenhum checkpoint ou tokenizer foi alterado.
+- A Fase 5 treinou por duas épocas a partir do Run02 e comparou 64 prompts. O candidato não foi selecionado: as aprovações caíram de 15/64 para 12/64. Run02, tokenizer e modo oficial foram preservados; veja `docs/V5.9_FASE_5.md`.
 
 Para repetir os testes:
 
@@ -115,6 +115,7 @@ node --check frontend\assets\app.js
 ## Documentação
 
 - Relatório consolidado: [`docs/V5.9_FINAL.md`](docs/V5.9_FINAL.md)
+- Fine-tuning por deleção: [`docs/V5.9_FASE_5.md`](docs/V5.9_FASE_5.md)
 - Diagnóstico pós-destilação: [`docs/V5.8_ETAPA_4_DIAGNOSTICO.md`](docs/V5.8_ETAPA_4_DIAGNOSTICO.md)
 - Correção do decodificador: [`docs/V5.8_ETAPA_4_1_CORRECAO_DECODIFICADOR.md`](docs/V5.8_ETAPA_4_1_CORRECAO_DECODIFICADOR.md)
 - Fine-tuning V5.6: [`docs/V5.6_FINE_TUNING_MISSOES.md`](docs/V5.6_FINE_TUNING_MISSOES.md)
