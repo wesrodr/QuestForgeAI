@@ -9,6 +9,16 @@ DEFAULT_KNOWLEDGE = PROJECT_ROOT / "backend" / "hybrid" / "world_knowledge.json"
 DEFAULT_V4A_TOKENIZER = PROJECT_ROOT / "artifacts" / "etapa_11_4_2026-11-26" / "tokenizer_bpe_4096.json"
 DEFAULT_V5_MISSION_CHECKPOINT = PROJECT_ROOT / "artifacts" / "v5" / "mission_distillation" / "v58_distillation_lr1e4_run02" / "checkpoint_best.pt"
 DEFAULT_V5_TRAIN_GOLD = PROJECT_ROOT / "dataset" / "gold" / "combinatorial" / "supervised_pairs.jsonl"
+DEFAULT_V5_CONTEXT_INDEX = PROJECT_ROOT / "configs" / "v5_training_context_index.json"
+
+
+def configured_v5_context_source() -> Path:
+    """Use a compact train-only index when configured; preserve local Gold default."""
+    value = os.getenv("QUESTFORGE_V5_CONTEXT_INDEX")
+    if value:
+        path = Path(value)
+        return path if path.is_absolute() else PROJECT_ROOT / path
+    return DEFAULT_V5_TRAIN_GOLD
 
 
 def configured_transformer_experimental() -> Path | None:

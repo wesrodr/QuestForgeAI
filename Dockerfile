@@ -3,7 +3,8 @@ FROM python:3.12.12-slim-bookworm
 ENV PYTHONUTF8=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    QUESTFORGE_V5_CONTEXT_INDEX=/app/configs/v5_training_context_index.json
 
 WORKDIR /app
 
@@ -30,7 +31,9 @@ COPY --chown=10001:10001 backend/training/__init__.py backend/training/byte_bpe.
 COPY --chown=10001:10001 scripts/v5_checkpoint.py ./scripts/v5_checkpoint.py
 COPY --chown=10001:10001 checkpoints/hybrid/narrative_planner_best_v2.pt ./checkpoints/hybrid/narrative_planner_best_v2.pt
 COPY --chown=10001:10001 artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt ./artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt
-COPY --chown=10001:10001 dataset/gold/combinatorial/supervised_pairs.jsonl ./dataset/gold/combinatorial/supervised_pairs.jsonl
+COPY --chown=10001:10001 configs/v5_training_context_index.json ./configs/v5_training_context_index.json
+
+RUN python -c "import hashlib,pathlib,sys; p=pathlib.Path('/app/artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt'); h=hashlib.sha256(p.read_bytes()).hexdigest(); expected='6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1'; print('Run02 SHA-256:',h); sys.exit(0 if h==expected else 1)"
 
 USER 10001:10001
 ENTRYPOINT ["python", "-m", "backend.hybrid.cli"]

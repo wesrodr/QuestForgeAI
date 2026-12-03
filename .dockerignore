@@ -17,10 +17,32 @@ __pycache__
 *.tmp
 *.bak
 *.old
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.jsonl
+*.xml
+*.gz
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
 .pytest_cache
 .mypy_cache
 .ruff_cache
-artifacts/
+reports/
+logs/
+# Keep large trees excluded by default. Re-include only the V5 Run02 checkpoint
+# required by the experimental API. The tokenizer is embedded in that checkpoint.
+artifacts/*
+!artifacts/v5/
+artifacts/v5/*
+!artifacts/v5/mission_distillation/
+artifacts/v5/mission_distillation/*
+!artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/
+artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/*
+!artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt
 dataset/
 docs/
 backups/

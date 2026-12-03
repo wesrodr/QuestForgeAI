@@ -26,7 +26,7 @@ from backend.model.architecture_presets import V4_A
 from backend.training.byte_bpe import ByteBPETokenizer
 from backend.neural_generate import generate_plan_mission
 from backend.hybrid.plan_prompt import render_plan_prompt
-from .settings import DEFAULT_V4A_TOKENIZER, DEFAULT_V5_TRAIN_GOLD
+from .settings import DEFAULT_V4A_TOKENIZER, configured_v5_context_source
 from backend.training.v5_tokenizer import V5ByteBPETokenizer
 from backend.v5_mission_runtime import (generate_free_detailed as generate_v5_detailed,
     parse_and_validate as validate_v5_raw, prompt_for as v5_prompt)
@@ -95,7 +95,7 @@ class QuestForgeService:
                 self.v5_model.eval()
                 self.v5_checkpoint_path = str(v5_checkpoint_path.resolve())
                 self.v5_checkpoint_sha256 = self._sha256(v5_checkpoint_path)
-                self.v5_training_contexts = self._load_v5_training_contexts(DEFAULT_V5_TRAIN_GOLD)
+                self.v5_training_contexts = self._load_v5_training_contexts(configured_v5_context_source())
             except Exception as exc:
                 self.v5_load_error = type(exc).__name__
                 logger.exception("Could not load experimental V5 mission checkpoint")
@@ -105,6 +105,16 @@ class QuestForgeService:
         """Index context support from train rows only for reproducible selection."""
         if not path.is_file():
             raise FileNotFoundError("v5_train_partition_unavailable")
+        if path.name == "v5_training_context_index.json":
+            index = json.loads(path.read_text(encoding="utf-8"))
+            if index.get("format") != "questforge-v5-training-context-index-v1":
+                raise ValueError("v5_context_index_format_invalid")
+            support: dict[tuple[str, str, str], dict[str, dict[str, str]]] = {}
+            for row in index.get("contexts", []):
+                key = (row["theme"], row["mission_type"], row["difficulty"])
+                context_id = row["context_id"]
+                support.setdefault(key, {})[context_id] = {"id": context_id, "event": row["event"]}
+            return {key: [items[item] for item in sorted(items)] for key, items in support.items()}
         support: dict[tuple[str, str, str], dict[str, dict[str, str]]] = {}
         with path.open("r", encoding="utf-8") as stream:
             for line in stream:

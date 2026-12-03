@@ -67,13 +67,18 @@ No modo V5, o contexto é escolhido automaticamente entre os exemplos de treino 
 Com Docker Desktop e artefatos DVC disponíveis:
 
 ```powershell
+# Primeira execução ou após alterar arquivos da imagem:
 docker compose up --build -d
 docker compose ps
 Invoke-RestMethod http://localhost:8000/health
+# Execuções seguintes podem iniciar sem rebuild:
+docker compose up -d
 docker compose down
 ```
 
-Docker não estava instalado/disponível nesta validação; build, Compose e geração no container não foram executados.
+O Docker CLI/WSL não estava acessível ao ambiente automatizado desta revisão, portanto daqui não foi possível executar build nem inspecionar containers. **Validação manual posterior, declarada pelo autor:** imagem construída, containers iniciados, interface e geração funcionando, Transformer V5 em CPU, `checkpoint_best.pt` carregado e comparação SHA-256 igual a `6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1`. A latência do container não foi medida. Essa confirmação manual é separada das verificações automatizadas e está detalhada em [`docs/V5.9_DOCKER.md`](docs/V5.9_DOCKER.md).
+
+O contexto Docker inclui somente o checkpoint Run02 selecionado, o Planner V2 e o índice de treino de 45.640 bytes; o JSONL integral fica fora da imagem. Para instalar do zero, o checkpoint precisa ser obtido por um canal DVC autorizado, pois o remote atual é local.
 
 ## Dados e procedência
 
@@ -86,10 +91,11 @@ Dados e checkpoints são rastreados pelo DVC, não versionados como conteúdo no
 - Suíte completa: 221 testes, 0 falhas, 0 erros, 56 skips. Oito skips dependem de dados/manifests V4 preservados no backup; 48 são skips históricos/declarados.
 - Testes focados do runtime V5: 22 aprovados.
 - API real via Uvicorn: health, model info, geração experimental, HTML e JavaScript responderam HTTP 200.
+- Smoke automatizado local forçado a CPU: duas chamadas da rota experimental reproduziram a mesma missão/contexto com seed fixa. Separadamente, o autor confirmou geração via Docker e navegação manual; a latência dentro do container não foi registrada.
 - Seed repetida reproduziu a saída, o contexto e as sementes candidatas.
 - DVC pull em projeto isolado recuperou os artefatos e confirmou o SHA-256 do checkpoint.
 - `node --check frontend/assets/app.js` passou.
-- Docker indisponível; geração acionada pela interface visual não foi validada.
+- O teste visual automatizado não foi executado; a acessibilidade da interface foi confirmada manualmente pelo autor.
 - A Fase 5 treinou por duas épocas a partir do Run02 e comparou 64 prompts. O candidato não foi selecionado: as aprovações caíram de 15/64 para 12/64. Run02, tokenizer e modo oficial foram preservados; veja `docs/V5.9_FASE_5.md`.
 
 Para repetir os testes:
@@ -119,6 +125,7 @@ node --check frontend\assets\app.js
 - Diagnóstico pós-destilação: [`docs/V5.8_ETAPA_4_DIAGNOSTICO.md`](docs/V5.8_ETAPA_4_DIAGNOSTICO.md)
 - Correção do decodificador: [`docs/V5.8_ETAPA_4_1_CORRECAO_DECODIFICADOR.md`](docs/V5.8_ETAPA_4_1_CORRECAO_DECODIFICADOR.md)
 - Fine-tuning V5.6: [`docs/V5.6_FINE_TUNING_MISSOES.md`](docs/V5.6_FINE_TUNING_MISSOES.md)
+- Empacotamento e validação Docker V5.9: [`docs/V5.9_DOCKER.md`](docs/V5.9_DOCKER.md)
 - Pipeline de dados: [`docs/V5.2_V5.3_PIPELINE_DADOS.md`](docs/V5.2_V5.3_PIPELINE_DADOS.md)
 - Transformer V5: [`docs/V5.4_V5.5_TRANSFORMER_TREINAMENTO.md`](docs/V5.4_V5.5_TRANSFORMER_TREINAMENTO.md)
 - DVC: [`docs/V5_DVC_SETUP.md`](docs/V5_DVC_SETUP.md)

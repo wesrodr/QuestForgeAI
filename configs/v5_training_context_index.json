@@ -1,0 +1,1372 @@
+{
+  "format": "questforge-v5-training-context-index-v1",
+  "source_partition": "train",
+  "source_path": "dataset/gold/combinatorial/supervised_pairs.jsonl",
+  "contexts": [
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "artefato-desaparecido",
+      "event": "Um artefato mágico desapareceu"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "ruinas-magicas",
+      "event": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "artefato-desaparecido",
+      "event": "Um artefato mágico desapareceu"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "ruinas-magicas",
+      "event": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "artefato-desaparecido",
+      "event": "Um artefato mágico desapareceu"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "ruinas-magicas",
+      "event": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "artefato-desaparecido",
+      "event": "Um artefato mágico desapareceu"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "ruinas-magicas",
+      "event": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "artefato-desaparecido",
+      "event": "Um artefato mágico desapareceu"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "ruinas-magicas",
+      "event": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "artefato-desaparecido",
+      "event": "Um artefato mágico desapareceu"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "conflito-magos",
+      "event": "Magos rivais disputam o controle das práticas mágicas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "ruinas-magicas",
+      "event": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "aldeia-dragoes",
+      "event": "Dragões ameaçam uma aldeia"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "portal-dimensional",
+      "event": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+    },
+    {
+      "theme": "Fantasia",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "reino-maldicao",
+      "event": "Uma maldição ameaça o reino"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "contato-alienigena",
+      "event": "Uma transmissão iniciou contato com uma civilização alienígena"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "lua-distante",
+      "event": "Uma expedição partiu para uma lua distante"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "contato-alienigena",
+      "event": "Uma transmissão iniciou contato com uma civilização alienígena"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "lua-distante",
+      "event": "Uma expedição partiu para uma lua distante"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "contato-alienigena",
+      "event": "Uma transmissão iniciou contato com uma civilização alienígena"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "lua-distante",
+      "event": "Uma expedição partiu para uma lua distante"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "anomalia-cosmica",
+      "event": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "contato-alienigena",
+      "event": "Uma transmissão iniciou contato com uma civilização alienígena"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "experimento-descontrole",
+      "event": "Um experimento científico saiu de controle"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "lua-distante",
+      "event": "Uma expedição partiu para uma lua distante"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "anomalia-cosmica",
+      "event": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "contato-alienigena",
+      "event": "Uma transmissão iniciou contato com uma civilização alienígena"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "experimento-descontrole",
+      "event": "Um experimento científico saiu de controle"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "lua-distante",
+      "event": "Uma expedição partiu para uma lua distante"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "anomalia-cosmica",
+      "event": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "contato-alienigena",
+      "event": "Uma transmissão iniciou contato com uma civilização alienígena"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "experimento-descontrole",
+      "event": "Um experimento científico saiu de controle"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "lua-distante",
+      "event": "Uma expedição partiu para uma lua distante"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "anomalia-cosmica",
+      "event": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "experimento-descontrole",
+      "event": "Um experimento científico saiu de controle"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "anomalia-cosmica",
+      "event": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "experimento-descontrole",
+      "event": "Um experimento científico saiu de controle"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "anomalia-cosmica",
+      "event": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "colonia-ameacada",
+      "event": "Uma colônia interplanetária enfrenta uma ameaça externa"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "experimento-descontrole",
+      "event": "Um experimento científico saiu de controle"
+    },
+    {
+      "theme": "Ficção científica",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "nave-desaparecida",
+      "event": "Uma nave espacial desapareceu durante a viagem"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "tecnologia-roubada",
+      "event": "Uma tecnologia experimental foi roubada"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "tecnologia-roubada",
+      "event": "Uma tecnologia experimental foi roubada"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "tecnologia-roubada",
+      "event": "Uma tecnologia experimental foi roubada"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "rede-comprometida",
+      "event": "Uma rede digital foi comprometida e expôs seus usuários"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "tecnologia-roubada",
+      "event": "Uma tecnologia experimental foi roubada"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "rede-comprometida",
+      "event": "Uma rede digital foi comprometida e expôs seus usuários"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "tecnologia-roubada",
+      "event": "Uma tecnologia experimental foi roubada"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "cidade-cyberpunk",
+      "event": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "ia-descontrolada",
+      "event": "Uma inteligência artificial passou a controlar serviços da cidade"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "rebeliao-robos",
+      "event": "Robôs se rebelaram contra seus criadores"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "rede-comprometida",
+      "event": "Uma rede digital foi comprometida e expôs seus usuários"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "tecnologia-roubada",
+      "event": "Uma tecnologia experimental foi roubada"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "rede-comprometida",
+      "event": "Uma rede digital foi comprometida e expôs seus usuários"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "rede-comprometida",
+      "event": "Uma rede digital foi comprometida e expôs seus usuários"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "distrito-abandonado",
+      "event": "Um distrito tecnológico foi abandonado após uma evacuação"
+    },
+    {
+      "theme": "Futurista",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "rede-comprometida",
+      "event": "Uma rede digital foi comprometida e expôs seus usuários"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Combate",
+      "difficulty": "Difícil",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Combate",
+      "difficulty": "Fácil",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Combate",
+      "difficulty": "Médio",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "conspiracao-nobres",
+      "event": "Nobres articulam uma conspiração na corte"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Difícil",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "conspiracao-nobres",
+      "event": "Nobres articulam uma conspiração na corte"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Fácil",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "conspiracao-nobres",
+      "event": "Nobres articulam uma conspiração na corte"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Diplomacia e intriga social",
+      "difficulty": "Médio",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Difícil",
+      "context_id": "fortaleza-abandonada",
+      "event": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Fácil",
+      "context_id": "fortaleza-abandonada",
+      "event": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Exploração",
+      "difficulty": "Médio",
+      "context_id": "fortaleza-abandonada",
+      "event": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "conspiracao-nobres",
+      "event": "Nobres articulam uma conspiração na corte"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "fortaleza-abandonada",
+      "event": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Difícil",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "conspiracao-nobres",
+      "event": "Nobres articulam uma conspiração na corte"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "fortaleza-abandonada",
+      "event": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Fácil",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "conflito-reinos",
+      "event": "Dois reinos disputam o controle de uma região"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "conspiracao-nobres",
+      "event": "Nobres articulam uma conspiração na corte"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "fortaleza-abandonada",
+      "event": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Investigação",
+      "difficulty": "Médio",
+      "context_id": "sucessao-trono",
+      "event": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Difícil",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Fácil",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "caravana-desaparecida",
+      "event": "Uma caravana comercial desapareceu na rota"
+    },
+    {
+      "theme": "Medieval",
+      "mission_type": "Sobrevivência",
+      "difficulty": "Médio",
+      "context_id": "corte-desaparecimento",
+      "event": "Um membro da corte desapareceu"
+    }
+  ]
+}
