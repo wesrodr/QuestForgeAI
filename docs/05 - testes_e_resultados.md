@@ -288,3 +288,12 @@ A validação qualitativa reprovou o candidato: em 33/40 comparações controlad
 Foram executados 38 testes focados (combinatório, causal, semântico, realização e contextos predefinidos). Os testes negativos cobrem artigo/concordância, redundância, objetivo desconectado, obstáculo sem interferência, recompensa, contradição entre estrutura e texto e progressão ausente de dificuldade.
 
 A avaliação pareada registra base oficial, snapshot combinatório da Etapa 27 e candidato corrigido. No protocolo de 640 pedidos, as taxas de textos distintos foram 20%, 100% e 95,47%; as estruturas causais foram 64, 188 e 174. Em 480 seeds inéditas, o corrigido gerou 480 textos distintos, 458 estruturas causais e 100% de aderência de contexto. Os 120 pares de dificuldade mudaram objetivo, obstáculo e plano operacional em 120/120 no candidato. 15/15 seeds manuais reproduziram a saída; 14/15 lotes consecutivos foram integralmente únicos. As métricas não certificam qualidade literária. Consulte [relatório, amostras e limitações](ETAPA_28_1_QUALIDADE_COMBINATORIA.md) e `dataset/processed/etapa_28_1_quality/comparison_summary.json`.
+
+
+## V5.9 — verificação final desta etapa (02/12/2026)
+
+`python -B -m unittest discover -s backend/tests -p 'test_*.py' -v`: 221 testes, 0 falhas, 0 erros, 56 skips. Oito skips dependem de dados/manifests V4 presentes no backup verificado, não na árvore ativa; 48 são skips históricos ou aposentados já sinalizados. Runtime V5 focado: 22 testes passaram. API real via Uvicorn retornou HTTP 200 para saúde, model info, geração V5, HTML e JavaScript. DVC pull isolado recuperou o artefato e confirmou SHA-256. `node --check frontend/assets/app.js` passou. Docker indisponível; geração interativa via browser não foi verificada por falha de geometria do helper. Ver [relatório V5.9](V5.9_FINAL.md).
+
+## V5.9 — Fase 5: fine-tuning por deleção (02/12/2026)
+
+O script de preparação leu 3.455 registros de treino, manteve 2.991 e excluiu 464 por limite de uma realização por plano (87) e deduplicação próxima Jaccard ≥ 0,90 (377). Não desserializou validação/teste na preparação. Duas épocas foram executadas em FP32 na GTX 1650 a partir do Run02, LR 1e-4; nenhum exemplo do split de teste foi desserializado ou usado. Na avaliação pareada fixa de 64 prompts, o candidato teve 12 aprovações automáticas frente a 15 do Run02 e não foi selecionado. Relatório e dados brutos: [V5.9_FASE_5.md](V5.9_FASE_5.md) e `artifacts/v5/mission_simplification/` (DVC).

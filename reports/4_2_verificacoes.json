@@ -1,0 +1,240 @@
+{
+  "validation_scope": {
+    "train_records": 3455,
+    "validation_records": 525,
+    "test_rows_deserialized": 0,
+    "generation_rows": 256
+  },
+  "context_inventory": {
+    "distinct_train_context_in": 24,
+    "distinct_validation_context_in": 4,
+    "train_examples_per_context": {
+      "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa": 176,
+      "Dois reinos disputam o controle de uma região": 163,
+      "Dragões ameaçam uma aldeia": 165,
+      "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas": 119,
+      "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes": 121,
+      "Magos rivais disputam o controle das práticas mágicas": 167,
+      "Nobres articulam uma conspiração na corte": 103,
+      "Robôs se rebelaram contra seus criadores": 159,
+      "Um artefato mágico desapareceu": 98,
+      "Um distrito tecnológico foi abandonado após uma evacuação": 198,
+      "Um experimento científico saiu de controle": 68,
+      "Um membro da corte desapareceu": 188,
+      "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno": 182,
+      "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região": 96,
+      "Uma caravana comercial desapareceu na rota": 181,
+      "Uma cidade cyberpunk enfrenta disputas entre grupos locais": 173,
+      "Uma colônia interplanetária enfrenta uma ameaça externa": 163,
+      "Uma expedição partiu para uma lua distante": 122,
+      "Uma inteligência artificial passou a controlar serviços da cidade": 167,
+      "Uma maldição ameaça o reino": 174,
+      "Uma nave espacial desapareceu durante a viagem": 187,
+      "Uma rede digital foi comprometida e expôs seus usuários": 59,
+      "Uma tecnologia experimental foi roubada": 103,
+      "Uma transmissão iniciou contato com uma civilização alienígena": 123
+    },
+    "validation_examples_per_context": {
+      "A floresta encantada abriga criaturas míticas": 61,
+      "Humanos e androides disputam direitos e responsabilidades": 173,
+      "Um exército inimigo cerca o castelo": 169,
+      "Uma expedição chegou a um planeta desconhecido e detectou sinais de vida": 122
+    },
+    "shared_exact_context_in": [],
+    "train_context_type_difficulty_combinations": 195,
+    "validation_context_type_difficulty_combinations": 33,
+    "train_combo_examples_per_context": {
+      "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa": 9,
+      "Dois reinos disputam o controle de uma região": 9,
+      "Dragões ameaçam uma aldeia": 12,
+      "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas": 6,
+      "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes": 6,
+      "Magos rivais disputam o controle das práticas mágicas": 9,
+      "Nobres articulam uma conspiração na corte": 6,
+      "Robôs se rebelaram contra seus criadores": 9,
+      "Um artefato mágico desapareceu": 6,
+      "Um distrito tecnológico foi abandonado após uma evacuação": 9,
+      "Um experimento científico saiu de controle": 6,
+      "Um membro da corte desapareceu": 9,
+      "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno": 9,
+      "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região": 6,
+      "Uma caravana comercial desapareceu na rota": 9,
+      "Uma cidade cyberpunk enfrenta disputas entre grupos locais": 9,
+      "Uma colônia interplanetária enfrenta uma ameaça externa": 12,
+      "Uma expedição partiu para uma lua distante": 6,
+      "Uma inteligência artificial passou a controlar serviços da cidade": 9,
+      "Uma maldição ameaça o reino": 12,
+      "Uma nave espacial desapareceu durante a viagem": 9,
+      "Uma rede digital foi comprometida e expôs seus usuários": 6,
+      "Uma tecnologia experimental foi roubada": 6,
+      "Uma transmissão iniciou contato com uma civilização alienígena": 6
+    },
+    "validation_combo_examples_per_context": {
+      "A floresta encantada abriga criaturas míticas": 6,
+      "Humanos e androides disputam direitos e responsabilidades": 9,
+      "Um exército inimigo cerca o castelo": 12,
+      "Uma expedição chegou a um planeta desconhecido e detectou sinais de vida": 6
+    }
+  },
+  "generation_field_starts": {
+    "fields_parsed": 1274,
+    "all_possible_fields": 1280,
+    "counts": {
+      "fragment_proxy": 518,
+      "lowercase_start": 483,
+      "double_space_start": 400
+    },
+    "rates": {
+      "fragment_proxy": 0.4065934065934066,
+      "lowercase_start": 0.3791208791208791,
+      "double_space_start": 0.3139717425431711
+    },
+    "fragment_proxy_definition": "first lexical token is missing, a continuation preposition/conjunction, or lowercase outside TITULO; heuristic only",
+    "lowercase_definition": "first alphabetic character after leading whitespace is lowercase",
+    "double_space_definition": "field value immediately after its marker begins with at least two spaces",
+    "note": "categories overlap; denominator is parsed field instances across the 256 existing generations"
+  },
+  "tokenization": {
+    "full_text_ids": [
+      263,
+      338,
+      542,
+      1546,
+      278,
+      331,
+      337,
+      279
+    ],
+    "tag_plus_space_ids": [
+      263,
+      32,
+      65,
+      542,
+      1546,
+      278,
+      331,
+      337,
+      279
+    ],
+    "tag_plus_space_equals_full": false,
+    "tag_only_plus_leading_content_space_ids": [
+      263,
+      338,
+      542,
+      1546,
+      278,
+      331,
+      337,
+      279
+    ],
+    "tag_only_plus_leading_content_space_equals_full": true,
+    "training_prompt_target_join_equals_separate_encoding": true,
+    "training_prompt_token_count": 40,
+    "target_initial_ids": [
+      263,
+      347,
+      444,
+      281,
+      539,
+      449,
+      799,
+      1797
+    ],
+    "prompt_final_ids": [
+      4846,
+      294,
+      2546,
+      428,
+      726,
+      111,
+      97,
+      10
+    ],
+    "first_training_target_field_tag_only": [
+      263
+    ],
+    "training_target_first_field_leading_space_ids": [
+      347,
+      444,
+      281,
+      539,
+      449,
+      799,
+      1797,
+      727,
+      372,
+      1577,
+      314,
+      2546,
+      428,
+      726,
+      111,
+      97
+    ],
+    "conclusion": "tag-only injection is compatible with training prefix",
+    "decoder_correction": {
+      "applied": true,
+      "change": "structural preamble injects only [TITULO] and subsequent field tags; no trailing space token",
+      "regression_test": "backend/tests/test_v5_mission_runtime.py::test_field_tag_injection_matches_training_bpe_boundary",
+      "focused_test_result": "18 tests passed"
+    }
+  },
+  "api_configuration": {
+    "api_process_running": false,
+    "configured_default_checkpoint": "artifacts/v5/mission_finetuning/checkpoint_frozen.pt",
+    "configured_default_checkpoint_sha256": "afdf4be49c3a41ab9778a451daa4a2184a436f484b7b937f8020f63c09074f64",
+    "loaded_checkpoint_claim": "none: no API listener on port 8000; path is the checkpoint configured for the next startup"
+  },
+  "generation_acceptance": {
+    "n": 256,
+    "accepted": 36,
+    "automatic_acceptance_rate": 0.140625,
+    "with_requested_context_anchor": 40,
+    "context_anchor_rate": 0.15625,
+    "accepted_and_anchor": 36,
+    "accepted_and_anchor_rate": 0.140625,
+    "groups": {
+      "checkpoint": {
+        "Run02_epoch01": {
+          "n": 128,
+          "accepted": 17,
+          "accepted_rate": 0.1328125,
+          "with_context_anchor": 19,
+          "anchor_rate": 0.1484375,
+          "accepted_and_anchor": 17,
+          "accepted_and_anchor_rate": 0.1328125
+        },
+        "Run03_epoch08": {
+          "n": 128,
+          "accepted": 19,
+          "accepted_rate": 0.1484375,
+          "with_context_anchor": 21,
+          "anchor_rate": 0.1640625,
+          "accepted_and_anchor": 19,
+          "accepted_and_anchor_rate": 0.1484375
+        }
+      },
+      "mode": {
+        "free": {
+          "n": 128,
+          "accepted": 31,
+          "accepted_rate": 0.2421875,
+          "with_context_anchor": 34,
+          "anchor_rate": 0.265625,
+          "accepted_and_anchor": 31,
+          "accepted_and_anchor_rate": 0.2421875
+        },
+        "structural": {
+          "n": 128,
+          "accepted": 5,
+          "accepted_rate": 0.0390625,
+          "with_context_anchor": 6,
+          "anchor_rate": 0.046875,
+          "accepted_and_anchor": 5,
+          "accepted_and_anchor_rate": 0.0390625
+        }
+      }
+    },
+    "anchor_definition": "lexical_anchor_diagnostics.requested_context_anchor_overlap from existing evaluation rows"
+  }
+}

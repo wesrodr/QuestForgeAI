@@ -1,0 +1,308 @@
+{
+  "docker": {
+    "cli_available_to_automated_workspace": false,
+    "automated_compose_config": "not_run",
+    "automated_build": "not_run",
+    "automated_image_size_bytes": null,
+    "automated_container_generation": "not_run",
+    "automated_blocker": "Docker CLI unavailable; WSL attempt returned E_ACCESSDENIED",
+    "manual_confirmation": {
+      "reported_by": "project author (user declaration)",
+      "reported_date": "2026-12-02",
+      "image_build": "reported_success",
+      "containers_started": "reported_success",
+      "browser_ui": "reported_accessible",
+      "mission_generation": "reported_working",
+      "transformer_v5": "reported_available",
+      "inference_device": "CPU",
+      "checkpoint": "checkpoint_best.pt",
+      "checkpoint_loaded": true,
+      "sha256_comparison": true,
+      "sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+      "container_latency_ms": null,
+      "image_size_bytes": null,
+      "raw_generation_provided": false,
+      "generation_seed_provided": false,
+      "supporting_logs_or_screenshot_attached": false
+    }
+  },
+  "artifacts": {
+    "checkpoint": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt",
+    "checkpoint_sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+    "compact_context_index": "configs/v5_training_context_index.json",
+    "context_count": 195,
+    "theme_type_difficulty_combinations": 60,
+    "source_equivalence": "exact",
+    "run02_host_sha256_verified": true,
+    "checkpoint_container_sha256": null,
+    "tokenizer": "embedded in Run02 checkpoint",
+    "full_train_jsonl_in_image": false,
+    "planner_v2_in_image_intended": true,
+    "checkpoint_candidates_in_image": [
+      "checkpoint_best.pt"
+    ],
+    "context_index_bytes": 45640,
+    "context_index_sha256": "339803611922977c6931e0cc66eeccd5f6e8cd9646b71b4bb2d845bd15fe81a7",
+    "planner_v2": {
+      "path": "checkpoints/hybrid/narrative_planner_best_v2.pt",
+      "size_bytes": 20141,
+      "sha256": "a24318a60d281ac662e39515dafe84972716e325f74824fb4af1e7cb4e9164b8"
+    },
+    "v5_parameter_count": 6975488,
+    "tokenizer_vocab_size": 8192,
+    "context_window_tokens": 512,
+    "run02_size_bytes": 90235079
+  },
+  "local_cpu_api": {
+    "request": {
+      "tema": "Fantasia",
+      "tipo": "Exploração",
+      "dificuldade": "Médio",
+      "quantidade": 1,
+      "seed": 50902026
+    },
+    "checks": {
+      "health": {
+        "http": 200,
+        "body": {
+          "status": "ok",
+          "backend_disponivel": true,
+          "gerador_disponivel": true,
+          "checkpoint_carregado": true,
+          "base_conhecimento_carregada": true,
+          "dispositivo_inferencia": "cpu"
+        }
+      },
+      "model_info": {
+        "http": 200,
+        "transformer_v5_experimental_disponivel": true,
+        "transformer_v5_checkpoint": "checkpoint_best.pt",
+        "transformer_v5_dispositivo": "cpu",
+        "transformer_v5_arquitetura": "MiniGPT V5 decoder-only",
+        "transformer_v5_parametros": 6975488,
+        "transformer_v5_checkpoint_sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+        "transformer_v5_decodificacao": "autoregressiva livre; sem fallback simbólico"
+      },
+      "frontend": {
+        "http": 200
+      },
+      "javascript": {
+        "http": 200
+      }
+    },
+    "generations": [
+      {
+        "http": 200,
+        "latency_ms": 6910.3,
+        "body": {
+          "quantidade": 1,
+          "missoes": [
+            {
+              "tema": "Fantasia",
+              "tipo": "Exploração",
+              "dificuldade": "Médio",
+              "titulo": "Rastro das inscrições arcanas",
+              "contexto": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas. Se as referências não forem conciliadas, a posição permanece incerta.",
+              "objetivo": "Comparar percursos pelo canal de comunicação, verificar um ponto de referência e registrar o local encontrado. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.",
+              "obstaculo": "O último sinal das inscrições arcanas é incompleto e a área exige confirmação de acesso. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.",
+              "recompensa": "O percurso até as inscrições arcanas fica registrado para a equipe responsável.",
+              "seed": 50902026,
+              "contexto_id": "ruinas-magicas",
+              "estrategia": "MiniGPT V5 neural-only experimental",
+              "avisos": [
+                "Texto produzido pelo Transformer V5; sem fallback simbólico.",
+                "Validadores automáticos detectam falhas estruturais e sinais lexicais; não comprovam coerência narrativa."
+              ],
+              "validacao": {
+                "valid": true,
+                "errors": []
+              },
+              "metadados": {
+                "motor": "MiniGPT V5 experimental",
+                "origem_geracao": "Transformer V5; sem fallback simbólico",
+                "checkpoint": "checkpoint_best.pt",
+                "modo_experimental": true,
+                "contexto_automatico": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas",
+                "fonte": "transformer",
+                "status_geracao": "aceita_validadores_automaticos",
+                "fallback": false,
+                "fallbacks": "0",
+                "gerados_tokens": "161",
+                "seed_solicitada": "50902026",
+                "tentativas": "1",
+                "seeds_candidatos": "[50902026]",
+                "rejeicoes_candidatos": "[]",
+                "taxa_aprovacao_candidato": "1.0",
+                "latencia_total_ms": "6906.37",
+                "selecao_sucesso_solicitacao": "true",
+                "motivo_termino": "fim",
+                "diagnosticos_semanticos": "{\"anchors\": {\"objective_context_overlap\": true, \"obstacle_objective_overlap\": true, \"reward_obstacle_overlap\": true, \"requested_context_anchor_overlap\": true, \"context_exact_copy_of_input\": false, \"context_adherence_warning\": false, \"possible_pseudoword_candidates\": {}}, \"warnings\": []}"
+              },
+              "saida_neural_bruta": "[TITULO] Rastro das inscrições arcanas\n[CONTEXTO] Exploradores encontraram ruínas antigas e localizaram inscrições arcanas. Se as referências não forem conciliadas, a posição permanece incerta.\n[OBJETIVO] Comparar percursos pelo canal de comunicação, verificar um ponto de referência e registrar o local encontrado. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[OBSTACULO] O último sinal das inscrições arcanas é incompleto e a área exige confirmação de acesso. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.\n[RECOMPENSA] O percurso até as inscrições arcanas fica registrado para a equipe responsável.\n[FIM]",
+              "fonte": "transformer"
+            }
+          ],
+          "selecao_candidatos": {
+            "tentativas": 1,
+            "seeds": [
+              50902026
+            ],
+            "resultados_candidatos": [
+              {
+                "seed": 50902026,
+                "accepted": true,
+                "reasons": [],
+                "latency_ms": 6906.32
+              }
+            ],
+            "rejeicoes": [],
+            "aprovacao_por_candidato": 1.0,
+            "solicitacao_aceita": true,
+            "sucesso_por_solicitacao": 1.0,
+            "latencia_total_ms": 6906.37,
+            "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."
+          }
+        }
+      },
+      {
+        "http": 200,
+        "latency_ms": 8268.47,
+        "body": {
+          "quantidade": 1,
+          "missoes": [
+            {
+              "tema": "Fantasia",
+              "tipo": "Exploração",
+              "dificuldade": "Médio",
+              "titulo": "Rastro das inscrições arcanas",
+              "contexto": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas. Se as referências não forem conciliadas, a posição permanece incerta.",
+              "objetivo": "Comparar percursos pelo canal de comunicação, verificar um ponto de referência e registrar o local encontrado. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.",
+              "obstaculo": "O último sinal das inscrições arcanas é incompleto e a área exige confirmação de acesso. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.",
+              "recompensa": "O percurso até as inscrições arcanas fica registrado para a equipe responsável.",
+              "seed": 50902026,
+              "contexto_id": "ruinas-magicas",
+              "estrategia": "MiniGPT V5 neural-only experimental",
+              "avisos": [
+                "Texto produzido pelo Transformer V5; sem fallback simbólico.",
+                "Validadores automáticos detectam falhas estruturais e sinais lexicais; não comprovam coerência narrativa."
+              ],
+              "validacao": {
+                "valid": true,
+                "errors": []
+              },
+              "metadados": {
+                "motor": "MiniGPT V5 experimental",
+                "origem_geracao": "Transformer V5; sem fallback simbólico",
+                "checkpoint": "checkpoint_best.pt",
+                "modo_experimental": true,
+                "contexto_automatico": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas",
+                "fonte": "transformer",
+                "status_geracao": "aceita_validadores_automaticos",
+                "fallback": false,
+                "fallbacks": "0",
+                "gerados_tokens": "161",
+                "seed_solicitada": "50902026",
+                "tentativas": "1",
+                "seeds_candidatos": "[50902026]",
+                "rejeicoes_candidatos": "[]",
+                "taxa_aprovacao_candidato": "1.0",
+                "latencia_total_ms": "8263.2",
+                "selecao_sucesso_solicitacao": "true",
+                "motivo_termino": "fim",
+                "diagnosticos_semanticos": "{\"anchors\": {\"objective_context_overlap\": true, \"obstacle_objective_overlap\": true, \"reward_obstacle_overlap\": true, \"requested_context_anchor_overlap\": true, \"context_exact_copy_of_input\": false, \"context_adherence_warning\": false, \"possible_pseudoword_candidates\": {}}, \"warnings\": []}"
+              },
+              "saida_neural_bruta": "[TITULO] Rastro das inscrições arcanas\n[CONTEXTO] Exploradores encontraram ruínas antigas e localizaram inscrições arcanas. Se as referências não forem conciliadas, a posição permanece incerta.\n[OBJETIVO] Comparar percursos pelo canal de comunicação, verificar um ponto de referência e registrar o local encontrado. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[OBSTACULO] O último sinal das inscrições arcanas é incompleto e a área exige confirmação de acesso. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.\n[RECOMPENSA] O percurso até as inscrições arcanas fica registrado para a equipe responsável.\n[FIM]",
+              "fonte": "transformer"
+            }
+          ],
+          "selecao_candidatos": {
+            "tentativas": 1,
+            "seeds": [
+              50902026
+            ],
+            "resultados_candidatos": [
+              {
+                "seed": 50902026,
+                "accepted": true,
+                "reasons": [],
+                "latency_ms": 8263.14
+              }
+            ],
+            "rejeicoes": [],
+            "aprovacao_por_candidato": 1.0,
+            "solicitacao_aceita": true,
+            "sucesso_por_solicitacao": 1.0,
+            "latencia_total_ms": 8263.2,
+            "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."
+          }
+        }
+      }
+    ],
+    "same_seed_reproduced": true
+  },
+  "tests": {
+    "backend_unittest": {
+      "command": ".venv-mlflow\\Scripts\\python.exe -B -m unittest discover -s backend/tests -p test_*.py -v",
+      "tests": 221,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 56,
+      "result": "passed"
+    },
+    "python_compile": {
+      "files": [
+        "backend/api/settings.py",
+        "backend/api/service.py",
+        "scripts/export_v5_context_index.py"
+      ],
+      "result": "passed"
+    },
+    "context_index_equivalence": {
+      "contexts": 195,
+      "combinations": 60,
+      "exact_equal_to_existing_loader": true,
+      "result": "passed"
+    },
+    "frontend_javascript_changed": false
+  },
+  "changed_files": [
+    ".dockerignore",
+    "Dockerfile",
+    "docker-compose.v5.yaml",
+    "backend/api/settings.py",
+    "backend/api/service.py",
+    "configs/v5_training_context_index.json",
+    "scripts/export_v5_context_index.py",
+    "docs/V5.9_DOCKER.md",
+    "docs/V5.9_FINAL.md",
+    "README.md",
+    "reports/v59_docker_validation.md",
+    "reports/v59_docker_validation.json"
+  ],
+  "limitations": [
+    "Docker build/start/generation are user-reported manual validations; this workspace could not independently run Docker/WSL and no supporting logs/screenshots were attached.",
+    "Image size and generation latency inside the Docker container were not measured/reported.",
+    "The raw output and seed used for the manual Docker generation were not provided; the reproducible seed 50902026 sample is the earlier local CPU API smoke, clearly kept separate.",
+    "The existing DVC remote is local and is not accessible to a clean external installation unless separately provided.",
+    "Automated acceptance is not a human narrative quality assessment."
+  ],
+  "reproducible_demo": {
+    "source": "previous automated local CPU API smoke report; not attributed to Docker manual run",
+    "request": {
+      "tema": "Fantasia",
+      "tipo": "Exploração",
+      "dificuldade": "Médio",
+      "quantidade": 1,
+      "seed": 50902026
+    },
+    "endpoint": "POST /api/v1/missions/generate/transformer-v5-experimental",
+    "selected_context_id": "ruinas-magicas",
+    "same_seed_output_and_context_repeated": true,
+    "observed_local_cpu_latencies_ms": [
+      6910.3,
+      8268.47
+    ],
+    "docker_latency_ms": null,
+    "raw_neural_output": "[TITULO] Rastro das inscrições arcanas\n[CONTEXTO] Exploradores encontraram ruínas antigas e localizaram inscrições arcanas. Se as referências não forem conciliadas, a posição permanece incerta.\n[OBJETIVO] Comparar percursos pelo canal de comunicação, verificar um ponto de referência e registrar o local encontrado. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[OBSTACULO] O último sinal das inscrições arcanas é incompleto e a área exige confirmação de acesso. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.\n[RECOMPENSA] O percurso até as inscrições arcanas fica registrado para a equipe responsável.\n[FIM]"
+  }
+}

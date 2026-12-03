@@ -1,17 +1,26 @@
 import unittest
 
-from experiments.etapa31_finetune import (
-    encode_conditioned_example,
-    collate_conditioned,
-    validate_generated,
-    planning_representation,
-)
+try:
+    from experiments.etapa31_finetune import (
+        encode_conditioned_example,
+        collate_conditioned,
+        validate_generated,
+        planning_representation,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "experiments.etapa31_finetune":
+        raise
+    encode_conditioned_example = collate_conditioned = validate_generated = planning_representation = None
+    LEGACY_IMPLEMENTATION_AVAILABLE = False
+else:
+    LEGACY_IMPLEMENTATION_AVAILABLE = True
 
 
 def char_encode(text):
     return [ord(char) for char in text]
 
 
+@unittest.skipUnless(LEGACY_IMPLEMENTATION_AVAILABLE, "Retired V4 fine-tuning implementation; historical tests remain with its documentation.")
 class Stage31NeuralRealizerTests(unittest.TestCase):
     def test_loss_mask_supervises_only_target(self):
         example = encode_conditioned_example(

@@ -1,0 +1,6 @@
+outs:
+- md5: d72049840df83108858bd1f8a9cf4da8.dir
+  size: 187568531
+  nfiles: 7
+  hash: md5
+  path: mission_simplification

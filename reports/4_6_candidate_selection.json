@@ -1,0 +1,51 @@
+{
+  "phase": "6 - seleção limitada de candidatas neurais",
+  "gate": "implementada porque context_input_mismatch é critério de rejeição",
+  "attempt_limit": 8,
+  "requests": 3,
+  "candidates": 3,
+  "candidate_acceptance_rate": 1.0,
+  "successful_requests": 3,
+  "request_success_rate": 1.0,
+  "request_success_rate_note": "medida apenas nestes três pedidos; não mede qualidade geral",
+  "latency_ms": {
+    "mean": 6491.4800000000005,
+    "min": 5254.56,
+    "max": 7612.12
+  },
+  "attempts": [
+    {
+      "request_seed": 7001001,
+      "candidate_seed": 7001001,
+      "accepted": true,
+      "reasons": [],
+      "latency_ms": 5254.49,
+      "context_id": "artefato-desaparecido"
+    },
+    {
+      "request_seed": 7001002,
+      "candidate_seed": 7001002,
+      "accepted": true,
+      "reasons": [],
+      "latency_ms": 7611.93,
+      "context_id": "nave-desaparecida"
+    },
+    {
+      "request_seed": 7001003,
+      "candidate_seed": 7001003,
+      "accepted": true,
+      "reasons": [],
+      "latency_ms": 6607.68,
+      "context_id": "rebeliao-robos"
+    }
+  ],
+  "tests": {
+    "retry_then_accept": true,
+    "eight_attempt_ceiling": true,
+    "all_rejected_explicitly_invalid": true
+  },
+  "limits": [
+    "Os três pedidos deste smoke foram aceitos na primeira candidata.",
+    "O caminho de rejeição e o limite de tentativas foram cobertos por testes unitários com saídas controladas."
+  ]
+}

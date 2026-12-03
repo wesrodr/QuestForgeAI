@@ -59,6 +59,8 @@ class TestFixedTokenizer(unittest.TestCase):
         with self.assertRaisesRegex(KeyError, "U\\+0301"):
             self.tokenizer.encode("a\u0301")
 
+    @unittest.skipUnless(DATASET_PATH.is_file() and (DATASET_PATH.parent / "expansao" / "lote_002.txt").is_file(),
+                         "Datasets V4 estão no backup verificado e fora do repositório ativo.")
     def test_main_dataset_and_lot_002_round_trip(self):
         files = [DATASET_PATH, DATASET_PATH.parent / "expansao" / "lote_002.txt"]
         for path in files:

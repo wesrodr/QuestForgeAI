@@ -9,7 +9,15 @@ from unittest.mock import patch
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from experiments import classicc_pt_pipeline as pipeline
+try:
+    from experiments import classicc_pt_pipeline as pipeline
+except ImportError as exc:
+    if "classicc_pt_pipeline" not in str(exc):
+        raise
+    pipeline = None
+    LEGACY_PIPELINE_AVAILABLE = False
+else:
+    LEGACY_PIPELINE_AVAILABLE = True
 
 
 def portuguese_text():
@@ -37,6 +45,7 @@ class FakeBudget:
         return self.payload[start:stop+1]
 
 
+@unittest.skipUnless(LEGACY_PIPELINE_AVAILABLE, "Legacy ClassiCC V4 acquisition code is archived; tests remain with its documentation.")
 class ClassiCCPipelineTests(unittest.TestCase):
     def test_clean_text_preserves_portuguese_and_paragraphs(self):
         text = portuguese_text()

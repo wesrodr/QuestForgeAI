@@ -5,18 +5,25 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from experiments.train_v4_sequential import (
-    Sample,
-    _collate,
-    _response_units,
-    _save_checkpoint,
-    _window_tokens,
-    _continued_lr,
-    _update_limit,
-    _apply_checkpoint_retention,
-    build_pretraining_batch,
-    encode_supervised_record,
-)
+try:
+    from experiments.train_v4_sequential import (
+        Sample,
+        _collate,
+        _response_units,
+        _save_checkpoint,
+        _window_tokens,
+        _continued_lr,
+        _update_limit,
+        _apply_checkpoint_retention,
+        build_pretraining_batch,
+        encode_supervised_record,
+    )
+except ModuleNotFoundError as exc:
+    if exc.name != "experiments.train_v4_sequential":
+        raise
+    LEGACY_IMPLEMENTATION_AVAILABLE = False
+else:
+    LEGACY_IMPLEMENTATION_AVAILABLE = True
 
 
 class WhitespaceTokenizer:
@@ -25,6 +32,7 @@ class WhitespaceTokenizer:
         return list(range(len(text.split())))
 
 
+@unittest.skipUnless(LEGACY_IMPLEMENTATION_AVAILABLE, "Retired V4 training pipeline; tests remain with historical V4 records.")
 class TestV4SequentialPipeline(unittest.TestCase):
     def test_document_windows_preserve_all_adjacent_transitions(self):
         ids = list(range(1300))

@@ -1,0 +1,3504 @@
+{
+  "validation_only": true,
+  "test_rows_loaded": 0,
+  "n_examples": 64,
+  "device": "cuda",
+  "target": "CONTEXTO field token NLL under teacher forcing; B uses a different predefined context for the same theme; not a generation-quality score",
+  "results": {
+    "Run02_epoch01/A_original": {
+      "n": 64,
+      "mean_nll": 3.1521386317908764,
+      "mean_bits_per_token": 4.547574772279219,
+      "target_tokens": 1984
+    },
+    "Run02_epoch01/B_swapped_same_theme": {
+      "n": 64,
+      "mean_nll": 3.4720116183161736,
+      "mean_bits_per_token": 5.009053943653608,
+      "target_tokens": 1984
+    },
+    "Run02_epoch01/C_omitted": {
+      "n": 64,
+      "mean_nll": 3.39630289375782,
+      "mean_bits_per_token": 4.899829342181243,
+      "target_tokens": 1984
+    },
+    "Run03_epoch08/A_original": {
+      "n": 64,
+      "mean_nll": 4.214204728603363,
+      "mean_bits_per_token": 6.079812263246892,
+      "target_tokens": 1984
+    },
+    "Run03_epoch08/B_swapped_same_theme": {
+      "n": 64,
+      "mean_nll": 4.5569659769535065,
+      "mean_bits_per_token": 6.574312216450554,
+      "target_tokens": 1984
+    },
+    "Run03_epoch08/C_omitted": {
+      "n": 64,
+      "mean_nll": 4.262681845575571,
+      "mean_bits_per_token": 6.149749959499291,
+      "target_tokens": 1984
+    }
+  },
+  "records": [
+    {
+      "example_id": "comb:01dd591107bcb3ff",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 2.910543441772461,
+      "target_tokens": 30,
+      "bits_per_token": 4.199026589737025
+    },
+    {
+      "example_id": "comb:01dd591107bcb3ff",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.1793367862701416,
+      "target_tokens": 30,
+      "bits_per_token": 4.5868134148677875
+    },
+    {
+      "example_id": "comb:01dd591107bcb3ff",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.236382007598877,
+      "target_tokens": 30,
+      "bits_per_token": 4.669112272785167
+    },
+    {
+      "example_id": "comb:195f3d5d5e2af199",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 2.3408474922180176,
+      "target_tokens": 37,
+      "bits_per_token": 3.3771290685003006
+    },
+    {
+      "example_id": "comb:195f3d5d5e2af199",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.4800093173980713,
+      "target_tokens": 37,
+      "bits_per_token": 3.5778971435686207
+    },
+    {
+      "example_id": "comb:195f3d5d5e2af199",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 2.4208972454071045,
+      "target_tokens": 37,
+      "bits_per_token": 3.4926164504505817
+    },
+    {
+      "example_id": "comb:15355e17af46c7d7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 3.4977636337280273,
+      "target_tokens": 33,
+      "bits_per_token": 5.046206248581186
+    },
+    {
+      "example_id": "comb:15355e17af46c7d7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.9072353839874268,
+      "target_tokens": 33,
+      "bits_per_token": 5.636949112064546
+    },
+    {
+      "example_id": "comb:15355e17af46c7d7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 3.985154151916504,
+      "target_tokens": 33,
+      "bits_per_token": 5.749362132148003
+    },
+    {
+      "example_id": "comb:cb5bb6127bc793d8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 3.2206714153289795,
+      "target_tokens": 31,
+      "bits_per_token": 4.6464466792279575
+    },
+    {
+      "example_id": "comb:cb5bb6127bc793d8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.8318583965301514,
+      "target_tokens": 31,
+      "bits_per_token": 5.528203106062785
+    },
+    {
+      "example_id": "comb:cb5bb6127bc793d8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 3.6457936763763428,
+      "target_tokens": 31,
+      "bits_per_token": 5.259768457012492
+    },
+    {
+      "example_id": "comb:585f97989a08c580",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 2.765381336212158,
+      "target_tokens": 34,
+      "bits_per_token": 3.989601939920176
+    },
+    {
+      "example_id": "comb:585f97989a08c580",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.8742411136627197,
+      "target_tokens": 34,
+      "bits_per_token": 4.1466534010003775
+    },
+    {
+      "example_id": "comb:585f97989a08c580",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 2.898263454437256,
+      "target_tokens": 34,
+      "bits_per_token": 4.181310312906345
+    },
+    {
+      "example_id": "comb:1358b59832b964e9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 2.5714447498321533,
+      "target_tokens": 34,
+      "bits_per_token": 3.7098105885028088
+    },
+    {
+      "example_id": "comb:1358b59832b964e9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.9969940185546875,
+      "target_tokens": 34,
+      "bits_per_token": 4.323748408142734
+    },
+    {
+      "example_id": "comb:1358b59832b964e9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 2.72548246383667,
+      "target_tokens": 34,
+      "bits_per_token": 3.9320400346069975
+    },
+    {
+      "example_id": "comb:124c1bd26f1afe20",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 2.614516019821167,
+      "target_tokens": 36,
+      "bits_per_token": 3.7719492961207486
+    },
+    {
+      "example_id": "comb:124c1bd26f1afe20",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.6897854804992676,
+      "target_tokens": 36,
+      "bits_per_token": 3.880540173771431
+    },
+    {
+      "example_id": "comb:124c1bd26f1afe20",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 2.666674852371216,
+      "target_tokens": 36,
+      "bits_per_token": 3.8471985851792616
+    },
+    {
+      "example_id": "comb:7fccd05a91d2f469",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 2.2845284938812256,
+      "target_tokens": 37,
+      "bits_per_token": 3.295877928891977
+    },
+    {
+      "example_id": "comb:7fccd05a91d2f469",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.3936967849731445,
+      "target_tokens": 37,
+      "bits_per_token": 3.4533744810726112
+    },
+    {
+      "example_id": "comb:7fccd05a91d2f469",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 2.341378688812256,
+      "target_tokens": 37,
+      "bits_per_token": 3.377895423192545
+    },
+    {
+      "example_id": "comb:f6c264eb81af45ff",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 2.9750404357910156,
+      "target_tokens": 34,
+      "bits_per_token": 4.292076083159839
+    },
+    {
+      "example_id": "comb:f6c264eb81af45ff",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.5673577785491943,
+      "target_tokens": 34,
+      "bits_per_token": 5.146609376189592
+    },
+    {
+      "example_id": "comb:f6c264eb81af45ff",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 3.196690559387207,
+      "target_tokens": 34,
+      "bits_per_token": 4.6118496172844905
+    },
+    {
+      "example_id": "comb:d1cbe0c3ac613ad7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 3.0679736137390137,
+      "target_tokens": 39,
+      "bits_per_token": 4.4261503181194675
+    },
+    {
+      "example_id": "comb:d1cbe0c3ac613ad7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.2539775371551514,
+      "target_tokens": 39,
+      "bits_per_token": 4.6944972560178195
+    },
+    {
+      "example_id": "comb:d1cbe0c3ac613ad7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 3.4162487983703613,
+      "target_tokens": 39,
+      "bits_per_token": 4.928605199851801
+    },
+    {
+      "example_id": "comb:20fb658f1b78737a",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "A_original",
+      "mean_nll": 3.4019651412963867,
+      "target_tokens": 29,
+      "bits_per_token": 4.907998238625419
+    },
+    {
+      "example_id": "comb:20fb658f1b78737a",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7911198139190674,
+      "target_tokens": 29,
+      "bits_per_token": 5.469429754956929
+    },
+    {
+      "example_id": "comb:20fb658f1b78737a",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "C_omitted",
+      "mean_nll": 3.516357183456421,
+      "target_tokens": 29,
+      "bits_per_token": 5.073031070566861
+    },
+    {
+      "example_id": "comb:59af83eb81c1cfd2",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 3.2947182655334473,
+      "target_tokens": 26,
+      "bits_per_token": 4.753273702811391
+    },
+    {
+      "example_id": "comb:59af83eb81c1cfd2",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.944518566131592,
+      "target_tokens": 26,
+      "bits_per_token": 5.6907373740524925
+    },
+    {
+      "example_id": "comb:59af83eb81c1cfd2",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 3.5798869132995605,
+      "target_tokens": 26,
+      "bits_per_token": 5.164685096760575
+    },
+    {
+      "example_id": "comb:7f3c102b0034d3e5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "A_original",
+      "mean_nll": 2.5714447498321533,
+      "target_tokens": 34,
+      "bits_per_token": 3.7098105885028088
+    },
+    {
+      "example_id": "comb:7f3c102b0034d3e5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.82505464553833,
+      "target_tokens": 34,
+      "bits_per_token": 4.075692327358477
+    },
+    {
+      "example_id": "comb:7f3c102b0034d3e5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "C_omitted",
+      "mean_nll": 2.72548246383667,
+      "target_tokens": 34,
+      "bits_per_token": 3.9320400346069975
+    },
+    {
+      "example_id": "comb:7c603f92df915ed9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 3.0698373317718506,
+      "target_tokens": 28,
+      "bits_per_token": 4.428839094883056
+    },
+    {
+      "example_id": "comb:7c603f92df915ed9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.3500585556030273,
+      "target_tokens": 28,
+      "bits_per_token": 4.8331128648561315
+    },
+    {
+      "example_id": "comb:7c603f92df915ed9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 3.2521162033081055,
+      "target_tokens": 28,
+      "bits_per_token": 4.691811918907248
+    },
+    {
+      "example_id": "comb:ec20921214f7a45c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 3.329561233520508,
+      "target_tokens": 26,
+      "bits_per_token": 4.803541479936176
+    },
+    {
+      "example_id": "comb:ec20921214f7a45c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.8458921909332275,
+      "target_tokens": 26,
+      "bits_per_token": 5.548449591652958
+    },
+    {
+      "example_id": "comb:ec20921214f7a45c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 3.583249092102051,
+      "target_tokens": 26,
+      "bits_per_token": 5.169535695445509
+    },
+    {
+      "example_id": "comb:b5379141688d7609",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "montanhas-anoes",
+      "condition": "A_original",
+      "mean_nll": 3.6000494956970215,
+      "target_tokens": 32,
+      "bits_per_token": 5.193773554396906
+    },
+    {
+      "example_id": "comb:b5379141688d7609",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "montanhas-anoes",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.676478385925293,
+      "target_tokens": 32,
+      "bits_per_token": 5.304037135309881
+    },
+    {
+      "example_id": "comb:b5379141688d7609",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "montanhas-anoes",
+      "condition": "C_omitted",
+      "mean_nll": 3.7512760162353516,
+      "target_tokens": 32,
+      "bits_per_token": 5.411947305628448
+    },
+    {
+      "example_id": "comb:a88ff642db8098c1",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "A_original",
+      "mean_nll": 3.7117908000946045,
+      "target_tokens": 24,
+      "bits_per_token": 5.354982180113764
+    },
+    {
+      "example_id": "comb:a88ff642db8098c1",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.8730762004852295,
+      "target_tokens": 24,
+      "bits_per_token": 5.5876678274251095
+    },
+    {
+      "example_id": "comb:a88ff642db8098c1",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "C_omitted",
+      "mean_nll": 3.9456775188446045,
+      "target_tokens": 24,
+      "bits_per_token": 5.6924093893841805
+    },
+    {
+      "example_id": "comb:2c93864f2d3200ca",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 2.5049195289611816,
+      "target_tokens": 36,
+      "bits_per_token": 3.613834982258215
+    },
+    {
+      "example_id": "comb:2c93864f2d3200ca",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.9892680644989014,
+      "target_tokens": 36,
+      "bits_per_token": 4.312602212540315
+    },
+    {
+      "example_id": "comb:2c93864f2d3200ca",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 2.6777703762054443,
+      "target_tokens": 36,
+      "bits_per_token": 3.8632060423909684
+    },
+    {
+      "example_id": "comb:dc875cefc499e980",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 3.6343390941619873,
+      "target_tokens": 24,
+      "bits_per_token": 5.2432429880563864
+    },
+    {
+      "example_id": "comb:dc875cefc499e980",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.9150290489196777,
+      "target_tokens": 24,
+      "bits_per_token": 5.648192993812654
+    },
+    {
+      "example_id": "comb:dc875cefc499e980",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.9087541103363037,
+      "target_tokens": 24,
+      "bits_per_token": 5.639140171036538
+    },
+    {
+      "example_id": "comb:86efa834262a0719",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 3.6119391918182373,
+      "target_tokens": 24,
+      "bits_per_token": 5.210926760028661
+    },
+    {
+      "example_id": "comb:86efa834262a0719",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.160133361816406,
+      "target_tokens": 24,
+      "bits_per_token": 6.0018037705292615
+    },
+    {
+      "example_id": "comb:86efa834262a0719",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.7943274974823,
+      "target_tokens": 24,
+      "bits_per_token": 5.474057464126345
+    },
+    {
+      "example_id": "comb:966b3404b131187b",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "anomalia-cosmica",
+      "condition": "A_original",
+      "mean_nll": 3.5148963928222656,
+      "target_tokens": 33,
+      "bits_per_token": 5.070923595163189
+    },
+    {
+      "example_id": "comb:966b3404b131187b",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "anomalia-cosmica",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.791715383529663,
+      "target_tokens": 33,
+      "bits_per_token": 5.470288980280639
+    },
+    {
+      "example_id": "comb:966b3404b131187b",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "anomalia-cosmica",
+      "condition": "C_omitted",
+      "mean_nll": 3.976212501525879,
+      "target_tokens": 33,
+      "bits_per_token": 5.736462057472085
+    },
+    {
+      "example_id": "comb:9030bebcb6f9a24c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 2.8950884342193604,
+      "target_tokens": 30,
+      "bits_per_token": 4.1767297269832655
+    },
+    {
+      "example_id": "comb:9030bebcb6f9a24c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.0916662216186523,
+      "target_tokens": 30,
+      "bits_per_token": 4.460331526013149
+    },
+    {
+      "example_id": "comb:9030bebcb6f9a24c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.111008882522583,
+      "target_tokens": 30,
+      "bits_per_token": 4.488237086976846
+    },
+    {
+      "example_id": "comb:e8992a58b65e1184",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "A_original",
+      "mean_nll": 3.5555334091186523,
+      "target_tokens": 26,
+      "bits_per_token": 5.12955041705051
+    },
+    {
+      "example_id": "comb:e8992a58b65e1184",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.8125689029693604,
+      "target_tokens": 26,
+      "bits_per_token": 5.500374249361372
+    },
+    {
+      "example_id": "comb:e8992a58b65e1184",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "C_omitted",
+      "mean_nll": 3.7044870853424072,
+      "target_tokens": 26,
+      "bits_per_token": 5.344445147060701
+    },
+    {
+      "example_id": "comb:80b552cb277fd312",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "portal-dimensional",
+      "condition": "A_original",
+      "mean_nll": 4.160337924957275,
+      "target_tokens": 25,
+      "bits_per_token": 6.002098892758142
+    },
+    {
+      "example_id": "comb:80b552cb277fd312",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "portal-dimensional",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.737701416015625,
+      "target_tokens": 25,
+      "bits_per_token": 6.835058338098362
+    },
+    {
+      "example_id": "comb:80b552cb277fd312",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "portal-dimensional",
+      "condition": "C_omitted",
+      "mean_nll": 4.563453197479248,
+      "target_tokens": 25,
+      "bits_per_token": 6.583671297332195
+    },
+    {
+      "example_id": "comb:f91eca777a51b6e9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 3.9956281185150146,
+      "target_tokens": 30,
+      "bits_per_token": 5.7644728718181115
+    },
+    {
+      "example_id": "comb:f91eca777a51b6e9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.267514705657959,
+      "target_tokens": 30,
+      "bits_per_token": 6.156722302773462
+    },
+    {
+      "example_id": "comb:f91eca777a51b6e9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 4.329770088195801,
+      "target_tokens": 30,
+      "bits_per_token": 6.246537834429452
+    },
+    {
+      "example_id": "comb:df37516a49d05faa",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "A_original",
+      "mean_nll": 2.802898645401001,
+      "target_tokens": 42,
+      "bits_per_token": 4.043727975834417
+    },
+    {
+      "example_id": "comb:df37516a49d05faa",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.98506498336792,
+      "target_tokens": 42,
+      "bits_per_token": 4.306538448236195
+    },
+    {
+      "example_id": "comb:df37516a49d05faa",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "C_omitted",
+      "mean_nll": 3.133002519607544,
+      "target_tokens": 42,
+      "bits_per_token": 4.5199671981304315
+    },
+    {
+      "example_id": "comb:9aff7a65bb62c847",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 3.1128268241882324,
+      "target_tokens": 28,
+      "bits_per_token": 4.490859822402504
+    },
+    {
+      "example_id": "comb:9aff7a65bb62c847",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.3083994388580322,
+      "target_tokens": 28,
+      "bits_per_token": 4.773011463720312
+    },
+    {
+      "example_id": "comb:9aff7a65bb62c847",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 3.2428598403930664,
+      "target_tokens": 28,
+      "bits_per_token": 4.678457810033052
+    },
+    {
+      "example_id": "comb:78aded67f5480494",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 3.5405285358428955,
+      "target_tokens": 27,
+      "bits_per_token": 5.107902960786408
+    },
+    {
+      "example_id": "comb:78aded67f5480494",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.671967029571533,
+      "target_tokens": 27,
+      "bits_per_token": 5.297528623870629
+    },
+    {
+      "example_id": "comb:78aded67f5480494",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 3.678926944732666,
+      "target_tokens": 27,
+      "bits_per_token": 5.307569658958603
+    },
+    {
+      "example_id": "comb:15ea309e69e4642c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "A_original",
+      "mean_nll": 3.49654221534729,
+      "target_tokens": 34,
+      "bits_per_token": 5.044444114340445
+    },
+    {
+      "example_id": "comb:15ea309e69e4642c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7097408771514893,
+      "target_tokens": 34,
+      "bits_per_token": 5.352024766449527
+    },
+    {
+      "example_id": "comb:15ea309e69e4642c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 3.882124900817871,
+      "target_tokens": 34,
+      "bits_per_token": 5.600722342521502
+    },
+    {
+      "example_id": "comb:8a35d0dbac39554c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "contato-alienigena",
+      "condition": "A_original",
+      "mean_nll": 2.98870587348938,
+      "target_tokens": 39,
+      "bits_per_token": 4.311791142358846
+    },
+    {
+      "example_id": "comb:8a35d0dbac39554c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "contato-alienigena",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.571882963180542,
+      "target_tokens": 39,
+      "bits_per_token": 5.153137837616344
+    },
+    {
+      "example_id": "comb:8a35d0dbac39554c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "contato-alienigena",
+      "condition": "C_omitted",
+      "mean_nll": 3.3414576053619385,
+      "target_tokens": 39,
+      "bits_per_token": 4.820704316596379
+    },
+    {
+      "example_id": "comb:c2a42b568abbf8f1",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 3.6765811443328857,
+      "target_tokens": 24,
+      "bits_per_token": 5.304185384354924
+    },
+    {
+      "example_id": "comb:c2a42b568abbf8f1",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.310175895690918,
+      "target_tokens": 24,
+      "bits_per_token": 6.218269390072433
+    },
+    {
+      "example_id": "comb:c2a42b568abbf8f1",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.8687853813171387,
+      "target_tokens": 24,
+      "bits_per_token": 5.5814774838899535
+    },
+    {
+      "example_id": "comb:46924e7dd257ce89",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "A_original",
+      "mean_nll": 2.7825329303741455,
+      "target_tokens": 30,
+      "bits_per_token": 4.014346459761015
+    },
+    {
+      "example_id": "comb:46924e7dd257ce89",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.035825729370117,
+      "target_tokens": 30,
+      "bits_per_token": 4.379770724765389
+    },
+    {
+      "example_id": "comb:46924e7dd257ce89",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "C_omitted",
+      "mean_nll": 2.932769536972046,
+      "target_tokens": 30,
+      "bits_per_token": 4.231092067059792
+    },
+    {
+      "example_id": "comb:3903fd20140e4e92",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "A_original",
+      "mean_nll": 3.0051748752593994,
+      "target_tokens": 28,
+      "bits_per_token": 4.335550889540845
+    },
+    {
+      "example_id": "comb:3903fd20140e4e92",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.3318870067596436,
+      "target_tokens": 28,
+      "bits_per_token": 4.8068968614545105
+    },
+    {
+      "example_id": "comb:3903fd20140e4e92",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "C_omitted",
+      "mean_nll": 3.268035411834717,
+      "target_tokens": 28,
+      "bits_per_token": 4.714778482103467
+    },
+    {
+      "example_id": "comb:7ed634270e26cc70",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 3.4019651412963867,
+      "target_tokens": 29,
+      "bits_per_token": 4.907998238625419
+    },
+    {
+      "example_id": "comb:7ed634270e26cc70",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.4977264404296875,
+      "target_tokens": 29,
+      "bits_per_token": 5.046152589994117
+    },
+    {
+      "example_id": "comb:7ed634270e26cc70",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 3.516357183456421,
+      "target_tokens": 29,
+      "bits_per_token": 5.073031070566861
+    },
+    {
+      "example_id": "comb:e33e3f976027740a",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rede-comprometida",
+      "condition": "A_original",
+      "mean_nll": 2.3212690353393555,
+      "target_tokens": 38,
+      "bits_per_token": 3.3488833258531963
+    },
+    {
+      "example_id": "comb:e33e3f976027740a",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rede-comprometida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.6026663780212402,
+      "target_tokens": 38,
+      "bits_per_token": 3.7548538766596837
+    },
+    {
+      "example_id": "comb:e33e3f976027740a",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rede-comprometida",
+      "condition": "C_omitted",
+      "mean_nll": 2.5067646503448486,
+      "target_tokens": 38,
+      "bits_per_token": 3.6164969297282696
+    },
+    {
+      "example_id": "comb:97d207b7a31c07da",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 3.4055256843566895,
+      "target_tokens": 31,
+      "bits_per_token": 4.913135016441389
+    },
+    {
+      "example_id": "comb:97d207b7a31c07da",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.8776843547821045,
+      "target_tokens": 31,
+      "bits_per_token": 5.594315988776862
+    },
+    {
+      "example_id": "comb:97d207b7a31c07da",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 3.7198069095611572,
+      "target_tokens": 31,
+      "bits_per_token": 5.366546981488383
+    },
+    {
+      "example_id": "comb:113f1d949cf2818c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 2.8117589950561523,
+      "target_tokens": 32,
+      "bits_per_token": 4.056510758342447
+    },
+    {
+      "example_id": "comb:113f1d949cf2818c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.081188678741455,
+      "target_tokens": 32,
+      "bits_per_token": 4.445215626863515
+    },
+    {
+      "example_id": "comb:113f1d949cf2818c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.0188684463500977,
+      "target_tokens": 32,
+      "bits_per_token": 4.355306536645456
+    },
+    {
+      "example_id": "comb:3b330a5ca885343f",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "artefato-desaparecido",
+      "condition": "A_original",
+      "mean_nll": 3.1773104667663574,
+      "target_tokens": 31,
+      "bits_per_token": 4.583890053768422
+    },
+    {
+      "example_id": "comb:3b330a5ca885343f",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "artefato-desaparecido",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.6084628105163574,
+      "target_tokens": 31,
+      "bits_per_token": 5.2059114019642
+    },
+    {
+      "example_id": "comb:3b330a5ca885343f",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "artefato-desaparecido",
+      "condition": "C_omitted",
+      "mean_nll": 3.5867230892181396,
+      "target_tokens": 31,
+      "bits_per_token": 5.174547613856953
+    },
+    {
+      "example_id": "comb:5f7d8e59f51298e4",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "A_original",
+      "mean_nll": 3.5405285358428955,
+      "target_tokens": 27,
+      "bits_per_token": 5.107902960786408
+    },
+    {
+      "example_id": "comb:5f7d8e59f51298e4",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7107605934143066,
+      "target_tokens": 27,
+      "bits_per_token": 5.353495906045008
+    },
+    {
+      "example_id": "comb:5f7d8e59f51298e4",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "C_omitted",
+      "mean_nll": 3.678926944732666,
+      "target_tokens": 27,
+      "bits_per_token": 5.307569658958603
+    },
+    {
+      "example_id": "comb:d635ecaeb487a8b5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 3.244511842727661,
+      "target_tokens": 36,
+      "bits_per_token": 4.680841145608709
+    },
+    {
+      "example_id": "comb:d635ecaeb487a8b5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.4986493587493896,
+      "target_tokens": 36,
+      "bits_per_token": 5.047484079677097
+    },
+    {
+      "example_id": "comb:d635ecaeb487a8b5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 3.6314189434051514,
+      "target_tokens": 36,
+      "bits_per_token": 5.239030101040852
+    },
+    {
+      "example_id": "comb:582b1777c6c77709",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 3.1312499046325684,
+      "target_tokens": 28,
+      "bits_per_token": 4.517438709197446
+    },
+    {
+      "example_id": "comb:582b1777c6c77709",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.3295774459838867,
+      "target_tokens": 28,
+      "bits_per_token": 4.803564869576694
+    },
+    {
+      "example_id": "comb:582b1777c6c77709",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 3.243579387664795,
+      "target_tokens": 28,
+      "bits_per_token": 4.67949589731366
+    },
+    {
+      "example_id": "comb:d83e7820a475571c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "A_original",
+      "mean_nll": 2.5714447498321533,
+      "target_tokens": 34,
+      "bits_per_token": 3.7098105885028088
+    },
+    {
+      "example_id": "comb:d83e7820a475571c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.82505464553833,
+      "target_tokens": 34,
+      "bits_per_token": 4.075692327358477
+    },
+    {
+      "example_id": "comb:d83e7820a475571c",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "C_omitted",
+      "mean_nll": 2.72548246383667,
+      "target_tokens": 34,
+      "bits_per_token": 3.9320400346069975
+    },
+    {
+      "example_id": "comb:5d80c635cc0abd46",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "A_original",
+      "mean_nll": 2.765381336212158,
+      "target_tokens": 34,
+      "bits_per_token": 3.989601939920176
+    },
+    {
+      "example_id": "comb:5d80c635cc0abd46",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.981111526489258,
+      "target_tokens": 34,
+      "bits_per_token": 4.30083481560298
+    },
+    {
+      "example_id": "comb:5d80c635cc0abd46",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "C_omitted",
+      "mean_nll": 2.898263454437256,
+      "target_tokens": 34,
+      "bits_per_token": 4.181310312906345
+    },
+    {
+      "example_id": "comb:b59a2040b4ce7a59",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 2.4733569622039795,
+      "target_tokens": 35,
+      "bits_per_token": 3.5682998237198724
+    },
+    {
+      "example_id": "comb:b59a2040b4ce7a59",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.885066032409668,
+      "target_tokens": 35,
+      "bits_per_token": 4.162270457594626
+    },
+    {
+      "example_id": "comb:b59a2040b4ce7a59",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 2.723642587661743,
+      "target_tokens": 35,
+      "bits_per_token": 3.929385654373581
+    },
+    {
+      "example_id": "comb:dbecee54529b4359",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 2.4252266883850098,
+      "target_tokens": 35,
+      "bits_per_token": 3.498862516364617
+    },
+    {
+      "example_id": "comb:dbecee54529b4359",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.744875431060791,
+      "target_tokens": 35,
+      "bits_per_token": 3.960018172249359
+    },
+    {
+      "example_id": "comb:dbecee54529b4359",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 2.614091157913208,
+      "target_tokens": 35,
+      "bits_per_token": 3.7713363499530734
+    },
+    {
+      "example_id": "comb:4648fa0fa67f7def",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "A_original",
+      "mean_nll": 2.3236212730407715,
+      "target_tokens": 37,
+      "bits_per_token": 3.3522768875200213
+    },
+    {
+      "example_id": "comb:4648fa0fa67f7def",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.5917723178863525,
+      "target_tokens": 37,
+      "bits_per_token": 3.739137070127935
+    },
+    {
+      "example_id": "comb:4648fa0fa67f7def",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "C_omitted",
+      "mean_nll": 2.43660044670105,
+      "target_tokens": 37,
+      "bits_per_token": 3.5152713810834375
+    },
+    {
+      "example_id": "comb:8d14fe3191360d51",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 2.765381336212158,
+      "target_tokens": 34,
+      "bits_per_token": 3.989601939920176
+    },
+    {
+      "example_id": "comb:8d14fe3191360d51",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.892174243927002,
+      "target_tokens": 34,
+      "bits_per_token": 4.172525439100273
+    },
+    {
+      "example_id": "comb:8d14fe3191360d51",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 2.898263454437256,
+      "target_tokens": 34,
+      "bits_per_token": 4.181310312906345
+    },
+    {
+      "example_id": "comb:101fc6f8a40b1c74",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "A_original",
+      "mean_nll": 3.3431904315948486,
+      "target_tokens": 34,
+      "bits_per_token": 4.823204256409322
+    },
+    {
+      "example_id": "comb:101fc6f8a40b1c74",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.662386655807495,
+      "target_tokens": 34,
+      "bits_per_token": 5.283707066151388
+    },
+    {
+      "example_id": "comb:101fc6f8a40b1c74",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "C_omitted",
+      "mean_nll": 3.67855167388916,
+      "target_tokens": 34,
+      "bits_per_token": 5.307028257573687
+    },
+    {
+      "example_id": "comb:85ccde2d1fb368e5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 3.4555888175964355,
+      "target_tokens": 25,
+      "bits_per_token": 4.9853608504977345
+    },
+    {
+      "example_id": "comb:85ccde2d1fb368e5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.877452850341797,
+      "target_tokens": 25,
+      "bits_per_token": 5.5939819984688866
+    },
+    {
+      "example_id": "comb:85ccde2d1fb368e5",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.793475866317749,
+      "target_tokens": 25,
+      "bits_per_token": 5.472828820068581
+    },
+    {
+      "example_id": "comb:01ee5f7ade246642",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 2.9299933910369873,
+      "target_tokens": 39,
+      "bits_per_token": 4.227086935086499
+    },
+    {
+      "example_id": "comb:01ee5f7ade246642",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.2619218826293945,
+      "target_tokens": 39,
+      "bits_per_token": 4.705958523836619
+    },
+    {
+      "example_id": "comb:01ee5f7ade246642",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 3.4414873123168945,
+      "target_tokens": 39,
+      "bits_per_token": 4.965016678761871
+    },
+    {
+      "example_id": "comb:41008828636c4067",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "A_original",
+      "mean_nll": 2.7817111015319824,
+      "target_tokens": 32,
+      "bits_per_token": 4.013160811365967
+    },
+    {
+      "example_id": "comb:41008828636c4067",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.1956067085266113,
+      "target_tokens": 32,
+      "bits_per_token": 4.6102859510228456
+    },
+    {
+      "example_id": "comb:41008828636c4067",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "C_omitted",
+      "mean_nll": 3.011174440383911,
+      "target_tokens": 32,
+      "bits_per_token": 4.344206432393468
+    },
+    {
+      "example_id": "comb:c30c330822c995d9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "A_original",
+      "mean_nll": 3.8841583728790283,
+      "target_tokens": 30,
+      "bits_per_token": 5.603656022579919
+    },
+    {
+      "example_id": "comb:c30c330822c995d9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.178652763366699,
+      "target_tokens": 30,
+      "bits_per_token": 6.0285216193061
+    },
+    {
+      "example_id": "comb:c30c330822c995d9",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 4.400482177734375,
+      "target_tokens": 30,
+      "bits_per_token": 6.348553815337649
+    },
+    {
+      "example_id": "comb:7cf8f0d008490f94",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "nave-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 3.3513567447662354,
+      "target_tokens": 36,
+      "bits_per_token": 4.834985755924027
+    },
+    {
+      "example_id": "comb:7cf8f0d008490f94",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "nave-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.6750667095184326,
+      "target_tokens": 36,
+      "bits_per_token": 5.302000516758364
+    },
+    {
+      "example_id": "comb:7cf8f0d008490f94",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "nave-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.61285400390625,
+      "target_tokens": 36,
+      "bits_per_token": 5.212246554891383
+    },
+    {
+      "example_id": "comb:2d76332bc9d53cb8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 3.5820932388305664,
+      "target_tokens": 24,
+      "bits_per_token": 5.167868151662743
+    },
+    {
+      "example_id": "comb:2d76332bc9d53cb8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.2897844314575195,
+      "target_tokens": 24,
+      "bits_per_token": 6.188850725746445
+    },
+    {
+      "example_id": "comb:2d76332bc9d53cb8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 3.865037441253662,
+      "target_tokens": 24,
+      "bits_per_token": 5.576070349346827
+    },
+    {
+      "example_id": "comb:c44ad386ec7469a7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 3.596137523651123,
+      "target_tokens": 27,
+      "bits_per_token": 5.188129771726193
+    },
+    {
+      "example_id": "comb:c44ad386ec7469a7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7943637371063232,
+      "target_tokens": 27,
+      "bits_per_token": 5.474109746852207
+    },
+    {
+      "example_id": "comb:c44ad386ec7469a7",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 3.7160542011260986,
+      "target_tokens": 27,
+      "bits_per_token": 5.361132967639222
+    },
+    {
+      "example_id": "comb:d018629b5c5cb501",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 3.6128132343292236,
+      "target_tokens": 25,
+      "bits_per_token": 5.212187736824788
+    },
+    {
+      "example_id": "comb:d018629b5c5cb501",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.770559310913086,
+      "target_tokens": 25,
+      "bits_per_token": 5.439767219232016
+    },
+    {
+      "example_id": "comb:d018629b5c5cb501",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 3.745513916015625,
+      "target_tokens": 25,
+      "bits_per_token": 5.4036343522163435
+    },
+    {
+      "example_id": "comb:cc5d9d05bff29789",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 3.4719016551971436,
+      "target_tokens": 26,
+      "bits_per_token": 5.008895300407103
+    },
+    {
+      "example_id": "comb:cc5d9d05bff29789",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7283151149749756,
+      "target_tokens": 26,
+      "bits_per_token": 5.378821727245763
+    },
+    {
+      "example_id": "comb:cc5d9d05bff29789",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 3.797482490539551,
+      "target_tokens": 26,
+      "bits_per_token": 5.47860915696408
+    },
+    {
+      "example_id": "comb:1d46f0ebb7a2c180",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 3.6119391918182373,
+      "target_tokens": 24,
+      "bits_per_token": 5.210926760028661
+    },
+    {
+      "example_id": "comb:1d46f0ebb7a2c180",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.384429931640625,
+      "target_tokens": 24,
+      "bits_per_token": 6.325395319503067
+    },
+    {
+      "example_id": "comb:1d46f0ebb7a2c180",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 3.7943274974823,
+      "target_tokens": 24,
+      "bits_per_token": 5.474057464126345
+    },
+    {
+      "example_id": "comb:4bbbaf10b8620a11",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "vilarejo-saqueadores",
+      "condition": "A_original",
+      "mean_nll": 2.909538984298706,
+      "target_tokens": 30,
+      "bits_per_token": 4.1975774639208545
+    },
+    {
+      "example_id": "comb:4bbbaf10b8620a11",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "vilarejo-saqueadores",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.9620232582092285,
+      "target_tokens": 30,
+      "bits_per_token": 4.273296265616223
+    },
+    {
+      "example_id": "comb:4bbbaf10b8620a11",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "vilarejo-saqueadores",
+      "condition": "C_omitted",
+      "mean_nll": 3.1952264308929443,
+      "target_tokens": 30,
+      "bits_per_token": 4.609737326366593
+    },
+    {
+      "example_id": "comb:8d08e7425f945026",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 3.7600913047790527,
+      "target_tokens": 24,
+      "bits_per_token": 5.424665078694451
+    },
+    {
+      "example_id": "comb:8d08e7425f945026",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.168246269226074,
+      "target_tokens": 24,
+      "bits_per_token": 6.01350822181638
+    },
+    {
+      "example_id": "comb:8d08e7425f945026",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 3.9942033290863037,
+      "target_tokens": 24,
+      "bits_per_token": 5.762417335174999
+    },
+    {
+      "example_id": "comb:e52be89ef7eb7d1e",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 3.147820234298706,
+      "target_tokens": 31,
+      "bits_per_token": 4.541344641632678
+    },
+    {
+      "example_id": "comb:e52be89ef7eb7d1e",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.8106515407562256,
+      "target_tokens": 31,
+      "bits_per_token": 5.497608080404895
+    },
+    {
+      "example_id": "comb:e52be89ef7eb7d1e",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 3.5484321117401123,
+      "target_tokens": 31,
+      "bits_per_token": 5.119305410538613
+    },
+    {
+      "example_id": "comb:3f0fd880771a3c52",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "A_original",
+      "mean_nll": 2.522440195083618,
+      "target_tokens": 34,
+      "bits_per_token": 3.6391119603861255
+    },
+    {
+      "example_id": "comb:3f0fd880771a3c52",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.6904585361480713,
+      "target_tokens": 34,
+      "bits_per_token": 3.8815111878182025
+    },
+    {
+      "example_id": "comb:3f0fd880771a3c52",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "C_omitted",
+      "mean_nll": 2.757280111312866,
+      "target_tokens": 34,
+      "bits_per_token": 3.9779143429328414
+    },
+    {
+      "example_id": "comb:cbfc174a553fe103",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "A_original",
+      "mean_nll": 3.886125087738037,
+      "target_tokens": 30,
+      "bits_per_token": 5.606493392353854
+    },
+    {
+      "example_id": "comb:cbfc174a553fe103",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.215994834899902,
+      "target_tokens": 30,
+      "bits_per_token": 6.082394840723573
+    },
+    {
+      "example_id": "comb:cbfc174a553fe103",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "C_omitted",
+      "mean_nll": 4.329692840576172,
+      "target_tokens": 30,
+      "bits_per_token": 6.246426389671693
+    },
+    {
+      "example_id": "comb:ccae137d91ce49c8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "A_original",
+      "mean_nll": 3.024890184402466,
+      "target_tokens": 28,
+      "bits_per_token": 4.36399406827114
+    },
+    {
+      "example_id": "comb:ccae137d91ce49c8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.2448267936706543,
+      "target_tokens": 28,
+      "bits_per_token": 4.681295523772289
+    },
+    {
+      "example_id": "comb:ccae137d91ce49c8",
+      "checkpoint": "Run02_epoch01",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "C_omitted",
+      "mean_nll": 3.182563066482544,
+      "target_tokens": 28,
+      "bits_per_token": 4.5914679533307385
+    },
+    {
+      "example_id": "comb:01dd591107bcb3ff",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 4.165720462799072,
+      "target_tokens": 30,
+      "bits_per_token": 6.0098642534099
+    },
+    {
+      "example_id": "comb:01dd591107bcb3ff",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.28134822845459,
+      "target_tokens": 30,
+      "bits_per_token": 6.176679857510186
+    },
+    {
+      "example_id": "comb:01dd591107bcb3ff",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 4.372410297393799,
+      "target_tokens": 30,
+      "bits_per_token": 6.3080546527818715
+    },
+    {
+      "example_id": "comb:195f3d5d5e2af199",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 2.7027199268341064,
+      "target_tokens": 37,
+      "bits_per_token": 3.8992006353553474
+    },
+    {
+      "example_id": "comb:195f3d5d5e2af199",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.7649760246276855,
+      "target_tokens": 37,
+      "bits_per_token": 3.9890171989072423
+    },
+    {
+      "example_id": "comb:195f3d5d5e2af199",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 2.698733329772949,
+      "target_tokens": 37,
+      "bits_per_token": 3.8934491915451934
+    },
+    {
+      "example_id": "comb:15355e17af46c7d7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 5.0411200523376465,
+      "target_tokens": 33,
+      "bits_per_token": 7.272798900033434
+    },
+    {
+      "example_id": "comb:15355e17af46c7d7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.729794025421143,
+      "target_tokens": 33,
+      "bits_per_token": 8.266345425790293
+    },
+    {
+      "example_id": "comb:15355e17af46c7d7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 5.386969089508057,
+      "target_tokens": 33,
+      "bits_per_token": 7.771753590855408
+    },
+    {
+      "example_id": "comb:cb5bb6127bc793d8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 4.571457386016846,
+      "target_tokens": 31,
+      "bits_per_token": 6.595218900441727
+    },
+    {
+      "example_id": "comb:cb5bb6127bc793d8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.871016979217529,
+      "target_tokens": 31,
+      "bits_per_token": 7.027392040003068
+    },
+    {
+      "example_id": "comb:cb5bb6127bc793d8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 4.897162437438965,
+      "target_tokens": 31,
+      "bits_per_token": 7.065111962920903
+    },
+    {
+      "example_id": "comb:585f97989a08c580",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 3.1042392253875732,
+      "target_tokens": 34,
+      "bits_per_token": 4.478470536199649
+    },
+    {
+      "example_id": "comb:585f97989a08c580",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.552251100540161,
+      "target_tokens": 34,
+      "bits_per_token": 5.124815046741653
+    },
+    {
+      "example_id": "comb:585f97989a08c580",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 2.935535192489624,
+      "target_tokens": 34,
+      "bits_per_token": 4.235082064559809
+    },
+    {
+      "example_id": "comb:1358b59832b964e9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 3.470287561416626,
+      "target_tokens": 34,
+      "bits_per_token": 5.006566655314421
+    },
+    {
+      "example_id": "comb:1358b59832b964e9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.856768846511841,
+      "target_tokens": 34,
+      "bits_per_token": 5.56414128871768
+    },
+    {
+      "example_id": "comb:1358b59832b964e9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 3.669097423553467,
+      "target_tokens": 34,
+      "bits_per_token": 5.293388657499059
+    },
+    {
+      "example_id": "comb:124c1bd26f1afe20",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 3.01102614402771,
+      "target_tokens": 36,
+      "bits_per_token": 4.343992485975795
+    },
+    {
+      "example_id": "comb:124c1bd26f1afe20",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.3062164783477783,
+      "target_tokens": 36,
+      "bits_per_token": 4.769862117417713
+    },
+    {
+      "example_id": "comb:124c1bd26f1afe20",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 2.8579134941101074,
+      "target_tokens": 36,
+      "bits_per_token": 4.123097625242302
+    },
+    {
+      "example_id": "comb:7fccd05a91d2f469",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 2.8075244426727295,
+      "target_tokens": 37,
+      "bits_per_token": 4.050401590618498
+    },
+    {
+      "example_id": "comb:7fccd05a91d2f469",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.00376296043396,
+      "target_tokens": 37,
+      "bits_per_token": 4.3335139270240255
+    },
+    {
+      "example_id": "comb:7fccd05a91d2f469",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 2.82882022857666,
+      "target_tokens": 37,
+      "bits_per_token": 4.081124915333931
+    },
+    {
+      "example_id": "comb:f6c264eb81af45ff",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 3.943603992462158,
+      "target_tokens": 34,
+      "bits_per_token": 5.689417923155073
+    },
+    {
+      "example_id": "comb:f6c264eb81af45ff",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.349182605743408,
+      "target_tokens": 34,
+      "bits_per_token": 6.274544177226555
+    },
+    {
+      "example_id": "comb:f6c264eb81af45ff",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 4.151250839233398,
+      "target_tokens": 34,
+      "bits_per_token": 5.988988999248171
+    },
+    {
+      "example_id": "comb:d1cbe0c3ac613ad7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 4.145279407501221,
+      "target_tokens": 39,
+      "bits_per_token": 5.9803740443011515
+    },
+    {
+      "example_id": "comb:d1cbe0c3ac613ad7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.535604476928711,
+      "target_tokens": 39,
+      "bits_per_token": 6.543494086298832
+    },
+    {
+      "example_id": "comb:d1cbe0c3ac613ad7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 4.335437774658203,
+      "target_tokens": 39,
+      "bits_per_token": 6.254714577582073
+    },
+    {
+      "example_id": "comb:20fb658f1b78737a",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "A_original",
+      "mean_nll": 3.7414956092834473,
+      "target_tokens": 29,
+      "bits_per_token": 5.3978371610210605
+    },
+    {
+      "example_id": "comb:20fb658f1b78737a",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.387977600097656,
+      "target_tokens": 29,
+      "bits_per_token": 6.330513523192744
+    },
+    {
+      "example_id": "comb:20fb658f1b78737a",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "C_omitted",
+      "mean_nll": 3.7212400436401367,
+      "target_tokens": 29,
+      "bits_per_token": 5.368614556917056
+    },
+    {
+      "example_id": "comb:59af83eb81c1cfd2",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 5.134912014007568,
+      "target_tokens": 26,
+      "bits_per_token": 7.4081120980098785
+    },
+    {
+      "example_id": "comb:59af83eb81c1cfd2",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.512992858886719,
+      "target_tokens": 26,
+      "bits_per_token": 7.953567457972138
+    },
+    {
+      "example_id": "comb:59af83eb81c1cfd2",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 5.210269927978516,
+      "target_tokens": 26,
+      "bits_per_token": 7.516830586787501
+    },
+    {
+      "example_id": "comb:7f3c102b0034d3e5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "A_original",
+      "mean_nll": 3.470287561416626,
+      "target_tokens": 34,
+      "bits_per_token": 5.006566655314421
+    },
+    {
+      "example_id": "comb:7f3c102b0034d3e5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7374162673950195,
+      "target_tokens": 34,
+      "bits_per_token": 5.391951914708535
+    },
+    {
+      "example_id": "comb:7f3c102b0034d3e5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "C_omitted",
+      "mean_nll": 3.669097423553467,
+      "target_tokens": 34,
+      "bits_per_token": 5.293388657499059
+    },
+    {
+      "example_id": "comb:7c603f92df915ed9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 4.72803258895874,
+      "target_tokens": 28,
+      "bits_per_token": 6.821109169252182
+    },
+    {
+      "example_id": "comb:7c603f92df915ed9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.893369197845459,
+      "target_tokens": 28,
+      "bits_per_token": 7.0596394749704485
+    },
+    {
+      "example_id": "comb:7c603f92df915ed9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 4.659503936767578,
+      "target_tokens": 28,
+      "bits_per_token": 6.7222432225771875
+    },
+    {
+      "example_id": "comb:ec20921214f7a45c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 4.960537910461426,
+      "target_tokens": 26,
+      "bits_per_token": 7.1565434435644
+    },
+    {
+      "example_id": "comb:ec20921214f7a45c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.354806900024414,
+      "target_tokens": 26,
+      "bits_per_token": 7.7253533595832256
+    },
+    {
+      "example_id": "comb:ec20921214f7a45c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 5.334043979644775,
+      "target_tokens": 26,
+      "bits_per_token": 7.695398797317148
+    },
+    {
+      "example_id": "comb:b5379141688d7609",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "montanhas-anoes",
+      "condition": "A_original",
+      "mean_nll": 4.2742767333984375,
+      "target_tokens": 32,
+      "bits_per_token": 6.166477846661004
+    },
+    {
+      "example_id": "comb:b5379141688d7609",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "montanhas-anoes",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.282394886016846,
+      "target_tokens": 32,
+      "bits_per_token": 6.178189865184761
+    },
+    {
+      "example_id": "comb:b5379141688d7609",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "montanhas-anoes",
+      "condition": "C_omitted",
+      "mean_nll": 4.264750957489014,
+      "target_tokens": 32,
+      "bits_per_token": 6.1527350569958585
+    },
+    {
+      "example_id": "comb:a88ff642db8098c1",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "A_original",
+      "mean_nll": 5.176321029663086,
+      "target_tokens": 24,
+      "bits_per_token": 7.467852679544187
+    },
+    {
+      "example_id": "comb:a88ff642db8098c1",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.186820983886719,
+      "target_tokens": 24,
+      "bits_per_token": 7.483000911432184
+    },
+    {
+      "example_id": "comb:a88ff642db8098c1",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "C_omitted",
+      "mean_nll": 5.2621684074401855,
+      "target_tokens": 24,
+      "bits_per_token": 7.591704265736531
+    },
+    {
+      "example_id": "comb:2c93864f2d3200ca",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 3.4356727600097656,
+      "target_tokens": 36,
+      "bits_per_token": 4.956628052983387
+    },
+    {
+      "example_id": "comb:2c93864f2d3200ca",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7026150226593018,
+      "target_tokens": 36,
+      "bits_per_token": 5.341744331511552
+    },
+    {
+      "example_id": "comb:2c93864f2d3200ca",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 3.522923707962036,
+      "target_tokens": 36,
+      "bits_per_token": 5.082504562906989
+    },
+    {
+      "example_id": "comb:dc875cefc499e980",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 5.393264293670654,
+      "target_tokens": 24,
+      "bits_per_token": 7.780835650682171
+    },
+    {
+      "example_id": "comb:dc875cefc499e980",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.586434841156006,
+      "target_tokens": 24,
+      "bits_per_token": 8.059521841585093
+    },
+    {
+      "example_id": "comb:dc875cefc499e980",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 5.398009300231934,
+      "target_tokens": 24,
+      "bits_per_token": 7.7876812481171145
+    },
+    {
+      "example_id": "comb:86efa834262a0719",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 5.027744293212891,
+      "target_tokens": 24,
+      "bits_per_token": 7.253501758676024
+    },
+    {
+      "example_id": "comb:86efa834262a0719",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.513282775878906,
+      "target_tokens": 24,
+      "bits_per_token": 7.953985719779037
+    },
+    {
+      "example_id": "comb:86efa834262a0719",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 5.064990043640137,
+      "target_tokens": 24,
+      "bits_per_token": 7.3072360181116
+    },
+    {
+      "example_id": "comb:966b3404b131187b",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "anomalia-cosmica",
+      "condition": "A_original",
+      "mean_nll": 5.0715508460998535,
+      "target_tokens": 33,
+      "bits_per_token": 7.316701255284485
+    },
+    {
+      "example_id": "comb:966b3404b131187b",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "anomalia-cosmica",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 6.038329601287842,
+      "target_tokens": 33,
+      "bits_per_token": 8.711468171031001
+    },
+    {
+      "example_id": "comb:966b3404b131187b",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "anomalia-cosmica",
+      "condition": "C_omitted",
+      "mean_nll": 5.1393914222717285,
+      "target_tokens": 33,
+      "bits_per_token": 7.414574518098699
+    },
+    {
+      "example_id": "comb:9030bebcb6f9a24c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 4.314262390136719,
+      "target_tokens": 30,
+      "bits_per_token": 6.224164955344011
+    },
+    {
+      "example_id": "comb:9030bebcb6f9a24c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.451147079467773,
+      "target_tokens": 30,
+      "bits_per_token": 6.42164781781555
+    },
+    {
+      "example_id": "comb:9030bebcb6f9a24c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 4.338698387145996,
+      "target_tokens": 30,
+      "bits_per_token": 6.259418647048473
+    },
+    {
+      "example_id": "comb:e8992a58b65e1184",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "A_original",
+      "mean_nll": 4.07804536819458,
+      "target_tokens": 26,
+      "bits_per_token": 5.883375829214528
+    },
+    {
+      "example_id": "comb:e8992a58b65e1184",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.219715595245361,
+      "target_tokens": 26,
+      "bits_per_token": 6.087762763222304
+    },
+    {
+      "example_id": "comb:e8992a58b65e1184",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "C_omitted",
+      "mean_nll": 3.909168004989624,
+      "target_tokens": 26,
+      "bits_per_token": 5.639737294800334
+    },
+    {
+      "example_id": "comb:80b552cb277fd312",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "portal-dimensional",
+      "condition": "A_original",
+      "mean_nll": 5.728847503662109,
+      "target_tokens": 25,
+      "bits_per_token": 8.264979883542443
+    },
+    {
+      "example_id": "comb:80b552cb277fd312",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "portal-dimensional",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.974919319152832,
+      "target_tokens": 25,
+      "bits_per_token": 8.619986471453453
+    },
+    {
+      "example_id": "comb:80b552cb277fd312",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "portal-dimensional",
+      "condition": "C_omitted",
+      "mean_nll": 5.86590051651001,
+      "target_tokens": 25,
+      "bits_per_token": 8.462705585517
+    },
+    {
+      "example_id": "comb:f91eca777a51b6e9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 5.3706560134887695,
+      "target_tokens": 30,
+      "bits_per_token": 7.748218796980738
+    },
+    {
+      "example_id": "comb:f91eca777a51b6e9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.910043716430664,
+      "target_tokens": 30,
+      "bits_per_token": 8.526390761131498
+    },
+    {
+      "example_id": "comb:f91eca777a51b6e9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 5.787587642669678,
+      "target_tokens": 30,
+      "bits_per_token": 8.34972399078979
+    },
+    {
+      "example_id": "comb:df37516a49d05faa",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "A_original",
+      "mean_nll": 3.866511821746826,
+      "target_tokens": 42,
+      "bits_per_token": 5.578197430772698
+    },
+    {
+      "example_id": "comb:df37516a49d05faa",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.699758052825928,
+      "target_tokens": 42,
+      "bits_per_token": 6.780317636189937
+    },
+    {
+      "example_id": "comb:df37516a49d05faa",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "C_omitted",
+      "mean_nll": 4.060984134674072,
+      "target_tokens": 42,
+      "bits_per_token": 5.858761672223043
+    },
+    {
+      "example_id": "comb:9aff7a65bb62c847",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 3.8166985511779785,
+      "target_tokens": 28,
+      "bits_per_token": 5.506332072352562
+    },
+    {
+      "example_id": "comb:9aff7a65bb62c847",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.429214000701904,
+      "target_tokens": 28,
+      "bits_per_token": 6.390005073848603
+    },
+    {
+      "example_id": "comb:9aff7a65bb62c847",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 3.755397319793701,
+      "target_tokens": 28,
+      "bits_per_token": 5.417893089834077
+    },
+    {
+      "example_id": "comb:78aded67f5480494",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 4.10992431640625,
+      "target_tokens": 27,
+      "bits_per_token": 5.92936742970826
+    },
+    {
+      "example_id": "comb:78aded67f5480494",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.11815881729126,
+      "target_tokens": 27,
+      "bits_per_token": 5.941247303299259
+    },
+    {
+      "example_id": "comb:78aded67f5480494",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 3.895020008087158,
+      "target_tokens": 27,
+      "bits_per_token": 5.619326049830634
+    },
+    {
+      "example_id": "comb:15ea309e69e4642c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "A_original",
+      "mean_nll": 5.215572834014893,
+      "target_tokens": 34,
+      "bits_per_token": 7.524481063028483
+    },
+    {
+      "example_id": "comb:15ea309e69e4642c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.585493087768555,
+      "target_tokens": 34,
+      "bits_per_token": 8.058163178643278
+    },
+    {
+      "example_id": "comb:15ea309e69e4642c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 5.318345069885254,
+      "target_tokens": 34,
+      "bits_per_token": 7.672750058059724
+    },
+    {
+      "example_id": "comb:8a35d0dbac39554c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "contato-alienigena",
+      "condition": "A_original",
+      "mean_nll": 4.370160102844238,
+      "target_tokens": 39,
+      "bits_per_token": 6.304808308264185
+    },
+    {
+      "example_id": "comb:8a35d0dbac39554c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "contato-alienigena",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.178320407867432,
+      "target_tokens": 39,
+      "bits_per_token": 7.4707371725644585
+    },
+    {
+      "example_id": "comb:8a35d0dbac39554c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "contato-alienigena",
+      "condition": "C_omitted",
+      "mean_nll": 4.1951212882995605,
+      "target_tokens": 39,
+      "bits_per_token": 6.052280678557495
+    },
+    {
+      "example_id": "comb:c2a42b568abbf8f1",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 5.220623970031738,
+      "target_tokens": 24,
+      "bits_per_token": 7.531768311910842
+    },
+    {
+      "example_id": "comb:c2a42b568abbf8f1",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.723601341247559,
+      "target_tokens": 24,
+      "bits_per_token": 8.257411271043273
+    },
+    {
+      "example_id": "comb:c2a42b568abbf8f1",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 5.318198204040527,
+      "target_tokens": 24,
+      "bits_per_token": 7.672538175433861
+    },
+    {
+      "example_id": "comb:46924e7dd257ce89",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "A_original",
+      "mean_nll": 3.486144781112671,
+      "target_tokens": 30,
+      "bits_per_token": 5.029443787532191
+    },
+    {
+      "example_id": "comb:46924e7dd257ce89",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.5899391174316406,
+      "target_tokens": 30,
+      "bits_per_token": 5.17918736181193
+    },
+    {
+      "example_id": "comb:46924e7dd257ce89",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "C_omitted",
+      "mean_nll": 3.2681798934936523,
+      "target_tokens": 30,
+      "bits_per_token": 4.714986925076313
+    },
+    {
+      "example_id": "comb:3903fd20140e4e92",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "A_original",
+      "mean_nll": 4.865179538726807,
+      "target_tokens": 28,
+      "bits_per_token": 7.018970393555619
+    },
+    {
+      "example_id": "comb:3903fd20140e4e92",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.760814189910889,
+      "target_tokens": 28,
+      "bits_per_token": 6.868403022378247
+    },
+    {
+      "example_id": "comb:3903fd20140e4e92",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conspiracao-nobres",
+      "condition": "C_omitted",
+      "mean_nll": 4.854236125946045,
+      "target_tokens": 28,
+      "bits_per_token": 7.003182386206412
+    },
+    {
+      "example_id": "comb:7ed634270e26cc70",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 3.7414956092834473,
+      "target_tokens": 29,
+      "bits_per_token": 5.3978371610210605
+    },
+    {
+      "example_id": "comb:7ed634270e26cc70",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.031933307647705,
+      "target_tokens": 29,
+      "bits_per_token": 5.816850188138379
+    },
+    {
+      "example_id": "comb:7ed634270e26cc70",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 3.7212400436401367,
+      "target_tokens": 29,
+      "bits_per_token": 5.368614556917056
+    },
+    {
+      "example_id": "comb:e33e3f976027740a",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rede-comprometida",
+      "condition": "A_original",
+      "mean_nll": 2.8035378456115723,
+      "target_tokens": 38,
+      "bits_per_token": 4.044650146808344
+    },
+    {
+      "example_id": "comb:e33e3f976027740a",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rede-comprometida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.8352210521698,
+      "target_tokens": 38,
+      "bits_per_token": 4.09035935178936
+    },
+    {
+      "example_id": "comb:e33e3f976027740a",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rede-comprometida",
+      "condition": "C_omitted",
+      "mean_nll": 2.636491060256958,
+      "target_tokens": 38,
+      "bits_per_token": 3.803652577980799
+    },
+    {
+      "example_id": "comb:97d207b7a31c07da",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 4.659606456756592,
+      "target_tokens": 31,
+      "bits_per_token": 6.7223911276569295
+    },
+    {
+      "example_id": "comb:97d207b7a31c07da",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.059183597564697,
+      "target_tokens": 31,
+      "bits_per_token": 7.2988590871533745
+    },
+    {
+      "example_id": "comb:97d207b7a31c07da",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 4.775136947631836,
+      "target_tokens": 31,
+      "bits_per_token": 6.889066393914112
+    },
+    {
+      "example_id": "comb:113f1d949cf2818c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 3.863785743713379,
+      "target_tokens": 32,
+      "bits_per_token": 5.5742645315127675
+    },
+    {
+      "example_id": "comb:113f1d949cf2818c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.118495941162109,
+      "target_tokens": 32,
+      "bits_per_token": 5.9417336702359
+    },
+    {
+      "example_id": "comb:113f1d949cf2818c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 3.9663209915161133,
+      "target_tokens": 32,
+      "bits_per_token": 5.722191625034093
+    },
+    {
+      "example_id": "comb:3b330a5ca885343f",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "artefato-desaparecido",
+      "condition": "A_original",
+      "mean_nll": 4.4604315757751465,
+      "target_tokens": 31,
+      "bits_per_token": 6.435042514595349
+    },
+    {
+      "example_id": "comb:3b330a5ca885343f",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "artefato-desaparecido",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.720977306365967,
+      "target_tokens": 31,
+      "bits_per_token": 6.810930548043517
+    },
+    {
+      "example_id": "comb:3b330a5ca885343f",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "artefato-desaparecido",
+      "condition": "C_omitted",
+      "mean_nll": 4.878606796264648,
+      "target_tokens": 31,
+      "bits_per_token": 7.038341831418202
+    },
+    {
+      "example_id": "comb:5f7d8e59f51298e4",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "A_original",
+      "mean_nll": 4.10992431640625,
+      "target_tokens": 27,
+      "bits_per_token": 5.92936742970826
+    },
+    {
+      "example_id": "comb:5f7d8e59f51298e4",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.07993745803833,
+      "target_tokens": 27,
+      "bits_per_token": 5.886105537849022
+    },
+    {
+      "example_id": "comb:5f7d8e59f51298e4",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "rebeliao-robos",
+      "condition": "C_omitted",
+      "mean_nll": 3.895020008087158,
+      "target_tokens": 27,
+      "bits_per_token": 5.619326049830634
+    },
+    {
+      "example_id": "comb:d635ecaeb487a8b5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 4.477333068847656,
+      "target_tokens": 36,
+      "bits_per_token": 6.459426214834678
+    },
+    {
+      "example_id": "comb:d635ecaeb487a8b5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.23032283782959,
+      "target_tokens": 36,
+      "bits_per_token": 7.5457608203850395
+    },
+    {
+      "example_id": "comb:d635ecaeb487a8b5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 4.4893341064453125,
+      "target_tokens": 36,
+      "bits_per_token": 6.476740052262338
+    },
+    {
+      "example_id": "comb:582b1777c6c77709",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "A_original",
+      "mean_nll": 3.434408187866211,
+      "target_tokens": 28,
+      "bits_per_token": 4.954803661023034
+    },
+    {
+      "example_id": "comb:582b1777c6c77709",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.9028162956237793,
+      "target_tokens": 28,
+      "bits_per_token": 5.630573715197061
+    },
+    {
+      "example_id": "comb:582b1777c6c77709",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "cidade-cyberpunk",
+      "condition": "C_omitted",
+      "mean_nll": 3.3354427814483643,
+      "target_tokens": 28,
+      "bits_per_token": 4.8120267599644455
+    },
+    {
+      "example_id": "comb:d83e7820a475571c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "A_original",
+      "mean_nll": 3.470287561416626,
+      "target_tokens": 34,
+      "bits_per_token": 5.006566655314421
+    },
+    {
+      "example_id": "comb:d83e7820a475571c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.7374162673950195,
+      "target_tokens": 34,
+      "bits_per_token": 5.391951914708535
+    },
+    {
+      "example_id": "comb:d83e7820a475571c",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "C_omitted",
+      "mean_nll": 3.669097423553467,
+      "target_tokens": 34,
+      "bits_per_token": 5.293388657499059
+    },
+    {
+      "example_id": "comb:5d80c635cc0abd46",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "A_original",
+      "mean_nll": 3.1042392253875732,
+      "target_tokens": 34,
+      "bits_per_token": 4.478470536199649
+    },
+    {
+      "example_id": "comb:5d80c635cc0abd46",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.2035090923309326,
+      "target_tokens": 34,
+      "bits_per_token": 4.621686680948541
+    },
+    {
+      "example_id": "comb:5d80c635cc0abd46",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "C_omitted",
+      "mean_nll": 2.935535192489624,
+      "target_tokens": 34,
+      "bits_per_token": 4.235082064559809
+    },
+    {
+      "example_id": "comb:b59a2040b4ce7a59",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 3.7106080055236816,
+      "target_tokens": 35,
+      "bits_per_token": 5.353275768251903
+    },
+    {
+      "example_id": "comb:b59a2040b4ce7a59",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.9358441829681396,
+      "target_tokens": 35,
+      "bits_per_token": 5.678222884479809
+    },
+    {
+      "example_id": "comb:b59a2040b4ce7a59",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 3.7282497882843018,
+      "target_tokens": 35,
+      "bits_per_token": 5.37872748075309
+    },
+    {
+      "example_id": "comb:dbecee54529b4359",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 3.7298293113708496,
+      "target_tokens": 35,
+      "bits_per_token": 5.3810062508770224
+    },
+    {
+      "example_id": "comb:dbecee54529b4359",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.984118700027466,
+      "target_tokens": 35,
+      "bits_per_token": 5.747868290842609
+    },
+    {
+      "example_id": "comb:dbecee54529b4359",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 3.635347604751587,
+      "target_tokens": 35,
+      "bits_per_token": 5.244697961282686
+    },
+    {
+      "example_id": "comb:4648fa0fa67f7def",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "A_original",
+      "mean_nll": 2.775546073913574,
+      "target_tokens": 37,
+      "bits_per_token": 4.004266556593946
+    },
+    {
+      "example_id": "comb:4648fa0fa67f7def",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.2400290966033936,
+      "target_tokens": 37,
+      "bits_per_token": 4.674373910005664
+    },
+    {
+      "example_id": "comb:4648fa0fa67f7def",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "C_omitted",
+      "mean_nll": 2.7665414810180664,
+      "target_tokens": 37,
+      "bits_per_token": 3.9912756750783727
+    },
+    {
+      "example_id": "comb:8d14fe3191360d51",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 3.1042392253875732,
+      "target_tokens": 34,
+      "bits_per_token": 4.478470536199649
+    },
+    {
+      "example_id": "comb:8d14fe3191360d51",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 2.9748144149780273,
+      "target_tokens": 34,
+      "bits_per_token": 4.291750004053803
+    },
+    {
+      "example_id": "comb:8d14fe3191360d51",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 2.935535192489624,
+      "target_tokens": 34,
+      "bits_per_token": 4.235082064559809
+    },
+    {
+      "example_id": "comb:101fc6f8a40b1c74",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "A_original",
+      "mean_nll": 5.461010932922363,
+      "target_tokens": 34,
+      "bits_per_token": 7.878573391167506
+    },
+    {
+      "example_id": "comb:101fc6f8a40b1c74",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 6.031517505645752,
+      "target_tokens": 34,
+      "bits_per_token": 8.701640394430097
+    },
+    {
+      "example_id": "comb:101fc6f8a40b1c74",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "C_omitted",
+      "mean_nll": 5.248741626739502,
+      "target_tokens": 34,
+      "bits_per_token": 7.572333515804551
+    },
+    {
+      "example_id": "comb:85ccde2d1fb368e5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 4.833110809326172,
+      "target_tokens": 25,
+      "bits_per_token": 6.9727049966817125
+    },
+    {
+      "example_id": "comb:85ccde2d1fb368e5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.015987873077393,
+      "target_tokens": 25,
+      "bits_per_token": 7.236540829647934
+    },
+    {
+      "example_id": "comb:85ccde2d1fb368e5",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "caravana-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 4.8943047523498535,
+      "target_tokens": 25,
+      "bits_per_token": 7.06098919481442
+    },
+    {
+      "example_id": "comb:01ee5f7ade246642",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "A_original",
+      "mean_nll": 4.360065460205078,
+      "target_tokens": 39,
+      "bits_per_token": 6.290244817389122
+    },
+    {
+      "example_id": "comb:01ee5f7ade246642",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.942275047302246,
+      "target_tokens": 39,
+      "bits_per_token": 7.130195701452218
+    },
+    {
+      "example_id": "comb:01ee5f7ade246642",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "lua-distante",
+      "condition": "C_omitted",
+      "mean_nll": 4.550836086273193,
+      "target_tokens": 39,
+      "bits_per_token": 6.565468653564875
+    },
+    {
+      "example_id": "comb:41008828636c4067",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "A_original",
+      "mean_nll": 3.114198684692383,
+      "target_tokens": 32,
+      "bits_per_token": 4.492838998748633
+    },
+    {
+      "example_id": "comb:41008828636c4067",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.720337390899658,
+      "target_tokens": 32,
+      "bits_per_token": 5.367312304284722
+    },
+    {
+      "example_id": "comb:41008828636c4067",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "distrito-abandonado",
+      "condition": "C_omitted",
+      "mean_nll": 3.035996198654175,
+      "target_tokens": 32,
+      "bits_per_token": 4.380016659956122
+    },
+    {
+      "example_id": "comb:c30c330822c995d9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "A_original",
+      "mean_nll": 5.412539482116699,
+      "target_tokens": 30,
+      "bits_per_token": 7.80864386946548
+    },
+    {
+      "example_id": "comb:c30c330822c995d9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.823231220245361,
+      "target_tokens": 30,
+      "bits_per_token": 8.40114680339777
+    },
+    {
+      "example_id": "comb:c30c330822c995d9",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "estacao-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 5.614140033721924,
+      "target_tokens": 30,
+      "bits_per_token": 8.099491985506818
+    },
+    {
+      "example_id": "comb:7cf8f0d008490f94",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "nave-desaparecida",
+      "condition": "A_original",
+      "mean_nll": 4.459670543670654,
+      "target_tokens": 36,
+      "bits_per_token": 6.43394457735224
+    },
+    {
+      "example_id": "comb:7cf8f0d008490f94",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "nave-desaparecida",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.136562824249268,
+      "target_tokens": 36,
+      "bits_per_token": 7.410493713759027
+    },
+    {
+      "example_id": "comb:7cf8f0d008490f94",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "nave-desaparecida",
+      "condition": "C_omitted",
+      "mean_nll": 4.69595193862915,
+      "target_tokens": 36,
+      "bits_per_token": 6.774826574113189
+    },
+    {
+      "example_id": "comb:2d76332bc9d53cb8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 5.249344348907471,
+      "target_tokens": 24,
+      "bits_per_token": 7.573203060087312
+    },
+    {
+      "example_id": "comb:2d76332bc9d53cb8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.804070949554443,
+      "target_tokens": 24,
+      "bits_per_token": 8.373504375889892
+    },
+    {
+      "example_id": "comb:2d76332bc9d53cb8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 5.251121520996094,
+      "target_tokens": 24,
+      "bits_per_token": 7.575766977446375
+    },
+    {
+      "example_id": "comb:c44ad386ec7469a7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "A_original",
+      "mean_nll": 4.022704601287842,
+      "target_tokens": 27,
+      "bits_per_token": 5.803535979239184
+    },
+    {
+      "example_id": "comb:c44ad386ec7469a7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.17766809463501,
+      "target_tokens": 27,
+      "bits_per_token": 6.027101042609973
+    },
+    {
+      "example_id": "comb:c44ad386ec7469a7",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "megacorporacao-corrupta",
+      "condition": "C_omitted",
+      "mean_nll": 4.0208611488342285,
+      "target_tokens": 27,
+      "bits_per_token": 5.800876439526242
+    },
+    {
+      "example_id": "comb:d018629b5c5cb501",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 4.215560436248779,
+      "target_tokens": 25,
+      "bits_per_token": 6.081768135943829
+    },
+    {
+      "example_id": "comb:d018629b5c5cb501",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.4346818923950195,
+      "target_tokens": 25,
+      "bits_per_token": 6.397893574078378
+    },
+    {
+      "example_id": "comb:d018629b5c5cb501",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 4.295369625091553,
+      "target_tokens": 25,
+      "bits_per_token": 6.196908456904669
+    },
+    {
+      "example_id": "comb:cc5d9d05bff29789",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "A_original",
+      "mean_nll": 3.8316659927368164,
+      "target_tokens": 26,
+      "bits_per_token": 5.527925526064292
+    },
+    {
+      "example_id": "comb:cc5d9d05bff29789",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.156162261962891,
+      "target_tokens": 26,
+      "bits_per_token": 5.99607468446372
+    },
+    {
+      "example_id": "comb:cc5d9d05bff29789",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "ia-descontrolada",
+      "condition": "C_omitted",
+      "mean_nll": 3.7388055324554443,
+      "target_tokens": 26,
+      "bits_per_token": 5.39395620052169
+    },
+    {
+      "example_id": "comb:1d46f0ebb7a2c180",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "A_original",
+      "mean_nll": 5.027744293212891,
+      "target_tokens": 24,
+      "bits_per_token": 7.253501758676024
+    },
+    {
+      "example_id": "comb:1d46f0ebb7a2c180",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.4277167320251465,
+      "target_tokens": 24,
+      "bits_per_token": 7.83054001264273
+    },
+    {
+      "example_id": "comb:1d46f0ebb7a2c180",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "corte-desaparecimento",
+      "condition": "C_omitted",
+      "mean_nll": 5.064990043640137,
+      "target_tokens": 24,
+      "bits_per_token": 7.3072360181116
+    },
+    {
+      "example_id": "comb:4bbbaf10b8620a11",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "vilarejo-saqueadores",
+      "condition": "A_original",
+      "mean_nll": 4.025655746459961,
+      "target_tokens": 30,
+      "bits_per_token": 5.807793581743944
+    },
+    {
+      "example_id": "comb:4bbbaf10b8620a11",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "vilarejo-saqueadores",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.025720119476318,
+      "target_tokens": 30,
+      "bits_per_token": 5.80788645237541
+    },
+    {
+      "example_id": "comb:4bbbaf10b8620a11",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "vilarejo-saqueadores",
+      "condition": "C_omitted",
+      "mean_nll": 4.165661334991455,
+      "target_tokens": 30,
+      "bits_per_token": 6.009778950015072
+    },
+    {
+      "example_id": "comb:8d08e7425f945026",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "A_original",
+      "mean_nll": 5.20564079284668,
+      "target_tokens": 24,
+      "bits_per_token": 7.510152156489196
+    },
+    {
+      "example_id": "comb:8d08e7425f945026",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 5.61704158782959,
+      "target_tokens": 24,
+      "bits_per_token": 8.103678043228818
+    },
+    {
+      "example_id": "comb:8d08e7425f945026",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "fortaleza-abandonada",
+      "condition": "C_omitted",
+      "mean_nll": 5.336006164550781,
+      "target_tokens": 24,
+      "bits_per_token": 7.69822963175035
+    },
+    {
+      "example_id": "comb:e52be89ef7eb7d1e",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "A_original",
+      "mean_nll": 4.477583408355713,
+      "target_tokens": 31,
+      "bits_per_token": 6.459787378401489
+    },
+    {
+      "example_id": "comb:e52be89ef7eb7d1e",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 4.839266300201416,
+      "target_tokens": 31,
+      "bits_per_token": 6.981585492841665
+    },
+    {
+      "example_id": "comb:e52be89ef7eb7d1e",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "conflito-magos",
+      "condition": "C_omitted",
+      "mean_nll": 4.8311638832092285,
+      "target_tokens": 31,
+      "bits_per_token": 6.969896176027821
+    },
+    {
+      "example_id": "comb:3f0fd880771a3c52",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "A_original",
+      "mean_nll": 3.53210711479187,
+      "target_tokens": 34,
+      "bits_per_token": 5.095753418398856
+    },
+    {
+      "example_id": "comb:3f0fd880771a3c52",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.913806676864624,
+      "target_tokens": 34,
+      "bits_per_token": 5.6464294837107065
+    },
+    {
+      "example_id": "comb:3f0fd880771a3c52",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "sucessao-trono",
+      "condition": "C_omitted",
+      "mean_nll": 3.6628942489624023,
+      "target_tokens": 34,
+      "bits_per_token": 5.284439368278762
+    },
+    {
+      "example_id": "comb:cbfc174a553fe103",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "A_original",
+      "mean_nll": 5.420276165008545,
+      "target_tokens": 30,
+      "bits_per_token": 7.819805543506477
+    },
+    {
+      "example_id": "comb:cbfc174a553fe103",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 6.469375133514404,
+      "target_tokens": 30,
+      "bits_per_token": 9.333335422771606
+    },
+    {
+      "example_id": "comb:cbfc174a553fe103",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "experimento-descontrole",
+      "condition": "C_omitted",
+      "mean_nll": 5.408238887786865,
+      "target_tokens": 30,
+      "bits_per_token": 7.802439423352954
+    },
+    {
+      "example_id": "comb:ccae137d91ce49c8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "A_original",
+      "mean_nll": 3.795250177383423,
+      "target_tokens": 28,
+      "bits_per_token": 5.475388609844023
+    },
+    {
+      "example_id": "comb:ccae137d91ce49c8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "B_swapped_same_theme",
+      "mean_nll": 3.9672939777374268,
+      "target_tokens": 28,
+      "bits_per_token": 5.723595347430435
+    },
+    {
+      "example_id": "comb:ccae137d91ce49c8",
+      "checkpoint": "Run03_epoch08",
+      "swapped_context_id": "tecnologia-roubada",
+      "condition": "C_omitted",
+      "mean_nll": 3.6820998191833496,
+      "target_tokens": 28,
+      "bits_per_token": 5.312147149193968
+    }
+  ],
+  "elapsed_seconds": 5.021973599970806
+}

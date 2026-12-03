@@ -4,10 +4,20 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-import experiments.prepare_v4_corpora as prep
-from experiments.prepare_v4_corpora import JsonArrayStream, canonical, surface_hash, valid_text, window_count_256
+try:
+    import experiments.prepare_v4_corpora as prep
+    from experiments.prepare_v4_corpora import JsonArrayStream, canonical, surface_hash, valid_text, window_count_256
+except ModuleNotFoundError as exc:
+    if exc.name != "experiments.prepare_v4_corpora":
+        raise
+    prep = None
+    JsonArrayStream = canonical = surface_hash = valid_text = window_count_256 = None
+    LEGACY_IMPLEMENTATION_AVAILABLE = False
+else:
+    LEGACY_IMPLEMENTATION_AVAILABLE = True
 
 
+@unittest.skipUnless(LEGACY_IMPLEMENTATION_AVAILABLE, "Retired V4 corpus preparation code; its detailed audit remains in docs.")
 class V4CorpusPreparationTests(unittest.TestCase):
     def test_unicode_canonicalization_preserves_portuguese_accents(self):
         self.assertEqual(canonical("Ação\r\nna floresta"), "Ação\nna floresta")

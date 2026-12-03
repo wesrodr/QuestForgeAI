@@ -1,0 +1,6 @@
+outs:
+- md5: 4c295a70234822a58996a1506cd81706.dir
+  size: 632263960
+  nfiles: 45
+  hash: md5
+  path: mission_distillation

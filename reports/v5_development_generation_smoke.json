@@ -1,0 +1,36 @@
+{
+  "purpose": "development-split inference smoke test only; not a test-set result or quality selection",
+  "source_example_id": "dataset2:0001",
+  "split": "train",
+  "seed": 981202,
+  "device": "cuda",
+  "checkpoint_sha256": "afdf4be49c3a41ab9778a451daa4a2184a436f484b7b937f8020f63c09074f64",
+  "checkpoint_step": 135,
+  "prompt": "[BOS][TEMA] Fantasia\n[TIPO] Sobrevivência\n[DIFICULDADE] Fácil\n[CONTEXTO_IN] O boticário local perdeu seu estoque de mel translúcido após uma tempestade que derrubou as colmeias suspensas no Bosque Espelhado.\n",
+  "raw_neural_output": "[TITULO] ênfase na correção dos raízes no topo das rochas\n[CONTEXTO] êxito no topo do blidro em uma câmara de cápsula antes da noite.\n[OBJETIVO] “Eletendo os sílitos em um leneno ocultado, descobrir qual a radiação e o veículo de aldeia.\n[OBSTACULO] ênfase nas raízes da megomática tempestade magnética e ao redor da crosa.\n[RECOMPENSA] [...] Um amuleto de energia noitério com corredores de radiação e térmico.\n[FIM]\n[EOS]",
+  "parsed_fields": {
+    "TEMA": "Fantasia",
+    "TIPO": "Sobrevivência",
+    "DIFICULDADE": "Fácil",
+    "TITULO": "ênfase na correção dos raízes no topo das rochas",
+    "CONTEXTO": "êxito no topo do blidro em uma câmara de cápsula antes da noite.",
+    "OBJETIVO": "“Eletendo os sílitos em um leneno ocultado, descobrir qual a radiação e o veículo de aldeia.",
+    "OBSTACULO": "ênfase nas raízes da megomática tempestade magnética e ao redor da crosa.",
+    "RECOMPENSA": "[...] Um amuleto de energia noitério com corredores de radiação e térmico."
+  },
+  "automatic_validation": {
+    "accepted": true,
+    "errors": [],
+    "warning": "Validadores automáticos não comprovam qualidade gramatical ou causal."
+  },
+  "stats": {
+    "generated_tokens": 139,
+    "first_latency_seconds": 3.458416200010106,
+    "repeat_latency_seconds": 3.023422700003721,
+    "same_seed_same_output": true,
+    "ends_with_fim_eos": true,
+    "contains_bos": false,
+    "contains_pad": false,
+    "contains_replacement_character": false
+  }
+}

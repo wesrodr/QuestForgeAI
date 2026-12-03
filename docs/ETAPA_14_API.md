@@ -54,3 +54,22 @@ As validacoes de contrato e a interface foram especializadas nas Etapas 23 e 24.
 ## Atualização de promoção — Etapa 28 (30/11/2026)
 
 O gerador da API continua no modo oficial. O modo combinatório não foi promovido porque a inspeção qualitativa inédita encontrou erros de gramática, objetivos insuficientemente ligados ao evento e pouca diferenciação prática entre dificuldades. Os contratos de request/response e os campos de metadados permanecem inalterados. Nesta etapa não foi possível executar a API localmente (FastAPI ausente no interpretador disponível) nem reconstruir Docker (executável não acessível); os registros de implantação da Etapa 24.1 são históricos, não uma validação da revisão atual. Ver [relatório Etapa 28](ETAPA_28_VALIDACAO_PROMOCAO.md).
+
+## Atualização V4-A experimental — Etapa 36 (01/12/2026)
+
+A API mantém o modo oficial como padrão. A rota isolada `POST /api/v1/missions/generate/transformer-experimental` exige `QUESTFORGE_V4A_EXPERIMENTAL_CHECKPOINT` apontando para um checkpoint compatível, junto do tokenizador BPE autoral no caminho local previsto. Ela aceita `quantidade: 1`, usa o Planner V2 para fornecer o plano e retorna os campos e a saída bruta do Transformer, com `fallbacks: 0`; rejeições não são trocadas por texto simbólico. Checkpoint ou tokenizador ausente/incompatível resulta em status 503. `GET /api/v1/model/info` informa se o checkpoint experimental foi carregado. O candidato não foi aprovado para produção; veja [relatório Etapa 36](../reports/etapa36_recuperacao_v4a.md).
+
+Esta revisão compilou os módulos, mas não pôde executar testes HTTP por ausência de FastAPI no Python ativo nem validar Docker porque o CLI não estava disponível. O Dockerfile inclui o módulo Byte-BPE, porém não copia o candidato nem o tokenizador experimental; para uso experimental em container, ambos devem ser montados localmente. Nenhuma validação de API/Docker é declarada para esta etapa.
+
+## Atualização V5.6 experimental (01/12/2026)
+
+Foi adicionada a rota `POST /api/v1/missions/generate/transformer-v5-experimental`, com checkpoint congelado local automático (ou caminho em `QUESTFORGE_V5_MISSION_CHECKPOINT`). Aceita `quantidade: 1`, devolve campos gerados pelo MiniGPT V5 e validação; saídas inválidas continuam visíveis e **não** acionam realizador simbólico. `GET /api/v1/model/info` apresenta disponibilidade do V5. O frontend permite selecionar explicitamente o modo experimental; a rota oficial segue padrão. TestClient confirmou health, model info, HTML/JS, chamada de geração e determinismo para seed fixa. As 14 amostras reservadas obtiveram 0 aprovações automáticas, portanto o candidato não foi promovido. Veja [relatório V5.6](V5.6_FINE_TUNING_MISSOES.md). Docker não foi reconstruído nesta etapa.
+
+
+## Atualização V5.9 — modo experimental MiniGPT V5
+
+A rota `POST /api/v1/missions/generate/transformer-v5-experimental` usa por padrão o candidato `artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt`. Ela gera o texto com decodificação autoregressiva livre e não chama o Planner V2, o realizador simbólico nem fallback para compor os campos. A resposta inclui `fonte=transformer`, texto neural bruto, status de validação, metadados do checkpoint e `selecao_candidatos`.
+
+A seleção faz até oito tentativas com sementes derivadas deterministicamente da seed solicitada e encerra na primeira candidata aceita. O contexto é escolhido pela seed entre contextos de treino compatíveis com a tripla tema/tipo/dificuldade. A seleção consulta exclusivamente `split=train` da Gold; combinação sem suporte retorna erro 422, sem mudar parâmetros. `GET /api/v1/model/info` traz arquitetura, parâmetros, caminho e SHA-256 do checkpoint, modo de decodificação e rótulo experimental.
+
+A aprovação automática significa apenas que os verificadores existentes aceitaram a estrutura e suas âncoras. Não significa qualidade narrativa revisada por pessoa. O V5 continua experimental; o endpoint `/api/v1/missions/generate` e o motor oficial não foram substituídos.

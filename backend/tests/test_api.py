@@ -35,6 +35,13 @@ class QuestForgeApiTests(unittest.TestCase):
         self.assertEqual(info.json()["motor_padrao"], "neuro-simbólico oficial")
         self.assertEqual(info.json()["origem_do_texto"], "realizador simbólico; o planejador neural seleciona a intenção")
         self.assertIn("experimental", info.json()["transformer_v4a_status"])
+        self.assertFalse(info.json()["transformer_v4a_experimental_disponivel"])
+        self.assertTrue(info.json()["transformer_v5_experimental_disponivel"])
+        self.assertEqual(info.json()["transformer_v5_checkpoint"], "checkpoint_best.pt")
+        self.assertEqual(info.json()["transformer_v5_arquitetura"], "MiniGPT V5 decoder-only")
+        self.assertEqual(info.json()["transformer_v5_parametros"], 6_975_488)
+        self.assertEqual(len(info.json()["transformer_v5_checkpoint_sha256"]), 64)
+        self.assertIn("experimental", info.json()["transformer_v5_rotulo"])
         self.assertNotIn("checkpoints/", info.text)
         random_frames = info.json()["quadros_aleatorios_por_tema"]
         self.assertIn("Fantasia", random_frames)
@@ -77,6 +84,20 @@ class QuestForgeApiTests(unittest.TestCase):
         self.assertEqual(first.json(), second.json())
         self.assertEqual(first.json()["quantidade"], 2)
         self.assertEqual([m["seed"] for m in first.json()["missoes"]], [100, 101])
+
+    def test_transformer_experimental_is_explicit_and_has_no_silent_fallback(self):
+        payload = {"tema": "Fantasia", "tipo": "Exploração", "dificuldade": "Médio", "seed": 901}
+        response = self.client.post("/api/v1/missions/generate/transformer-experimental", json=payload)
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.json()["detail"]["status"], "transformer_experimental_indisponivel")
+        official = self.client.post("/api/v1/missions/generate", json=payload)
+        self.assertEqual(official.status_code, 200, official.text)
+        self.assertEqual(official.json()["missoes"][0]["seed"], 901)
+
+    def test_transformer_experimental_rejects_batches(self):
+        payload = {"tema": "Fantasia", "tipo": "Exploração", "dificuldade": "Médio", "quantidade": 2}
+        response = self.client.post("/api/v1/missions/generate/transformer-experimental", json=payload)
+        self.assertEqual(response.status_code, 422)
 
     def test_backend_retries_a_duplicate_using_the_same_context_and_new_seed(self):
         payload = {
@@ -224,10 +245,14 @@ class QuestForgeApiTests(unittest.TestCase):
         self.assertEqual(root.status_code, 200)
         self.assertIn("Inteligência Artificial Generativa Neuro-Simbólica", root.text)
         self.assertIn('name="contexto_id"', root.text)
+        self.assertIn('name="contexto_id" disabled', root.text)
         self.assertNotIn('name="descricao"', root.text)
         self.assertNotIn('name="universo"', root.text)
         self.assertNotIn('name="restricoes"', root.text)
-        self.assertEqual(self.client.get("/assets/app.js").status_code, 200)
+        app_js = self.client.get("/assets/app.js")
+        self.assertEqual(app_js.status_code, 200)
+        self.assertIn("Contexto automático:", app_js.text)
+        self.assertIn("narrativa não validada", app_js.text)
 
     def test_invalid_input_and_malformed_json_are_422_without_traceback(self):
         cases = [

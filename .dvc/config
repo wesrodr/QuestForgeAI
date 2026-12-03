@@ -1,0 +1,5 @@
+[core]
+    remote = v5_local
+    site_cache_dir = .dvc/site-cache
+['remote "v5_local"']
+    url = ../../QuestForgeAI_DVC_Remote

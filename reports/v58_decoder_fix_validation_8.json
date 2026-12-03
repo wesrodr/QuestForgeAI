@@ -1,0 +1,141 @@
+{
+  "protocol": "paired_validation_only_decoder_fix",
+  "test_rows_loaded": 0,
+  "validation_pool": 525,
+  "selected": 8,
+  "known_development_ids": [
+    "comb:01dd591107bcb3ff",
+    "comb:195f3d5d5e2af199",
+    "comb:15355e17af46c7d7",
+    "comb:cb5bb6127bc793d8",
+    "comb:585f97989a08c580",
+    "comb:1358b59832b964e9",
+    "comb:124c1bd26f1afe20",
+    "comb:7fccd05a91d2f469"
+  ],
+  "sample_ids": [
+    "comb:01dd591107bcb3ff",
+    "comb:195f3d5d5e2af199",
+    "comb:15355e17af46c7d7",
+    "comb:cb5bb6127bc793d8",
+    "comb:585f97989a08c580",
+    "comb:1358b59832b964e9",
+    "comb:124c1bd26f1afe20",
+    "comb:7fccd05a91d2f469"
+  ],
+  "seeds": {
+    "comb:01dd591107bcb3ff": 6803810,
+    "comb:195f3d5d5e2af199": 6803811,
+    "comb:15355e17af46c7d7": 6803812,
+    "comb:cb5bb6127bc793d8": 6803813,
+    "comb:585f97989a08c580": 6803814,
+    "comb:1358b59832b964e9": 6803815,
+    "comb:124c1bd26f1afe20": 6803816,
+    "comb:7fccd05a91d2f469": 6803817
+  },
+  "device": "cuda",
+  "temperature": 0.75,
+  "top_k": 40,
+  "repetition": 1.08,
+  "context_window": 512,
+  "total_generation_seconds": 144.072105499974,
+  "samples_per_second": 0.22211100399310663,
+  "generations": 32,
+  "groups": {
+    "Run02_epoch01/free": {
+      "n": 8,
+      "accepted": 2,
+      "schema_complete": 8,
+      "truncated": 0,
+      "mean_tokens": 195.375,
+      "mean_latency_seconds": 3.8346114750020206,
+      "termination_reasons": {
+        "fim": 8
+      },
+      "rejection_reasons": {
+        "context_input_mismatch": 5,
+        "excessive_repetition:OBSTACULO": 1,
+        "reward_repeats_obstacle_without_resolution_signal": 1
+      },
+      "semantic_warning_counts": {
+        "objective_context_has_no_lexical_anchor": 1,
+        "reward_has_no_resolution_anchor": 1
+      },
+      "outputs_with_possible_pseudoword_candidates": 0
+    },
+    "Run02_epoch01/structural": {
+      "n": 8,
+      "accepted": 0,
+      "schema_complete": 8,
+      "truncated": 0,
+      "mean_tokens": 182.125,
+      "mean_latency_seconds": 5.180012712495227,
+      "termination_reasons": {
+        "fim_eos": 8
+      },
+      "rejection_reasons": {
+        "context_input_mismatch": 8,
+        "field_too_short_or_fragment:CONTEXTO": 1,
+        "field_too_short_or_fragment:RECOMPENSA": 2,
+        "repeated_word:OBJETIVO": 1,
+        "reward_repeats_obstacle_without_resolution_signal": 1,
+        "sentence_incomplete_or_unpunctuated:RECOMPENSA": 1
+      },
+      "semantic_warning_counts": {
+        "objective_context_has_no_lexical_anchor": 4,
+        "obstacle_objective_has_no_lexical_anchor": 1,
+        "reward_has_no_resolution_anchor": 3
+      },
+      "outputs_with_possible_pseudoword_candidates": 0
+    },
+    "Run03_epoch08/free": {
+      "n": 8,
+      "accepted": 2,
+      "schema_complete": 8,
+      "truncated": 0,
+      "mean_tokens": 194.0,
+      "mean_latency_seconds": 3.8723656999864033,
+      "termination_reasons": {
+        "fim": 8
+      },
+      "rejection_reasons": {
+        "context_input_mismatch": 6,
+        "reward_repeats_obstacle_without_resolution_signal": 1
+      },
+      "semantic_warning_counts": {
+        "objective_context_has_no_lexical_anchor": 1
+      },
+      "outputs_with_possible_pseudoword_candidates": 0
+    },
+    "Run03_epoch08/structural": {
+      "n": 8,
+      "accepted": 0,
+      "schema_complete": 8,
+      "truncated": 0,
+      "mean_tokens": 175.375,
+      "mean_latency_seconds": 5.118369087504107,
+      "termination_reasons": {
+        "fim_eos": 8
+      },
+      "rejection_reasons": {
+        "context_input_mismatch": 8,
+        "field_too_short_or_fragment:RECOMPENSA": 3
+      },
+      "semantic_warning_counts": {
+        "objective_context_has_no_lexical_anchor": 2,
+        "obstacle_objective_has_no_lexical_anchor": 1,
+        "reward_has_no_resolution_anchor": 3
+      },
+      "outputs_with_possible_pseudoword_candidates": 0
+    }
+  },
+  "validator_revision": "deterministic-v2; pseudowords advisory only",
+  "budget_diagnostics": {
+    "context_window": 512,
+    "mean_prompt_tokens": 30.75,
+    "minimum_remaining_context_tokens": 478,
+    "maximum_gold_target_tokens": 242,
+    "gold_sequences_over_context": 0,
+    "generated_at_or_beyond_remaining_context": 0
+  }
+}

@@ -67,6 +67,11 @@ class HybridTests(unittest.TestCase):
         self.assertGreaterEqual(len(payload["concepts"]), 10)
         self.assertGreaterEqual(len(payload["relations"]), 5)
 
+    @unittest.skipUnless(
+        (Path(__file__).resolve().parents[2] / "dataset/quests.txt").is_file()
+        and (Path(__file__).resolve().parents[2] / "dataset/splits_manifest.json").is_file(),
+        "Legacy planner training corpus is archived and is not part of the V5 runtime.",
+    )
     def test_new_training_uses_only_manifest_train_and_validation_and_checkpoint_roundtrip(self):
         root = Path(__file__).resolve().parents[2]
         with tempfile.TemporaryDirectory() as tmp:

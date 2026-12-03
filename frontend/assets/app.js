@@ -30,6 +30,7 @@
   let busy = false;
   let toastTimer;
   let randomFramesByTheme = {};
+  let v5TrainingContextsByTheme = {};
   let previousMissionSignature = null;
   try { previousMissionSignature = window.sessionStorage.getItem("questforgeai.last-mission-signature"); } catch { /* storage can be disabled */ }
   let previousMissionIntent = null;
@@ -132,6 +133,7 @@
     try {
       const info = await requestJson("/api/v1/model/info", {}, 6000);
       randomFramesByTheme = info.quadros_aleatorios_por_tema || {};
+      v5TrainingContextsByTheme = info.transformer_v5_contextos_por_tema || {};
       updateContextOptions(form.elements.tema.value);
       document.querySelector("#about-parameters").textContent = info.parametros_neurais?.toLocaleString("pt-BR") ?? "Não informado";
       document.querySelector("#about-strategy").textContent = info.estrategia_geracao || "Não informado";
@@ -161,13 +163,20 @@
   function updateRandomContextPreview(theme) {
     const preview = document.querySelector("#random-context-preview");
     const list = document.querySelector("#random-context-list");
-    const contexts = randomFramesByTheme[theme] || [];
+    const useV5 = document.querySelector("#v5-experimental").checked;
+    const contexts = useV5 ? (v5TrainingContextsByTheme[theme] || []) : (randomFramesByTheme[theme] || []);
+    preview.querySelector("strong").textContent = useV5
+      ? "Contextos do treino disponíveis neste tema"
+      : "Cenários que podem sair no modo aleatório";
+    preview.querySelector("p").textContent = useV5
+      ? "O contexto será escolhido pela seed entre os contextos de treino compatíveis com o tema, tipo e dificuldade:"
+      : "O contexto será escolhido automaticamente ao gerar a missão:";
     list.replaceChildren();
     for (const frame of contexts) {
       const event = String(frame.evento || "").trim();
       const conflict = String(frame.conflito || "").trim();
-      if (!event || !conflict) continue;
-      const item = element("li", "", `${event.charAt(0).toLocaleUpperCase("pt-BR")}${event.slice(1)} — ${conflict}`);
+      if (!event || (!useV5 && !conflict)) continue;
+      const item = element("li", "", useV5 ? event : `${event.charAt(0).toLocaleUpperCase("pt-BR")}${event.slice(1)} — ${conflict}`);
       list.append(item);
     }
     preview.hidden = !OFFICIAL_THEMES.includes(theme) || list.children.length === 0;
@@ -184,6 +193,8 @@
     if (!type) throw new Error("Informe o tipo de missão.");
     if (!OFFICIAL_TYPES.includes(type)) throw new Error("Selecione um dos cinco tipos oficiais de missão.");
     if (!OFFICIAL_DIFFICULTIES.includes(difficulty)) throw new Error("Selecione Fácil, Médio ou Difícil.");
+    const useV5 = document.querySelector("#v5-experimental").checked;
+    if (useV5 && quantityRaw !== "1") throw new Error("O modo experimental V5 gera uma missão por vez.");
     if (!/^[1-5]$/.test(quantityRaw)) throw new Error("A quantidade deve ser um número inteiro entre 1 e 5.");
     if (seedRaw && !/^[0-9]{1,19}$/.test(seedRaw)) throw new Error("A seed deve conter somente dígitos inteiros positivos.");
     if (seedRaw) {
@@ -191,11 +202,12 @@
       if (seedValue > MAX_SEED) throw new Error("A seed deve ser menor ou igual a 9.223.372.036.854.775.807.");
       if (seedValue + BigInt(quantityRaw) - 1n > MAX_SEED) throw new Error("A seed não cobre toda a quantidade de missões solicitada.");
     }
-    return { tema: theme, tipo: type, dificuldade: difficulty, contexto_id: null, quantidade: Number(quantityRaw), seed: seedRaw || null };
+    return { tema: theme, tipo: type, dificuldade: difficulty, contexto_id: null, quantidade: Number(quantityRaw), seed: seedRaw || null, modo_v5: useV5 };
   }
 
   function requestBody(request) {
-    const body = JSON.stringify({ ...request, seed: null });
+    const { modo_v5, ...apiRequest } = request;
+    const body = JSON.stringify({ ...apiRequest, seed: null });
     return request.seed === null ? body : body.replace('"seed":null', `"seed":${request.seed}`);
   }
 
@@ -229,7 +241,11 @@
     copyTitle.dataset.field = "titulo";
     titleRow.append(copyTitle);
     titleGroup.append(overline, titleRow);
-    const validation = element("span", "validation-pill", mission.validacao?.valid ? "Estrutura válida" : "Verificar missão");
+    const isTransformer = mission.fonte === "transformer" || mission.metadados?.fonte === "transformer";
+    const validationLabel = mission.validacao?.valid
+      ? (isTransformer ? "Estrutura válida · narrativa não validada" : "Estrutura válida")
+      : (isTransformer ? "Saída rejeitada · revisar" : "Verificar missão");
+    const validation = element("span", "validation-pill", validationLabel);
     head.append(titleGroup, validation);
 
     const meta = element("div", "mission-meta");
@@ -242,6 +258,9 @@
       tag.append(copy); meta.append(tag);
     });
     meta.append(element("span", "meta-tag meta-seed", `Seed ${mission.seed}`));
+    if (mission.metadados?.contexto_automatico) {
+      meta.append(element("span", "meta-tag", `Contexto automático: ${mission.metadados.contexto_automatico}`));
+    }
     if (mission.metadados?.motor) meta.append(element("span", "meta-tag", `Motor: ${mission.metadados.motor}`));
     const fieldList = element("div", "mission-fields");
     for (const [key, label] of fields.slice(4)) {
@@ -304,6 +323,7 @@
     lastRequest = null;
     form.reset();
     form.elements.quantidade.value = "1";
+    form.elements.quantidade.disabled = false;
     updateContextOptions("", "");
     showFormError("");
     renderResults([]);
@@ -321,20 +341,23 @@
       const automaticSeed = request.seed === null;
       const maxAttempts = 1;
       let activeRequest = { ...request, seed: automaticSeed ? randomSeed() : request.seed };
-      const avoidedSignatures = automaticSeed
+      const useV5 = Boolean(request.modo_v5);
+      const avoidedSignatures = automaticSeed && !useV5
         ? [...new Set([previousMissionSignature, ...recentMissionSignatures()].filter(Boolean))].slice(0, 20)
         : [];
       if (avoidedSignatures.length) activeRequest.evitar_assinaturas = avoidedSignatures;
-      if (automaticSeed && previousMissionIntent) activeRequest.evitar_intencao = previousMissionIntent;
+      if (automaticSeed && previousMissionIntent && !useV5) activeRequest.evitar_intencao = previousMissionIntent;
       let data;
       let unique = false;
       for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-        data = await requestJson("/api/v1/missions/generate", {
+        const route = useV5 ? "/api/v1/missions/generate/transformer-v5-experimental" : "/api/v1/missions/generate";
+        data = await requestJson(route, {
           method: "POST",
           headers: { "Content-Type": "application/json; charset=utf-8", Accept: "application/json" },
           body: requestBody(activeRequest),
         });
         if (!Array.isArray(data.missoes) || data.missoes.length !== data.quantidade) throw new Error("A resposta do backend n\u00e3o corresponde \u00e0 quantidade solicitada.");
+        if (useV5) { unique = true; break; }
         const signatures = data.missoes.map(missionSignature);
         const avoided = new Set(avoidedSignatures);
         unique = !automaticSeed || signatures.every((signature, index) => !avoided.has(signature) && signatures.indexOf(signature) === index);
@@ -345,7 +368,7 @@
       lastRequest = { ...activeRequest, seed: data.missoes[0]?.seed ?? activeRequest.seed };
       renderResults(data.missoes);
       const historySaved = addHistory(data.missoes, { ...activeRequest, seed: data.missoes[0]?.seed ?? activeRequest.seed });
-      showToast(historySaved
+      showToast(useV5 ? (data.missoes[0]?.validacao?.valid ? "Saída neural V5 gerada; revise a coerência narrativa." : "Saída neural V5 rejeitada pelos validadores; sem fallback simbólico.") : historySaved
         ? `${data.quantidade} ${data.quantidade === 1 ? "miss\u00e3o gerada" : "miss\u00f5es geradas"} pelo QuestForgeAI.`
         : "Miss\u00e3o gerada, mas o navegador n\u00e3o conseguiu salvar o hist\u00f3rico local.");
     } catch (error) {
@@ -507,6 +530,7 @@
   });
   document.querySelector("#clear-button").addEventListener("click", () => {
     form.reset();
+    form.elements.quantidade.disabled = false;
     updateContextOptions("", "");
     document.querySelector("#quantity").value = "1";
     showFormError("");
@@ -532,6 +556,13 @@
   });
   form.elements.tema.addEventListener("change", () => updateContextOptions(form.elements.tema.value));
   document.querySelector("#quantity").addEventListener("input", updateGenerateLabel);
+  document.querySelector("#v5-experimental").addEventListener("change", (event) => {
+    const quantity = document.querySelector("#quantity");
+    quantity.disabled = event.target.checked;
+    if (event.target.checked) quantity.value = "1";
+    updateContextOptions(form.elements.tema.value);
+    updateGenerateLabel();
+  });
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
   resultsList.addEventListener("click", handleAction);
   resultActions.addEventListener("click", handleAction);

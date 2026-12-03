@@ -1,0 +1,49 @@
+{
+  "phase": "3 - integração do candidato Run02 ep1",
+  "checkpoint": {
+    "path": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt",
+    "sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+    "bytes": 90235079,
+    "default_for_experimental_route": true
+  },
+  "decoding": {
+    "mode": "autoregressão livre",
+    "structural_decoder_in_route": false,
+    "fallback": "none",
+    "context_window_tokens": 512
+  },
+  "context_selection": {
+    "data_file": "dataset/gold/combinatorial/supervised_pairs.jsonl",
+    "split_used": "train only",
+    "validation_test_deserialized": false,
+    "rule": "SHA-256 determinístico da seed e parâmetros sobre contextos ordenados suportados pelo triple tema/tipo/dificuldade",
+    "official_combinations_supported": 60,
+    "unsupported_combination": "HTTP 422 explícito; seed/parâmetros não mudam"
+  },
+  "api": {
+    "route": "POST /api/v1/missions/generate/transformer-v5-experimental",
+    "source": "transformer",
+    "model_architecture": "MiniGPT V5 decoder-only",
+    "parameters": 6975488,
+    "model_info_has_path_sha_decoding_experimental_label": true
+  },
+  "frontend": {
+    "context_manual_selection": "disabled",
+    "context_preview_in_experimental_mode": "training contexts for theme",
+    "shows_actual_context": true,
+    "distinguishes_schema_from_narrative_quality": true
+  },
+  "validation": {
+    "focused_runtime_tests_at_phase_end": "19 passed",
+    "later_runtime_tests": "22 passed",
+    "live_api_model_info_http": 200,
+    "live_api_generation_http": 200,
+    "same_seed_mission_content_reproduced": true,
+    "automatic_acceptance_for_demo": true,
+    "qualitative_validation_claimed": false
+  },
+  "limits": [
+    "An automatic validator pass is not human narrative-quality approval.",
+    "The official generation route remains default; Run02 is opt-in experimental."
+  ]
+}

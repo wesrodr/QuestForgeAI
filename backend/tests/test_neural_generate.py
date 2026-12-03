@@ -34,6 +34,20 @@ class PlanAnchorChecksTests(unittest.TestCase):
         self.assertFalse(result["objective_anchor"])
         self.assertFalse(result["obstacle_goal_link"])
 
+    def test_parses_accented_canonical_plan_labels(self):
+        prompt = ("[PLANO] intenção: investigar | evento: desaparecimento | alvo: nave Argos | "
+                  "local: porto orbital | obstáculo: sinais conflitantes | risco: perda de contato")
+        fields = {
+            "CONTEXTO": "A nave Argos desapareceu no porto orbital.",
+            "OBJETIVO": "Localizar a nave Argos após o desaparecimento.",
+            "OBSTACULO": "Sinais conflitantes escondem a localização da nave Argos.",
+            "RECOMPENSA": "Dados confirmados para a equipe.",
+        }
+        result = semantic_anchor_checks(prompt, fields)
+        self.assertTrue(result["context_anchor"])
+        self.assertTrue(result["objective_anchor"])
+        self.assertTrue(result["obstacle_goal_link"])
+
 
 if __name__ == "__main__":
     unittest.main()

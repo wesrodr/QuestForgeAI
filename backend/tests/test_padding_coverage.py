@@ -10,7 +10,7 @@ if str(ROOT) not in sys.path:
 
 from backend.model import MiniGPT
 from backend.training.prepare_data import get_batch, prepare_data
-from backend.training.tokenizer import vocab_size
+from backend.training.tokenizer import DATASET_PATH, vocab_size
 
 
 DEVICES = [torch.device("cpu")]
@@ -71,6 +71,8 @@ class PaddingBatchTests(unittest.TestCase):
         self.assertTrue(torch.allclose(logits_real, logits_padded[:, :4], atol=1e-6, rtol=1e-5))
         self.assertTrue(torch.allclose(loss_real, loss_padded, atol=1e-6, rtol=1e-5))
 
+    @unittest.skipUnless(DATASET_PATH.is_file(),
+                         "Dataset V4 não está na árvore ativa; teste de cobertura requer restaurar o backup arquivado.")
     def test_full_dataset_records_are_all_eligible_and_sampling_is_reproducible(self):
         datasets = prepare_data()
         self.assertEqual((len(datasets["train"]), len(datasets["val"])), (400, 50))

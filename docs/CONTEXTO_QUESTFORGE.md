@@ -207,3 +207,15 @@ A candidata combinatória segue experimental e **não foi promovida**. O modo of
 ## Estado atual — Etapa 28.1 (30/11/2026)
 
 A candidata foi corrigida sem promoção. Os validadores cobrem concordância nominal básica, artigos, redundância, objetivo ligado ao evento, interferência do obstáculo, recompensa e progressão operacional por dificuldade. Nos mesmos 640 pedidos da Etapa 27, obteve 611 textos distintos (95,47%) e 174 estruturas causais; em 480 seeds inéditas, 480 textos distintos e 458 estruturas causais. Em 120 comparações controladas, objetivo, obstáculo e plano operacional mudaram em 120/120. Os 32 contextos tiveram 15/15 pedidos distintos cada. Houve uma duplicação em 1/15 lotes consecutivos após o limite de quatro tentativas. O modo oficial segue como padrão; Aurora continua experimental e não foi usada. API/Docker não foram validados nesta etapa. Relatório: [Etapa 28.1](ETAPA_28_1_QUALIDADE_COMBINATORIA.md).
+
+## Estado atual — V5.6 (01/12/2026)
+
+O dataset de missões tem 298 registros declarados pelo autor como produção própria assistida por Gemini. O usuário declarou que o professor permite seu uso acadêmico; manifesto não aponta documento comprobatório. A Gold mantém 107 treino, 11 validação e 14 teste interno, particionados por famílias. Fine-tuning do MiniGPT V5 autoral selecionou Carolina final entre três checkpoints; 5 épocas terminaram em 56,1 s. Loss melhorou, mas 0/14 gerações do teste passaram validadores automáticos. A API e a interface têm caminho experimental neural sem fallback, enquanto o gerador anterior continua padrão. Não promover V5; usar os 14 casos apenas como resultado de avaliação já concluída, nunca para ajuste. Ver [relatório V5.6](V5.6_FINE_TUNING_MISSOES.md).
+
+## V5.8 ? Etapa 2: dataset combinatório supervisionado (02/12/2026)
+
+O usuário declarou autorização do professor para usar missões do motor combinatório próprio como supervisão; não foi fornecido documento comprobatório. Foram preparados 4.500 pares sintéticos por geração local, 4.396 planos, 1.955 assinaturas estruturais, no máximo duas realizações por plano. Partilhamento por contexto: 3.455/525/520 train/validation/test, 810.884 tokens alvo com o BPE V5 congelado. DVC atualizado e enviado ao remote local. Sem treino, alteração de checkpoint ou tokenizador. 219/480 condições não receberam amostra; validadores são heurísticos e existem padrões lexicais compartilhados entre splits. [Relatório](V5.8_ETAPA_2_DADOS_COMBINATORIAIS.md).
+
+## V5.9 — integração experimental e encerramento (02/12/2026)
+
+Run02, época 1, foi conectado à rota V5 experimental com decodificação livre e sem fallback textual. A seleção de contexto consulta exclusivamente exemplos de treino e a rota tenta no máximo oito candidatas neurais. O gerador oficial continua padrão. A suíte final passou com 221 testes, 0 falhas, 0 erros e 56 skips. API real e recuperação DVC isolada foram verificadas. Docker e geração interativa no browser não puderam ser executados. O treinamento opcional não foi iniciado para evitar disputa pelo contexto CUDA de outro processo; nenhum peso foi alterado. Consulte [V5.9_FINAL.md](V5.9_FINAL.md).

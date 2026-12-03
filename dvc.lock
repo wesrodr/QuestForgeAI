@@ -1,0 +1,576 @@
+schema: '2.0'
+stages:
+  silver:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/process_v5_datasets.py silver 
+      --params params.yaml
+    deps:
+    - path: dataset/bronze
+      hash: md5
+      md5: 763846576d75f8f062d71c1b3cb5a6bb.dir
+      size: 19481729
+      nfiles: 12
+    - path: params.yaml
+      hash: md5
+      md5: fcd884e664bc61a04ca3d5bc42c8c651
+      size: 579
+    - path: scripts/process_v5_datasets.py
+      hash: md5
+      md5: 5b9dc32a8f04d78b3864dc1a26c5282a
+      size: 65994
+    params:
+      params.yaml:
+        dedup:
+          near_min_words: 60
+          minhash_min_similarity: 0.9
+          min_length_ratio: 0.9
+        missions:
+          split_ratios:
+            train: 0.8
+            validation: 0.1
+            test: 0.1
+          near_duplicate_jaccard: 0.85
+          family_jaccard: 0.55
+          leakage_jaccard: 0.55
+        quality:
+          min_characters: 200
+          min_words: 40
+          min_alpha_ratio: 0.65
+          max_one_letter_token_ratio: 0.35
+        split_ratios:
+          train: 0.8
+          validation: 0.1
+          test: 0.1
+    outs:
+    - path: dataset/silver/processed
+      hash: md5
+      md5: 2eddf0fe17069cdb0016e3b7bac9d4ae.dir
+      size: 71878330
+      nfiles: 8
+    - path: dataset/silver/samples/worldpt_representative_30.jsonl
+      hash: md5
+      md5: fdbe01c6e230c98717044d67bb6f93a7
+      size: 31109
+    - path: reports/v52_silver_audit.json
+      hash: md5
+      md5: 73d8096a8870ec8ab0c1f1f3dc143b66
+      size: 9754
+    - path: reports/v56_dataset2_audit.json
+      hash: md5
+      md5: 2f1d4e17d0807cf8043b416341709d52
+      size: 3937
+  gold:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/process_v5_datasets.py gold 
+      --params params.yaml
+    deps:
+    - path: dataset/silver/processed
+      hash: md5
+      md5: 2eddf0fe17069cdb0016e3b7bac9d4ae.dir
+      size: 71878330
+      nfiles: 8
+    - path: params.yaml
+      hash: md5
+      md5: fcd884e664bc61a04ca3d5bc42c8c651
+      size: 579
+    - path: scripts/process_v5_datasets.py
+      hash: md5
+      md5: 5b9dc32a8f04d78b3864dc1a26c5282a
+      size: 65994
+    params:
+      params.yaml:
+        missions:
+          split_ratios:
+            train: 0.8
+            validation: 0.1
+            test: 0.1
+          near_duplicate_jaccard: 0.85
+          family_jaccard: 0.55
+          leakage_jaccard: 0.55
+        split_ratios:
+          train: 0.8
+          validation: 0.1
+          test: 0.1
+        tokenizer_sample:
+          max_records: 100
+    outs:
+    - path: dataset/gold/processed
+      hash: md5
+      md5: 9138ecf1a9eb094f74485ff300bf4b79.dir
+      size: 59338606
+      nfiles: 4
+    - path: reports/v53_gold_leakage.json
+      hash: md5
+      md5: 12e7bc208cb291a73c2409c377ce1b74
+      size: 3093
+  v5_tokenizer:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/train_v5_tokenizer.py --output 
+      artifacts/v5/tokenizer
+    deps:
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: dataset/gold/processed/stage1_carolina.jsonl
+      hash: md5
+      md5: 077a6d8883783047c16a627ccd75ef7b
+      size: 54372587
+    - path: dataset/gold/processed/stage2_worldpt.jsonl
+      hash: md5
+      md5: 4d36013c22d6bc4b99737aed9d89e3d3
+      size: 4492524
+    - path: scripts/train_v5_tokenizer.py
+      hash: md5
+      md5: 824603994b0e555a0cd0e080b33ff56b
+      size: 2764
+    params:
+      params.yaml:
+        v5_tokenizer:
+          vocab_size: 8192
+          normalization: NFC
+          byte_fallback: true
+          training_splits:
+          - Carolina/train
+          - WorldPT/train
+    outs:
+    - path: artifacts/v5/tokenizer
+      hash: md5
+      md5: 3f7125f4e76d82a5a7e08729e9695228.dir
+      size: 99897
+      nfiles: 2
+  v5_lm_data:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/prepare_v5_lm_data.py
+    deps:
+    - path: artifacts/v5/tokenizer/tokenizer.json
+      hash: md5
+      md5: 059c8a9e66ef48ad6fc4a5d565d37c71
+      size: 98950
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: dataset/gold/processed/stage1_carolina.jsonl
+      hash: md5
+      md5: 077a6d8883783047c16a627ccd75ef7b
+      size: 54372587
+    - path: scripts/prepare_v5_lm_data.py
+      hash: md5
+      md5: 2d178af78d169bb0ecf15711dc117428
+      size: 2262
+    outs:
+    - path: artifacts/v5/lm_data
+      hash: md5
+      md5: c9af4e54b87e302245052ba150244f8a.dir
+      size: 33676553
+      nfiles: 3
+  v5_model_smoke:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/test_v5_transformer.py
+    deps:
+    - path: backend/model/v5_minigpt.py
+      hash: md5
+      md5: 30c28438c8164bb0af513977e3e3150e
+      size: 4321
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: scripts/test_v5_transformer.py
+      hash: md5
+      md5: e6307cc2b0ffee811e5d986ed378ca0c
+      size: 4487
+    - path: scripts/v5_checkpoint.py
+      hash: md5
+      md5: 030c3cd84b2e94c33e5796ba081f36b6
+      size: 2530
+    outs:
+    - path: reports/v5_transformer_smoke.json
+      hash: md5
+      md5: cf75160f3b45dc4e7508382a146394e5
+      size: 494
+  v5_pretraining:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/train_v5.py --config 
+      configs/v5_pretraining.yaml
+    deps:
+    - path: artifacts/v5/lm_data
+      hash: md5
+      md5: c9af4e54b87e302245052ba150244f8a.dir
+      size: 33676553
+      nfiles: 3
+    - path: backend/model/v5_minigpt.py
+      hash: md5
+      md5: 30c28438c8164bb0af513977e3e3150e
+      size: 4321
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: configs/v5_pretraining.yaml
+      hash: md5
+      md5: 2cee4db106057e2c130a06248603c01c
+      size: 670
+    - path: reports/v5_transformer_smoke.json
+      hash: md5
+      md5: cf75160f3b45dc4e7508382a146394e5
+      size: 494
+    - path: scripts/train_v5.py
+      hash: md5
+      md5: e8ee78d3c84266cebce400f144ea7665
+      size: 14547
+    - path: scripts/v5_checkpoint.py
+      hash: md5
+      md5: 030c3cd84b2e94c33e5796ba081f36b6
+      size: 2530
+    params:
+      configs/v5_pretraining.yaml:
+        architecture:
+          vocab_size: 8192
+          block_size: 512
+          n_embd: 256
+          n_head: 4
+          n_layer: 6
+          ffn_dim: 1024
+          activation: GELU
+          attention: causal
+          norm: pre_layer_norm
+          tie_embeddings: true
+          dropout: 0.1
+        training:
+          seed: 42
+          stage: linguistic_pretraining
+          dataset: carolina_train_only
+          time_budget_minutes: 45
+          block_size: 256
+          micro_batch_size: 2
+          gradient_accumulation_steps: 8
+          learning_rate: 0.0006
+          betas:
+          - 0.9
+          - 0.95
+          weight_decay: 0.1
+          grad_clip: 1.0
+          warmup_fraction: 0.05
+          schedule: cosine
+          eval_interval_seconds: 300
+          checkpoint_interval_seconds: 300
+          eval_batches: 8
+          precision: fp32
+          num_workers: 0
+          use_test_split: false
+          resume: true
+    outs:
+    - path: artifacts/v5/pretraining
+      hash: md5
+      md5: d1d7488b55a9fbc16072a0cbf3982978.dir
+      size: 180499720
+      nfiles: 3
+  v5_validation:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/evaluate_v5.py
+    deps:
+    - path: artifacts/v5/lm_data/carolina_validation.i32
+      hash: md5
+      md5: 88cb617d06896bf6b3c31f28f5600d5d
+      size: 3593540
+    - path: artifacts/v5/lm_data/metadata.json
+      hash: md5
+      md5: d841863491572bded70a91dbd449274a
+      size: 589
+    - path: artifacts/v5/pretraining
+      hash: md5
+      md5: d1d7488b55a9fbc16072a0cbf3982978.dir
+      size: 180499720
+      nfiles: 3
+    - path: backend/model/v5_minigpt.py
+      hash: md5
+      md5: 30c28438c8164bb0af513977e3e3150e
+      size: 4321
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: scripts/evaluate_v5.py
+      hash: md5
+      md5: 0d2b43cff321dbf581397cf9b53ceca7
+      size: 4653
+    - path: scripts/train_v5.py
+      hash: md5
+      md5: e8ee78d3c84266cebce400f144ea7665
+      size: 14547
+    - path: scripts/v5_checkpoint.py
+      hash: md5
+      md5: 030c3cd84b2e94c33e5796ba081f36b6
+      size: 2530
+    outs:
+    - path: artifacts/v5/evaluation
+      hash: md5
+      md5: 41c45b4bbc3737131c0e7cc7f295b75a.dir
+      size: 2177
+      nfiles: 3
+  v5_narrative_data:
+    cmd: .\.venv-dvc\Scripts\python.exe scripts/prepare_v5_narrative_data.py
+    deps:
+    - path: artifacts/v5/tokenizer/tokenizer.json
+      hash: md5
+      md5: 059c8a9e66ef48ad6fc4a5d565d37c71
+      size: 98950
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: dataset/gold/processed/stage2_worldpt.jsonl
+      hash: md5
+      md5: 4d36013c22d6bc4b99737aed9d89e3d3
+      size: 4492524
+    - path: scripts/prepare_v5_narrative_data.py
+      hash: md5
+      md5: 97919d2ad911ff57607cb4f1ba8e406b
+      size: 2173
+    outs:
+    - path: artifacts/v5/narrative_data
+      hash: md5
+      md5: a191b1bc2840d6038de4f29418ed35cd.dir
+      size: 1998638
+      nfiles: 3
+  v5_narrative_specialization:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/train_v5_narrative.py
+    deps:
+    - path: artifacts/v5/narrative_data
+      hash: md5
+      md5: a191b1bc2840d6038de4f29418ed35cd.dir
+      size: 1998638
+      nfiles: 3
+    - path: artifacts/v5/pretraining/checkpoint_latest.pt
+      hash: md5
+      md5: f3f6db173e712e4ece268a8af0545dae
+      size: 90244743
+    - path: backend/model/v5_minigpt.py
+      hash: md5
+      md5: 30c28438c8164bb0af513977e3e3150e
+      size: 4321
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: configs/v5_narrative_specialization.yaml
+      hash: md5
+      md5: 2cd5e2bd87df424cb2cf3618e80734ce
+      size: 471
+    - path: scripts/train_v5.py
+      hash: md5
+      md5: e8ee78d3c84266cebce400f144ea7665
+      size: 14547
+    - path: scripts/train_v5_narrative.py
+      hash: md5
+      md5: dc8d7e13b3458abc64a40a7cdd3babaa
+      size: 7882
+    - path: scripts/v5_checkpoint.py
+      hash: md5
+      md5: 030c3cd84b2e94c33e5796ba081f36b6
+      size: 2530
+    params:
+      configs/v5_narrative_specialization.yaml:
+        block_size: 256
+        gradient_accumulation_steps: 4
+        learning_rate: 0.0001
+        micro_batch_size: 2
+        time_budget_minutes: 10
+    outs:
+    - path: artifacts/v5/narrative_specialization
+      hash: md5
+      md5: fa5206e576eafb42152838697c40df04.dir
+      size: 180476631
+      nfiles: 3
+  v5_narrative_validation:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/evaluate_v5_narrative.py
+    deps:
+    - path: artifacts/v5/narrative_data
+      hash: md5
+      md5: a191b1bc2840d6038de4f29418ed35cd.dir
+      size: 1998638
+      nfiles: 3
+    - path: artifacts/v5/narrative_specialization
+      hash: md5
+      md5: fa5206e576eafb42152838697c40df04.dir
+      size: 180476631
+      nfiles: 3
+    - path: backend/model/v5_minigpt.py
+      hash: md5
+      md5: 30c28438c8164bb0af513977e3e3150e
+      size: 4321
+    - path: backend/training/v5_tokenizer.py
+      hash: md5
+      md5: 89859673ddffb69d5ca89e99c886e173
+      size: 6917
+    - path: scripts/evaluate_v5_narrative.py
+      hash: md5
+      md5: e257d13ecd5d598abf6a16c9088a470b
+      size: 3897
+    - path: scripts/v5_checkpoint.py
+      hash: md5
+      md5: 030c3cd84b2e94c33e5796ba081f36b6
+      size: 2530
+    outs:
+    - path: artifacts/v5/narrative_evaluation
+      hash: md5
+      md5: 33794542be26b49351f261c14730bf63.dir
+      size: 1816
+      nfiles: 3
+  combinatorial_supervision_generate:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py generate
+    deps:
+    - path: backend/hybrid/causal_planner.py
+      hash: md5
+      md5: afde1d23a4e7e49af8c5444fe2af2bb5
+      size: 6444
+    - path: backend/hybrid/combinatorial_planner.py
+      hash: md5
+      md5: 0900156ce33bb48c891be583e50fe858
+      size: 45804
+    - path: backend/hybrid/constraints.py
+      hash: md5
+      md5: 3223127be0c73b67d93cc8726175a8e1
+      size: 2182
+    - path: backend/hybrid/context_interpreter.py
+      hash: md5
+      md5: 43383d20c46709da75308d6ead194e7b
+      size: 3088
+    - path: backend/hybrid/generator.py
+      hash: md5
+      md5: 289710ddf89011a68979d6de802c7831
+      size: 17365
+    - path: backend/hybrid/knowledge_base.py
+      hash: md5
+      md5: 628c62aae4eeae8b401efa32c86da419
+      size: 8281
+    - path: backend/hybrid/neural_model.py
+      hash: md5
+      md5: bdb9453a974e0ea88a5c1922b009a8da
+      size: 13887
+    - path: backend/hybrid/predefined_contexts.py
+      hash: md5
+      md5: c02fac95d23e8b34d2d7dacbef807160
+      size: 9423
+    - path: backend/hybrid/realization.py
+      hash: md5
+      md5: 83053c72db9cb9a50d1588e0900a21e3
+      size: 10481
+    - path: backend/hybrid/semantic_planner.py
+      hash: md5
+      md5: fa9b863ec5334c0c2ebd127d1e7b2475
+      size: 55330
+    - path: backend/hybrid/validation.py
+      hash: md5
+      md5: 713857dc2f151ffacfcc764224f6cc2c
+      size: 1316
+    - path: backend/hybrid/world_knowledge.py
+      hash: md5
+      md5: 99270029ac635294df16fa24d815b8ab
+      size: 2839
+    - path: checkpoints/hybrid/narrative_planner_best_v2.pt
+      hash: md5
+      md5: eb551d6848af9e92ebe0d5ba8faca21f
+      size: 20141
+    - path: scripts/prepare_combinatorial_supervision.py
+      hash: md5
+      md5: 23491273689c770753b5cecba4481c41
+      size: 32428
+    - path: scripts/v58.py
+      hash: md5
+      md5: 9863324c29de15b2482de518d072d8d1
+      size: 459
+    params:
+      params_v58_combinatorial.yaml:
+        combinatorial_supervision:
+          target_pairs: 4500
+          max_pairs: 8000
+          max_attempts: 30000
+          max_realizations_per_plan: 2
+          base_seed: 2028120200
+          near_duplicate_jaccard: 0.9
+    outs:
+    - path: dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      hash: md5
+      md5: 3539f60b1e4e754e935d3bcfead8e583
+      size: 81915809
+    - path: dataset/bronze_combinatorial/missions/provenance.json
+      hash: md5
+      md5: 291aead743b4c5e6a355242f0d954524
+      size: 1372
+    - path: reports/v58_combinatorial_inventory.json
+      hash: md5
+      md5: f28a2f7cb5590ddb552287b012bd2e5e
+      size: 9517
+  combinatorial_supervision_prepare:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py prepare
+    deps:
+    - path: configs/v58_tokenizer.sha256
+      hash: md5
+      md5: 612e674de7cbddb7bdfb14ce486274e5
+      size: 65
+    - path: dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      hash: md5
+      md5: 3539f60b1e4e754e935d3bcfead8e583
+      size: 81915809
+    - path: scripts/prepare_combinatorial_supervision.py
+      hash: md5
+      md5: 23491273689c770753b5cecba4481c41
+      size: 32428
+    - path: scripts/v58.py
+      hash: md5
+      md5: 9863324c29de15b2482de518d072d8d1
+      size: 459
+    params:
+      params_v58_combinatorial.yaml:
+        combinatorial_supervision:
+          target_pairs: 4500
+          max_pairs: 8000
+          max_attempts: 30000
+          max_realizations_per_plan: 2
+          base_seed: 2028120200
+          near_duplicate_jaccard: 0.9
+    outs:
+    - path: dataset/gold/combinatorial/supervised_pairs.jsonl
+      hash: md5
+      md5: 511cb46960b9827ebee63e53e274d386
+      size: 9980563
+    - path: dataset/silver/combinatorial/approved.jsonl
+      hash: md5
+      md5: 0f41a32b2999bbdacff5d9d6a6969f25
+      size: 50662471
+    - path: reports/v58_combinatorial_quality_leakage_tokens.json
+      hash: md5
+      md5: 8f82e721da08ef8b63b109090b085f12
+      size: 4662
+  combinatorial_supervision_audit:
+    cmd: .\.venv-mlflow\Scripts\python.exe scripts/v58.py audit
+    deps:
+    - path: dataset/bronze_combinatorial/missions/generated_raw.jsonl
+      hash: md5
+      md5: 3539f60b1e4e754e935d3bcfead8e583
+      size: 81915809
+    - path: dataset/gold/combinatorial/supervised_pairs.jsonl
+      hash: md5
+      md5: 511cb46960b9827ebee63e53e274d386
+      size: 9980563
+    - path: dataset/silver/combinatorial/approved.jsonl
+      hash: md5
+      md5: 0f41a32b2999bbdacff5d9d6a6969f25
+      size: 50662471
+    - path: reports/v58_combinatorial_inventory.json
+      hash: md5
+      md5: f28a2f7cb5590ddb552287b012bd2e5e
+      size: 9517
+    - path: reports/v58_combinatorial_quality_leakage_tokens.json
+      hash: md5
+      md5: 8f82e721da08ef8b63b109090b085f12
+      size: 4662
+    - path: scripts/audit_combinatorial_supervision.py
+      hash: md5
+      md5: 77cec2719e855b0605f847b29eaf684a
+      size: 5203
+    - path: scripts/v58.py
+      hash: md5
+      md5: 9863324c29de15b2482de518d072d8d1
+      size: 459
+    outs:
+    - path: reports/v58_combinatorial_distribution_audit.json
+      hash: md5
+      md5: 129a0142a6ff0d1cda24b655c10d52c3
+      size: 35458

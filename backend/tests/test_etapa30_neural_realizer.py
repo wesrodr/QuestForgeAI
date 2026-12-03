@@ -1,12 +1,21 @@
 import unittest
 
-from experiments.etapa30_neural_realizer import quality_gate, sample
+try:
+    from experiments.etapa30_neural_realizer import quality_gate, sample
+except ModuleNotFoundError as exc:
+    if exc.name != "experiments.etapa30_neural_realizer":
+        raise
+    quality_gate = sample = None
+    LEGACY_IMPLEMENTATION_AVAILABLE = False
+else:
+    LEGACY_IMPLEMENTATION_AVAILABLE = True
 
 
 class _TinyModel:
     block_size = 512
 
 
+@unittest.skipUnless(LEGACY_IMPLEMENTATION_AVAILABLE, "Retired V4 realization implementation; historical tests remain with its documentation.")
 class NeuralRealizerEtapa30Tests(unittest.TestCase):
   def test_rejects_prompt_that_exceeds_original_context_without_truncating(self):
     class _Tokenizer:

@@ -15,7 +15,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from backend.training.config import TrainingConfig
 from backend.training.train import build_model, train_model
 from backend.training.prepare_data import prepare_data
-from backend.training.tokenizer import vocab_size
+from backend.training.tokenizer import DATASET_PATH, vocab_size
 
 
 DEVICES = [torch.device("cpu")]
@@ -26,7 +26,7 @@ if torch.cuda.is_available():
 class TestTraining(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.datasets = prepare_data()
+        cls.datasets = prepare_data() if DATASET_PATH.is_file() else None
 
     def _short_config(self, device):
         return TrainingConfig(
@@ -59,6 +59,8 @@ class TestTraining(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "não corresponde ao tokenizador"):
             train_model(config=config, datasets=self.datasets, auto_checkpoint=False)
 
+    @unittest.skipUnless(DATASET_PATH.is_file(),
+                         "Dataset V4 de treino foi arquivado; treinamento histórico depende de restaurar o backup.")
     def test_short_training_updates_weights_and_records_losses(self):
         for device in DEVICES:
             with self.subTest(device=device.type):
@@ -86,6 +88,8 @@ class TestTraining(unittest.TestCase):
                         self.assertIsNone(sample["peak_allocated_bytes"])
                         self.assertIsNone(sample["reserved_bytes"])
 
+    @unittest.skipUnless(DATASET_PATH.is_file(),
+                         "Dataset V4 de treino foi arquivado; treinamento histórico depende de restaurar o backup.")
     def test_automatic_checkpoints_are_periodic_final_and_never_overwritten(self):
         config = TrainingConfig(
             batch_size=2, block_size=16, learning_rate=0.001,

@@ -1,72 +1,68 @@
-checkpoints/*.pt
-checkpoints/**/*.pt
-.pt
-.venv
+# Python and local environments
+.venv/
+.venv-*/
+venv/
 __pycache__/
 *.py[cod]
-# External datasets and caches stay out of Git by default.
-dataset/external/*
-# ClassiCC-PT: allow only small provenance/documentation files.
-!dataset/external/classicc_pt/
-dataset/external/classicc_pt/**
-!dataset/external/classicc_pt/metadata/
-!dataset/external/classicc_pt/metadata/source_status.json
-!dataset/external/classicc_pt/README.md
-!dataset/external/classicc_pt/manifest.json
-# Prepared V4 text corpora and instruction pairs remain local until their
-# source terms, privacy review, and redistribution plan are deliberately reviewed.
-dataset/processed/v4/**/corpora/wikipedia_pt/*.jsonl
-dataset/processed/v4/**/corpora/historinhas/*.jsonl
-dataset/processed/v4/**/supervised/aya_general/*.jsonl
-dataset/processed/v4/**/supervised/historinhas_conditioned/*.jsonl
-dataset/processed/v4/**/supervised/authored_missions/*.jsonl
-artifacts/etapa_15_3_2026-11-29/**/checkpoints/*.pt
-artifacts/etapa_15_4_2026-11-29/**/checkpoints/*.pt
-artifacts/etapa_19_21_*/**/checkpoints/*.pt
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
 
-# Local dataset backups
+# Local secrets and temporary files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+*.tmp
+*.old
+.ipynb_checkpoints/
+
+# Local DVC and experiment services
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+mlflow_data/
+mlruns/
+
+# Local backups and data not intended for Git distribution
+archive/v4_legacy/
 dataset/local-backups/
 dataset/*.bak*
-
-# Etapa 35: user-supplied datasets, derived splits and isolated neural candidates
 dataset/dataset_candidato_1000_missoes.txt
 dataset/dataset2.txt
-dataset/corrected_etapa35/
-artifacts/etapa32/
-artifacts/etapa33/
-artifacts/etapa34/
-artifacts/etapa_30_neural_realizer/
-artifacts/etapa_31_finetune/
-artifacts/etapa_12_2026-11-27/superseded_*
-checkpoints/etapa32/
-checkpoints/etapa33/
-checkpoints/etapa34/
-
-# Processed datasets
+dataset/external/
 dataset/processed/**/*.jsonl
 dataset/processed/**/*.parquet
 dataset/processed/**/*.bin
 dataset/processed/**/*.npy
 dataset/processed/**/quarantine/
-dataset/processed/etapa_28_validation/
-dataset/processed/etapa_28_1_quality/
 
-# Model weights
+# Historical neural-training artifacts outside the V5 DVC pointers
+artifacts/etapa32/
+artifacts/etapa33/
+artifacts/etapa34/
+artifacts/etapa36/
+artifacts/etapa_30_neural_realizer/
+artifacts/etapa_31_finetune/
+artifacts/etapa_12_2026-11-27/superseded_*
+artifacts/etapa_15_3_2026-11-29/**/checkpoints/*.pt
+artifacts/etapa_15_4_2026-11-29/**/checkpoints/*.pt
+artifacts/etapa_19_21_*/**/checkpoints/*.pt
+checkpoints/etapa32/
+checkpoints/etapa33/
+checkpoints/etapa34/
+checkpoints/etapa36/
+
+# Model weights: only the small production planner checkpoint is in Git.
 *.pt
 *.pth
 !checkpoints/hybrid/narrative_planner_best_v2.pt
-
-# Virtual environments
-.venv/
-
-# Python cache
-__pycache__/
-*.pyc
-*.pyo
-
-# Derived experimental datasets
-artifacts/**/derived_data/
-
-# Local backups
-dataset/local-backups/
-dataset/*.bak*

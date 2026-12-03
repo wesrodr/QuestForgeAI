@@ -7,8 +7,8 @@
     <meta name="description" content="QuestForgeAI — Inteligência Artificial Generativa Neuro-Simbólica Especializada em Missões de RPG.">
     <title>QuestForgeAI — Missões de RPG</title>
     <link rel="icon" type="image/svg+xml" href="/assets/questforge-mark.svg">
-    <link rel="stylesheet" href="/assets/styles.css?v=24.3.0">
-    <script src="/assets/app.js?v=24.3.0" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=5.0.0">
+    <script src="/assets/app.js?v=5.0.0" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
@@ -80,6 +80,10 @@
                 <div class="field">
                   <label for="seed">Seed <span class="optional-label">(opcional)</span></label>
                   <input id="seed" name="seed" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="19" placeholder="Aleatória">
+                </div>
+                <div class="field field-wide experimental-mode">
+                  <label><input id="v5-experimental" type="checkbox"> Usar MiniGPT V5 experimental (Transformer, sem fallback simbólico)</label>
+                  <small>Gera uma missão por vez. Saídas incompletas ou incoerentes podem ser exibidas como rejeitadas.</small>
                 </div>
               </div>
               <div id="form-error" class="form-error" role="alert" hidden></div>

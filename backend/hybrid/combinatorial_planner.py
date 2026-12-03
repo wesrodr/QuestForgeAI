@@ -318,14 +318,17 @@ def _agreement_error(text: str) -> bool:
         article_feminine = article in {"a", "as", "uma", "umas"}
         noun_plural = noun.endswith("s") and noun not in {"lapis", "mais", "menos", "depois"}
         base = noun[:-1] if noun_plural else noun
+        # Suffixes are not a reliable gender/number label in Portuguese:
+        # numerals ("os quatro"), common-gender nouns ("os cientistas") and
+        # masculine words ending in -a ("o sistema") are valid. Only flag a
+        # mismatch when the small project lexicon supplies an explicit gender.
         if base in _FEMININE_NOUNS:
             feminine = True
         elif base in _MASCULINE_NOUNS:
             feminine = False
         else:
-            feminine = base.endswith(("a", "cao", "sao", "dade", "gem", "ancia", "encia", "ura", "ice", "agem", "ez"))
-        gender_known = (base in _FEMININE_NOUNS or base in _MASCULINE_NOUNS
-                        or base.endswith(("a", "o", "cao", "sao", "dade", "gem", "ancia", "encia", "ura", "ice", "agem", "ez")))
+            continue
+        gender_known = True
         if gender_known and (article_feminine != feminine or plural_article != noun_plural):
             return True
     return False

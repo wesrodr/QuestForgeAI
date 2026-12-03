@@ -1,0 +1,5 @@
+outs:
+- md5: 5a840c365ae2a908c15740f7987b1c48
+  size: 1080
+  hash: md5
+  path: v5_precision_benchmark.json

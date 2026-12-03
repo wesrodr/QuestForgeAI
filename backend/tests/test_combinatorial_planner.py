@@ -3,7 +3,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from backend.hybrid.causal_planner import build_causal_plan, validate_causal_plan
-from backend.hybrid.combinatorial_planner import validate_combinatorial_realization
+from backend.hybrid.combinatorial_planner import _agreement_error, validate_combinatorial_realization
 from backend.hybrid.constraints import NarrativePlan
 from backend.hybrid.generator import MissionRequest, QuestForgeHybrid
 from backend.hybrid.neural_model import load_planner
@@ -82,6 +82,14 @@ class CombinatorialPlannerTests(unittest.TestCase):
         self.assertGreater(hard_plan["obstacle_count"],easy_plan["obstacle_count"])
         self.assertNotEqual(hard_plan["risk"],easy_plan["risk"])
         self.assertNotEqual(hard_plan["required_resources"],easy_plan["required_resources"])
+
+    def test_agreement_heuristic_uses_explicit_gender_knowledge(self):
+        for valid in ("os quatro cientistas chegaram", "o sistema est\u00e1 ativo", "uma moto ficou parada"):
+            with self.subTest(valid=valid):
+                self.assertFalse(_agreement_error(valid))
+        for invalid in ("o equipe chegou", "a mapa foi encontrado", "as equipe chegaram"):
+            with self.subTest(invalid=invalid):
+                self.assertTrue(_agreement_error(invalid))
 
     def test_causal_route_is_explicit_and_validator_rejects_broken_order(self):
         route=("inspecionar_segmento","registrar_referencia","verificar_retorno")
