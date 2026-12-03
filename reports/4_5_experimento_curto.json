@@ -1,0 +1,20 @@
+{
+  "phase": "5 - experimento curto opcional",
+  "status": "not_run",
+  "reason": "Outro processo python.exe do Python 3.14 mantinha um contexto CUDA na GTX 1650; para evitar interferir, o fine-tuning opcional não foi iniciado.",
+  "gpu_observation": {
+    "device": "NVIDIA GeForce GTX 1650",
+    "memory_total_mib": 4096,
+    "memory_used_mib": 201,
+    "utilization_percent": 0,
+    "other_python_cuda_process_present": true
+  },
+  "training_started": false,
+  "checkpoint_modified": false,
+  "criteria_evaluated": false,
+  "limits": [
+    "Gold por deleção não preparado.",
+    "Nenhuma métrica adicional de treino/geração.",
+    "Nenhum checkpoint promovido."
+  ]
+}

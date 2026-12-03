@@ -1,0 +1,64 @@
+{
+  "phase": "4 - testes, API real, Docker e DVC",
+  "test_suite": {
+    "tests": 221,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 56,
+    "skipped_due_to_archived_v4_data": 8,
+    "historical_or_retired_skips": 48
+  },
+  "live_api": {
+    "base_url": "http://127.0.0.1:8000",
+    "health": 200,
+    "model_info": 200,
+    "experimental_generation": 200,
+    "root_html": 200,
+    "frontend_js": 200,
+    "same_seed_generated_content": true,
+    "timing_is_deterministic": false,
+    "source": "transformer"
+  },
+  "demo": {
+    "label": "exemplo selecionado para demonstração, não representativo",
+    "request": {
+      "tema": "Medieval",
+      "tipo": "Investigação",
+      "dificuldade": "Fácil",
+      "seed": 6803810
+    },
+    "prompt": "[BOS][TEMA] Medieval\n[TIPO] Investigação\n[DIFICULDADE] Fácil\n[CONTEXTO_IN] Um membro da corte desapareceu\n",
+    "seed_requested": 6803810,
+    "candidate_seed": 6803810,
+    "context_id": "corte-desaparecimento",
+    "context_in": "Um membro da corte desapareceu",
+    "source": "transformer",
+    "validator_accepted": true,
+    "checkpoint": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt",
+    "checkpoint_sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+    "raw_neural_output": "[TITULO] Apuração do membro da corte\n[CONTEXTO] Um membro da corte desapareceu. Se a evidência não for suficiente, a conclusão fica pendente e a investigação pode ser retomada.\n[OBJETIVO] Verificar relatos sobre o membro da corte, resolver divergências com dados disponíveis e registrar o que foi confirmado. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] Uma evidência ligada ao membro da corte pode ser alterada antes da verificação. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes de concluir.\n[RECOMPENSA] O relatório verificado sobre o membro da corte fica disponível às partes responsáveis.\n[FIM]"
+  },
+  "dvc_isolated_pull": {
+    "result": "success",
+    "artifact": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt",
+    "bytes": 90235079,
+    "sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+    "remote": "local filesystem remote; no external publish",
+    "cache_isolated": true,
+    "files_fetched": 43,
+    "files_added": 45
+  },
+  "docker": {
+    "available": false,
+    "status": "not run",
+    "reason": "Docker CLI unavailable"
+  },
+  "interactive_browser_generation": {
+    "status": "not verified",
+    "reason": "Windows UI helper returned coordinate input geometry unavailable"
+  },
+  "limitations": [
+    "Validator acceptance is not a human narrative-quality review.",
+    "Interactive generation in the browser and Docker container generation were not validated."
+  ]
+}

@@ -1,10 +1,11 @@
-# Opt-in overlay. First retrieve the DVC-tracked frozen checkpoint locally.
+# Optional override for hosts that retrieve the experimental checkpoint via DVC.
+# The normal Dockerfile already copies the same checkpoint into the image.
 services:
   questforge-api:
     volumes:
       - type: bind
-        source: ./artifacts/v5/mission_finetuning
-        target: /app/artifacts/v5/mission_finetuning
+        source: ./artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02
+        target: /app/artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02
         read_only: true
         bind:
           create_host_path: false

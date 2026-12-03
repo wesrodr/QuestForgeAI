@@ -140,6 +140,8 @@ class TestCheckpoint(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "não contém estado do otimizador"):
                 load_checkpoint(path, restore_optimizer=True)
 
+    @unittest.skipUnless((PROJECT_ROOT / "dataset" / "quests.txt").is_file(),
+                         "Dataset legado V4 ausente do repositório ativo; recuperável no backup verificado.")
     def test_training_can_resume_from_checkpoint_state(self):
         datasets = prepare_data()
         full_config = replace(self._config(torch.device("cpu")), max_iters=2, eval_interval=1)

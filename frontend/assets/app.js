@@ -30,6 +30,7 @@
   let busy = false;
   let toastTimer;
   let randomFramesByTheme = {};
+  let v5TrainingContextsByTheme = {};
   let previousMissionSignature = null;
   try { previousMissionSignature = window.sessionStorage.getItem("questforgeai.last-mission-signature"); } catch { /* storage can be disabled */ }
   let previousMissionIntent = null;
@@ -132,6 +133,7 @@
     try {
       const info = await requestJson("/api/v1/model/info", {}, 6000);
       randomFramesByTheme = info.quadros_aleatorios_por_tema || {};
+      v5TrainingContextsByTheme = info.transformer_v5_contextos_por_tema || {};
       updateContextOptions(form.elements.tema.value);
       document.querySelector("#about-parameters").textContent = info.parametros_neurais?.toLocaleString("pt-BR") ?? "Não informado";
       document.querySelector("#about-strategy").textContent = info.estrategia_geracao || "Não informado";
@@ -161,13 +163,20 @@
   function updateRandomContextPreview(theme) {
     const preview = document.querySelector("#random-context-preview");
     const list = document.querySelector("#random-context-list");
-    const contexts = randomFramesByTheme[theme] || [];
+    const useV5 = document.querySelector("#v5-experimental").checked;
+    const contexts = useV5 ? (v5TrainingContextsByTheme[theme] || []) : (randomFramesByTheme[theme] || []);
+    preview.querySelector("strong").textContent = useV5
+      ? "Contextos do treino disponíveis neste tema"
+      : "Cenários que podem sair no modo aleatório";
+    preview.querySelector("p").textContent = useV5
+      ? "O contexto será escolhido pela seed entre os contextos de treino compatíveis com o tema, tipo e dificuldade:"
+      : "O contexto será escolhido automaticamente ao gerar a missão:";
     list.replaceChildren();
     for (const frame of contexts) {
       const event = String(frame.evento || "").trim();
       const conflict = String(frame.conflito || "").trim();
-      if (!event || !conflict) continue;
-      const item = element("li", "", `${event.charAt(0).toLocaleUpperCase("pt-BR")}${event.slice(1)} — ${conflict}`);
+      if (!event || (!useV5 && !conflict)) continue;
+      const item = element("li", "", useV5 ? event : `${event.charAt(0).toLocaleUpperCase("pt-BR")}${event.slice(1)} — ${conflict}`);
       list.append(item);
     }
     preview.hidden = !OFFICIAL_THEMES.includes(theme) || list.children.length === 0;
@@ -232,7 +241,11 @@
     copyTitle.dataset.field = "titulo";
     titleRow.append(copyTitle);
     titleGroup.append(overline, titleRow);
-    const validation = element("span", "validation-pill", mission.validacao?.valid ? "Estrutura válida" : "Verificar missão");
+    const isTransformer = mission.fonte === "transformer" || mission.metadados?.fonte === "transformer";
+    const validationLabel = mission.validacao?.valid
+      ? (isTransformer ? "Estrutura válida · narrativa não validada" : "Estrutura válida")
+      : (isTransformer ? "Saída rejeitada · revisar" : "Verificar missão");
+    const validation = element("span", "validation-pill", validationLabel);
     head.append(titleGroup, validation);
 
     const meta = element("div", "mission-meta");
@@ -245,6 +258,9 @@
       tag.append(copy); meta.append(tag);
     });
     meta.append(element("span", "meta-tag meta-seed", `Seed ${mission.seed}`));
+    if (mission.metadados?.contexto_automatico) {
+      meta.append(element("span", "meta-tag", `Contexto automático: ${mission.metadados.contexto_automatico}`));
+    }
     if (mission.metadados?.motor) meta.append(element("span", "meta-tag", `Motor: ${mission.metadados.motor}`));
     const fieldList = element("div", "mission-fields");
     for (const [key, label] of fields.slice(4)) {
@@ -544,6 +560,7 @@
     const quantity = document.querySelector("#quantity");
     quantity.disabled = event.target.checked;
     if (event.target.checked) quantity.value = "1";
+    updateContextOptions(form.elements.tema.value);
     updateGenerateLabel();
   });
   document.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));

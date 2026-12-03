@@ -64,3 +64,12 @@ Esta revisão compilou os módulos, mas não pôde executar testes HTTP por aus�
 ## Atualização V5.6 experimental (01/12/2026)
 
 Foi adicionada a rota `POST /api/v1/missions/generate/transformer-v5-experimental`, com checkpoint congelado local automático (ou caminho em `QUESTFORGE_V5_MISSION_CHECKPOINT`). Aceita `quantidade: 1`, devolve campos gerados pelo MiniGPT V5 e validação; saídas inválidas continuam visíveis e **não** acionam realizador simbólico. `GET /api/v1/model/info` apresenta disponibilidade do V5. O frontend permite selecionar explicitamente o modo experimental; a rota oficial segue padrão. TestClient confirmou health, model info, HTML/JS, chamada de geração e determinismo para seed fixa. As 14 amostras reservadas obtiveram 0 aprovações automáticas, portanto o candidato não foi promovido. Veja [relatório V5.6](V5.6_FINE_TUNING_MISSOES.md). Docker não foi reconstruído nesta etapa.
+
+
+## Atualização V5.9 — modo experimental MiniGPT V5
+
+A rota `POST /api/v1/missions/generate/transformer-v5-experimental` usa por padrão o candidato `artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt`. Ela gera o texto com decodificação autoregressiva livre e não chama o Planner V2, o realizador simbólico nem fallback para compor os campos. A resposta inclui `fonte=transformer`, texto neural bruto, status de validação, metadados do checkpoint e `selecao_candidatos`.
+
+A seleção faz até oito tentativas com sementes derivadas deterministicamente da seed solicitada e encerra na primeira candidata aceita. O contexto é escolhido pela seed entre contextos de treino compatíveis com a tripla tema/tipo/dificuldade. A seleção consulta exclusivamente `split=train` da Gold; combinação sem suporte retorna erro 422, sem mudar parâmetros. `GET /api/v1/model/info` traz arquitetura, parâmetros, caminho e SHA-256 do checkpoint, modo de decodificação e rótulo experimental.
+
+A aprovação automática significa apenas que os verificadores existentes aceitaram a estrutura e suas âncoras. Não significa qualidade narrativa revisada por pessoa. O V5 continua experimental; o endpoint `/api/v1/missions/generate` e o motor oficial não foram substituídos.

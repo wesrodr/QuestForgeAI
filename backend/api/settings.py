@@ -7,7 +7,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CHECKPOINT = PROJECT_ROOT / "checkpoints" / "hybrid" / "narrative_planner_best_v2.pt"
 DEFAULT_KNOWLEDGE = PROJECT_ROOT / "backend" / "hybrid" / "world_knowledge.json"
 DEFAULT_V4A_TOKENIZER = PROJECT_ROOT / "artifacts" / "etapa_11_4_2026-11-26" / "tokenizer_bpe_4096.json"
-DEFAULT_V5_MISSION_CHECKPOINT = PROJECT_ROOT / "artifacts" / "v5" / "mission_finetuning" / "checkpoint_frozen.pt"
+DEFAULT_V5_MISSION_CHECKPOINT = PROJECT_ROOT / "artifacts" / "v5" / "mission_distillation" / "v58_distillation_lr1e4_run02" / "checkpoint_best.pt"
+DEFAULT_V5_TRAIN_GOLD = PROJECT_ROOT / "dataset" / "gold" / "combinatorial" / "supervised_pairs.jsonl"
 
 
 def configured_transformer_experimental() -> Path | None:

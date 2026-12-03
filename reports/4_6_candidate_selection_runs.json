@@ -1,0 +1,236 @@
+[
+  {
+    "request": {
+      "tema": "Fantasia",
+      "tipo": "Exploração",
+      "dificuldade": "Médio",
+      "seed": 7001001
+    },
+    "response": {
+      "quantidade": 1,
+      "missoes": [
+        {
+          "tema": "Fantasia",
+          "tipo": "Exploração",
+          "dificuldade": "Médio",
+          "titulo": "Busca pelo artefato mágico",
+          "contexto": "Um artefato mágico desapareceu. Se as referências não forem conciliadas, a posição permanece incerta.",
+          "objetivo": "Seguir os sinais do artefato mágico, verificar cada referência e comunicar a localização confirmada. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.",
+          "obstaculo": "As referências para o artefato mágico mudam durante a busca. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.",
+          "recompensa": "A localização verificada do artefato mágico permite iniciar a próxima etapa.",
+          "seed": 7001001,
+          "contexto_id": "artefato-desaparecido",
+          "estrategia": "MiniGPT V5 neural-only experimental",
+          "avisos": [
+            "Texto produzido pelo Transformer V5; sem fallback simbólico.",
+            "Validadores automáticos detectam falhas estruturais e sinais lexicais; não comprovam coerência narrativa."
+          ],
+          "validacao": {
+            "valid": true,
+            "errors": []
+          },
+          "metadados": {
+            "motor": "MiniGPT V5 experimental",
+            "origem_geracao": "Transformer V5; sem fallback simbólico",
+            "checkpoint": "checkpoint_best.pt",
+            "modo_experimental": true,
+            "contexto_automatico": "Um artefato mágico desapareceu",
+            "fonte": "transformer",
+            "status_geracao": "aceita_validadores_automaticos",
+            "fallback": false,
+            "fallbacks": "0",
+            "gerados_tokens": "152",
+            "seed_solicitada": "7001001",
+            "tentativas": "1",
+            "seeds_candidatos": "[7001001]",
+            "rejeicoes_candidatos": "[]",
+            "taxa_aprovacao_candidato": "1.0",
+            "latencia_total_ms": "5254.56",
+            "selecao_sucesso_solicitacao": "true",
+            "motivo_termino": "fim",
+            "diagnosticos_semanticos": "{\"anchors\": {\"objective_context_overlap\": true, \"obstacle_objective_overlap\": true, \"reward_obstacle_overlap\": true, \"requested_context_anchor_overlap\": true, \"context_exact_copy_of_input\": false, \"context_adherence_warning\": false, \"possible_pseudoword_candidates\": {}}, \"warnings\": []}"
+          },
+          "saida_neural_bruta": "[TITULO] Busca pelo artefato mágico\n[CONTEXTO] Um artefato mágico desapareceu. Se as referências não forem conciliadas, a posição permanece incerta.\n[OBJETIVO] Seguir os sinais do artefato mágico, verificar cada referência e comunicar a localização confirmada. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[OBSTACULO] As referências para o artefato mágico mudam durante a busca. Duas referências apontam para locais diferentes e ambas precisam ser verificadas.\n[RECOMPENSA] A localização verificada do artefato mágico permite iniciar a próxima etapa.\n[FIM]",
+          "fonte": "transformer"
+        }
+      ],
+      "selecao_candidatos": {
+        "tentativas": 1,
+        "seeds": [
+          7001001
+        ],
+        "resultados_candidatos": [
+          {
+            "seed": 7001001,
+            "accepted": true,
+            "reasons": [],
+            "latency_ms": 5254.49
+          }
+        ],
+        "rejeicoes": [],
+        "aprovacao_por_candidato": 1.0,
+        "solicitacao_aceita": true,
+        "sucesso_por_solicitacao": 1.0,
+        "latencia_total_ms": 5254.56,
+        "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "request": {
+      "tema": "Ficção científica",
+      "tipo": "Sobrevivência",
+      "dificuldade": "Difícil",
+      "seed": 7001002
+    },
+    "response": {
+      "quantidade": 1,
+      "missoes": [
+        {
+          "tema": "Ficção científica",
+          "tipo": "Sobrevivência",
+          "dificuldade": "Difícil",
+          "titulo": "Rota da nave espacial",
+          "contexto": "Uma nave espacial desapareceu durante a viagem. Se a cobertura falhar, a exposição continua e a equipe precisa acionar a retirada de contingência.",
+          "objetivo": "Organizar a proteção da nave espacial, manter uma rota de retirada e confirmar a segurança ao final. O plano prevê 4 etapas, com um recurso de reserva, uma alternativa operacional e confirmação por etapas; o risco é elevado se o prazo ou a contingência forem perdidos.",
+          "obstaculo": "A rota de retirada da nave espacial ainda precisa ser verificada. Há vários pontos vulneráveis, os recursos são limitados e uma retirada alternativa precisa estar pronta. A equipe dispõe de uma única contingência; usá-la antes de validar a nave espacial deixa a etapa final sem alternativa.",
+          "recompensa": "A condição segura da nave espacial é confirmada às pessoas envolvidas.",
+          "seed": 7001002,
+          "contexto_id": "nave-desaparecida",
+          "estrategia": "MiniGPT V5 neural-only experimental",
+          "avisos": [
+            "Texto produzido pelo Transformer V5; sem fallback simbólico.",
+            "Validadores automáticos detectam falhas estruturais e sinais lexicais; não comprovam coerência narrativa."
+          ],
+          "validacao": {
+            "valid": true,
+            "errors": []
+          },
+          "metadados": {
+            "motor": "MiniGPT V5 experimental",
+            "origem_geracao": "Transformer V5; sem fallback simbólico",
+            "checkpoint": "checkpoint_best.pt",
+            "modo_experimental": true,
+            "contexto_automatico": "Uma nave espacial desapareceu durante a viagem",
+            "fonte": "transformer",
+            "status_geracao": "aceita_validadores_automaticos",
+            "fallback": false,
+            "fallbacks": "0",
+            "gerados_tokens": "206",
+            "seed_solicitada": "7001002",
+            "tentativas": "1",
+            "seeds_candidatos": "[7001002]",
+            "rejeicoes_candidatos": "[]",
+            "taxa_aprovacao_candidato": "1.0",
+            "latencia_total_ms": "7612.12",
+            "selecao_sucesso_solicitacao": "true",
+            "motivo_termino": "fim",
+            "diagnosticos_semanticos": "{\"anchors\": {\"objective_context_overlap\": true, \"obstacle_objective_overlap\": true, \"reward_obstacle_overlap\": true, \"requested_context_anchor_overlap\": true, \"context_exact_copy_of_input\": false, \"context_adherence_warning\": false, \"possible_pseudoword_candidates\": {}}, \"warnings\": []}"
+          },
+          "saida_neural_bruta": "[TITULO] Rota da nave espacial\n[CONTEXTO] Uma nave espacial desapareceu durante a viagem. Se a cobertura falhar, a exposição continua e a equipe precisa acionar a retirada de contingência.\n[OBJETIVO] Organizar a proteção da nave espacial, manter uma rota de retirada e confirmar a segurança ao final. O plano prevê 4 etapas, com um recurso de reserva, uma alternativa operacional e confirmação por etapas; o risco é elevado se o prazo ou a contingência forem perdidos.\n[OBSTACULO] A rota de retirada da nave espacial ainda precisa ser verificada. Há vários pontos vulneráveis, os recursos são limitados e uma retirada alternativa precisa estar pronta. A equipe dispõe de uma única contingência; usá-la antes de validar a nave espacial deixa a etapa final sem alternativa.\n[RECOMPENSA] A condição segura da nave espacial é confirmada às pessoas envolvidas.\n[FIM]",
+          "fonte": "transformer"
+        }
+      ],
+      "selecao_candidatos": {
+        "tentativas": 1,
+        "seeds": [
+          7001002
+        ],
+        "resultados_candidatos": [
+          {
+            "seed": 7001002,
+            "accepted": true,
+            "reasons": [],
+            "latency_ms": 7611.93
+          }
+        ],
+        "rejeicoes": [],
+        "aprovacao_por_candidato": 1.0,
+        "solicitacao_aceita": true,
+        "sucesso_por_solicitacao": 1.0,
+        "latencia_total_ms": 7612.12,
+        "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."
+      }
+    },
+    "status": "ok"
+  },
+  {
+    "request": {
+      "tema": "Futurista",
+      "tipo": "Diplomacia e intriga social",
+      "dificuldade": "Médio",
+      "seed": 7001003
+    },
+    "response": {
+      "quantidade": 1,
+      "missoes": [
+        {
+          "tema": "Futurista",
+          "tipo": "Diplomacia e intriga social",
+          "dificuldade": "Médio",
+          "titulo": "Mediação da convivência entre os robôs e os criadores",
+          "contexto": "Robôs se rebelaram contra seus criadores. Se os critérios não forem aprovados, o plano permanece em revisão.",
+          "objetivo": "Preparar um piloto para responder à convivência entre os robôs e os criadores, verificar cada referência e comunicar a localização confirmada. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.",
+          "obstaculo": "Um termo sobre a convivência entre os robôs e os criadores depende de informação que falta confirmar. As partes discordam sobre prioridades e nenhuma aceita termos sem responsabilidades claras.",
+          "recompensa": "A contenção da convivência entre os robôs e os criadores fica documentada para as partes.",
+          "seed": 7001003,
+          "contexto_id": "rebeliao-robos",
+          "estrategia": "MiniGPT V5 neural-only experimental",
+          "avisos": [
+            "Texto produzido pelo Transformer V5; sem fallback simbólico.",
+            "Validadores automáticos detectam falhas estruturais e sinais lexicais; não comprovam coerência narrativa."
+          ],
+          "validacao": {
+            "valid": true,
+            "errors": []
+          },
+          "metadados": {
+            "motor": "MiniGPT V5 experimental",
+            "origem_geracao": "Transformer V5; sem fallback simbólico",
+            "checkpoint": "checkpoint_best.pt",
+            "modo_experimental": true,
+            "contexto_automatico": "Robôs se rebelaram contra seus criadores",
+            "fonte": "transformer",
+            "status_geracao": "aceita_validadores_automaticos",
+            "fallback": false,
+            "fallbacks": "0",
+            "gerados_tokens": "175",
+            "seed_solicitada": "7001003",
+            "tentativas": "1",
+            "seeds_candidatos": "[7001003]",
+            "rejeicoes_candidatos": "[]",
+            "taxa_aprovacao_candidato": "1.0",
+            "latencia_total_ms": "6607.76",
+            "selecao_sucesso_solicitacao": "true",
+            "motivo_termino": "fim",
+            "diagnosticos_semanticos": "{\"anchors\": {\"objective_context_overlap\": true, \"obstacle_objective_overlap\": true, \"reward_obstacle_overlap\": true, \"requested_context_anchor_overlap\": true, \"context_exact_copy_of_input\": false, \"context_adherence_warning\": false, \"possible_pseudoword_candidates\": {}}, \"warnings\": []}"
+          },
+          "saida_neural_bruta": "[TITULO] Mediação da convivência entre os robôs e os criadores\n[CONTEXTO] Robôs se rebelaram contra seus criadores. Se os critérios não forem aprovados, o plano permanece em revisão.\n[OBJETIVO] Preparar um piloto para responder à convivência entre os robôs e os criadores, verificar cada referência e comunicar a localização confirmada. O plano prevê 3 etapas, com referências independentes e uma rota de continuidade; o risco é moderado até a confirmação dos critérios.\n[OBSTACULO] Um termo sobre a convivência entre os robôs e os criadores depende de informação que falta confirmar. As partes discordam sobre prioridades e nenhuma aceita termos sem responsabilidades claras.\n[RECOMPENSA] A contenção da convivência entre os robôs e os criadores fica documentada para as partes.\n[FIM]",
+          "fonte": "transformer"
+        }
+      ],
+      "selecao_candidatos": {
+        "tentativas": 1,
+        "seeds": [
+          7001003
+        ],
+        "resultados_candidatos": [
+          {
+            "seed": 7001003,
+            "accepted": true,
+            "reasons": [],
+            "latency_ms": 6607.68
+          }
+        ],
+        "rejeicoes": [],
+        "aprovacao_por_candidato": 1.0,
+        "solicitacao_aceita": true,
+        "sucesso_por_solicitacao": 1.0,
+        "latencia_total_ms": 6607.76,
+        "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."
+      }
+    },
+    "status": "ok"
+  }
+]

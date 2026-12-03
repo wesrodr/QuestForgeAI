@@ -667,3 +667,10 @@ A heur\u00edstica de concord\u00e2ncia foi limitada a g\u00eaneros explicitament
 ## V5.8 ? Etapa 2: pares do motor combinatório (02/12/2026)
 
 Registrada a autorização acadêmica conforme declaração do usuário, sem documento comprobatório. O planejador local gerou 4.500 pares sintéticos em 19.613 tentativas, com filtros por compatibilidade entre tipo/evento/intensão, deduplicação e limite de duas realizações por plano. Foram registrados 4.396 planos, 1.955 assinaturas causais e 810.884 tokens alvo com o tokenizer congelado. Split por contexto: 3.455 treino, 525 validação, 520 teste; nenhuma família de contexto cruza splits. Há sobreposição de shingles e padrões reutilizados pelo realizador, logo o teste não é independente da linguagem do motor. DVC reproduzido e sincronizado no remote local. Treinamento não iniciado; pesos e tokenizer preservados. Relatório: [V5.8 Etapa 2](V5.8_ETAPA_2_DADOS_COMBINATORIAIS.md).
+
+
+## V5.9 ? integra??o experimental e encerramento (02/12/2026)
+
+Run02 ep. 1 foi ligado à rota V5 experimental com decodificador livre e sem fallback textual. A seed escolhe cenário exclusivamente entre combinações do treino e as respostas registram fonte, checkpoint/hash, tentativas, rejeições e latência. A seleção limita-se a oito candidatas. A opção de contexto manual permanece desativada; a interface informa o contexto selecionado e separa aceitação estrutural da qualidade narrativa. O motor oficial continua padrão.
+
+A suíte completa passou: 221 testes, 0 falhas, 0 erros, 56 skips, dos quais 8 dependem de dados V4 arquivados. Uvicorn real, health, model info, geração por API e recuperação DVC isolada passaram. Docker não estava disponível e o helper Windows não conseguiu acionar a interface; essas verificações não são alegadas. O treinamento opcional não foi iniciado para evitar disputar o contexto CUDA de outro processo. Nenhum peso foi alterado. Relatório consolidado: [V5.9_FINAL.md](V5.9_FINAL.md).

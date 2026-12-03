@@ -12,7 +12,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from backend.model import MiniGPT, TransformerBlock
 from backend.training.prepare_data import get_batch, prepare_data
-from backend.training.tokenizer import vocab_size
+from backend.training.tokenizer import DATASET_PATH, vocab_size
 
 
 DEVICES = [torch.device("cpu")]
@@ -104,6 +104,8 @@ class TestMiniGPT(unittest.TestCase):
                 logits_b, _ = model(second)
             self.assertTrue(torch.allclose(logits_a[:, :9], logits_b[:, :9], atol=1e-6, rtol=1e-5))
 
+    @unittest.skipUnless(DATASET_PATH.is_file(),
+                         "Dataset de treino V4 arquivado; integração histórica depende de restaurar o backup.")
     def test_prepare_data_batch_integration(self):
         datasets = prepare_data()
         device = DEVICES[0]

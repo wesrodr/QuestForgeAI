@@ -29,6 +29,8 @@ COPY --chown=10001:10001 backend/model/__init__.py backend/model/attention.py ba
 COPY --chown=10001:10001 backend/training/__init__.py backend/training/byte_bpe.py backend/training/checkpoint.py backend/training/config.py backend/training/tokenizer.py backend/training/v5_tokenizer.py ./backend/training/
 COPY --chown=10001:10001 scripts/v5_checkpoint.py ./scripts/v5_checkpoint.py
 COPY --chown=10001:10001 checkpoints/hybrid/narrative_planner_best_v2.pt ./checkpoints/hybrid/narrative_planner_best_v2.pt
+COPY --chown=10001:10001 artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt ./artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt
+COPY --chown=10001:10001 dataset/gold/combinatorial/supervised_pairs.jsonl ./dataset/gold/combinatorial/supervised_pairs.jsonl
 
 USER 10001:10001
 ENTRYPOINT ["python", "-m", "backend.hybrid.cli"]

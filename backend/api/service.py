@@ -6,7 +6,9 @@ import json
 import hashlib
 import logging
 import random
+import re
 import secrets
+import time
 from pathlib import Path
 from threading import RLock
 
@@ -24,9 +26,9 @@ from backend.model.architecture_presets import V4_A
 from backend.training.byte_bpe import ByteBPETokenizer
 from backend.neural_generate import generate_plan_mission
 from backend.hybrid.plan_prompt import render_plan_prompt
-from .settings import DEFAULT_V4A_TOKENIZER
+from .settings import DEFAULT_V4A_TOKENIZER, DEFAULT_V5_TRAIN_GOLD
 from backend.training.v5_tokenizer import V5ByteBPETokenizer
-from backend.v5_mission_runtime import (generate_structured_detailed as generate_v5_detailed,
+from backend.v5_mission_runtime import (generate_free_detailed as generate_v5_detailed,
     parse_and_validate as validate_v5_raw, prompt_for as v5_prompt)
 from scripts.v5_checkpoint import load as load_v5_checkpoint
 
@@ -81,6 +83,9 @@ class QuestForgeService:
         self.v5_model = None
         self.v5_tokenizer = None
         self.v5_checkpoint_identifier = None
+        self.v5_checkpoint_path = None
+        self.v5_checkpoint_sha256 = None
+        self.v5_training_contexts = {}
         self.v5_load_error = None
         if v5_checkpoint_path is not None:
             self.v5_checkpoint_identifier = v5_checkpoint_path.name
@@ -88,9 +93,37 @@ class QuestForgeService:
                 self.v5_model, self.v5_tokenizer, _, _ = load_v5_checkpoint(
                     v5_checkpoint_path, map_location="cuda" if torch.cuda.is_available() else "cpu")
                 self.v5_model.eval()
+                self.v5_checkpoint_path = str(v5_checkpoint_path.resolve())
+                self.v5_checkpoint_sha256 = self._sha256(v5_checkpoint_path)
+                self.v5_training_contexts = self._load_v5_training_contexts(DEFAULT_V5_TRAIN_GOLD)
             except Exception as exc:
                 self.v5_load_error = type(exc).__name__
                 logger.exception("Could not load experimental V5 mission checkpoint")
+
+    @staticmethod
+    def _load_v5_training_contexts(path: Path) -> dict[tuple[str, str, str], list[dict[str, str]]]:
+        """Index context support from train rows only for reproducible selection."""
+        if not path.is_file():
+            raise FileNotFoundError("v5_train_partition_unavailable")
+        support: dict[tuple[str, str, str], dict[str, dict[str, str]]] = {}
+        with path.open("r", encoding="utf-8") as stream:
+            for line in stream:
+                if not re.search(r'"split"\s*:\s*"train"', line):
+                    continue
+                row = json.loads(line)
+                if row.get("split") != "train":
+                    continue
+                value = row.get("context_in", "")
+                marker = "[CONTEXTO_IN] "
+                if marker not in value:
+                    continue
+                context_text = value.split(marker, 1)[1].splitlines()[0].strip()
+                if not context_text:
+                    continue
+                key = (row.get("theme", ""), row.get("mission_type", ""), row.get("difficulty", ""))
+                context_id = row.get("context_id", "")
+                support.setdefault(key, {})[context_id] = {"id": context_id, "event": context_text}
+        return {key: [items[item] for item in sorted(items)] for key, items in support.items()}
 
     @staticmethod
     def _sha256(path: Path) -> str:
@@ -161,6 +194,14 @@ class QuestForgeService:
                 for frame in domain.get("story_frames", [])
                 if frame.get("event") and frame.get("conflict")
             ]
+        v5_contexts_by_theme = {}
+        for theme in ("Fantasia", "Medieval", "Ficção científica", "Futurista"):
+            unique = {}
+            for (candidate_theme, _mission_type, _difficulty), contexts in self.v5_training_contexts.items():
+                if candidate_theme == theme:
+                    for context in contexts:
+                        unique[context["id"]] = {"id": context["id"], "evento": context["event"]}
+            v5_contexts_by_theme[theme] = [unique[key] for key in sorted(unique)]
         return {
             "nome": "QuestForgeAI",
             "arquitetura": "neuro-simbólica autoral",
@@ -174,9 +215,16 @@ class QuestForgeService:
             "transformer_v4a_status": "rota experimental sem fallback; checkpoint carregado" if self.transformer is not None else "experimental indisponível; configure QUESTFORGE_V4A_EXPERIMENTAL_CHECKPOINT",
             "transformer_v4a_experimental_disponivel": self.transformer is not None,
             "transformer_v4a_checkpoint": self.transformer_checkpoint_identifier,
-            "transformer_v5_experimental_status": "V5 neural mission checkpoint loaded; explicit experimental route, no fallback" if self.v5_model is not None else "V5 experimental unavailable; a frozen compatible checkpoint is required",
-            "transformer_v5_experimental_disponivel": self.v5_model is not None,
+            "transformer_v5_experimental_status": "Run02 epoch 1 loaded; free neural decoding, explicit experimental route, no fallback" if self.v5_model is not None and self.v5_training_contexts else "V5 experimental unavailable; compatible checkpoint and train context index are required",
+            "transformer_v5_experimental_disponivel": self.v5_model is not None and bool(self.v5_training_contexts),
             "transformer_v5_checkpoint": self.v5_checkpoint_identifier,
+            "transformer_v5_arquitetura": "MiniGPT V5 decoder-only",
+            "transformer_v5_parametros": sum(p.numel() for p in self.v5_model.parameters()) if self.v5_model is not None else None,
+            "transformer_v5_checkpoint_path": self.v5_checkpoint_path,
+            "transformer_v5_checkpoint_sha256": self.v5_checkpoint_sha256,
+            "transformer_v5_decodificacao": "autoregressiva livre; sem fallback simbólico",
+            "transformer_v5_rotulo": "experimental; qualidade narrativa não validada",
+            "transformer_v5_contextos_por_tema": v5_contexts_by_theme,
             "transformer_v5_dispositivo": str(next(self.v5_model.parameters()).device) if self.v5_model is not None else None,
             "base_conhecimento_disponivel": self.knowledge_loaded,
             "checkpoint_carregado": self.checkpoint_loaded,
@@ -324,39 +372,74 @@ class QuestForgeService:
 
     def generate_v5_mission_experimental(self, request: MissionGenerateRequest) -> dict:
         """V5 neural-only generation. Rejected raw text is returned; no symbolic fallback."""
-        if self.v5_model is None or self.v5_tokenizer is None:
-            raise ServiceUnavailableError("V5 frozen mission checkpoint is unavailable or incompatible.")
+        if self.v5_model is None or self.v5_tokenizer is None or not self.v5_training_contexts:
+            raise ServiceUnavailableError("Checkpoint neural V5 ou índice exclusivo de treino indisponível/incompatível.")
         if request.quantidade != 1:
             raise ValueError("O modo V5 experimental aceita quantidade=1.")
-        seed = request.seed if request.seed is not None else secrets.randbelow(MAX_SEED)
-        choices = CONTEXTS_BY_THEME[request.tema]
         if request.contexto_id:
-            context = CONTEXT_BY_ID[request.contexto_id][1]
-        else:
-            context = choices[seed % len(choices)]
+            raise ValueError("No modo V5 experimental, o contexto é selecionado automaticamente a partir do treino.")
+        seed = request.seed if request.seed is not None else secrets.randbelow(MAX_SEED)
+        requested_seed = request.seed
+        key = (request.tema, request.tipo, request.dificuldade)
+        choices = self.v5_training_contexts.get(key, [])
+        if not choices:
+            raise ValueError("A partição de treino não possui contexto para esta combinação de tema, tipo e dificuldade.")
+        selector = int.from_bytes(hashlib.sha256(f"{seed}|{request.tema}|{request.tipo}|{request.dificuldade}".encode("utf-8")).digest()[:8], "big")
+        context = choices[selector % len(choices)]
         prompt = v5_prompt(request.tema, request.tipo, request.dificuldade, context["event"])
+        attempts = []
+        selected = None
+        started = time.perf_counter()
         with self._lock, torch.inference_mode():
-            decoded = generate_v5_detailed(self.v5_model, self.v5_tokenizer, prompt, seed=seed)
+            for index in range(8):
+                candidate_seed = seed if index == 0 else int.from_bytes(hashlib.sha256(
+                    f"{seed}|{request.tema}|{request.tipo}|{request.dificuldade}|{self.v5_checkpoint_sha256}|candidate:{index}".encode("utf-8")
+                ).digest()[:8], "big") & MAX_SEED
+                candidate_started = time.perf_counter()
+                decoded = generate_v5_detailed(self.v5_model, self.v5_tokenizer, prompt, seed=candidate_seed)
+                checked = validate_v5_raw(decoded["raw"], request.tema, request.tipo, request.dificuldade,
+                                          termination_reason=decoded["termination_reason"],
+                                          context_in=context["event"])
+                attempt = {"seed": candidate_seed, "accepted": bool(checked["accepted"]),
+                           "reasons": list(checked["errors"]),
+                           "latency_ms": round((time.perf_counter() - candidate_started) * 1000, 2)}
+                attempts.append(attempt)
+                selected = (candidate_seed, decoded, checked)
+                if checked["accepted"]:
+                    break
+        total_latency_ms = round((time.perf_counter() - started) * 1000, 2)
+        candidate_seed, decoded, checked = selected
         raw, generated_tokens = decoded["raw"], decoded["tokens"]
-        checked = validate_v5_raw(raw, request.tema, request.tipo, request.dificuldade,
-                                   termination_reason=decoded["termination_reason"],
-                                   context_in=context["event"])
         f = checked["fields"]
         valid = bool(checked["accepted"])
         return {"quantidade": 1, "missoes": [{
             "tema": f["TEMA"], "tipo": f["TIPO"], "dificuldade": f["DIFICULDADE"],
             "titulo": f.get("TITULO", ""), "contexto": f.get("CONTEXTO", ""),
             "objetivo": f.get("OBJETIVO", ""), "obstaculo": f.get("OBSTACULO", ""),
-            "recompensa": f.get("RECOMPENSA", ""), "saida_neural_bruta": raw, "seed": seed,
+            "recompensa": f.get("RECOMPENSA", ""), "saida_neural_bruta": raw, "seed": candidate_seed,
+            "fonte": "transformer",
             "contexto_id": context["id"], "estrategia": "MiniGPT V5 neural-only experimental",
             "avisos": ["Texto produzido pelo Transformer V5; sem fallback simbólico.", checked["warning"], *checked["errors"]],
             "validacao": {"valid": valid, "errors": checked["errors"]},
             "metadados": {"motor": "MiniGPT V5 experimental", "origem_geracao": "Transformer V5; sem fallback simbólico",
                 "checkpoint": self.v5_checkpoint_identifier, "modo_experimental": True,
+                "contexto_automatico": context["event"], "fonte": "transformer",
                 "status_geracao": "aceita_validadores_automaticos" if valid else "rejeitada_ou_incompleta",
                 "fallback": False, "fallbacks": "0", "gerados_tokens": str(generated_tokens),
+                "seed_solicitada": str(requested_seed) if requested_seed is not None else "automatica",
+                "tentativas": str(len(attempts)), "seeds_candidatos": json.dumps([x["seed"] for x in attempts]),
+                "rejeicoes_candidatos": json.dumps([x for x in attempts if not x["accepted"]], ensure_ascii=False),
+                "taxa_aprovacao_candidato": str(sum(x["accepted"] for x in attempts) / len(attempts)),
+                "latencia_total_ms": str(total_latency_ms), "selecao_sucesso_solicitacao": str(valid).lower(),
                 "motivo_termino": decoded["termination_reason"],
                 "diagnosticos_semanticos": json.dumps({
                     "anchors": checked["lexical_anchor_diagnostics"],
                     "warnings": checked["semantic_warnings"]}, ensure_ascii=False)}
-        }]}
+        }], "selecao_candidatos": {"tentativas": len(attempts),
+            "seeds": [item["seed"] for item in attempts],
+            "resultados_candidatos": attempts,
+            "rejeicoes": [item for item in attempts if not item["accepted"]],
+            "aprovacao_por_candidato": sum(item["accepted"] for item in attempts) / len(attempts),
+            "solicitacao_aceita": valid, "sucesso_por_solicitacao": 1.0 if valid else 0.0,
+            "latencia_total_ms": total_latency_ms,
+            "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."}}

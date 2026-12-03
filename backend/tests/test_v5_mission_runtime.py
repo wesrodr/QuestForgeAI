@@ -68,6 +68,19 @@ class V5MissionRuntimeTests(unittest.TestCase):
         self.assertFalse(_valid_utf8_prefix(b"\xa9"))
         self.assertFalse(_valid_utf8_prefix(b"\xc3A"))
 
+    def test_field_tag_injection_matches_training_bpe_boundary(self):
+        full = self.tokenizer.encode("[TITULO] Aranhas de vilas")
+        tag_plus_separate_space_and_content = (self.tokenizer.encode("[TITULO] ")
+                                               + self.tokenizer.encode("Aranhas de vilas"))
+        tag_only_plus_leading_space_content = (self.tokenizer.encode("[TITULO]")
+                                               + self.tokenizer.encode(" Aranhas de vilas"))
+        self.assertNotEqual(tag_plus_separate_space_and_content, full)
+        self.assertEqual(tag_only_plus_leading_space_content, full)
+        prompt = "[BOS][TEMA] Fantasia\n[TIPO] Exploração\n[DIFICULDADE] Médio\n[CONTEXTO_IN] Aranhas de vilas\n"
+        target = "[TITULO] Aranhas de vilas\n[CONTEXTO] Uma aldeia precisa de ajuda.\n"
+        self.assertEqual(self.tokenizer.encode(prompt + target),
+                         self.tokenizer.encode(prompt) + self.tokenizer.encode(target))
+
     def test_generation_bans_bos_eos_pad_and_invalid_utf8_bytes(self):
         model = _HighestSpecialModel(self.tokenizer.special_ids)
         raw, _ = generate_raw(
@@ -193,6 +206,9 @@ class V5MissionRuntimeTests(unittest.TestCase):
         service.v5_model = object()
         service.v5_tokenizer = object()
         service.v5_checkpoint_identifier = "checkpoint_frozen.pt"
+        service.v5_training_contexts = {("Fantasia", "Exploração", "Médio"): [
+            {"id": "ponte-danificada", "event": "Uma ponte foi danificada pela chuva."},
+        ]}
         service._lock = RLock()
         request = SimpleNamespace(
             quantidade=1, seed=10, tema="Fantasia", tipo="Explora\u00e7\u00e3o",
@@ -208,9 +224,84 @@ class V5MissionRuntimeTests(unittest.TestCase):
         for visible_field in (mission.titulo, mission.contexto, mission.objetivo, mission.obstaculo, mission.recompensa):
             self.assertNotIn("[FIM]", visible_field)
             self.assertNotIn("[EOS]", visible_field)
-        self.assertFalse(mission.validacao.valid)
-        self.assertIn("context_input_mismatch", mission.validacao.errors)
+        self.assertTrue(mission.validacao.valid)
+        self.assertNotIn("context_input_mismatch", mission.validacao.errors)
         self.assertFalse(mission.metadados["fallback"])
+        self.assertEqual(mission.fonte, "transformer")
+        self.assertEqual(mission.metadados["contexto_automatico"], "Uma ponte foi danificada pela chuva.")
+        self.assertEqual(mission.metadados["tentativas"], "1")
+
+    def test_candidate_selection_retries_rejected_neural_output_and_stops_on_acceptance(self):
+        service = QuestForgeService.__new__(QuestForgeService)
+        service.v5_model = object()
+        service.v5_tokenizer = object()
+        service.v5_checkpoint_identifier = "run02.pt"
+        service.v5_checkpoint_sha256 = "checkpoint-hash"
+        service.v5_training_contexts = {("Fantasia", "Exploração", "Médio"): [
+            {"id": "ponte", "event": "Uma ponte foi danificada pela chuva."},
+        ]}
+        service._lock = RLock()
+        request = SimpleNamespace(quantidade=1, seed=42, tema="Fantasia", tipo="Exploração",
+                                  dificuldade="Médio", contexto_id=None)
+        rejected = {"raw": VALID.replace("[FIM]", ""), "tokens": 60, "termination_reason": "fim"}
+        accepted = {"raw": VALID, "tokens": 61, "termination_reason": "fim_eos"}
+        with patch("backend.api.service.generate_v5_detailed", side_effect=[rejected, accepted]) as generate:
+            response = service.generate_v5_mission_experimental(request)
+        mission = response["missoes"][0]
+        self.assertEqual(generate.call_count, 2)
+        self.assertTrue(mission["validacao"]["valid"])
+        self.assertEqual(response["selecao_candidatos"]["tentativas"], 2)
+        self.assertEqual(response["selecao_candidatos"]["aprovacao_por_candidato"], 0.5)
+        self.assertEqual(response["selecao_candidatos"]["rejeicoes"][0]["seed"], 42)
+        self.assertEqual(mission["fonte"], "transformer")
+
+    def test_candidate_selection_has_eight_attempt_ceiling_and_reports_total_failure(self):
+        service = QuestForgeService.__new__(QuestForgeService)
+        service.v5_model = object()
+        service.v5_tokenizer = object()
+        service.v5_checkpoint_identifier = "run02.pt"
+        service.v5_checkpoint_sha256 = "checkpoint-hash"
+        service.v5_training_contexts = {("Fantasia", "Exploração", "Médio"): [
+            {"id": "ponte", "event": "Uma ponte foi danificada pela chuva."},
+        ]}
+        service._lock = RLock()
+        request = SimpleNamespace(quantidade=1, seed=42, tema="Fantasia", tipo="Exploração",
+                                  dificuldade="Médio", contexto_id=None)
+        rejected = {"raw": "", "tokens": 0, "termination_reason": "no_valid_token"}
+        with patch("backend.api.service.generate_v5_detailed", return_value=rejected) as generate:
+            response = service.generate_v5_mission_experimental(request)
+        mission = response["missoes"][0]
+        self.assertEqual(generate.call_count, 8)
+        self.assertFalse(mission["validacao"]["valid"])
+        self.assertEqual(response["selecao_candidatos"]["tentativas"], 8)
+        self.assertFalse(response["selecao_candidatos"]["solicitacao_aceita"])
+        self.assertEqual(response["selecao_candidatos"]["sucesso_por_solicitacao"], 0.0)
+
+    def test_train_context_index_ignores_validation_and_test_rows(self):
+        import tempfile
+        from pathlib import Path
+        content = (
+            '{"split": "train", "theme": "Fantasia", "mission_type": "Exploração", "difficulty": "Médio", "context_id": "train", "context_in": "[CONTEXTO_IN] Contexto treino"}\n'
+            '{"split": "validation", "theme": "Fantasia", "mission_type": "Exploração", "difficulty": "Médio", "context_id": "validation", "context_in": "[CONTEXTO_IN] Contexto validação"}\n'
+            '{"split": "test", "theme": "Fantasia", "mission_type": "Exploração", "difficulty": "Médio", "context_id": "test", "context_in": "[CONTEXTO_IN] Contexto teste"}\n'
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "pairs.jsonl"
+            path.write_text(content, encoding="utf-8")
+            indexed = QuestForgeService._load_v5_training_contexts(path)
+        self.assertEqual(indexed[("Fantasia", "Exploração", "Médio")], [{"id": "train", "event": "Contexto treino"}])
+
+    def test_experimental_route_rejects_unsupported_train_combination(self):
+        service = QuestForgeService.__new__(QuestForgeService)
+        service.v5_model = object()
+        service.v5_tokenizer = object()
+        service.v5_training_contexts = {("Fantasia", "Exploração", "Médio"): [
+            {"id": "train-only", "event": "Uma ponte cedeu."},
+        ]}
+        request = SimpleNamespace(quantidade=1, seed=17, tema="Medieval", tipo="Investigação",
+                                  dificuldade="Fácil", contexto_id=None)
+        with self.assertRaisesRegex(ValueError, "não possui contexto"):
+            service.generate_v5_mission_experimental(request)
 
     def test_http_v5_experimental_contract_preserves_raw_audit_field(self):
         fake_response = {
@@ -228,6 +319,7 @@ class V5MissionRuntimeTests(unittest.TestCase):
                               "status_geracao": "aceita_validadores_automaticos", "fallback": False,
                               "fallbacks": "0", "gerados_tokens": "61", "diagnosticos_semanticos": "{}"},
                 "saida_neural_bruta": VALID,
+                "fonte": "transformer",
             }],
         }
         with TestClient(app) as client:

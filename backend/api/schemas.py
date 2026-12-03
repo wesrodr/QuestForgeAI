@@ -100,11 +100,13 @@ class GenerateMissionsResponse(BaseModel):
 class V5ExperimentalMissionResponse(MissionResponse):
     """V5-only response retains the neural serialization for audit."""
     saida_neural_bruta: str
+    fonte: str
 
 
 class V5ExperimentalGenerateResponse(BaseModel):
     quantidade: int
     missoes: list[V5ExperimentalMissionResponse]
+    selecao_candidatos: dict[str, object] | None = None
 
 
 class HealthResponse(BaseModel):
@@ -133,6 +135,13 @@ class ModelInfoResponse(BaseModel):
     transformer_v5_experimental_disponivel: bool
     transformer_v5_checkpoint: str | None
     transformer_v5_dispositivo: str | None
+    transformer_v5_arquitetura: str | None = None
+    transformer_v5_parametros: int | None = None
+    transformer_v5_checkpoint_path: str | None = None
+    transformer_v5_checkpoint_sha256: str | None = None
+    transformer_v5_decodificacao: str | None = None
+    transformer_v5_rotulo: str | None = None
+    transformer_v5_contextos_por_tema: dict[str, list[dict[str, str]]] = Field(default_factory=dict)
     base_conhecimento_disponivel: bool
     checkpoint_carregado: bool
     temas_oficiais: list[str]

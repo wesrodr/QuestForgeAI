@@ -134,9 +134,10 @@ def generate_structured_detailed(model, tokenizer, prompt: str, *, seed: int,
     rng = torch.Generator(device=device).manual_seed(int(seed))
     ids = tokenizer.special_ids
     newline_ids = tokenizer.encode("\n")
-    space_ids = tokenizer.encode(" ")
-    # Begin with [TITULO] and its separating space.
-    preamble = [ids["[TITULO]"], *space_ids]
+    # Begin with [TITULO] only; the model emits the leading space with its first text token.
+    # Training tokenizes the field tag followed by content whose first BPE token
+    # normally contains its leading space. Injecting a standalone space changes IDs.
+    preamble = [ids["[TITULO]"]]
     if len(preamble) > limit:
         return {"raw": "", "tokens": 0, "termination_reason": "context_budget_too_small"}
     was_training = bool(model.training)
@@ -176,7 +177,7 @@ def generate_structured_detailed(model, tokenizer, prompt: str, *, seed: int,
                 break
             if field_index + 1 < len(VALUE_FIELDS):
                 tag = ids[f"[{VALUE_FIELDS[field_index + 1]}]"]
-                for token in [tag, *space_ids]:
+                for token in [tag]:
                     if consumed >= limit:
                         reason = "token_budget_exhausted"
                         break

@@ -215,3 +215,7 @@ O dataset de missões tem 298 registros declarados pelo autor como produção pr
 ## V5.8 ? Etapa 2: dataset combinatório supervisionado (02/12/2026)
 
 O usuário declarou autorização do professor para usar missões do motor combinatório próprio como supervisão; não foi fornecido documento comprobatório. Foram preparados 4.500 pares sintéticos por geração local, 4.396 planos, 1.955 assinaturas estruturais, no máximo duas realizações por plano. Partilhamento por contexto: 3.455/525/520 train/validation/test, 810.884 tokens alvo com o BPE V5 congelado. DVC atualizado e enviado ao remote local. Sem treino, alteração de checkpoint ou tokenizador. 219/480 condições não receberam amostra; validadores são heurísticos e existem padrões lexicais compartilhados entre splits. [Relatório](V5.8_ETAPA_2_DADOS_COMBINATORIAIS.md).
+
+## V5.9 — integração experimental e encerramento (02/12/2026)
+
+Run02, época 1, foi conectado à rota V5 experimental com decodificação livre e sem fallback textual. A seleção de contexto consulta exclusivamente exemplos de treino e a rota tenta no máximo oito candidatas neurais. O gerador oficial continua padrão. A suíte final passou com 221 testes, 0 falhas, 0 erros e 56 skips. API real e recuperação DVC isolada foram verificadas. Docker e geração interativa no browser não puderam ser executados. O treinamento opcional não foi iniciado para evitar disputa pelo contexto CUDA de outro processo; nenhum peso foi alterado. Consulte [V5.9_FINAL.md](V5.9_FINAL.md).

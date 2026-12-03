@@ -1,0 +1,507 @@
+{
+  "request": {
+    "tema": "Medieval",
+    "tipo": "Investigação",
+    "dificuldade": "Fácil",
+    "seed": 6803810
+  },
+  "response": {
+    "quantidade": 1,
+    "missoes": [
+      {
+        "tema": "Medieval",
+        "tipo": "Investigação",
+        "dificuldade": "Fácil",
+        "titulo": "Apuração do membro da corte",
+        "contexto": "Um membro da corte desapareceu. Se a evidência não for suficiente, a conclusão fica pendente e a investigação pode ser retomada.",
+        "objetivo": "Verificar relatos sobre o membro da corte, resolver divergências com dados disponíveis e registrar o que foi confirmado. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.",
+        "obstaculo": "Uma evidência ligada ao membro da corte pode ser alterada antes da verificação. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes de concluir.",
+        "recompensa": "O relatório verificado sobre o membro da corte fica disponível às partes responsáveis.",
+        "seed": 6803810,
+        "contexto_id": "corte-desaparecimento",
+        "estrategia": "MiniGPT V5 neural-only experimental",
+        "avisos": [
+          "Texto produzido pelo Transformer V5; sem fallback simbólico.",
+          "Validadores automáticos detectam falhas estruturais e sinais lexicais; não comprovam coerência narrativa."
+        ],
+        "validacao": {
+          "valid": true,
+          "errors": []
+        },
+        "metadados": {
+          "motor": "MiniGPT V5 experimental",
+          "origem_geracao": "Transformer V5; sem fallback simbólico",
+          "checkpoint": "checkpoint_best.pt",
+          "modo_experimental": true,
+          "contexto_automatico": "Um membro da corte desapareceu",
+          "fonte": "transformer",
+          "status_geracao": "aceita_validadores_automaticos",
+          "fallback": false,
+          "fallbacks": "0",
+          "gerados_tokens": "156",
+          "seed_solicitada": "6803810",
+          "tentativas": "1",
+          "seeds_candidatos": "[6803810]",
+          "rejeicoes_candidatos": "[]",
+          "taxa_aprovacao_candidato": "1.0",
+          "latencia_total_ms": "5722.62",
+          "selecao_sucesso_solicitacao": "true",
+          "motivo_termino": "fim",
+          "diagnosticos_semanticos": "{\"anchors\": {\"objective_context_overlap\": true, \"obstacle_objective_overlap\": true, \"reward_obstacle_overlap\": true, \"requested_context_anchor_overlap\": true, \"context_exact_copy_of_input\": false, \"context_adherence_warning\": false, \"possible_pseudoword_candidates\": {}}, \"warnings\": []}"
+        },
+        "saida_neural_bruta": "[TITULO] Apuração do membro da corte\n[CONTEXTO] Um membro da corte desapareceu. Se a evidência não for suficiente, a conclusão fica pendente e a investigação pode ser retomada.\n[OBJETIVO] Verificar relatos sobre o membro da corte, resolver divergências com dados disponíveis e registrar o que foi confirmado. O plano prevê 2 etapas, com uma referência operacional e tempo para recuar; o risco é baixo e reversível até a verificação final.\n[OBSTACULO] Uma evidência ligada ao membro da corte pode ser alterada antes da verificação. Há uma fonte principal disponível; a equipe precisa confirmar a evidência antes de concluir.\n[RECOMPENSA] O relatório verificado sobre o membro da corte fica disponível às partes responsáveis.\n[FIM]",
+        "fonte": "transformer"
+      }
+    ],
+    "selecao_candidatos": {
+      "tentativas": 1,
+      "seeds": [
+        6803810
+      ],
+      "resultados_candidatos": [
+        {
+          "seed": 6803810,
+          "accepted": true,
+          "reasons": [],
+          "latency_ms": 5722.52
+        }
+      ],
+      "rejeicoes": [],
+      "aprovacao_por_candidato": 1.0,
+      "solicitacao_aceita": true,
+      "sucesso_por_solicitacao": 1.0,
+      "latencia_total_ms": 5722.62,
+      "nota": "Taxa desta solicitação não é uma métrica agregada de qualidade do modelo."
+    }
+  },
+  "model_info": {
+    "nome": "QuestForgeAI",
+    "arquitetura": "neuro-simbólica autoral",
+    "versao_gerador": "5.0.0",
+    "parametros_neurais": 3850,
+    "dispositivo": "cpu",
+    "estrategia_geracao": "planejador neural v2 + base temática composicional + plano causal + realização textual simbólica",
+    "motor_padrao": "neuro-simbólico oficial",
+    "origem_do_texto": "realizador simbólico; o planejador neural seleciona a intenção",
+    "checkpoint_identificador": "narrative_planner_best_v2.pt",
+    "transformer_v4a_status": "experimental indisponível; configure QUESTFORGE_V4A_EXPERIMENTAL_CHECKPOINT",
+    "transformer_v4a_experimental_disponivel": false,
+    "transformer_v4a_checkpoint": null,
+    "transformer_v5_experimental_status": "Run02 epoch 1 loaded; free neural decoding, explicit experimental route, no fallback",
+    "transformer_v5_experimental_disponivel": true,
+    "transformer_v5_checkpoint": "checkpoint_best.pt",
+    "transformer_v5_dispositivo": "cuda:0",
+    "transformer_v5_arquitetura": "MiniGPT V5 decoder-only",
+    "transformer_v5_parametros": 6975488,
+    "transformer_v5_checkpoint_path": "artifacts/v5/mission_distillation/v58_distillation_lr1e4_run02/checkpoint_best.pt",
+    "transformer_v5_checkpoint_sha256": "6d8054f2cf90a933d7e657ce2c6af8b4f501ec6b6bda8aa5c763b439262879b1",
+    "transformer_v5_decodificacao": "autoregressiva livre; sem fallback simbólico",
+    "transformer_v5_rotulo": "experimental; qualidade narrativa não validada",
+    "transformer_v5_contextos_por_tema": {
+      "Fantasia": [
+        {
+          "id": "aldeia-dragoes",
+          "evento": "Dragões ameaçam uma aldeia"
+        },
+        {
+          "id": "artefato-desaparecido",
+          "evento": "Um artefato mágico desapareceu"
+        },
+        {
+          "id": "conflito-magos",
+          "evento": "Magos rivais disputam o controle das práticas mágicas"
+        },
+        {
+          "id": "portal-dimensional",
+          "evento": "Um portal para outra dimensão foi aberto, e a passagem instável começou a alterar o entorno"
+        },
+        {
+          "id": "reino-maldicao",
+          "evento": "Uma maldição ameaça o reino"
+        },
+        {
+          "id": "ruinas-magicas",
+          "evento": "Exploradores encontraram ruínas antigas e localizaram inscrições arcanas"
+        }
+      ],
+      "Medieval": [
+        {
+          "id": "caravana-desaparecida",
+          "evento": "Uma caravana comercial desapareceu na rota"
+        },
+        {
+          "id": "conflito-reinos",
+          "evento": "Dois reinos disputam o controle de uma região"
+        },
+        {
+          "id": "conspiracao-nobres",
+          "evento": "Nobres articulam uma conspiração na corte"
+        },
+        {
+          "id": "corte-desaparecimento",
+          "evento": "Um membro da corte desapareceu"
+        },
+        {
+          "id": "fortaleza-abandonada",
+          "evento": "Exploradores encontraram uma fortaleza abandonada e registraram o salão interno sem ocupantes"
+        },
+        {
+          "id": "sucessao-trono",
+          "evento": "Casas rivais disputam a sucessão do trono e reivindicam o direito à coroa"
+        }
+      ],
+      "Ficção científica": [
+        {
+          "id": "anomalia-cosmica",
+          "evento": "Uma anomalia cósmica emite pulsos de energia e altera as leituras da região"
+        },
+        {
+          "id": "colonia-ameacada",
+          "evento": "Uma colônia interplanetária enfrenta uma ameaça externa"
+        },
+        {
+          "id": "contato-alienigena",
+          "evento": "Uma transmissão iniciou contato com uma civilização alienígena"
+        },
+        {
+          "id": "experimento-descontrole",
+          "evento": "Um experimento científico saiu de controle"
+        },
+        {
+          "id": "lua-distante",
+          "evento": "Uma expedição partiu para uma lua distante"
+        },
+        {
+          "id": "nave-desaparecida",
+          "evento": "Uma nave espacial desapareceu durante a viagem"
+        }
+      ],
+      "Futurista": [
+        {
+          "id": "cidade-cyberpunk",
+          "evento": "Uma cidade cyberpunk enfrenta disputas entre grupos locais"
+        },
+        {
+          "id": "distrito-abandonado",
+          "evento": "Um distrito tecnológico foi abandonado após uma evacuação"
+        },
+        {
+          "id": "ia-descontrolada",
+          "evento": "Uma inteligência artificial passou a controlar serviços da cidade"
+        },
+        {
+          "id": "rebeliao-robos",
+          "evento": "Robôs se rebelaram contra seus criadores"
+        },
+        {
+          "id": "rede-comprometida",
+          "evento": "Uma rede digital foi comprometida e expôs seus usuários"
+        },
+        {
+          "id": "tecnologia-roubada",
+          "evento": "Uma tecnologia experimental foi roubada"
+        }
+      ]
+    },
+    "base_conhecimento_disponivel": true,
+    "checkpoint_carregado": true,
+    "temas_oficiais": [
+      "Fantasia",
+      "Medieval",
+      "Ficção científica",
+      "Futurista"
+    ],
+    "tipos_oficiais": [
+      "Exploração",
+      "Combate",
+      "Investigação",
+      "Sobrevivência",
+      "Diplomacia e intriga social"
+    ],
+    "dificuldades_oficiais": [
+      "Fácil",
+      "Médio",
+      "Difícil"
+    ],
+    "contextos_por_tema": {
+      "Fantasia": [
+        {
+          "id": "floresta-criaturas",
+          "label": "Floresta encantada com criaturas míticas"
+        },
+        {
+          "id": "reino-maldicao",
+          "label": "Reino ameaçado por uma maldição"
+        },
+        {
+          "id": "ruinas-magicas",
+          "label": "Ruínas de uma civilização mágica"
+        },
+        {
+          "id": "conflito-magos",
+          "label": "Conflito entre magos"
+        },
+        {
+          "id": "montanhas-anoes",
+          "label": "Montanhas habitadas por anões"
+        },
+        {
+          "id": "aldeia-dragoes",
+          "label": "Aldeia ameaçada por dragões"
+        },
+        {
+          "id": "artefato-desaparecido",
+          "label": "Artefato mágico desaparecido"
+        },
+        {
+          "id": "portal-dimensional",
+          "label": "Portal para outra dimensão"
+        }
+      ],
+      "Medieval": [
+        {
+          "id": "sucessao-trono",
+          "label": "Disputa pela sucessão do trono"
+        },
+        {
+          "id": "castelo-cercado",
+          "label": "Castelo cercado por inimigos"
+        },
+        {
+          "id": "vilarejo-saqueadores",
+          "label": "Vilarejo ameaçado por saqueadores"
+        },
+        {
+          "id": "corte-desaparecimento",
+          "label": "Desaparecimento de um membro da corte"
+        },
+        {
+          "id": "conflito-reinos",
+          "label": "Conflito entre reinos"
+        },
+        {
+          "id": "caravana-desaparecida",
+          "label": "Caravana comercial desaparecida"
+        },
+        {
+          "id": "conspiracao-nobres",
+          "label": "Conspiração entre nobres"
+        },
+        {
+          "id": "fortaleza-abandonada",
+          "label": "Fortaleza abandonada"
+        }
+      ],
+      "Ficção científica": [
+        {
+          "id": "planeta-desconhecido",
+          "label": "Planeta desconhecido"
+        },
+        {
+          "id": "estacao-abandonada",
+          "label": "Estação espacial abandonada"
+        },
+        {
+          "id": "contato-alienigena",
+          "label": "Contato com civilização alienígena"
+        },
+        {
+          "id": "nave-desaparecida",
+          "label": "Nave espacial desaparecida"
+        },
+        {
+          "id": "anomalia-cosmica",
+          "label": "Anomalia cósmica"
+        },
+        {
+          "id": "experimento-descontrole",
+          "label": "Experimento científico fora de controle"
+        },
+        {
+          "id": "colonia-ameacada",
+          "label": "Colônia interplanetária ameaçada"
+        },
+        {
+          "id": "lua-distante",
+          "label": "Expedição a uma lua distante"
+        }
+      ],
+      "Futurista": [
+        {
+          "id": "rebeliao-robos",
+          "label": "Rebelião de robôs"
+        },
+        {
+          "id": "megacorporacao-corrupta",
+          "label": "Megacorporação corrupta"
+        },
+        {
+          "id": "cidade-cyberpunk",
+          "label": "Cidade cyberpunk"
+        },
+        {
+          "id": "ia-descontrolada",
+          "label": "Inteligência artificial descontrolada"
+        },
+        {
+          "id": "rede-comprometida",
+          "label": "Rede digital comprometida"
+        },
+        {
+          "id": "distrito-abandonado",
+          "label": "Distrito tecnológico abandonado"
+        },
+        {
+          "id": "humanos-androides",
+          "label": "Conflito entre humanos e androides"
+        },
+        {
+          "id": "tecnologia-roubada",
+          "label": "Tecnologia experimental roubada"
+        }
+      ]
+    },
+    "quadros_aleatorios_por_tema": {
+      "Fantasia": [
+        {
+          "evento": "o ritual de proteção começa ao anoitecer",
+          "conflito": "a runa de proteção perdeu seu brilho antes do ritual"
+        },
+        {
+          "evento": "uma exploradora não retornou da câmara das fontes",
+          "conflito": "marcas recentes indicam que uma criatura fechou a passagem"
+        },
+        {
+          "evento": "as plantas do bosque mudam de forma durante a colheita",
+          "conflito": "uma maldição altera os sinais usados para distinguir as espécies"
+        },
+        {
+          "evento": "dois mensageiros chegam com lacres reais diferentes",
+          "conflito": "uma cópia encantada da ordem pode iniciar um conflito entre reinos"
+        },
+        {
+          "evento": "a clareira deixa de responder ao ciclo das estacoes",
+          "conflito": "um artefato deslocado interrompe o equilíbrio do bosque"
+        },
+        {
+          "evento": "uma criatura cruza a ponte durante a feira da lua",
+          "conflito": "o rastro leva a um acampamento ocupado por viajantes"
+        },
+        {
+          "evento": "tres casas disputam a guarda de uma relíquia",
+          "conflito": "cada casa apresenta uma promessa diferente sobre o destino da relíquia"
+        },
+        {
+          "evento": "um caminho novo aparece entre duas torres",
+          "conflito": "os reflexos repetem sinais e escondem a saída correta"
+        }
+      ],
+      "Medieval": [
+        {
+          "evento": "a troca da guarda coincide com a chegada de uma carta selada",
+          "conflito": "a carta não possui o selo que confirma a ordem da corte"
+        },
+        {
+          "evento": "dois condados cobram pedagio pela mesma ponte",
+          "conflito": "cada condado apresenta um mapa de limites diferente"
+        },
+        {
+          "evento": "as carrocas de graos não chegam antes da feira",
+          "conflito": "o bloqueio da estrada impede confirmar onde a carga parou"
+        },
+        {
+          "evento": "um posto de vigia deixa de enviar sinais",
+          "conflito": "a muralha apresenta uma fissura e a sentinela não retornou"
+        },
+        {
+          "evento": "uma mensagem de paz chega depois de uma disputa territorial",
+          "conflito": "as duas cópias da carta descrevem limites diferentes"
+        },
+        {
+          "evento": "um grupo armado avanca em direção ao portao",
+          "conflito": "o portao esta parcialmente travado e a guarnicao esta dispersa"
+        },
+        {
+          "evento": "o registro da colheita indica reservas diferentes das existentes",
+          "conflito": "as medidas usadas por duas aldeias não correspondem"
+        },
+        {
+          "evento": "a forja para durante a preparacao dos reparos da ponte",
+          "conflito": "o fornecimento de carvao foi desviado para outro senhorio"
+        }
+      ],
+      "Ficção científica": [
+        {
+          "evento": "uma amostra muda de temperatura sem fonte externa identificada",
+          "conflito": "duas equipes obtiveram leituras incompatíveis da mesma amostra"
+        },
+        {
+          "evento": "a sonda de superfície deixa de responder durante o mapeamento",
+          "conflito": "o ultimo sinal indica uma corrente sob a camada de gelo"
+        },
+        {
+          "evento": "um tremor altera a superfície na zona de coleta",
+          "conflito": "as marcações geologicas foram deslocadas pelo movimento do terreno"
+        },
+        {
+          "evento": "uma transmissão repete uma sequência que não consta no protocolo",
+          "conflito": "o sinal muda de origem quando as antenas são alternadas"
+        },
+        {
+          "evento": "uma civilizacao envia dois protocolos de contato diferentes",
+          "conflito": "uma traducao automática altera o significado de um gesto de saudacao"
+        },
+        {
+          "evento": "o filtro de suporte vital perde eficiência durante a volta",
+          "conflito": "uma microfissura causa leituras diferentes nos sensores de pressão"
+        },
+        {
+          "evento": "uma forma de vida microscopica surge em duas amostras isoladas",
+          "conflito": "um recipiente pode ter sido exposto durante o transporte"
+        },
+        {
+          "evento": "a janela de acoplamento encurta após uma anomalia magnetica",
+          "conflito": "as coordenadas enviadas pela sonda divergem do mapa estelar"
+        }
+      ],
+      "Futurista": [
+        {
+          "evento": "a distribuição automática de energia muda antes da auditoria",
+          "conflito": "os registros de acesso foram substituidos por cópias sem assinatura"
+        },
+        {
+          "evento": "uma atualizacao interrompe a calibracao de varias próteses",
+          "conflito": "os dispositivos foram associados a perfis de usuario incorretos"
+        },
+        {
+          "evento": "a identidade digital de um grupo deixa de ser reconhecida nos portões",
+          "conflito": "o sistema registra acessos em dois distritos ao mesmo tempo"
+        },
+        {
+          "evento": "dois bairros recebem versões diferentes do contrato de dados",
+          "conflito": "uma clausula automática alterou os termos sem aviso aos usuarios"
+        },
+        {
+          "evento": "o mapa da rede municipal mostra repetidores que não existem",
+          "conflito": "a camada de realidade aumentada mistura dados de duas zonas"
+        },
+        {
+          "evento": "uma votacao automatizada encerra antes do horário previsto",
+          "conflito": "o registro de participação não corresponde aos comprovantes dos moradores"
+        },
+        {
+          "evento": "um módulo de assistencia envia comandos fora de sequência",
+          "conflito": "a atualizacao automática não foi testada com o modelo de próteses local"
+        },
+        {
+          "evento": "um apagao interrompe os paineis de orientacao do distrito",
+          "conflito": "as equipes de rua receberam rotas diferentes do mapa central"
+        }
+      ]
+    }
+  },
+  "root_status": 200,
+  "app_js_status": 200,
+  "same_generated_mission_for_same_seed": true,
+  "same_seed_timing_equal": false
+}

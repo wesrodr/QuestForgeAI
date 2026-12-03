@@ -14,6 +14,7 @@ from backend.model import MiniGPT
 from backend.training.config import TrainingConfig
 from backend.training.evaluate import evaluate_model, evaluate_split_full
 from backend.training.prepare_data import prepare_data
+from backend.training.tokenizer import DATASET_PATH
 
 
 DEVICES = [torch.device("cpu")]
@@ -24,6 +25,8 @@ if torch.cuda.is_available():
 class TestEvaluation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not DATASET_PATH.is_file():
+            raise unittest.SkipTest("Dataset de avaliação V4 foi arquivado; avaliação histórica exige restaurar o backup.")
         cls.datasets = prepare_data()
 
     def test_losses_weights_and_training_mode_are_preserved(self):
